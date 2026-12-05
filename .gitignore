@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+skills/*/outputs/*
+skills/*/state/*
+!skills/*/outputs/.gitkeep
+!skills/*/state/.gitkeep
+LOCAL.md
+.env

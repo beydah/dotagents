@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Distribute canonical skills to the global skill directories of every supported harness.
+
+Source of truth: `<repo>/skills/<name>/SKILL.md` (plus any references/ or scripts/ beside it).
+Targets (global, per user):
+  ~/.claude/skills            Claude Code
+  ~/.codex/skills             Codex
+  ~/.agents/skills            generic agents folder
+  ~/.gemini/antigravity/skills  Antigravity (only when ~/.gemini exists, or --all-harnesses)
+Optional project targets: `--project DIR` adds `DIR/.agents/skills` when that folder exists.
+
+Rules:
+  * Default is a dry run. `--apply` or `--install-global` writes; nothing is ever deleted.
+  * `LOCAL.md` inside a skill folder is a project/user override: it is never copied and never
+    overwritten, so local differences survive every sync.
+  * `outputs/`, `state/` and caches are never copied.
+
+Usage: python tools/skill_sync.py [--skills welcome,sup] [--install-global] [--json]
+Output: JSON with a mandatory `status` (pass = already in sync, changes = pending dry run,
+applied = files written, fail = error) plus the list of changed files.
+"""
+from __future__ import annotations
+
+import argparse
+import filecmp
+import json
+import shutil
+import sys
+from pathlib import Path
+
+CANONICAL_SKILLS = ("plan-loop", "welcome", "goodbye", "sup", "content-loop", "motion-loop",
+                    "search-audit", "diagram-design", "artifact-build", "ui-optimization")
+SKIP_PARTS = {"outputs", "state", "__pycache__", ".pytest_cache", "node_modules"}
+REPO = Path(__file__).resolve().parents[1]
+
+
+def global_roots(home: Path, all_harnesses: bool = False) -> list[Path]:
+    roots = [home / ".claude" / "skills", home / ".codex" / "skills", home / ".agents" / "skills"]
+    if all_harnesses or (home / ".gemini").is_dir():
+        roots.append(home / ".gemini" / "antigravity" / "skills")
+    return roots
+
+
+def skill_files(src: Path) -> list[Path]:
+    """Relative file paths of one skill that may be copied."""
+    out = []
+    for p in sorted(src.rglob("*")):
+        rel = p.relative_to(src)
+        if not p.is_file() or rel.name == "LOCAL.md" or p.suffix == ".pyc":
+            continue
+        if set(rel.parts[:-1]) & SKIP_PARTS:
+            continue
+        out.append(rel)
+    return out
+
+
+def plan(source: Path, skills: list[str], targets: list[Path]) -> tuple[list[dict], list[str]]:
+    changes: list[dict] = []
+    errors: list[str] = []
+    for skill in skills:
+        src = source / skill
+        if not (src / "SKILL.md").is_file():
+            errors.append(f"{skill}: SKILL.md not found in {source}")
+            continue
+        for root in targets:
+            try:
+                if root.resolve() == source.resolve():
+                    continue  # the source itself, e.g. repo cloned to ~/.agents
+            except OSError:
+                pass
+            for rel in skill_files(src):
+                dst = root / skill / rel
+                if not dst.is_file() or not filecmp.cmp(src / rel, dst, shallow=False):
+                    changes.append({"skill": skill, "src": str(src / rel), "dst": str(dst), "new": not dst.is_file()})
+    return changes, errors
+
+
+def apply(changes: list[dict]) -> None:
+    for c in changes:
+        dst = Path(c["dst"])
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(c["src"], dst)
+
+
+def run(source: Path, home: Path, skills: list[str] | None = None, project: Path | None = None,
+        write: bool = False, global_only: bool = False, all_harnesses: bool = False) -> dict:
+    source = Path(source)
+    if skills is None:
+        skills = [s for s in CANONICAL_SKILLS if (source / s).is_dir()] or sorted(
+            p.name for p in source.iterdir() if (p / "SKILL.md").is_file()) if source.is_dir() else []
+    targets = global_roots(Path(home), all_harnesses)
+    if project is not None and not global_only:
+        proj = Path(project) / ".agents" / "skills"
+        if proj.is_dir():
+            targets.append(proj)
+    if not source.is_dir():
+        return {"status": "fail", "source": str(source), "applied": False, "count": 0, "changes": [],
+                "errors": [f"source directory missing: {source}"]}
+    changes, errors = plan(source, skills, targets)
+    if write and not errors:
+        apply(changes)
+    status = "fail" if errors else ("applied" if write and changes else "pass" if not changes else "changes")
+    return {"status": status, "source": str(source), "skills": skills, "targets": [str(t) for t in targets],
+            "applied": bool(write and not errors), "count": len(changes), "changes": changes, "errors": errors}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--source", type=Path, default=REPO / "skills", help="canonical skills directory")
+    ap.add_argument("--skills", help="comma separated skill names (default: the canonical ten)")
+    ap.add_argument("--home", type=Path, default=Path.home(), help="home directory holding the harness folders")
+    ap.add_argument("--project", type=Path, help="also sync into DIR/.agents/skills if it exists")
+    ap.add_argument("--apply", action="store_true", help="write changes (default is a dry run)")
+    ap.add_argument("--install-global", action="store_true", help="write only the global harness directories")
+    ap.add_argument("--all-harnesses", action="store_true", help="include Antigravity even if ~/.gemini is absent")
+    ap.add_argument("--json", action="store_true", help="print JSON")
+    a = ap.parse_args(argv)
+    skills = [s.strip() for s in a.skills.split(",") if s.strip()] if a.skills else None
+    res = run(a.source, a.home, skills, a.project, write=a.apply or a.install_global,
+              global_only=a.install_global, all_harnesses=a.all_harnesses)
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(f"{res['status']}: {res['count']} file(s)")
+        for e in res["errors"]:
+            print(f"  error: {e}")
+    return 1 if res["status"] == "fail" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

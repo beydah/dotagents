@@ -1,0 +1,106 @@
+# Installing dotagents
+
+Requirements: `git`, Python 3.9 or newer, and `pytest` if you want to run the tests
+(`python -m pip install pytest`). Optional: Playwright and ffmpeg for `motion-loop`.
+
+## 1. Clone into your project
+
+The repository root is the `.agents` folder itself, so clone it under that name.
+
+```bash
+cd your-project
+git clone https://github.com/dotagents/dotagents .agents
+```
+
+To keep it as a tracked part of your repository instead of a nested clone, remove the inner
+history after cloning (`rm -rf .agents/.git` on macOS/Linux, `Remove-Item -Recurse -Force .agents\.git`
+in PowerShell) and commit the folder. Or add it as a submodule:
+`git submodule add https://github.com/dotagents/dotagents .agents`.
+
+Verify:
+
+```bash
+python .agents/tools/skill_sync.py --json
+python -m pytest .agents/tests -m static
+```
+
+## 2. Install the skills for your harness
+
+### Automatic (recommended)
+
+```bash
+python .agents/tools/skill_sync.py --json                      # dry run: shows what would be copied
+python .agents/tools/skill_sync.py --install-global            # copies skills to every harness folder found
+```
+
+Without `--apply` nothing is written. The tool reports one `status` per target.
+
+### Manual copy
+
+Copy each folder from `.agents/skills/` into the global skills folder of your harness.
+
+| Harness | Global skills folder |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.codex/skills/` |
+| Antigravity/Gemini | `~/.gemini/antigravity/skills/` |
+| Cross-harness fallback | `~/.agents/skills/` |
+
+macOS and Linux:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R .agents/skills/* ~/.claude/skills/
+```
+
+Windows (PowerShell; `~` is your user profile):
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force .agents\skills\* "$HOME\.claude\skills\"
+```
+
+Repeat with `.codex\skills`, `.gemini\antigravity\skills` or `.agents\skills` as needed.
+
+## 3. Per harness notes
+
+- **Claude Code**: start `claude` in the project. `AGENTS.md` is read as project instructions
+  (add a one-line `CLAUDE.md` that says "Read AGENTS.md" if your version prefers `CLAUDE.md`).
+  Invoke skills with `/welcome`, `/sup`, `/goodbye`, `/plan-loop`, or by describing the task.
+- **Codex**: run `codex` in the project. It reads `AGENTS.md` natively and finds skills in
+  `~/.codex/skills/`.
+- **Antigravity/Gemini**: open the project; skills are discovered from
+  `~/.gemini/antigravity/skills/`. Point its rules file at `AGENTS.md` if needed.
+
+## 4. First run
+
+Open your agent in the project and say `/welcome`. It detects a first-time setup, creates or
+checks the role files, secures a git baseline and audits your agent configuration. Pick a role
+from `.agents/roles/` (for example `01_product-manager`) when asked.
+
+## 5. Project overrides
+
+Create `.agents/LOCAL.md` (and optionally `.agents/skills/<name>/LOCAL.md`) for project facts:
+build commands, URLs, brand tokens, output paths. It is never overwritten by updates.
+
+## Updating
+
+```bash
+git -C .agents pull
+python .agents/tools/skill_sync.py --install-global
+python -m pytest .agents/tests -m static
+```
+
+## Uninstalling
+
+Delete the `.agents/` folder and remove the copied skill folders from the global locations
+listed above (only the ten names from this kit: `plan-loop`, `welcome`, `goodbye`, `sup`,
+`content-loop`, `motion-loop`, `search-audit`, `diagram-design`, `artifact-build`,
+`ui-optimization`).
+
+## Troubleshooting
+
+- `python` not found on Windows: use `py -3` instead, or install Python and tick "Add to PATH".
+- A skill does not trigger: confirm the folder name is exactly the skill name and that
+  `SKILL.md` starts with the YAML frontmatter; restart the harness session.
+- Permission denied copying to `~/.claude/skills`: create the folder first, then rerun.
