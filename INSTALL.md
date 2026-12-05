@@ -9,13 +9,13 @@ The repository root is the `.agents` folder itself, so clone it under that name.
 
 ```bash
 cd your-project
-git clone https://github.com/dotagents/dotagents .agents
+git clone https://github.com/beydah/dotagents .agents
 ```
 
 To keep it as a tracked part of your repository instead of a nested clone, remove the inner
 history after cloning (`rm -rf .agents/.git` on macOS/Linux, `Remove-Item -Recurse -Force .agents\.git`
 in PowerShell) and commit the folder. Or add it as a submodule:
-`git submodule add https://github.com/dotagents/dotagents .agents`.
+`git submodule add https://github.com/beydah/dotagents .agents`.
 
 Verify:
 

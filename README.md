@@ -25,7 +25,7 @@ dotagents is a convention plus a starter kit:
 
 ```bash
 # from your project root
-git clone https://github.com/dotagents/dotagents .agents
+git clone https://github.com/beydah/dotagents .agents
 python .agents/tools/skill_sync.py --json                       # preview (dry run, writes nothing)
 python .agents/tools/skill_sync.py --install-global            # copy skills to your harnesses
 python -m pytest .agents/tests -m static                        # verify the kit
