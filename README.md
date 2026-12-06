@@ -1,5 +1,9 @@
 # dotagents
 
+[![CI](https://github.com/beydah/dotagents/actions/workflows/ci.yml/badge.svg)](https://github.com/beydah/dotagents/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/beydah/dotagents)](https://github.com/beydah/dotagents/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A portable `.agents/` folder for AI coding agents. Clone it into your project and get a
 shared set of skills, flows, roles, tools and tests that work the same way in
 **Claude Code**, **Codex** and **Antigravity/Gemini**.
@@ -34,6 +38,42 @@ python -m pytest .agents/tests -m static                        # verify the kit
 Then open your agent in the project and say `/welcome` (or "where were we"). On first use it
 bootstraps the role files and a git baseline; later it writes a short "where were we" brief.
 Full steps per harness and OS: [INSTALL.md](INSTALL.md).
+
+## Usage examples
+
+Every skill ships `references/`, `templates/` and `scripts/` (5 each). Scripts are
+stdlib Python, print JSON with a `status` field, stay read-only unless you pass
+`--write`, and offer `--selftest`.
+
+```bash
+# Plan a feature: scaffold the plan file, then lint it
+python .agents/skills/plan-loop/scripts/plan_scaffold.py --title "Checkout redesign" --write
+python .agents/skills/plan-loop/scripts/plan_lint.py --file .agents/skills/plan-loop/outputs/<plan>.md --json
+
+# Daily stand-up: yesterday's commits rendered as the 5-row table
+python .agents/skills/sup/scripts/git_yesterday.py --repo . --json > yesterday.json
+python .agents/skills/sup/scripts/standup_table.py --input yesterday.json --json
+
+# SEO / GEO check of a page and its robots.txt (AI crawler rules included)
+python .agents/skills/search-audit/scripts/fetch_head.py --source https://example.com --json
+python .agents/skills/search-audit/scripts/robots_check.py --source https://example.com --json
+
+# Content quality gate before publishing
+python .agents/skills/content-loop/scripts/readability_score.py --file draft.md --json
+python .agents/skills/content-loop/scripts/leak_check.py --file draft.md --json
+
+# Build and verify a single-file HTML artifact
+python .agents/skills/artifact-build/scripts/build_artifact.py --entry page.html --out dist/page.html --write
+python .agents/skills/artifact-build/scripts/html_size_budget.py --file dist/page.html --json
+
+# Prove any script works on your machine
+python .agents/skills/<skill>/scripts/<script>.py --selftest --json
+```
+
+Templates are starting points to copy, for example
+`skills/plan-loop/templates/implementation-plan.md`,
+`skills/search-audit/templates/robots-ai-bots.txt` or
+`skills/artifact-build/templates/artifact-shell.html`.
 
 ## Layout
 
