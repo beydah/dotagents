@@ -35,7 +35,7 @@ If the project has its own full `.agents/skills/sup/SKILL.md` defining a
 different flow, that project-specific flow is **more specific and wins**.
 
 If `LOCAL.md` exists in this skill folder, read it too; on conflict LOCAL.md
-wins. The canonical `SKILL.md` is copied verbatim into every repo; repo-specific
+wins. The canonical `SKILL.md` and `references/` are copied verbatim into every repo; repo-specific
 rules live only in `LOCAL.md`, never in a hand-customised `SKILL.md`.
 
 ## Budgets (do not exceed)
@@ -60,11 +60,12 @@ Sibling ceilings: `/sup` 5-10 min, `/goodbye` 15-20 min, `/plan-loop` 25-30 min.
 1. **Global install.** If `sup` is not installed in the current harness's
    global dir (`~/.claude/skills`, `~/.codex/skills`,
    `~/.gemini/antigravity/skills`, `~/.agents/skills`), copy
-   `.agents/skills/sup/` from the repo (never `outputs/` or `state/`), or run
+   `.agents/skills/sup/` from the repo (`SKILL.md` and `references/`; never
+   `outputs/` or `state/`), or run
    `python .agents/tools/skill_sync.py --install-global` if that tool supports
    it.
 2. **Repo copy.** If the working directory has `.agents/skills/` but no `sup/`
-   under it, copy the global `sup/SKILL.md` to `.agents/skills/sup/SKILL.md`
+   under it, copy the global `sup/SKILL.md` and `references/` to `.agents/skills/sup/`
    (the canonical source, if no global copy exists, is the main workspace's
    `.agents/skills/sup/SKILL.md`). Say it in one line ("`sup` skill added to
    this repo").
@@ -77,11 +78,11 @@ structure**: that repo does not use the pattern; skip silently.
 ### Sources
 
 1. **Git history (primary).** For the working repo and any sub-project repos,
-   a one-day window:
-   `git log --since="<yesterday> 00:00" --until="<today> 00:00" --pretty=format:'%h | %ad | %s' --date=format:'%H:%M' --shortstat`
-2. **Conversation history (secondary).** Tail of the newest `.jsonl` (see
-   Harness compatibility). Catch work that never became a commit (research,
-   changes on the live site, decisions) here.
+   a one-day window with `--shortstat`. Commands, variants and the cross-repo
+   loop: `references/git-history-recipes.md`.
+2. **Conversation history (secondary).** Tail of the newest session file per
+   harness; catches work that never became a commit (research, live changes,
+   decisions). Locations and cheap reading: `references/conversation-history-sources.md`.
 
 ### Definition of "yesterday"
 
@@ -91,19 +92,14 @@ latest day with activity** and state which date you used in the output
 
 ### Major vs minor
 
-If there are more than 5 changes, pick the **major** ones:
-
-| Counts as major | Counts as minor |
-| --- | --- |
-| Visitor/user-visible behaviour change | Refactor, folder layout, renaming |
-| New feature, new content, new publication | Comment/docs-only change |
-| Fix of a production bug | Test-only change |
-| Data-accuracy or performance fix | Formatting, dependency bump |
+With more than 5 changes, pick the **major** ones (user-visible behaviour, new
+content, production fixes, data-accuracy or performance fixes); refactors, docs,
+tests and formatting are minor. Rubric and tie-breaking:
+`references/prioritization-rubric.md`.
 
 Do not copy commit messages verbatim; write **what changed**. Several commits
-of the same work merge into one row. The yesterday table also has a **Net
-Value** column: write the outcome the work delivered ("discount info became
-reliable"), not which file changed.
+of the same work merge into one row. **Net Value** is the outcome delivered
+("discount info became reliable"), not which file changed.
 
 ## Step 2 — What can be done today
 
@@ -111,7 +107,8 @@ In addition to Step 1's sources:
 
 3. **Current code.** Work left half-done yesterday, `TODO`/`FIXME`, obvious gaps.
 4. **Production (if any).** Any error, gap, defect, performance issue or
-   upcoming problem, within the budget.
+   upcoming problem, within the budget. Safe read-only checks:
+   `references/production-checks.md`.
 
 Every row needs an answer to **why today**: left half-done yesterday, failing
 in production, blocking the next job. No answer means it is not a row.
@@ -169,11 +166,8 @@ unreadable in a terminal.
 | 5 rows |
 ```
 
-- **When** (yesterday): a time, or "afternoon".
-- **When** (today): suggested order/duration, e.g. "1st, ~2 h".
-- **Net Value** (both tables): business outcome, not technical outcome
-  ("discount info became/will become reliable", "page load got/will get
-  faster"). Past tense in the yesterday table, future/expectation in today's.
+Column rules, tense conventions and a full example: `references/table-format.md`.
+Net Value is a business outcome, in past tense for Yesterday and future for Today.
 
 Below the tables, at most three lines: the date used (if yesterday was
 shifted), the Step 0 note if the skill was copied, and the commit/push result.

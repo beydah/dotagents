@@ -185,22 +185,10 @@ Output format:
 
 ## Stage 2 — Web research (5 searches)
 
-Analyse `$TASK` and run **exactly 5** web searches, each from a different angle:
-
-1. **Topic** — current best practice and documentation for the main concept or technology.
-2. **Competitors / alternatives** — open-source projects, products or approaches solving the same problem.
-3. **Solution / implementation** — real implementations, posts or discussions of a similar problem.
-4. **Pitfalls / failures** — known problems, anti-patterns, reverted decisions, "I wish I'd known" posts.
-5. **Validation / measurement** — how to prove the result is right: test strategy, metric, audit tool, acceptance criterion.
-
-Record each search as:
-
-```markdown
-### Search [1-5]: [query]
-- **Source:** [URL]
-- **Summary:** 2-3 sentences
-- **Project impact:** how this affects our task
-```
+Analyse `$TASK` and run **exactly 5** web searches, one per angle: topic,
+competitors/alternatives, solution/implementation, pitfalls/failures,
+validation/measurement. Read `references/research-playbook.md` before
+searching (query patterns, source-quality ladder, recording format).
 
 Write results to `.agents/skills/plan-loop/outputs/plan-research-YYYY-MM-DD.md`
 (append-only; a second run the same day adds a sub-heading, not a new file).
@@ -262,40 +250,11 @@ cut questions). Wait for the answers.
 After the answers, write
 `.agents/skills/plan-loop/outputs/plan-implementation-YYYY-MM-DD-<topic>.md`
 (same spirit as Antigravity's `implementation_plan.md`: a plain file, no special
-tool mode) with these sections:
-
-```markdown
-# [Task title]
-
-## Role
-$ROLE — [one-sentence reason]
-
-## Role Doc Updates
-[Stage 1 change table]
-
-## Research Summary
-[summary of the 5 findings]
-
-## Prepared Tooling
-[Stage 3-5 skill, tool, test tables]
-
-## User Decisions
-[answers to the 5 questions]
-
-## Proposed Changes
-[file-by-file change plan, grouped by component]
-
-## Verification Plan
-[verification steps using the tests and tools above]
-- Live smoke test (if the work adds or changes a path to an external system:
-  WordPress, REST, e-mail, CDN, server): at least one real call per path +
-  expected output + what happens on failure. A monkeypatched test only proves
-  chain logic; if this line is empty the work is not "done". Touching live
-  systems is subject to the repo's rules (`LOCAL.md` / `RULES.md`).
-
-## Open Notes
-[unverifiable claims, existing files that break naming rules]
-```
+tool mode). Read `references/plan-template.md` for the full section list
+(Role, Role Doc Updates, Research Summary, Prepared Tooling, User Decisions,
+Proposed Changes, Delegation, Verification Plan with a live smoke test for any
+external path, Rollback, Open Notes) and a worked example. A monkeypatched test
+only proves chain logic; an empty live-smoke line means the work is not "done".
 
 ### Ask for approval
 

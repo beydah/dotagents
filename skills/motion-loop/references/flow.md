@@ -43,4 +43,4 @@ outputs/2026-11-05_language-school-reel/
 
 ## Duration flexibility
 `spec.duration` and `cues.duration` must match. If the duration changes, rescale scene boundaries
-using the storyboard proportions (templates in formats.md) and shift the audio plan too.
+using the storyboard proportions (templates in formats-and-styles.md) and shift the audio plan too.

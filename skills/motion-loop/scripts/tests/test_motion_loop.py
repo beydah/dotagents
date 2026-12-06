@@ -23,8 +23,9 @@ def test_frontmatter_and_references():
     assert "description:" in fm
     for link in re.findall(r"\]\((references/[^)]+)\)", txt):
         assert (SKILL / link).exists(), link
-    for ref in ["flow.md", "formats.md", "styles.md", "motion-rules.md", "audio.md", "judge-rubric.md", "brand.md"]:
+    for ref in ["flow.md", "formats-and-styles.md", "motion-rules.md", "audio.md", "judge-rubric.md"]:
         assert (SKILL / "references" / ref).exists()
+    assert len(list((SKILL / "references").glob("*.md"))) == 5
 
 
 @pytest.mark.static
@@ -40,7 +41,7 @@ def test_styles_and_formats_consistent():
     styles = re.findall(r'\[data-style="(\w+)"\]\{--bg', tpl)
     assert styles[:5] == ["brand", "editorial", "kinetic", "cinematic", "playful"]
     _, out = run("motion_render", "--list-formats")
-    doc = (SKILL / "references" / "formats.md").read_text(encoding="utf-8")
+    doc = (SKILL / "references" / "formats-and-styles.md").read_text(encoding="utf-8")
     for name in out["formats"]:
         assert f"| {name} |" in doc, name
 

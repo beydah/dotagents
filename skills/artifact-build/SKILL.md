@@ -37,6 +37,16 @@ If this skill is not installed globally for the current harness, copy the repo f
 or `~/.gemini/antigravity/skills/`, or run `python .agents/tools/skill_sync.py --install-global`
 when that tool exists.
 
+## References (read when needed)
+
+| File | Read when |
+|---|---|
+| [references/build-pipeline.md](references/build-pipeline.md) | Every run: stages from source of truth to publish, determinism, failure causes |
+| [references/single-file-html.md](references/single-file-html.md) | Changing the template or render code; size, offline and a11y structure rules |
+| [references/data-sources.md](references/data-sources.md) | Adding or checking a fact: schema, row counts, inventories, git history commands |
+| [references/verification-checklist.md](references/verification-checklist.md) | After every build, before publishing |
+| [references/publishing.md](references/publishing.md) | Publishing, republishing as a new version, keeping the local copy |
+
 ## Procedure
 
 1. **Resolve the build** from `LOCAL.md` (command, working directory, inputs, output files).

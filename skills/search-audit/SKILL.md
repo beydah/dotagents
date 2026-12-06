@@ -15,7 +15,7 @@ You are an expert digital marketing analyst specializing in Search Engine Optimi
 
 - **LOCAL.md:** if `LOCAL.md` exists next to this `SKILL.md` (or at `.agents/skills/search-audit/LOCAL.md` in the working repo), read it first. It overrides this file where they conflict (default site list, output folder, report language, brand colors). Never put repo-specific facts in this canonical file.
 - **Harness compatibility:** works in Claude Code (`~/.claude/skills/` or repo `.agents/skills/`), Codex (`~/.codex/skills/`) and Antigravity/Gemini (`~/.gemini/antigravity/skills/` or repo `.agents/skills/`). Page fetching uses whatever web-fetch tool the harness offers. If you delegate page fetching or summarizing to sub-agents, map tiers: small = haiku / sol / flash_lite, medium = sonnet / terra / flash, large = opus / luna / pro (Claude / Codex / Gemini).
-- **Global install:** if this skill is not installed globally for the current harness, copy the repo folder `.agents/skills/search-audit/` (without `outputs/`) into `~/.claude/skills/`, `~/.codex/skills/` or `~/.gemini/antigravity/skills/`, or run `python .agents/tools/skill_sync.py --install-global` when that tool exists.
+- **Global install:** if this skill is not installed globally for the current harness, copy the repo folder `.agents/skills/search-audit/` (`SKILL.md` and `references/`, without `outputs/`) into `~/.claude/skills/`, `~/.codex/skills/` or `~/.gemini/antigravity/skills/`, or run `python .agents/tools/skill_sync.py --install-global` when that tool exists.
 
 ---
 
@@ -84,86 +84,22 @@ If secondary pages fail to load individually, note this in the findings but cont
 
 Work through each category systematically. Your analysis covers the **whole site** based on everything fetched — not just the homepage. When assessing whether something exists (a Team page, Case Studies, FAQ content, schema markup on inner pages), base your conclusion on what you actually found across all fetched pages. Never flag a content type as "missing" if you found it on another page during your crawl.
 
-### SEO Signals (Traditional Search Engine Optimization)
+Read the checklist for each dimension before analysing it:
 
-**Technical On-Page:**
-- **Title tag**: Present? Length (optimal: 50-60 chars)? Contains primary keyword? Compelling? Duplicate across site?
-- **Meta description**: Present? Length (optimal: 150-160 chars)? Contains CTA? Engaging?
-- **Heading hierarchy**: H1 present and singular? H2/H3 logical and keyword-relevant? Heading stuffing?
-- **URL structure**: Clean and readable? Contains keywords? Avoids stop words and excessive parameters?
-- **Canonical tag**: Present? Self-referencing appropriately?
-- **Robots meta**: Indexable? Any accidental noindex?
-- **Viewport/Mobile meta**: Present for mobile friendliness?
-- **Image alt text**: Images present? Alt text descriptive and keyword-relevant?
-- **Internal links**: Present? Descriptive anchor text?
-- **Open Graph / Twitter Card**: og:title, og:description, og:image present? Appropriate for social sharing?
+- **SEO** (crawl/index, on-page, content, performance caveats): `references/seo-checklist.md`.
+- **GEO** (AI crawler access, `llms.txt`, entity clarity, E-E-A-T, citable content): `references/geo-checklist.md`.
+- **AEO** (question coverage, snippet formats, FAQ, voice): `references/aeo-checklist.md`.
+- **Structured data** (JSON-LD types, validation, current rich-result reality): `references/schema-markup.md`.
 
-**Content Quality:**
-- **Word count**: Substantial content (500+ words for most pages, 1500+ for pillar content)?
-- **Keyword signals**: Primary topic clearly established? Semantic related terms present?
-- **Content freshness signals**: Publication or update dates visible?
-- **Readability**: Content scannable with subheadings, short paragraphs, bullets?
-
-**Structured Data:**
-- **Schema markup**: Any JSON-LD or microdata present? Types detected (Organization, LocalBusiness, Article, Product, FAQ, HowTo, BreadcrumbList, etc.)?
-- **Schema validity**: Does the markup appear syntactically correct and complete?
-
-### GEO Signals (Generative Engine Optimization)
-
-GEO optimizes for AI-powered search engines (Perplexity, ChatGPT Search, Google AI Overviews, Gemini) that synthesize answers from multiple sources and cite pages. These engines reward clarity, authority, and factual richness.
-
-**E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness):**
-- **Author information**: Named authors with credentials visible?
-- **About page**: Does the site explain who runs it, their background, qualifications?
-- **Contact information**: Phone, address, email accessible?
-- **Trust signals**: Testimonials, awards, certifications, press mentions visible?
-- **Organization schema**: Does the site declare its brand entity clearly (name, logo, URL, social profiles)?
-
-**Content for AI Synthesis:**
-- **Factual density**: Does the page contain specific facts, statistics, or data that AI engines could cite?
-- **Clear claims**: Is the page's core argument or value proposition stated plainly at the top?
-- **Source citation**: Does the content cite or reference external authoritative sources?
-- **Comprehensiveness**: Does the content fully address its topic, or does it leave key questions unanswered?
-- **Entity clarity**: Is the brand/person/place being discussed named clearly and consistently (helps AI engines recognize the entity)?
-- **Originality signals**: Is there a clear point of view, original data, or unique perspective AI engines would prefer to cite?
-
-**Technical GEO:**
-- **Structured data depth**: Beyond basic schema, does the page use rich, specific types (Author, Dataset, ClaimReview, SpeakableSpecification)?
-- **HTTPS / security**: Secure site (trust signal for AI engines)?
-- **Clean crawlability**: No robots.txt blocks, no excessive JavaScript-only rendering that might block AI crawlers?
-- **Sameás / brand entity links**: Social profile links pointing from the site (strengthens entity graph)?
-
-### AEO Signals (Answer Engine Optimization)
-
-AEO optimizes for featured snippets, People Also Ask boxes, and voice search — where search engines and AI assistants need to extract a direct, concise answer.
-
-**Featured Snippet Eligibility:**
-- **Direct answer paragraphs**: Is the key question answered in a concise paragraph (40-60 words) right below a question-phrased heading?
-- **Definition patterns**: Does the page define its core topic in a clear "X is..." sentence?
-- **List content**: Numbered steps or bulleted lists present that could become list snippets?
-- **Table content**: Comparison tables present that could become table snippets?
-
-**Structured Answer Formats:**
-- **FAQ schema**: FAQ schema markup present? Questions and answers structured correctly?
-- **HowTo schema**: Step-by-step process content marked up with HowTo?
-- **Question-phrased headings**: Do H2/H3 headings use natural question language ("How does X work?", "What is Y?")?
-- **Speakable schema**: SpeakableSpecification markup present for voice-friendly sections?
-
-**Voice Search Readiness:**
-- **Conversational language**: Does the content use natural, conversational phrasing?
-- **Long-tail question coverage**: Does the page address specific who/what/when/where/why/how questions?
-- **Local signals** (if applicable): NAP data (Name, Address, Phone), local schema, location mentions?
+Rate every signal Good / Needs Attention / Missing from pages actually fetched.
+Signals that need other tools (Core Web Vitals, backlinks, mobile rendering) are
+reported as "not assessed, tool needed", never guessed.
 
 ---
 
 ## Step 4: Score rubric
 
-Score each category 1-10 using this guide:
-- **1-3**: Critical issues — site is likely penalized or invisible
-- **4-5**: Below average — significant missed opportunities
-- **6-7**: Decent foundation — specific improvements needed
-- **8-9**: Strong — minor refinements available
-- **10**: Exemplary — model implementation
+Score each dimension 1-10 (1-3 critical, 4-5 below average, 6-7 decent, 8-9 strong, 10 exemplary). Scoring model, priority matrix and the report outline: `references/scoring-and-report.md`.
 
 Do NOT write out a long chat report. Keep the in-chat response brief — just enough to orient the user while the document generates. Use this format for both Quick and Full audits:
 

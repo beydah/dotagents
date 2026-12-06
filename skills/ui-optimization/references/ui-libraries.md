@@ -1,13 +1,16 @@
-# UI libraries: the 13 curated resources
+# UI libraries: the 8 curated resources and the decision matrix
 
 Read during "UI library selection" in SKILL.md. Facts were checked against each project's own site in December 2026; where a site did not state something (often the license), the entry says "verify". Snippets are illustrative, written for this skill; check the live docs for current APIs before installing.
 
-Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (styled, copy-in components) · widget (one job done well) · effects (motion/marketing visuals) · registry (marketplace of copy-in components) · agent skill.
+Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (styled, copy-in components) · widget (one job done well) · agent skill.
 
----
+Excluded libraries: RareUI, Aceternity UI, Magic UI, 21st.dev and Beautiful UI are not used because of license uncertainty (unstated or per-item licenses) and paid tiers; motion comes from NumberFlow / Vaul / Sonner patterns and the CSS guidance in [motion-and-interaction.md](motion-and-interaction.md#motion-patterns-without-effects-libraries).
 
-## 1. shadcn/ui — https://ui.shadcn.com
-- **What:** Open-code component system. A CLI copies component source into your repo (`components/ui/`), styled with Tailwind and built on accessible primitives (Radix by default; Base UI variants exist). Also a registry protocol other libraries (Magic UI, Aceternity, 21st.dev, RareUI) plug into.
+<a id="libraries"></a>
+## Libraries
+
+### 1. shadcn/ui — https://ui.shadcn.com
+- **What:** Open-code component system. A CLI copies component source into your repo (`components/ui/`), styled with Tailwind and built on accessible primitives (Radix by default; Base UI variants exist). Also a registry protocol: third-party registries plug into the same CLI (vet each item's license before adding).
 - **Pick when:** React project needs a coherent, themeable component set you own; dashboards/admin/forms; when `components.json` already exists.
 - **Install:** `npx shadcn@latest init` (new projects: `npx shadcn@latest init -t <framework>`), then `npx shadcn@latest add button dialog sonner`.
 - **Requires:** React + Tailwind CSS. Documented for Next.js, Vite, React Router, Astro, TanStack Start, Laravel (Inertia), manual setups.
@@ -23,7 +26,7 @@ Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (s
   ```
   Theming: change CSS variables (`--primary`, `--radius`) once instead of per-component classes.
 
-## 2. Base UI — https://base-ui.com
+### 2. Base UI — https://base-ui.com
 - **What:** Unstyled React primitives from the teams behind Radix, Floating UI and Material UI; single package, tree-shaken.
 - **Pick when:** You need accessible primitives with full styling control and a modern, actively developed API; new projects choosing a primitive layer; components Radix lacks (e.g. number field, combobox variants).
 - **Install:** `npm i @base-ui/react`
@@ -41,7 +44,7 @@ Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (s
   </Popover.Root>
   ```
 
-## 3. Radix Primitives — https://www.radix-ui.com
+### 3. Radix Primitives — https://www.radix-ui.com
 - **What:** Mature unstyled accessible React primitives (dialog, dropdown, popover, tabs, tooltip, select...), plus Radix Themes (styled) and Colors.
 - **Pick when:** React project already on Radix (or shadcn default style); need battle-tested WAI-ARIA patterns.
 - **Install:** `npm i radix-ui` (single package; per-primitive `@radix-ui/react-*` packages also exist).
@@ -59,7 +62,7 @@ Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (s
   </DropdownMenu.Root>
   ```
 
-## 4. Sonner — https://sonner.emilkowal.ski
+### 4. Sonner — https://sonner.emilkowal.ski
 - **What:** Opinionated toast component for React; stacked, swipe-dismissable toasts with promise states.
 - **Pick when:** Any React app showing feedback (saved, copied, failed, undo). Replace hand-rolled or `alert()` feedback.
 - **Install:** `npm i sonner` (or `npx shadcn@latest add sonner`).
@@ -74,7 +77,7 @@ Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (s
   toast.promise(save(), { loading: 'Saving…', success: 'Saved', error: 'Could not save' });
   ```
 
-## 5. Vaul — https://vaul.emilkowal.ski
+### 5. Vaul — https://vaul.emilkowal.ski
 - **What:** Drawer / bottom-sheet component for React with drag-to-dismiss and snap points; dialog semantics.
 - **Pick when:** Mobile-first flows, filters or detail panels on small screens, replacing a desktop modal on phones.
 - **Install:** `npm i vaul` (or `npx shadcn@latest add drawer`).
@@ -93,7 +96,7 @@ Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (s
   </Drawer.Root>
   ```
 
-## 6. cmdk — https://cmdk.paco.me (redirects to github.com/dip/cmdk)
+### 6. cmdk — https://cmdk.paco.me (redirects to github.com/dip/cmdk)
 - **What:** Unstyled, composable command menu (⌘K palette / filterable list) for React with built-in fuzzy filtering and sorting.
 - **Pick when:** Power-user navigation, search-everything, action launchers, large comboboxes.
 - **Install:** `npm i cmdk` (or `npx shadcn@latest add command`).
@@ -111,7 +114,7 @@ Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (s
   </Command.Dialog>
   ```
 
-## 7. NumberFlow — https://number-flow.barvian.me
+### 7. NumberFlow — https://number-flow.barvian.me
 - **What:** Dependency-free animated number transitions (digits roll), formatting via `Intl.NumberFormat`.
 - **Pick when:** KPIs, prices, counters, pricing toggles (monthly/yearly), live stats.
 - **Install:** React `npm i @number-flow/react`; Vue `@number-flow/vue`; Svelte `@number-flow/svelte`; vanilla web component `number-flow` (verify package names on the site per framework).
@@ -123,7 +126,7 @@ Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (s
   <NumberFlow value={price} format={{ style: 'currency', currency: 'USD' }} />
   ```
 
-## 8. pick-ui-library (agent skill) — https://github.com/emilkowalski/skills
+### 8. pick-ui-library (agent skill) — https://github.com/emilkowalski/skills
 - **What:** An agent skill in a design-engineering skills collection (also animation, gestures, review skills). It guides an agent to choose a trusted, maintained library instead of hand-building components.
 - **Pick when:** The team is undecided what to adopt, or the request is "which library should we use?". Use as a second opinion to this skill's matrix, not a runtime dependency.
 - **Install:** `npx skills@latest add emilkowalski/skills`, or in Claude Code `/plugin marketplace add emilkowalski/skills` then `/plugin install emil@emilkowalski`.
@@ -131,54 +134,6 @@ Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (s
 - **A11y:** n/a (advisory).
 - **License:** MIT.
 - **Usage:** Run it with the detected stack and needs list; reconcile its picks with your 5 and note disagreements in the selection report.
-
-## 9. Beautiful UI — https://beautifului.dev
-- **What:** Copy-paste gallery of UI primitives for AI-native interfaces (loaders, chat panels, approval cards, tables).
-- **Pick when:** Chat/agent/streaming interfaces; human-in-the-loop approval flows.
-- **Install:** Copy-paste; no CLI shown on the site (verify).
-- **Requires:** Not stated on the landing page (verify; likely React + Tailwind).
-- **A11y:** Not documented; audit each copied component (live regions for streaming, focus on approval actions).
-- **License:** Footer links an MIT license (verify).
-- **Usage:** Use its approval-card pattern: clear action summary, primary approve, secondary reject, details collapsed; port to your system's tokens.
-
-## 10. RareUI — https://rareui.in (now redirects to a renamed site)
-- **What:** Polished animated React components; site has been renamed (the domain 301-redirects). Ships its own CLI and a shadcn registry.
-- **Pick when:** Persuade/Experience surfaces needing distinctive micro-interactions not found in the bigger effect libraries.
-- **Install:** Via its CLI or `npx shadcn@latest add <registry-url>` (exact command: verify on site).
-- **Requires:** React (Tailwind and Motion likely; verify).
-- **A11y:** Not documented; check reduced motion and focus states on every import.
-- **License:** Not stated; sponsorship tiers exist (verify before commercial use).
-- **Usage:** Treat as a single-component source; restyle to existing tokens.
-
-## 11. Magic UI — https://magicui.design
-- **What:** 150+ free animated components and effects (marquee, globe, bento grid, number ticker, shimmer button) distributed through the shadcn registry; paid Pro templates.
-- **Pick when:** Landing pages and marketing sections on React + Tailwind; adding one tasteful effect.
-- **Install:** `npx shadcn@latest add @magicui/marquee` (after `shadcn init`).
-- **Requires:** React, Tailwind, Motion (`motion` package) for animated pieces; Next.js-friendly.
-- **A11y:** Decorative effects: add `aria-hidden` to pure decoration, gate loops behind `prefers-reduced-motion`.
-- **License:** Free components MIT per repo (verify); Pro is a one-time purchase.
-- **Usage:**
-  ```tsx
-  <Marquee pauseOnHover className="[--duration:30s]">{logos.map(l => <Logo key={l.id} {...l} />)}</Marquee>
-  ```
-
-## 12. Aceternity UI — https://ui.aceternity.com
-- **What:** Copy-paste animated components and blocks (spotlight, 3D cards, background beams, hero sections); free set plus paid All-Access.
-- **Pick when:** High-impact Persuade/Experience pages; one signature effect per page.
-- **Install:** shadcn CLI registry or copy-paste (exact command per component on site).
-- **Requires:** React, Next.js-oriented, Tailwind CSS, Motion.
-- **A11y:** Heavy effects: provide reduced-motion fallbacks, keep text contrast over animated backgrounds, avoid motion on Operate surfaces.
-- **License:** Own license page; read it before commercial use (verify).
-- **Usage:** Wrap a hero headline in a spotlight/background effect, keep the CTA a plain, high-contrast button.
-
-## 13. 21st.dev — https://21st.dev
-- **What:** Community registry of React + Tailwind + shadcn components, blocks, templates and themes; MCP/CLI for coding agents.
-- **Pick when:** You need a specific community component (pricing table, file upload, timeline) fast in a shadcn project.
-- **Install:** Per-component `npx shadcn@latest add <component-url>`; agent setup `npx @21st-dev/cli@latest init`.
-- **Requires:** React, Tailwind, shadcn conventions.
-- **A11y:** Varies by author; audit every import.
-- **License:** Varies per component/author; copied code lives in your repo (verify per item).
-- **Usage:** Search by need, inspect source before adding, then normalize to your tokens.
 
 ---
 
@@ -194,8 +149,49 @@ Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (s
 | 6 | cmdk | widget: command menu | React | `npm i cmdk` | MIT |
 | 7 | NumberFlow | widget: animated number | React/Vue/Svelte/vanilla | `npm i @number-flow/react` | MIT (verify) |
 | 8 | pick-ui-library | agent skill | any harness | `npx skills@latest add emilkowalski/skills` | MIT |
-| 9 | Beautiful UI | AI-interface patterns | copy-paste (verify) | copy-paste | MIT (verify) |
-| 10 | RareUI | effects | React | own CLI / shadcn registry | unstated |
-| 11 | Magic UI | effects | React + Tailwind + Motion | `npx shadcn@latest add @magicui/<c>` | MIT free / paid Pro |
-| 12 | Aceternity UI | effects + blocks | React/Next + Tailwind + Motion | shadcn CLI / copy | own license, paid tier |
-| 13 | 21st.dev | community registry | React + Tailwind + shadcn | `npx shadcn@latest add <url>` | per component |
+
+<a id="decision-matrix"></a>
+## Decision matrix
+
+Score = stack fit (0-3) + need fit (0-3) + a11y (0-2) + weight/consistency (0-2), +1 if already installed. Pick exactly 5 of the 8.
+
+### Need x library (3 = primary fit, 2 = good, 1 = pattern reference only, - = no)
+
+| Need | shadcn | Base UI | Radix | Sonner | Vaul | cmdk | NumberFlow | pick-ui-lib |
+|---|---|---|---|---|---|---|---|---|
+| Accessible primitives (dialog, menu, select) | 2 | 3 | 3 | - | 1 | 1 | - | 2 |
+| Styled, themeable component set | 3 | 1 | 1 | - | - | - | - | 2 |
+| Toasts / feedback | 2 | 1 | 1 | 3 | - | - | - | 2 |
+| Drawer / bottom sheet / mobile panels | 2 | 1 | 1 | - | 3 | - | - | 2 |
+| Command palette / search-everything | 2 | 1 | - | - | - | 3 | - | 2 |
+| Animated numbers / KPIs / pricing | 1 | - | - | - | - | - | 3 | 1 |
+| Motion / feedback micro-interactions | 1 | 1 | 1 | 2 | 2 | - | 3 | 1 |
+| AI chat / agent / approval UI | 2 | 2 | 2 | 2 | 1 | 2 | - | 1 |
+| Unsure which library to adopt | 2 | 2 | 2 | - | - | - | - | 3 |
+| Specific block (pricing, upload, settings) | 3 | 1 | 1 | 1 | 1 | - | 2 | 1 |
+
+Motion row: NumberFlow (value transitions), Vaul (gesture/spring sheet), Sonner (enter/exit/stack timing) are the motion sources; larger hero or background motion is hand-authored in CSS per motion-and-interaction.md, not installed.
+
+### Stack gates
+
+| Stack | Installable | Use as pattern reference only |
+|---|---|---|
+| React + Tailwind (Next, Vite, Remix/React Router, Astro islands) | all 8 | - |
+| React without Tailwind | Base UI, Radix, Sonner, Vaul, cmdk, NumberFlow | shadcn (or add Tailwind with user approval) |
+| Vue / Svelte | NumberFlow ports | everything else (study ARIA/behavior, use local equivalents) |
+| Plain HTML / CMS theme / server templates | NumberFlow web component | everything else |
+| Native iOS / Android | none | interaction patterns only (sheets, toasts, command search) |
+
+### Mode guard
+
+- Operate / Read: at most 1 motion-led pick (NumberFlow or Vaul chosen mainly for motion); prefer primitives + widgets.
+- Persuade / Experience: up to 2 motion-led picks (NumberFlow, Vaul, Sonner); hero/background effects are authored in CSS, still exactly 5 picks total.
+- Never install two primitive layers (Radix and Base UI); the other may be picked as a pattern reference only.
+
+### Default fives (starting points, then adjust by score)
+
+- React + Tailwind SaaS dashboard: shadcn/ui, Radix (or Base UI), Sonner, cmdk, NumberFlow.
+- React + Tailwind landing page: shadcn/ui, NumberFlow, Sonner, Vaul (mobile nav/sheet), pick-ui-library.
+- Mobile-heavy React app: shadcn/ui, Base UI, Vaul, Sonner, NumberFlow.
+- AI/agent product UI: shadcn/ui, Base UI (or Radix), Sonner, cmdk, Vaul.
+- Non-React site (pattern mode): Radix (ARIA patterns), Sonner (feedback timing), Vaul (sheet behavior), NumberFlow (installable web component), pick-ui-library (adoption advice).

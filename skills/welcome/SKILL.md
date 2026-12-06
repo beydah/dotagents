@@ -85,33 +85,17 @@ files, tests, source files). Skip `node_modules/ .git/ dist/ build/ .next/
 vendor/ .venv/ __pycache__/`. Read `README.md`, `CONTRIBUTING.md`, a few
 `docs/**/*.md`, `CHANGELOG.md`.
 
-**A2. Bootstrap `.agents/`** (only what is missing, never overwrite):
+**A2-A3. Bootstrap `.agents/` and bounded docs fixes.** Create only what is
+missing, never overwrite: `.agents/README.md`, `roles/<NN_role>/` stubs,
+`skills/welcome/{outputs,state}/`, `tools/`, `tests/`. Fix only broken relative
+links and facts that contradict code/CI; log each edit in
+`outputs/docs-changes.md`. Read `references/first-time-setup.md` for the
+skeleton, checklist and edit log format, and `references/role-files-guide.md`
+for what each role file contains.
 
-```
-.agents/
-  README.md            # one paragraph: what lives here
-  roles/<NN_role>/     # AGENT.md RULES.md KNOWLEDGE.md MEMORY.md TASKS.md
-  skills/welcome/      # outputs/ state/ (this skill's working dirs)
-  tools/  tests/
-```
-
-Role files start as short stubs derived from what A1 found (purpose, decision
-scope, write scope, first 3 tasks). `MEMORY.md` gets a dated first entry.
-
-**A3. Docs fixes (bounded).** (a) Broken relative links / inline paths in
-`*.md`: if exactly one file with that basename exists, rewrite the path;
-otherwise list as `needs_review`. (b) Verifiable facts contradicting code/CI
-(versions, counts, command output): update docs to match the running truth.
-Forbidden: deleting sections, rewriting files, reinterpreting decisions or
-requirements, adding secrets, touching dated history (`CHANGELOG`, logs).
-Log every edit to `.agents/skills/welcome/outputs/docs-changes.md` as
-`YYYY-MM-DD — file:line — before → after — reason/source`.
-
-**A4. AI config audit.** Check `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
-`.agents/skills/*/SKILL.md`, `.agents/roles/`: do skill descriptions carry
-clear triggers, do referenced paths exist, do two instruction files
-contradict, is there a local `.claude/skills/` that should live in
-`.agents/skills/`? Tools the team does not use are out of scope.
+**A4. AI config audit.** Check `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, harness
+config and skill/role files for contradictions, dead paths, weak skill
+descriptions and secrets. Read `references/ai-config-audit.md`.
 
 **A5. Role adoption** (last, so the role does not bias the analysis):
 
@@ -153,12 +137,12 @@ last 3 days (or the latest one): last user/assistant exchange, unfinished
 task-list items, recent plan files. One or two sentences per harness; a missing
 folder is not an error, and never invent tasks.
 
-**B3. Brief.** Print the "where were we" brief (format below). Omit empty
+**B3. Brief.** (Template: `references/returning-brief-template.md`.) Print the "where were we" brief (format below). Omit empty
 sections. End with one sentence: which unfinished item to resume first (most
 recent, least blocked, already half done).
 
 **B4. Role file review (bounded).** Improve the adopted role's files with at
-most **5** small fixes total, e.g. tick `TASKS.md` items whose commit exists,
+most **5** small fixes total (contracts: `references/role-files-guide.md`), e.g. tick `TASKS.md` items whose commit exists,
 add a missing task for an unlinked plan, move a finished `PLAN.md` section to
 `PLAN-archive.md`, fix a dead path, drop a duplicated rule. `MEMORY.md` is
 append-only: add one dated entry, never rewrite old ones. Each fix is listed
@@ -186,16 +170,10 @@ only changed files, then update.
 
 ### Chat output
 
-```
-Scope: <root> · Mode: first-time | returning (<reason>) · Role: <role|none>
-
-## Git            last 3 commits, uncommitted warning
-## Where we were  (returning) last session per harness, SHA drift
-## Open tasks     role TASKS / harness task lists / unlinked plans / blocked
-## Setup done     (first-time) .agents/ created, docs fixes, audit findings
-## Role fixes     ≤5 edits with evidence
-## Next 3 tasks   What / Evidence / Done when / Risk
-```
+Print `Scope · Mode · Role`, then the sections Git, Where we were (returning),
+Open tasks, Setup done (first-time), Role fixes (max 5, with evidence) and
+Next 3 tasks (What / Evidence / Done when / Risk). Omit empty sections. Full
+template and example: `references/returning-brief-template.md`.
 
 ## Stop and ask
 

@@ -10,10 +10,13 @@ Generic method for any CMS content site. Product facts (site names, endpoints,
 commands, statuses, keyword lists, brand tone, local thresholds) live only in
 the repo's `LOCAL.md`, never here.
 
-| What | Where |
+| Read | When |
 |---|---|
-| Full flow: roles, threshold, rubric, steps, revision mode, verification | [references/flow.md](references/flow.md) |
-| Writing and judging rules (shared writer brief and judge checklist) | [references/quality-rules.md](references/quality-rules.md) |
+| [references/flow.md](references/flow.md) | Always: roles, threshold, steps, agent budget, verification |
+| [references/quality-rules.md](references/quality-rules.md) | Always: shared writer brief and judge checklist, target table |
+| [references/brief-template.md](references/brief-template.md) | New item or major revision: keyword key1-key5, SERP note, search-console data, sources |
+| [references/judge-rubric.md](references/judge-rubric.md) | When briefing or running the judge, or interpreting scores |
+| [references/revision-playbook.md](references/revision-playbook.md) | Editor notes, revising a published item, no-regression proof, +14/+28 day measurement |
 | Product overrides | `.agents/skills/content-loop/LOCAL.md` in the working repo |
 
 ## Step 0: LOCAL.md and install check (every run)

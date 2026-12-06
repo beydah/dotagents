@@ -17,7 +17,7 @@ graphics, SVG, images and ready-made video clips.
    in the working repo), read it. Its rules override this file; where it is silent, this file applies.
    Typical content: brand tokens, default style, output folder, platform list.
 2. Never edit this canonical file for repo-specific facts; put them in `LOCAL.md`
-   (`references/brand.md` holds the brand-token table and is meant to be filled per project;
+   (the brand-token table in `references/formats-and-styles.md` is meant to be filled per project;
    write `TODO (verify)` for unknown fields).
 
 ## Harness compatibility
@@ -48,13 +48,23 @@ when that tool exists.
 Python 3 + `playwright` (Chromium installed) + `imageio-ffmpeg` + `numpy` + `pillow`.
 Check: `python scripts/motion_render.py --list-formats --json`.
 
-## Loop (summary) - full flow: [references/flow.md](references/flow.md)
+## References (read when needed)
+
+| File | Read when |
+|---|---|
+| [references/flow.md](references/flow.md) | Starting a run: roles, project folder, scene contract, judge rounds, duration changes |
+| [references/formats-and-styles.md](references/formats-and-styles.md) | Choosing format/safe area, duration template, style preset, or applying a brand |
+| [references/motion-rules.md](references/motion-rules.md) | Writing scene animation: duration tokens, easing, choreography, determinism |
+| [references/audio.md](references/audio.md) | Building `cues.json`, SFX rules, external or TTS audio |
+| [references/judge-rubric.md](references/judge-rubric.md) | Scoring a render (step 9) |
+
+## Loop (summary)
 
 1. **Brief** - platform/format, duration (s), goal, audience, style, brand, audio,
    images/clips to use. Ask for what is missing in one round; duration and format are mandatory.
-2. **Storyboard** - split the duration into scenes ([references/formats.md](references/formats.md)
-   duration templates). First 1 s is the hook, last 2-3 s is the CTA.
-3. **Style** - pick one of 5 presets ([references/styles.md](references/styles.md));
+2. **Storyboard** - split the duration into scenes ([references/formats-and-styles.md](references/formats-and-styles.md)
+   section 1, duration templates). First 1 s is the hook, last 2-3 s is the CTA.
+3. **Style** - pick one of 5 presets ([references/formats-and-styles.md](references/formats-and-styles.md) section 2);
    **01 brand is the default**. A custom style may be written for a topic (follow the token contract).
 4. **Assets** - fetch images/clips with `scripts/motion_assets.py` (videos are converted to
    webm). **Ask the user before downloading from the internet.** Write SVG by hand.

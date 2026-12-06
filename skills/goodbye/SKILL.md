@@ -32,7 +32,7 @@ This tour rarely needs sub-agents; if you use any, at most 5.
 If this skill is not installed in the current harness's global dir
 (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/antigravity/skills`, or
 `~/.agents/skills`), copy `.agents/skills/goodbye/` from the repo (`SKILL.md`
-only; never `outputs/` or `state/`), or run
+and `references/`; never `outputs/` or `state/`), or run
 `python .agents/tools/skill_sync.py --install-global` if that tool supports it.
 Report it in one line. There is no automatic sync afterwards: if you change the
 file, copy it to every location. The canonical source is the repo's
@@ -44,7 +44,7 @@ If the project has its own full `.agents/skills/goodbye/SKILL.md` defining a
 different flow, that project-specific flow is **more specific and wins**.
 
 If `LOCAL.md` exists in this skill folder, read it too; on conflict LOCAL.md
-wins. The canonical `SKILL.md` is copied verbatim into every repo; repo-specific
+wins. The canonical `SKILL.md` and `references/` are copied verbatim into every repo; repo-specific
 rules live only in `LOCAL.md`, never in a hand-customised `SKILL.md`.
 
 ## Budgets (do not exceed)
@@ -104,7 +104,9 @@ For each file check three things:
 
 Allowed/forbidden limits are the same as `/welcome`: verifiable factual
 corrections are allowed; deleting sections, rewriting, interpreting decisions,
-or adding secrets/environment values is forbidden.
+or adding secrets/environment values is forbidden. Read
+`references/rules-and-docs-sweep.md` for the scan list and procedure, and
+`references/memory-hygiene.md` when touching any `MEMORY.md`.
 
 List every edit in the hand-off summary as
 `file:line — before -> after — reason`. Do not open a separate log file (the
@@ -136,16 +138,10 @@ skill) are OUT of scope: they are the project's own convention docs, not
 candidate (not even five), you may add a repo `.agents/skills/**` file, but
 label it explicitly as a "project pattern", never as a native skill.
 
-No generic suggestions ("you could have used code-review" is not enough). Each
-item has this format:
-
-- **Skill** — its name (for native skills say which harness, e.g. "Claude
-  Code: `/simplify`").
-- **When it would have helped** — cite the concrete moment/job in this session
-  ("while hand-editing file X, skill Y would have done it in one command").
-- **How to trigger** — what the user would have typed at that moment.
-
-If fewer than five truly fit, report fewer; do not invent.
+No generic suggestions. Each item: skill (with harness), the concrete moment it
+would have helped, and how to trigger it. Fewer than five true fits means
+report fewer. Read `references/skill-suggestion-guide.md` for the procedure and
+item format.
 
 ---
 
@@ -157,13 +153,9 @@ repetition (the same information supplied several times), too much work in one
 request (could have been split), a turn lost to a clarifying question, and the
 opposite: things done well (see what worked, not only what failed).
 
-Give exactly five tips, each with:
-
-- **Observation** — what happened, citing a concrete moment/quote.
-- **Why it matters** — how it affected the agent's output.
-- **Suggestion** — how to phrase the same request next time, with an example.
-
-The feedback is constructive, not judgmental: the goal is a better next session.
+Give exactly five tips, each with an observation (concrete moment), why it
+matters, and a rephrased suggestion. Constructive, not judgmental. Read
+`references/prompt-engineering-tips.md` for the habit catalogue and format.
 
 ---
 
@@ -213,6 +205,8 @@ The file is included in the commit. Never write secrets into it.
 ---
 
 ## Step 5 — Git commit and (if any) push
+
+Full procedure and hand-off template: `references/commit-and-handoff.md`.
 
 ```bash
 git status --porcelain

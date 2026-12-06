@@ -30,24 +30,11 @@ Stop and report instead of forcing the threshold when:
 Never lower a threshold to pass. An item that does not pass is reported as
 `needs_review` with what could not be solved and why.
 
-## Five-dimension rubric (judge, each 0-100)
+## Judging
 
-| Dimension | Measures |
-|---|---|
-| **SEO** | key1 in title, H1, opening and meta; question-form H2/H3 where natural; keywords at natural frequency (no stuffing); unique meta description; descriptive image alt; useful internal links; title/meta length limits; key1 owned by one page only. Thresholds: shared target table in quality-rules. |
-| **GEO** | Facts an AI engine can quote and verify (date, number, official source name); extractable list or table; sections open with a concrete entity name, not a vague pronoun; schema set BreadcrumbList, Organization, Service, WebSite, FAQPage (no AggregateRating). Stuffing lowers the score. |
-| **AEO** | Each main section opens with a self-contained direct answer; the body's first paragraph answers the main query and carries key1; FAQ answers 40-60 words, first sentence is the answer; FAQ maps to real search questions and matches FAQ JSON-LD exactly. |
-| **FISHING** (hook/CTR) | Title and meta serve search intent and conversion; they speak the wording of the page's top search queries; no panic, no clickbait, no fake urgency; first sentence catches the reader's real question; sibling pages do not share one pattern; closing CTA invites doing it together and links to the contact page and a relevant sibling. |
-| **TRUST** (E-E-A-T) | Every claim exists in the source or a named official source; dates and sources correct; no stale price/campaign promise; contact data only as in the source; no leaks; protected fields (reviews, approved bodies, H1/URL when locked) untouched. |
-
-Judge output JSON:
-`{"scores": {"SEO": n, "GEO": n, "AEO": n, "FISHING": n, "TRUST": n}, "evidence": {"SEO": "verbatim quote", ...}, "claims": [{"claim": "...", "source": "..."}], "revisions": {"SEO": ["concrete fix", ...], ...}}`.
-
-- A score without a verbatim quote from the draft is invalid.
-- Revisions are concrete: "change this sentence/heading to ...".
-- If the score tool returned any `errors`, no dimension may exceed **79**.
-- An unresolved editor note caps its dimension at **70**.
-- The writer receives the textual revisions, not the numeric scores.
+The judge scores five dimensions (SEO, GEO, AEO, FISHING, TRUST), each 0-100, using
+[judge-rubric.md](judge-rubric.md): dimension definitions, JSON output, caps, scoring
+anchors and examples. The writer receives textual revisions, not numeric scores.
 
 ## Steps
 
@@ -61,16 +48,8 @@ from the **live record** (drafts and live can drift). If the fetch reports the
 source changed, is empty, shrank suspiciously or redirected, stop and follow
 LOCAL.md (usually: ask the user).
 
-Brief inputs for new items and major revisions:
-- keyword plan (key1-key5 with reasons);
-- SERP note: primary query, intent (commercial / price / informational), top 3
-  results (URL + page type), competitor heading gaps. Take structure and scope
-  only, never sentences or facts;
-- for published items: the page's top 3 search-console queries (query,
-  impressions, position, CTR), or a "no data" note;
-- for entity pages (school, program, provider, visa type): proof the entity is
-  still offered (open / closed / unclear + official source). `unclear` is not
-  written; it is reported.
+Brief inputs (keyword plan, SERP note, search-console queries, entity proof, sources):
+see [brief-template.md](brief-template.md).
 
 ### 2. Write
 The writer fills title, body, meta description, keywords, FAQ and JSON-LD
@@ -99,33 +78,15 @@ record back. Revisions carry a 250-500 character note: what changed, how, why
 (citing judge items). The coordinator reports a per-round score table. The draft
 stays in `<draft folder>`.
 
-### 6. Measure after publishing (optional, when the human publishes)
-Record measurement dates on the item: an interim check at publish + 14 days and
-a search-console comparison of the 28 days after that settling period against
-the preceding 28 days (clicks, impressions, CTR, position), with untouched
-siblings of the same type as control. New pages get at least 3 inbound internal
-links from live, indexed pages and an indexing request after publishing.
+### 6. Measure after publishing (optional)
+
+See [revision-playbook.md](revision-playbook.md) (publish + 14 / +28 day measurement).
 
 ## Revision mode (editor notes)
 
-1. **Text or sync?** Before editing, search the phrase the note points to in the
-   local draft and in the live record.
-
-   | Local | Live | Diagnosis | Action |
-   |---|---|---|---|
-   | present | present | real content defect | surgical fix, then deliver |
-   | absent | present | sync gap (fix never published) | do not rewrite; push the local version (with approval) |
-   | present | absent | live edited by hand | align local to live, report the difference |
-2. **Surgical by default.** Fix only what the note points to. Keep verified
-   facts, the sources field, headings, section count and sentences that carry
-   passing KPIs. Prove no regression: before/after sentence, score re-run,
-   untouched KPIs did not drop.
-3. "Rewrite completely" means: fetch the live record first, then rewrite fully;
-   never patch over an old draft.
-4. The writer answers **every** note in a table: `note -> change` or
-   `note -> why unchanged`. The judge checks that noted errors did not return.
-5. A quoted text in a note marks the location; an image note means the image is
-   fixed.
+Text-or-sync diagnosis, surgical edits, no-regression proof and the note-response
+table: see [revision-playbook.md](revision-playbook.md). Read it before touching any
+published item or answering editor notes.
 
 ## Judge calibration
 
