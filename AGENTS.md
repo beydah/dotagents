@@ -11,7 +11,8 @@ A `LOCAL.md` (see below) overrides the canonical kit files for that project.
 
 ```
 .agents/
-  README.md  AGENTS.md  INSTALL.md  CONTRIBUTING.md  CHANGELOG.md  LICENSE
+  README.md  AGENTS.md  LICENSE
+  docs/                       INSTALL, CONTRIBUTING, CHANGELOG, ARCHITECTURE, FAQ
   skills/<name>/SKILL.md      canonical skills
   tools/<name>.py             argparse tools, JSON output
   tests/test_<name>.py        pytest contract tests
@@ -96,4 +97,4 @@ Never:
 - Antigravity/Gemini: skills load from `~/.gemini/antigravity/skills/`.
 - Cross-harness fallback: `~/.agents/skills/`.
 - `python .agents/tools/skill_sync.py --install-global` copies the skills to every location
-  above that exists. See [INSTALL.md](INSTALL.md).
+  above that exists. See [docs/INSTALL.md](docs/INSTALL.md).

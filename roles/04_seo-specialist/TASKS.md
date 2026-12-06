@@ -6,9 +6,9 @@
 
 ## Open
 
-- [ ] List the key pages and primary keywords.
-- [ ] Run the first `site-health-check` and store the baseline.
-- [ ] Define severity thresholds.
+- [ ] Run a baseline search-audit on the primary site.
+- [ ] Agree the keyword model with the content editor.
+- [ ] Define the recurring site-health-check schedule.
 
 ## Done
 

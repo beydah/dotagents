@@ -5,12 +5,13 @@ contributing is mostly writing clear files and keeping the contracts green.
 
 ## Ground rules
 
-- Read [AGENTS.md](AGENTS.md) first. It defines the conventions every skill, tool, test, flow
+- Read [AGENTS.md](../AGENTS.md) first. It defines the conventions every skill, tool, test, flow
   and role must follow.
 - Keep everything generic. No private project names, personal names, local absolute paths,
   private domains, e-mail addresses, keys or tokens in any file.
 - Prefer editing an existing file to adding a new one. Do not add root-level Markdown files
-  beyond the five already present (README, AGENTS, INSTALL, CONTRIBUTING, CHANGELOG).
+  beyond README and AGENTS; long-form docs live in `docs/` (INSTALL, CONTRIBUTING, CHANGELOG,
+  ARCHITECTURE, FAQ). See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit.
 - Everything is written in English.
 
 ## What you can contribute

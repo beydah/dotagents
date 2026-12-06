@@ -6,9 +6,9 @@
 
 ## Open
 
-- [ ] Verify ffmpeg and Playwright work.
-- [ ] Create a reusable intro/outro scene.
-- [ ] Produce one 15-second test clip.
+- [ ] Record brand tokens and platform specs in `KNOWLEDGE.md`.
+- [ ] Produce one 15 s pilot video.
+- [ ] Create a reusable scene template.
 
 ## Done
 

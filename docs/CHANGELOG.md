@@ -4,6 +4,19 @@ All notable changes to dotagents are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `docs/` folder: CHANGELOG, CONTRIBUTING, INSTALL moved here; new ARCHITECTURE and FAQ.
+- Animated hero (`docs/assets/hero.gif`) showing skills, flows, roles, tools and tests.
+- Five new roles: backend engineer, QA engineer, DevOps engineer, data analyst, technical writer (10 in total).
+- GitHub issue and pull request templates.
+
+### Changed
+- README rebuilt around a hero, quick start, "what's inside" tables, comparison and FAQ.
+- All 10 flows rewritten with mermaid diagrams, real commands, decision points, failure handling and done checklists.
+- Roles 02-05 expanded with decision authority, escalation, handoffs and success metrics.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added

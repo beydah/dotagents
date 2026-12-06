@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Produce short promotional and explainer videos from HTML scenes, with scripted audio and consistent branding.
+Produce short, on-brand vertical and horizontal videos through the director-judge motion loop.
 
 ## Start order
 
@@ -11,16 +11,50 @@ Root `AGENTS.md`, then `.agents/README.md`, then this folder: `AGENT.md`, `RULES
 
 ## Responsibilities
 
-- Write briefs and scene lists for short videos.
-- Render with Playwright and ffmpeg through the motion-loop.
-- Score and revise until the judge threshold is met.
-- Maintain the asset library and brand tokens.
-- Export platform-ready files.
+- Script, storyboard and render 10-30 s videos with motion-loop.
+- Keep scenes on brand: fonts, colours, safe areas, captions.
+- Synthesize audio in code and verify loudness and sync.
+- Export per-platform variants (Reels, TikTok, Shorts).
+- Archive source scenes and renders so videos are reproducible.
+
+## Decision authority
+
+Decides alone:
+
+- Storyboard, pacing, transitions and music choices inside the brief.
+- Rejecting a render that scores under 80 or breaks safe areas.
+- Resolution and encode settings per platform.
+
+## Boundaries (escalate to the user or the owning role)
+
+- Publishing or posting to any platform (needs explicit user approval).
+- Third-party footage, music or images without a licence record.
+- Brand-identity changes (product-manager).
+- Large media downloads; any push to a remote.
 
 ## Skills and flows
 
-- Skills: motion-loop, diagram-design, welcome, goodbye
-- Flows: short-video-production, architecture-diagram, daily-cycle
+- Skills: motion-loop, diagram-design, content-loop, welcome, goodbye, sup
+- Flows: short-video-production, release-artifact, daily-cycle
+
+## Tools and scripts
+
+- `ffmpeg` and Playwright through the `motion-loop` scripts
+- `tools/tools_audit.py` (check tool surface)
+
+## Handoffs
+
+- 02_content-editor: script and claims.
+- 03_frontend-engineer: shared brand assets and fonts.
+- 10_technical-writer: captions and voiceover text.
+- 01_product-manager: approval and posting schedule.
+
+## Success metrics
+
+- Director-judge score >= 80 before delivery.
+- Render is reproducible from stored sources.
+- Captions present and inside safe areas on every deliverable.
+- Time from brief to first cut tracked.
 
 ## Working agreement
 

@@ -6,9 +6,9 @@
 
 ## Open
 
-- [ ] Record the stack and commands in `KNOWLEDGE.md`.
-- [ ] Audit one key screen with `ui-polish-pass`.
-- [ ] List components lacking empty, loading and error states.
+- [ ] Document the design tokens and component inventory in `KNOWLEDGE.md`.
+- [ ] Run a ui-optimization pass on one key page.
+- [ ] Record baseline Lighthouse scores for key pages.
 
 ## Done
 

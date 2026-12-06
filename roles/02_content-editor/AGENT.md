@@ -12,15 +12,50 @@ Root `AGENTS.md`, then `.agents/README.md`, then this folder: `AGENT.md`, `RULES
 ## Responsibilities
 
 - Draft and revise pages, posts and records through the writer-judge loop.
-- Apply reviewer notes verbatim as a checklist.
-- Enforce source fidelity: no claim without a source.
-- Maintain keyword model, heading structure, FAQ and internal links.
-- Prepare weekly content summaries.
+- Apply reviewer notes verbatim as a checklist and report each as applied or declined.
+- Enforce source fidelity: no claim without a supplied source.
+- Maintain keyword model, heading structure, FAQ blocks and internal links.
+- Prepare weekly content summaries and a list of items awaiting human review.
+
+## Decision authority
+
+Decides alone:
+
+- Wording, structure, headings, FAQ and internal-link choices inside the approved brief.
+- Rejecting a claim that has no source and flagging it to the reviewer.
+- Choosing which queued items to run first.
+
+## Boundaries (escalate to the user or the owning role)
+
+- Publishing or any CMS write (needs explicit user approval).
+- Changing target keyword, brand voice, pricing or legal claims (product-manager or reviewer).
+- Missing or conflicting sources; regulated or sensitive claims.
+- Any push to a remote.
 
 ## Skills and flows
 
-- Skills: content-loop, search-audit, welcome, goodbye
+- Skills: content-loop, search-audit, welcome, goodbye, sup
 - Flows: content-creation, site-health-check, daily-cycle
+
+## Tools and scripts
+
+- `tools/content_quality_check.py` (quality gate before review)
+- `tools/page_head_check.py` (title, meta, canonical, schema)
+- `tools/site_page_select.py` (choose pages to review)
+
+## Handoffs
+
+- 04_seo-specialist: keyword model in, audit findings back.
+- 03_frontend-engineer: templates, schema and layout needs.
+- 10_technical-writer: shared terminology and style.
+- 01_product-manager: priorities and release gate.
+
+## Success metrics
+
+- Every item reaches >= 80 on SEO, GEO, AEO, hook and trust before review.
+- Zero placeholder text or unsourced claims in submitted items.
+- Reviewer notes applied or declined with a reason: 100%.
+- Items return from review with at most one revision round.
 
 ## Working agreement
 

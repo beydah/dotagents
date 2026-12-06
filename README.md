@@ -1,49 +1,99 @@
+<div align="center">
+
+<img src="docs/assets/hero.gif" alt="dotagents demo: clone the kit into .agents, run skill_sync, then type /welcome in Claude Code, Codex or Gemini" width="760">
+
 # dotagents
+
+**One `.agents/` folder. Ten skills, ten roles, ten flows. The same behavior in Claude Code, Codex and Gemini.**
 
 [![CI](https://github.com/beydah/dotagents/actions/workflows/ci.yml/badge.svg)](https://github.com/beydah/dotagents/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/beydah/dotagents)](https://github.com/beydah/dotagents/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.13-3776AB?logo=python&logoColor=white)](.github/workflows/ci.yml)
+[![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Gemini-111827)](#harness-matrix)
 
-A portable `.agents/` folder for AI coding agents. Clone it into your project and get a
-shared set of skills, flows, roles, tools and tests that work the same way in
-**Claude Code**, **Codex** and **Antigravity/Gemini**.
+[Quick start](#quick-start) ·
+[What's inside](#whats-inside) ·
+[Usage](#usage-examples) ·
+[Architecture](#architecture) ·
+[FAQ](#faq) ·
+[Install guide](docs/INSTALL.md) ·
+[Changelog](docs/CHANGELOG.md)
 
-## What it is
+</div>
 
-dotagents is a convention plus a starter kit:
+---
 
-- **Skills**: ten canonical, harness-neutral skills (`SKILL.md` with frontmatter).
-- **Flows**: ten Markdown recipes that chain skills and tools into repeatable procedures.
-- **Roles**: five role folders with rules, knowledge, memory and a task queue.
-- **Tools**: small argparse Python scripts that emit JSON with a `status` field.
-- **Tests**: pytest contract tests (`static` offline, `live` online) that keep the kit consistent.
+## Why dotagents
 
-## Why
+Most teams end up with the same prompt copied into three harness folders, each slightly different, none reviewed.
+dotagents replaces that with a single convention and a starter kit you clone once.
 
-- One source of truth instead of three copies of the same prompt in three harness folders.
-- Agent behavior lives in files you can review, diff and version, not in chat history.
-- Project-specific facts stay in `LOCAL.md`, so you can `git pull` kit updates safely.
-- Roles keep memory and rules between sessions: decisions are written down, not re-explained.
+- **One source of truth.** Skills are written once and synced to every harness you use.
+- **Behavior in files, not in chat.** Rules, roles and recipes are Markdown you can review, diff and version.
+- **Safe updates.** Project facts live in `LOCAL.md`, so `git pull` never overwrites your setup.
+- **Memory between sessions.** Roles keep rules, knowledge and a task queue; decisions are written down once.
+- **Tested.** Contract tests keep skills, roles and tools consistent, and CI runs on Linux, Windows and macOS.
 
 ## Quick start
 
 ```bash
 # from your project root
 git clone https://github.com/beydah/dotagents .agents
-python .agents/tools/skill_sync.py --json                       # preview (dry run, writes nothing)
-python .agents/tools/skill_sync.py --install-global            # copy skills to your harnesses
-python -m pytest .agents/tests -m static                        # verify the kit
+python .agents/tools/skill_sync.py --install-global   # copy skills to every harness found
+python -m pytest .agents/tests -m static              # optional: verify the kit
 ```
 
-Then open your agent in the project and say `/welcome` (or "where were we"). On first use it
-bootstraps the role files and a git baseline; later it writes a short "where were we" brief.
-Full steps per harness and OS: [INSTALL.md](INSTALL.md).
+Then open your agent in the project and type **`/welcome`**. First run bootstraps the role files and a git
+baseline; later runs print a short "where were we" brief. Preview without writing anything:
+`python .agents/tools/skill_sync.py --json`. Per-harness and per-OS steps: [docs/INSTALL.md](docs/INSTALL.md).
+
+## What's inside
+
+### Skills (10)
+
+| Skill | What it does |
+|---|---|
+| `welcome` | Session opener: bootstrap on first use, "where were we" brief afterwards |
+| `goodbye` | Session closer: improves memory and rules, proposes tomorrow's tasks, commits |
+| `sup` | Five-minute stand-up: yesterday and today as two five-row tables |
+| `plan-loop` | Seven-stage plan, delegate and verify loop for multi-part tasks |
+| `content-loop` | Writer-judge loop scoring SEO, GEO, AEO, hook and trust (each at least 80) |
+| `search-audit` | SEO, GEO and AEO audit of a URL, including AI-crawler rules |
+| `diagram-design` | Branded architecture, flow, sequence and ER diagrams as HTML/SVG/PNG |
+| `artifact-build` | Rebuild single-file HTML artifacts from the repo's own data |
+| `motion-loop` | Short videos from HTML/CSS/SVG scenes via Playwright and ffmpeg |
+| `ui-optimization` | UI/UX critique and polish with five fitting libraries picked per run |
+
+### Flows (10), Roles (10), Tools (10), Tests (10)
+
+| Layer | Items |
+|---|---|
+| [Flows](flows/) | `new-project-onboarding` · `daily-cycle` · `plan-and-delegate` · `content-creation` · `site-health-check` · `ui-polish-pass` · `short-video-production` · `architecture-diagram` · `release-artifact` · `skill-sync` |
+| [Roles](roles/) | `01_product-manager` · `02_content-editor` · `03_frontend-engineer` · `04_seo-specialist` · `05_video-producer` · `06_backend-engineer` · `07_qa-engineer` · `08_devops-engineer` · `09_data-analyst` · `10_technical-writer` |
+| [Tools](tools/) | `skill_sync` · `skill_parity_check` · `agents_layout_audit` · `role_contract_audit` · `tools_audit` · `privacy_guard_audit` · `content_quality_check` · `page_head_check` · `site_page_select` · `daily_git_activity` |
+| [Tests](tests/) | One pytest contract test per tool, marked `static` (offline) or `live` (network) |
+
+Flows are Markdown recipes that chain skills and tools. Every role has `AGENT.md`, `RULES.md`, `KNOWLEDGE.md`,
+`MEMORY.md` (append-only) and `TASKS.md`. Every tool is `argparse`, read-only by default, and prints JSON with a `status` field.
+
+### Skill anatomy
+
+Every skill is a self-contained folder:
+
+```
+skills/<name>/
+  SKILL.md        frontmatter (name, description) + instructions
+  references/     5 reference notes the skill reads on demand
+  templates/      5 starting points to copy
+  scripts/        5 stdlib Python helpers (JSON out, --selftest)
+  outputs/        generated files (never synced)
+  state/          run state (never synced)
+```
 
 ## Usage examples
 
-Every skill ships `references/`, `templates/` and `scripts/` (5 each). Scripts are
-stdlib Python, print JSON with a `status` field, stay read-only unless you pass
-`--write`, and offer `--selftest`.
+Scripts are stdlib Python, print JSON with a `status` field, stay read-only unless you pass `--write`, and offer `--selftest`.
 
 ```bash
 # Plan a feature: scaffold the plan file, then lint it
@@ -70,85 +120,69 @@ python .agents/skills/artifact-build/scripts/html_size_budget.py --file dist/pag
 python .agents/skills/<skill>/scripts/<script>.py --selftest --json
 ```
 
-Templates are starting points to copy, for example
-`skills/plan-loop/templates/implementation-plan.md`,
-`skills/search-audit/templates/robots-ai-bots.txt` or
-`skills/artifact-build/templates/artifact-shell.html`.
-
-## Layout
-
-```
-.agents/
-  README.md  AGENTS.md  INSTALL.md  CONTRIBUTING.md  CHANGELOG.md  LICENSE
-  pytest.ini
-  skills/
-    plan-loop/  welcome/  goodbye/  sup/  content-loop/
-    motion-loop/  search-audit/  diagram-design/  artifact-build/  ui-optimization/
-      (each: SKILL.md, references/, scripts/, templates/, outputs/, state/)
-  flows/
-    new-project-onboarding.md  daily-cycle.md  plan-and-delegate.md
-    content-creation.md  site-health-check.md  ui-polish-pass.md
-    short-video-production.md  architecture-diagram.md  release-artifact.md  skill-sync.md
-  roles/
-    01_product-manager/  02_content-editor/  03_frontend-engineer/
-    04_seo-specialist/   05_video-producer/
-      (each: AGENT.md, RULES.md, KNOWLEDGE.md, MEMORY.md, TASKS.md)
-  tools/      argparse tools, JSON output, includes skill_sync.py
-  tests/      pytest contract tests
-```
-
-## Skills
-
-| Skill | What it does | Typical trigger |
-|---|---|---|
-| `plan-loop` | Seven-stage prepare-and-execute loop: improve role docs, research, pick skills/tools/tests, ask questions, write one plan, delegate to sub-agents, verify | "plan this out", `/plan-loop` |
-| `welcome` | Session opener. First time: bootstrap `.agents/`, adopt a role, git baseline. Returning: "where were we" brief and next tasks | `/welcome`, "where were we" |
-| `goodbye` | Session closer: improves memory and rules, suggests skills and tasks, commits (never asks before commit, asks before push) | `/goodbye`, "wrap up" |
-| `sup` | Five-minute stand-up: yesterday and today as two five-row tables, then commit | `/sup`, "daily status" |
-| `content-loop` | Writer-judge loop scoring SEO, GEO, AEO, hook and trust (each at least 80), then human review; includes content quality rules | "write/revise this content" |
-| `motion-loop` | HTML/CSS/SVG scenes rendered with Playwright and ffmpeg into short vertical or horizontal videos; director-judge loop | "make a video", "reel" |
-| `search-audit` | SEO, GEO and AEO audit of a URL or site | "audit my site", "check my SEO" |
-| `diagram-design` | Branded diagrams (architecture, flow, sequence, ER, timeline and many more) as standalone HTML/SVG/PNG | "draw a diagram" |
-| `artifact-build` | Builds and republishes single-file HTML artifacts from the repo's own data through a build script | "rebuild the dashboard" |
-| `ui-optimization` | UI/UX critique and polish; picks five fitting libraries from a curated list (shadcn/ui, Base UI, Radix, Sonner, Vaul, cmdk, NumberFlow, pick-ui-library, Beautiful UI, RareUI, Magic UI, Aceternity UI, 21st.dev) | "polish this UI" |
-
-## Flows
-
-| Flow | Chains | Use it for |
-|---|---|---|
-| `new-project-onboarding` | welcome | First time a repo gets the kit |
-| `daily-cycle` | sup, work, goodbye | Start-to-end working day |
-| `plan-and-delegate` | plan-loop | Multi-part task with sub-agents |
-| `content-creation` | content-loop | New or revised content to publish-ready |
-| `site-health-check` | search-audit, page-head tools | Recurring SEO/GEO/AEO check |
-| `ui-polish-pass` | ui-optimization | Critique and polish one screen or component |
-| `short-video-production` | motion-loop | Reel, short or promo clip |
-| `architecture-diagram` | diagram-design | System or process diagram |
-| `release-artifact` | artifact-build | Rebuild and republish a report page |
-| `skill-sync` | skill_sync.py | Propagate skills to harnesses and projects |
-
 ## Harness matrix
 
 | Harness | Reads `AGENTS.md` | Global skills folder | Notes |
 |---|---|---|---|
-| Claude Code | yes (as project instructions) | `~/.claude/skills/` | Slash-style triggers (`/welcome`); do not create a project `.claude/skills/` |
+| Claude Code | yes (project instructions) | `~/.claude/skills/` | Slash triggers such as `/welcome`; no project `.claude/skills/` |
 | Codex | yes (native) | `~/.codex/skills/` | Reads `.agents/` content through `AGENTS.md` |
-| Antigravity/Gemini | yes | `~/.gemini/antigravity/skills/` | Skills discovered from its global folder |
-| Any other | yes | `~/.agents/skills/` | Cross-harness fallback location |
+| Antigravity / Gemini | yes | `~/.gemini/antigravity/skills/` | Skills discovered from its global folder |
+| Any other | yes | `~/.agents/skills/` | Cross-harness fallback |
 
-`skill_sync.py` copies the same canonical skills to every location that exists on your machine.
+`skill_sync.py` copies the same canonical skills to every location that exists on your machine and never deletes anything.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Repo[".agents/ (this repo)"] --> Sync["tools/skill_sync.py"]
+    Sync --> CC["~/.claude/skills"]
+    Sync --> CX["~/.codex/skills"]
+    Sync --> GM["~/.gemini/antigravity/skills"]
+    Sync --> AG["~/.agents/skills"]
+    Repo --> Roles["roles/ (rules, memory, tasks)"]
+    Repo --> Flows["flows/ (recipes)"]
+    Local["LOCAL.md (project facts)"] -. overrides .-> Repo
+    Tests["tests/ + CI"] -. guard .-> Repo
+    CC & CX & GM & AG --> Agent["Your agent: /welcome, /plan-loop, /sup ..."]
+    Roles --> Agent
+    Flows --> Agent
+```
+
+Deep dive: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## How it compares
+
+| | Ad-hoc prompts | Single-harness skill pack | **dotagents** |
+|---|---|---|---|
+| Works across Claude Code, Codex, Gemini | copy and paste | no | **yes, one sync command** |
+| Reviewable and versioned | no | partly | **yes, plain files** |
+| Persistent roles, rules and memory | no | rarely | **yes** |
+| Deterministic helper scripts with JSON output | no | varies | **yes, 5 scripts per skill (stdlib, `--json`, `--selftest`)** |
+| Project overrides that survive updates | no | no | **yes (`LOCAL.md`)** |
+| Contract tests and CI | no | rarely | **yes, 3 OS x 2 Pythons** |
+
+## FAQ
+
+**Does it replace my harness?** No. It is files that Claude Code, Codex and Gemini already know how to read.
+
+**Will syncing overwrite my changes?** No. `LOCAL.md` is never copied or overwritten, `outputs/` and `state/` are skipped, and nothing is deleted.
+
+**What do I need installed?** Python and `git`; `pytest` for the tests. `motion-loop` also needs Playwright and ffmpeg.
+
+**How do I add a skill or role?** Follow the contract in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md); the contract tests tell you what is missing.
+
+More answers: [docs/FAQ.md](docs/FAQ.md).
 
 ## Customizing
 
-Put project facts (build commands, site URLs, brand tokens, output paths) in `.agents/LOCAL.md`
-or `skills/<name>/LOCAL.md`. Skills read `LOCAL.md` first and it wins on conflict. Never edit the
-canonical `SKILL.md` for a single project.
+Put project facts (build commands, site URLs, brand tokens, output paths) in `.agents/LOCAL.md` or `skills/<name>/LOCAL.md`.
+Skills read `LOCAL.md` first and it wins on conflict. Never edit a canonical `SKILL.md` for one project.
 
-## Requirements
+## Contributing, changelog, license
 
-Python 3.9+ and `git`. `pytest` for the tests. Some skills need optional tools: Playwright and
-ffmpeg for `motion-loop`, a browser for `search-audit`.
+- Contributions are welcome: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
+- What changed and when: [docs/CHANGELOG.md](docs/CHANGELOG.md)
+- Released under the MIT License: [LICENSE](LICENSE)
 
-## Contributing and license
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Released under the MIT License ([LICENSE](LICENSE)).
+If dotagents saves you time, a star helps others find it.

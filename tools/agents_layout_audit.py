@@ -24,9 +24,8 @@ import re
 import sys
 from pathlib import Path
 
-KNOWN_TOP = {"skills", "tools", "tests", "roles", "flows", "docs", "pytest.ini", "agents.md", "readme.md", "install.md", "contributing.md", "changelog.md", "license", ".git", ".gitignore", ".github",
-             "contributing.md", "changelog.md", "license", ".gitignore", ".github", "__pycache__",
-             ".pytest_cache", ".git", "conftest.py"}
+KNOWN_TOP = {"skills", "tools", "tests", "roles", "flows", "docs", "pytest.ini", "agents.md", "readme.md",
+             "license", ".git", ".gitignore", ".github", "__pycache__", ".pytest_cache", "conftest.py"}
 SNAKE = re.compile(r"^[a-z0-9][a-z0-9_]*\.py$")
 
 
