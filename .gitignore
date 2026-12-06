@@ -7,3 +7,8 @@ skills/*/state/*
 !skills/*/state/.gitkeep
 LOCAL.md
 .env
+.env.*
+!.env.example
+.venv/
+venv/
+node_modules/

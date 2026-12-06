@@ -4,7 +4,7 @@
 
 # dotagents
 
-**One `.agents/` folder. Ten skills, ten roles, ten flows. The same behavior in Claude Code, Codex and Gemini.**
+**One `.agents/` folder. Ten skills, ten roles, ten flows. Shared workflows for Claude Code, Codex and Gemini.**
 
 [![CI](https://github.com/beydah/dotagents/actions/workflows/ci.yml/badge.svg)](https://github.com/beydah/dotagents/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/beydah/dotagents)](https://github.com/beydah/dotagents/releases)
@@ -40,11 +40,12 @@ dotagents replaces that with a single convention and a starter kit you clone onc
 ```bash
 # from your project root
 git clone https://github.com/beydah/dotagents .agents
-python .agents/tools/skill_sync.py --install-global   # copy skills to every harness found
+python .agents/tools/skill_sync.py --json             # preview changes (no writes)
+python .agents/tools/skill_sync.py --install-global   # install/update global copies
 python -m pytest .agents/tests -m static              # optional: verify the kit
 ```
 
-Then open your agent in the project and type **`/welcome`**. First run bootstraps the role files and a git
+Then open your agent in the project and invoke **`welcome`** (for example `/welcome` where supported). First run bootstraps the role files and a git
 baseline; later runs print a short "where were we" brief. Preview without writing anything:
 `python .agents/tools/skill_sync.py --json`. Per-harness and per-OS steps: [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -124,12 +125,12 @@ python .agents/skills/<skill>/scripts/<script>.py --selftest --json
 
 | Harness | Reads `AGENTS.md` | Global skills folder | Notes |
 |---|---|---|---|
-| Claude Code | yes (project instructions) | `~/.claude/skills/` | Slash triggers such as `/welcome`; no project `.claude/skills/` |
+| Claude Code | via project instructions | `~/.claude/skills/` | Slash triggers such as `/welcome`; no project `.claude/skills/` |
 | Codex | yes (native) | `~/.codex/skills/` | Reads `.agents/` content through `AGENTS.md` |
-| Antigravity / Gemini | yes | `~/.gemini/antigravity/skills/` | Skills discovered from its global folder |
-| Any other | yes | `~/.agents/skills/` | Cross-harness fallback |
+| Antigravity / Gemini | via configured instructions | `~/.gemini/antigravity/skills/` | Skills discovered from its global folder |
+| Any other | harness-dependent | `~/.agents/skills/` | Cross-harness fallback |
 
-`skill_sync.py` copies the same canonical skills to every location that exists on your machine and never deletes anything.
+`skill_sync.py` creates the Claude, Codex and generic global skill folders as needed; the Antigravity target is included when `~/.gemini` exists or `--all-harnesses` is passed. It never deletes files. Skill discovery and invocation depend on the harness version.
 
 ## Architecture
 
@@ -166,7 +167,7 @@ Deep dive: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 **Does it replace my harness?** No. It is files that Claude Code, Codex and Gemini already know how to read.
 
-**Will syncing overwrite my changes?** No. `LOCAL.md` is never copied or overwritten, `outputs/` and `state/` are skipped, and nothing is deleted.
+**Will syncing overwrite my changes?** Applying a sync replaces differing canonical files in the target folders. Preview first and preserve edits you want to keep. `LOCAL.md` is never copied or overwritten; `outputs/` and `state/` are skipped.
 
 **What do I need installed?** Python and `git`; `pytest` for the tests. `motion-loop` also needs Playwright and ffmpeg.
 

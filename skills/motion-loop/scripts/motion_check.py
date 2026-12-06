@@ -4,7 +4,8 @@ Checks: container readable, resolution matches format, duration within +-0.15 s,
 present (if spec has audio), file size. Writes <project>/contact.png (N frames tiled) for review.
 
 Usage: python motion_check.py <project> [--frames 8] [--json]
-       python motion_check.py --selftest --json   (offline contract + 1 s render smoke test)
+       python motion_check.py --selftest --json   (offline contract)
+       python motion_check.py --selftest --render-smoke --json   (requires media dependencies)
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -42,8 +43,8 @@ def _run(tool, *args):
     return r, json.loads(r.stdout.strip().splitlines()[-1])
 
 
-def selftest():
-    """Offline contract checks plus a 1 s render smoke test in a temp dir."""
+def selftest(render_smoke=False):
+    """Offline contracts; opt in to the media render smoke test."""
     import tempfile
     fails = []
     txt = (SKILL / "SKILL.md").read_text(encoding="utf-8")
@@ -53,7 +54,8 @@ def selftest():
     for link in re.findall(r"\]\((references/[^)]+)\)", txt):
         if not (SKILL / link).exists(): fails.append(f"missing link {link}")
     if len(list((SKILL / "references").glob("*.md"))) != 5: fails.append("references must hold 5 files")
-    for t in ("motion_render", "motion_audio", "motion_assets"):
+    for t in ("motion_render", "motion_assets"):
+        # These metadata commands have no optional dependencies.
         r, out = _run(t)
         if r.returncode != 0 or out.get("status") != "ok": fails.append(f"{t} status")
     tpl = (SKILL / "templates" / "scene.html").read_text(encoding="utf-8")
@@ -63,6 +65,11 @@ def selftest():
     doc = (SKILL / "references" / "formats-and-styles.md").read_text(encoding="utf-8")
     for name in fm_out["formats"]:
         if f"| {name} |" not in doc: fails.append(f"format {name} undocumented")
+    # Check audio source syntax without importing optional NumPy.
+    compile((SKILL / "scripts" / "motion_audio.py").read_text(encoding="utf-8"), "motion_audio.py", "exec")
+    if not render_smoke:
+        print(json.dumps({"status": "ok" if not fails else "fail", "selftest": True, "failures": fails}))
+        sys.exit(0 if not fails else 1)
     with tempfile.TemporaryDirectory() as t:
         d = Path(t)
         (d / "spec.json").write_text(json.dumps({"format": "square", "duration": 1, "fps": 10, "style": "kinetic",
@@ -88,10 +95,11 @@ def main():
     ap.add_argument("project", nargs="?")
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--selftest", action="store_true", help="offline contract + render smoke test")
+    ap.add_argument("--selftest", action="store_true", help="offline contract checks")
+    ap.add_argument("--render-smoke", action="store_true", help="also run the media render smoke test with --selftest")
     a = ap.parse_args()
     if a.selftest:
-        selftest()
+        selftest(a.render_smoke)
     if not a.project:
         print(json.dumps({"status": "ok", "checks": ["readable", "resolution", "duration", "fps", "audio", "size"]}))
         return

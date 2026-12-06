@@ -87,3 +87,43 @@ def test_project_target_only_when_skills_dir_exists(tmp_path):
     assert len(mod.run(src, home, ["plan-loop"], project=proj)["targets"]) == 3
     (proj / ".agents" / "skills").mkdir(parents=True)
     assert str(proj / ".agents" / "skills") in mod.run(src, home, ["plan-loop"], project=proj)["targets"]
+
+
+def test_invalid_skill_names_fail_before_writes(tmp_path):
+    mod = load()
+    src, home = tmp_path / "skills", tmp_path / "home"
+    make_skill(src, "welcome")
+    make_skill(tmp_path, "outside")
+    res = mod.run(src, home, ["welcome", "../outside"], write=True)
+    assert res["status"] == "fail" and not res["applied"]
+    assert not home.exists()
+
+
+def test_destination_symlink_is_not_followed(tmp_path):
+    mod = load()
+    src, home = tmp_path / "skills", tmp_path / "home"
+    make_skill(src, "welcome")
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "SKILL.md").write_text("keep", encoding="utf-8")
+    target = home / ".claude" / "skills" / "welcome"
+    target.parent.mkdir(parents=True)
+    try:
+        target.symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("symlinks unavailable")
+    res = mod.run(src, home, ["welcome"], write=True)
+    assert res["status"] == "fail" and not res["applied"]
+    assert (outside / "SKILL.md").read_text(encoding="utf-8") == "keep"
+
+
+def test_apply_error_is_reported_as_json_status(tmp_path, monkeypatch):
+    mod = load()
+    src, home = tmp_path / "skills", tmp_path / "home"
+    make_skill(src, "welcome")
+    def denied(changes):
+        raise PermissionError("denied")
+    monkeypatch.setattr(mod, "apply", denied)
+    res = mod.run(src, home, ["welcome"], write=True)
+    assert res["status"] == "fail" and not res["applied"]
+    assert res["errors"]

@@ -13,7 +13,7 @@ Commands run from the kit root. `skills/` is the single source of truth.
 
 ## Purpose
 Keep one canonical copy of each skill and make the same version visible to Claude Code,
-Codex, the generic agents folder and Antigravity/Gemini, without overwriting local edits.
+Codex, the generic agents folder and Antigravity/Gemini, while preserving designated local override files. Canonical files at the destination are replaced on apply.
 
 ## When to use / not use
 Use:
@@ -57,13 +57,13 @@ flowchart TD
    - `python tools/agents_layout_audit.py --root . --json`
    Fix failures first; syncing a broken skill spreads the breakage.
 2. Dry run (default, writes nothing):
-   `python tools/skill_sync.py --install-global --json`. Add `--skills welcome,sup` to limit,
+   `python tools/skill_sync.py --json`. Add `--skills welcome,sup` to limit,
    `--all-harnesses` to include Antigravity, `--project <dir>` to include a project.
    Read the JSON: `status` is `pass` (already in sync) or `changes` (pending), with the list
    of changed files.
 3. Decision: for any target file that is newer than canonical, someone edited the copy.
    Port the edit back into `skills/<name>/` and re-run step 2; do not overwrite it.
-4. Apply: `python tools/skill_sync.py --install-global --apply --json`. Expect `status: applied`.
+4. Apply: `python tools/skill_sync.py --install-global --json` (or `--apply --project DIR` for project targets). Expect `status: applied`.
    `outputs/` and `state/` folders are never copied.
 5. Verify parity: `python tools/skill_parity_check.py --require-all --json`
    (`--skill <name>` to limit). Every canonical skill must report identical md5 to each
