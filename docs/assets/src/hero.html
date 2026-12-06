@@ -1,0 +1,255 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f9fafb;--card:#fff;--line:#e5e7eb;--ink:#111827;--mute:#4b5563;--blue:#2563eb;--green:#059669}
+html,body{width:960px;height:540px;overflow:hidden;background:var(--bg);font-family:"Segoe UI",Inter,Arial,sans-serif;color:var(--ink)}
+.mono{font-family:Consolas,"Courier New",monospace}
+#stage{position:relative;width:960px;height:540px;overflow:hidden;
+ background-color:#f9fafb;background-image:radial-gradient(circle at 10% 14%,rgba(37,99,235,.16),transparent 38%),radial-gradient(circle at 92% 88%,rgba(5,150,105,.15),transparent 36%),radial-gradient(circle at 88% 10%,rgba(37,99,235,.07),transparent 28%),radial-gradient(#d9dde3 1.2px,transparent 1.3px);background-size:100% 100%,100% 100%,100% 100%,32px 32px}
+.scene{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.card{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:12px}
+.eyebrow{position:absolute;left:48px;top:36px;font:700 18px Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.cap{position:absolute;left:0;right:0;text-align:center;font:600 28px "Segoe UI",sans-serif;color:var(--ink)}
+.pill{position:absolute;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font:600 20px "Segoe UI",sans-serif;color:var(--mute)}
+.lab{font:700 26px Consolas,monospace;color:var(--ink)}
+.badge{position:absolute;padding:2px 12px;border-radius:999px;background:#eff6ff;color:var(--blue);font:700 20px Consolas,monospace;border:2px solid #bfdbfe}
+svg{position:absolute;left:0;top:0;overflow:visible}
+#fade{position:absolute;inset:0;background:var(--bg);opacity:0;z-index:9;pointer-events:none}
+#dots{position:absolute;bottom:18px;left:0;right:0;text-align:center;z-index:5}
+#dots i{display:inline-block;width:10px;height:10px;border-radius:5px;background:#d1d5db;margin:0 5px}
+</style></head><body><div id="stage">
+
+<!-- S1 title -->
+<div class="scene" id="s1">
+  <div class="abs" style="left:-60px;top:330px;width:260px;height:260px;border-radius:48px;background:rgba(37,99,235,.08);transform:rotate(18deg)"></div>
+  <div class="abs" style="right:-50px;top:-70px;width:240px;height:240px;border-radius:120px;background:rgba(5,150,105,.10)"></div>
+  <div class="abs" style="right:70px;bottom:60px;width:90px;height:90px;border-radius:20px;border:3px solid rgba(37,99,235,.25);transform:rotate(-12deg)"></div>
+  <div class="abs" style="left:60px;top:60px;width:56px;height:56px;border-radius:28px;border:3px solid rgba(5,150,105,.35)"></div>
+    <div class="abs mono" id="t1" style="left:0;right:0;top:130px;text-align:center;font-size:96px;font-weight:700;letter-spacing:-2px"><span style="color:var(--blue)">.</span>agents</div>
+  <div class="abs" id="t2" style="left:0;right:0;top:262px;text-align:center;font-size:34px;font-weight:600">dotagents &mdash; a portable <span class="mono" style="color:var(--blue)">.agents/</span></div>
+  <div class="abs" id="t3" style="left:0;right:0;top:310px;text-align:center;font-size:34px;font-weight:600">for Claude Code, Codex &amp; Gemini</div>
+  <div class="pill" id="p1" style="left:278px;top:404px">Claude Code</div>
+  <div class="pill" id="p2" style="left:430px;top:404px">Codex</div>
+  <div class="pill" id="p3" style="left:526px;top:404px">Gemini</div>
+</div>
+
+<!-- S2 nodes -->
+<div class="scene" id="s2">
+  <div class="eyebrow">the kit</div>
+  <div class="card" id="folder" style="left:360px;top:70px;width:240px;height:84px;border-color:var(--blue)"></div>
+  <svg width="960" height="540" id="s2svg"></svg>
+</div>
+
+<!-- S3 skills -->
+<div class="scene" id="s3">
+  <div class="eyebrow">skills &middot; 10</div>
+  <svg width="960" height="540" id="s3svg"></svg>
+  <div class="cap" style="top:462px" id="s3cap">each skill = <span class="mono" style="color:var(--blue)">SKILL.md</span> + 5 folders</div>
+</div>
+
+<!-- S4 flows -->
+<div class="scene" id="s4">
+  <div class="eyebrow">flows &middot; 10</div>
+  <svg width="960" height="540" id="s4svg"></svg>
+  <div class="cap" style="top:430px">flows chain skills into recipes</div>
+</div>
+
+<!-- S5 roles -->
+<div class="scene" id="s5">
+  <div class="eyebrow">roles &middot; 10</div>
+  <svg width="960" height="540" id="s5svg"></svg>
+  <div class="cap" style="top:462px">every role picks its flow</div>
+</div>
+
+<!-- S6 tools & tests -->
+<div class="scene" id="s6">
+  <div class="eyebrow">tools &middot; 10 &nbsp;&amp;&nbsp; tests &middot; 10</div>
+  <div class="card" style="left:60px;top:90px;width:840px;height:190px"></div>
+  <div class="abs mono" id="tl" style="left:92px;top:108px;font-size:24px;line-height:42px"></div>
+  <div class="card" style="left:60px;top:310px;width:840px;height:150px"></div>
+  <div class="abs mono" style="left:92px;top:326px;font-size:20px;color:var(--mute)">pytest .agents/tests</div>
+  <div class="abs" style="left:92px;top:380px;width:520px;height:40px;border-radius:20px;background:#e5e7eb;overflow:hidden"><div id="bar" style="height:100%;width:0;background:var(--green);border-radius:20px"></div></div>
+  <div class="abs mono" id="passed" style="left:640px;top:370px;font-size:38px;font-weight:700;color:var(--green)">0</div>
+</div>
+
+<!-- S7 end -->
+<div class="scene" id="s7">
+  <div class="eyebrow">get started</div>
+  <div class="card" style="left:60px;top:110px;width:840px;height:250px"></div>
+  <div class="abs mono" style="left:92px;top:140px;font-size:20px;color:#9ca3af">1 &middot; clone into your repo</div>
+  <div class="abs mono" id="c1" style="left:92px;top:174px;font-size:21px;white-space:pre"></div>
+  <div class="abs mono" style="left:92px;top:240px;font-size:20px;color:#9ca3af">2 &middot; install to every harness</div>
+  <div class="abs mono" id="c2" style="left:92px;top:274px;font-size:21px;white-space:pre"></div>
+  <div class="abs mono" id="end" style="left:0;right:0;top:400px;text-align:center;font-size:54px;font-weight:700"><span style="color:var(--blue)">.</span>agents</div>
+</div>
+
+<div id="dots"></div>
+<div id="fade"></div>
+</div>
+<script>
+const T=12.2, W=960;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eob=x=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const NS="http://www.w3.org/2000/svg";
+function S(svg,tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+const B="#2563eb",G="#059669",LN="#e5e7eb",INK="#111827",MU="#4b5563";
+const scenes=[["s1",0,1.8],["s2",1.8,3.6],["s3",3.6,5.0],["s4",5.0,6.5],["s5",6.5,9.1],["s6",9.1,10.6],["s7",10.6,12.2]];
+$("dots").innerHTML=scenes.map(()=>"<i></i>").join("");
+
+// glyph drawers (24-unit box centered at 0,0, scaled)
+const glyph={
+ skills:(g,c)=>{S(g,"rect",{x:-14,y:-6,width:24,height:18,rx:3,fill:"#fff",stroke:c,"stroke-width":3});S(g,"rect",{x:-10,y:-12,width:24,height:18,rx:3,fill:"#fff",stroke:c,"stroke-width":3});S(g,"rect",{x:-6,y:-18,width:24,height:18,rx:3,fill:c,stroke:c,"stroke-width":3})},
+ flows:(g,c)=>{S(g,"path",{d:"M-14 8 L0 -10 L14 8",fill:"none",stroke:c,"stroke-width":3});[[-14,8],[0,-10],[14,8]].forEach(p=>S(g,"circle",{cx:p[0],cy:p[1],r:6,fill:"#fff",stroke:c,"stroke-width":3}))},
+ roles:(g,c)=>{S(g,"circle",{cx:0,cy:-8,r:8,fill:"#fff",stroke:c,"stroke-width":3});S(g,"path",{d:"M-14 14 Q-14 2 0 2 Q14 2 14 14",fill:"#fff",stroke:c,"stroke-width":3})},
+ tools:(g,c)=>{S(g,"path",{d:"M-6 -14 Q-14 -10 -8 -2 L-14 12 L-10 14 L-2 4 Q8 8 10 -2",fill:"none",stroke:c,"stroke-width":3,"stroke-linecap":"round"});S(g,"circle",{cx:8,cy:-8,r:5,fill:"none",stroke:c,"stroke-width":3})},
+ tests:(g,c)=>{S(g,"circle",{cx:0,cy:0,r:15,fill:"#fff",stroke:c,"stroke-width":3});S(g,"path",{d:"M-7 0 L-2 6 L8 -6",fill:"none",stroke:c,"stroke-width":3.5,"stroke-linecap":"round","stroke-linejoin":"round"})}
+};
+
+// ---------- S2 build
+const s2=$("s2svg");
+const nodes=[["skills",10,B],["flows",10,G],["roles",10,B],["tools",10,G],["tests",10,B]];
+const nw=164,gap=20,x0=(W-(5*nw+4*gap))/2,ny=250,nh=190;
+const s2n=[];
+// folder icon + text inside folder card
+{const g=S(s2,"g",{transform:"translate(398,112)"});S(g,"path",{d:"M-16 -10 L-6 -10 L-2 -5 L16 -5 L16 12 L-16 12 Z",fill:"#eff6ff",stroke:B,"stroke-width":3,"stroke-linejoin":"round"});
+ S(s2,"text",{x:424,y:122,"font-family":"Consolas,monospace","font-size":32,"font-weight":700,fill:INK},".agents/")}
+nodes.forEach((n,i)=>{
+  const cx=x0+i*(nw+gap)+nw/2;
+  const path=S(s2,"path",{d:`M480 154 C480 200 ${cx} 200 ${cx} ${ny}`,fill:"none",stroke:n[2],"stroke-width":3,"stroke-linecap":"round"});
+  const len=path.getTotalLength();path.setAttribute("stroke-dasharray",len);path.setAttribute("stroke-dashoffset",len);
+  const g=S(s2,"g",{});
+  S(g,"rect",{x:-nw/2,y:0,width:nw,height:nh,rx:12,fill:"#fff",stroke:LN,"stroke-width":2});
+  const gl=S(g,"g",{transform:"translate(0,62) scale(1.5)"});glyph[n[0]](gl,n[2]);
+  S(g,"text",{x:0,y:132,"text-anchor":"middle","font-family":"Consolas,monospace","font-size":28,"font-weight":700,fill:INK},n[0]);
+  S(g,"rect",{x:-26,y:146,width:52,height:30,rx:15,fill:"#eff6ff",stroke:"#bfdbfe","stroke-width":2});
+  S(g,"text",{x:0,y:168,"text-anchor":"middle","font-family":"Consolas,monospace","font-size":22,"font-weight":700,fill:n[2]==G?G:B},String(n[1]));
+  s2n.push({g,path,len,cx});
+});
+
+// ---------- S3
+const s3=$("s3svg");
+const parts=["references","templates","scripts","outputs","state"];
+const pcol=[B,G,B,G,B];
+const s3card=S(s3,"g",{});
+S(s3card,"rect",{x:-110,y:-60,width:220,height:120,rx:12,fill:"#fff",stroke:B,"stroke-width":2.5});
+S(s3card,"text",{x:0,y:-12,"text-anchor":"middle","font-family":"Consolas,monospace","font-size":28,"font-weight":700,fill:INK},"plan-loop/");
+S(s3card,"text",{x:0,y:30,"text-anchor":"middle","font-family":"Consolas,monospace","font-size":22,fill:B},"SKILL.md");
+const s3p=[];
+parts.forEach((p,i)=>{
+  const ty=100+i*66, tx=560;
+  const ln=S(s3,"path",{d:"",fill:"none",stroke:pcol[i],"stroke-width":2.5,"stroke-linecap":"round"});
+  const g=S(s3,"g",{});
+  S(g,"rect",{x:0,y:-26,width:270,height:52,rx:10,fill:"#fff",stroke:LN,"stroke-width":2});
+  S(g,"rect",{x:0,y:-26,width:8,height:52,rx:4,fill:pcol[i]});
+  S(g,"text",{x:28,y:8,"font-family":"Consolas,monospace","font-size":24,"font-weight":700,fill:INK},p+"/");
+  s3p.push({g,ln,tx,ty});
+});
+
+// ---------- S4
+const s4=$("s4svg");
+const fl=[["plan-loop",B],["content-loop",G],["search-audit",B]];
+const fx=[150,480,810], fy=230, fw=230, fh=90;
+const p4=S(s4,"path",{d:`M${fx[0]} ${fy} L${fx[2]} ${fy}`,fill:"none",stroke:LN,"stroke-width":4});
+const p4a=S(s4,"path",{d:`M${fx[0]} ${fy} L${fx[2]} ${fy}`,fill:"none",stroke:B,"stroke-width":4,"stroke-dasharray":"10 10"});
+const p4len=p4a.getTotalLength();
+const s4n=fl.map((f,i)=>{
+  const g=S(s4,"g",{});
+  S(g,"rect",{x:-fw/2,y:-fh/2,width:fw,height:fh,rx:12,fill:"#fff",stroke:f[1],"stroke-width":2.5});
+  S(g,"text",{x:0,y:-4,"text-anchor":"middle","font-family":"Consolas,monospace","font-size":26,"font-weight":700,fill:INK},f[0]);
+  S(g,"text",{x:0,y:26,"text-anchor":"middle","font-family":"Segoe UI,sans-serif","font-size":20,fill:MU},"skill "+(i+1));
+  return g});
+const dot4=S(s4,"circle",{r:11,fill:B,stroke:"#fff","stroke-width":3});
+const chk4=[0,1,2].map(i=>{const g=S(s4,"g",{});S(g,"circle",{cx:fx[i]+fw/2-14,cy:fy-fh/2,r:14,fill:G});S(g,"path",{d:`M${fx[i]+fw/2-21} ${fy-fh/2} l5 6 l10 -11`,fill:"none",stroke:"#fff","stroke-width":3.5,"stroke-linecap":"round","stroke-linejoin":"round"});return g});
+const fchip=S(s4,"g",{});
+S(fchip,"rect",{x:300,y:330,width:360,height:48,rx:24,fill:"#fff",stroke:LN,"stroke-width":2});
+S(fchip,"text",{x:480,y:362,"text-anchor":"middle","font-family":"Consolas,monospace","font-size":22,fill:MU},"flows/plan-and-delegate.md");
+
+// ---------- S5
+const s5=$("s5svg");
+const roles=[["product-manager","PM","plan-and-delegate",B],["content-editor","CE","content-creation",G],["frontend-engineer","FE","ui-polish-pass",B],["seo-specialist","SE","site-health-check",G],["video-producer","VP","short-video-production",B],["backend-engineer","BE","release-artifact",G],["qa-engineer","QA","daily-cycle",B],["devops-engineer","DO","skill-sync",G],["data-analyst","DA","new-project-onboarding",B],["technical-writer","TW","architecture-diagram",G]];
+const rc={x:290,y:262};
+S(s5,"circle",{cx:rc.x,cy:rc.y,r:105,fill:"none",stroke:LN,"stroke-width":2,"stroke-dasharray":"6 8"});
+S(s5,"circle",{cx:rc.x,cy:rc.y,r:178,fill:"none",stroke:LN,"stroke-width":2,"stroke-dasharray":"6 8"});
+const hub=S(s5,"g",{});
+S(hub,"circle",{cx:rc.x,cy:rc.y,r:48,fill:"#fff",stroke:B,"stroke-width":2.5});
+S(hub,"text",{x:rc.x,y:rc.y+8,"text-anchor":"middle","font-family":"Consolas,monospace","font-size":24,"font-weight":700,fill:B},"flow");
+const beam=S(s5,"line",{x1:0,y1:0,x2:0,y2:0,stroke:B,"stroke-width":3,"stroke-linecap":"round"});
+const av=roles.map(r=>{const g=S(s5,"g",{});const c=S(g,"circle",{r:28,fill:"#fff",stroke:r[3],"stroke-width":3});S(g,"text",{y:7,"text-anchor":"middle","font-family":"Consolas,monospace","font-size":20,"font-weight":700,fill:r[3]},r[1]);return {g,c,col:r[3]}});
+const panel=S(s5,"g",{});
+S(panel,"rect",{x:570,y:150,width:350,height:190,rx:12,fill:"#fff",stroke:B,"stroke-width":2.5});
+const pn=S(panel,"text",{x:594,y:204,"font-family":"Consolas,monospace","font-size":28,"font-weight":700,fill:INK},"");
+const pa=S(panel,"text",{x:594,y:246,"font-family":"Consolas,monospace","font-size":20,fill:MU},"picks flow");
+const pf=S(panel,"text",{x:594,y:292,"font-family":"Consolas,monospace","font-size":24,"font-weight":700,fill:B},"");
+const pc=S(panel,"text",{x:594,y:326,"font-family":"Consolas,monospace","font-size":18,fill:MU},"");
+
+// ---------- S6
+const lines=[["tools_audit",0],["skill_sync",1],["page_head_check",2],["role_contract_audit",3]];
+$("tl").innerHTML=lines.map((l,i)=>`<div id="tr${i}" style="opacity:0"><span style="color:#6b7280">${l[0].padEnd(20,"\u00a0")}</span><span style="color:var(--ink)">{"status": "<span style="color:var(--green)">ok</span>"}</span> <span style="color:var(--green)">\u2713</span></div>`).join("");
+
+// ---------- S7
+const cmd1="git clone https://github.com/beydah/dotagents.git .agents";
+const cmd2="python .agents/tools/skill_sync.py --install-global";
+
+function render(t){
+  // scene opacities
+  scenes.forEach((s,i)=>{const [id,a,b]=s;let o;
+    if(i==0)o=Math.max(1-seg(t,b-.25,b),seg(t,T-.4,T-.1));
+    else if(i==scenes.length-1)o=Math.min(seg(t,a,a+.25),1-seg(t,T-.7,T-.35));
+    else o=Math.min(seg(t,a,a+.25),1-seg(t,b-.25,b));
+    $(id).style.opacity=o});
+  const di=$("dots").children;const cur=(t>=T-.4)?0:scenes.findIndex(s=>t>=s[1]&&t<s[2]);
+  scenes.forEach((s,i)=>{di[i].style.background=(i==cur)?B:"#d1d5db";di[i].style.width=(i==cur)?"26px":"10px"});
+
+  // S1 is fully static so frame 0 is the complete title card
+  // S2
+  {const L=t-1.8;
+   const fk=eo(seg(L,.1,.5));$("folder").style.opacity=fk;$("folder").style.transform=`scale(${.8+.2*fk})`;
+   s2svg_vis(fk);
+   s2n.forEach((n,i)=>{const st=.45+i*.16;const p=eo(seg(L,st,st+.4));n.path.setAttribute("stroke-dashoffset",n.len*(1-p));
+     const k=eob(seg(L,st+.2,st+.6));n.g.setAttribute("transform",`translate(${n.cx},${ny+(1-cl(k))*30}) scale(${.85+.15*k})`);n.g.setAttribute("opacity",cl(k))})}
+  // S3
+  {const L=t-3.6;const k=eo(seg(L,0,.3));
+   s3card.setAttribute("transform",`translate(${230-(1-k)*60},230)`);s3card.setAttribute("opacity",k);
+   s3p.forEach((p,i)=>{const st=.2+i*.1;const q=eio(seg(L,st,st+.5));
+     const sx=340,sy=230,ex=p.tx,ey=p.ty+10;
+     const cx=sx+(ex-sx)*q, cy=sy+(ey-sy)*q;
+     p.g.setAttribute("transform",`translate(${cx},${cy})`);p.g.setAttribute("opacity",cl(q*3));
+     p.ln.setAttribute("d",`M${sx} ${sy} C${sx+90} ${sy} ${cx-90} ${cy} ${cx} ${cy}`);p.ln.setAttribute("opacity",cl(q*3))});
+   $("s3cap").style.opacity=eo(seg(L,.6,.9))}
+  // S4
+  {const L=t-5.0;
+   s4n.forEach((g,i)=>{const k=eob(seg(L,i*.12,i*.12+.4));g.setAttribute("transform",`translate(${fx[i]},${fy}) scale(${.8+.2*cl(k)})`);g.setAttribute("opacity",cl(k))});
+   const pr=eio(seg(L,.35,1.1));
+   p4a.setAttribute("stroke-dashoffset",-L*60);p4a.setAttribute("opacity",seg(L,.2,.4));
+   const dx=fx[0]+(fx[2]-fx[0])*pr;dot4.setAttribute("cx",dx);dot4.setAttribute("cy",fy);dot4.setAttribute("opacity",seg(L,.3,.4)*(1-seg(L,1.15,1.3)));
+   chk4.forEach((c,i)=>{const arrive=fx[i]-fw/2+ (i==0?fw/2:0);const on=i==0?seg(L,.35,.5):seg((dx-(fx[i]-fw/2))/fw,0,.15);c.setAttribute("opacity",cl(i==0?seg(L,.45,.6):(dx>=fx[i]-20?1:0)));});
+   fchip.setAttribute("opacity",eo(seg(L,.7,1.0)))}
+  // S5
+  {const L=t-6.5;const sel=Math.min(9,Math.floor(Math.max(0,L-.4)/.2));const act0=L>.4;
+   const k=eo(seg(L,0,.3));hub.setAttribute("opacity",k);
+   av.forEach((a,i)=>{const inner=i<5;const R=inner?105:178;const j=inner?i:i-5;const ang=-Math.PI/2+j*Math.PI*2/5+(inner?1:-1)*L*.5+(inner?0:Math.PI/5);
+     const x=rc.x+R*Math.cos(ang),y=rc.y+R*Math.sin(ang);
+     const act=(i==sel&&act0);const st=.05+i*.04;const s=(.5+.5*eob(seg(L,st,st+.35)))*(act?1.25:1);
+     a.g.setAttribute("transform",`translate(${x},${y}) scale(${s})`);a.g.setAttribute("opacity",cl(seg(L,st,st+.25)));
+     a.c.setAttribute("fill",act?a.col:"#fff");a.g.children[1].setAttribute("fill",act?"#fff":a.col);
+     if(act){beam.setAttribute("x1",rc.x+48*Math.cos(ang));beam.setAttribute("y1",rc.y+48*Math.sin(ang));beam.setAttribute("x2",x-28*Math.cos(ang));beam.setAttribute("y2",y-28*Math.sin(ang))}});
+   beam.setAttribute("opacity",act0?1:0);
+   panel.setAttribute("opacity",eo(seg(L,.15,.45)));
+   if(act0){pn.textContent=roles[sel][0];pf.textContent="→ "+roles[sel][2];pc.textContent="role "+(sel+1)+" of 10"}else{pn.textContent="10 roles";pf.textContent="";pc.textContent=""}}
+  // S6
+  {const L=t-9.1;lines.forEach((l,i)=>{const k=eo(seg(L,.1+i*.17,.3+i*.17));const e=$("tr"+i);e.style.opacity=k;e.style.transform=`translateX(${(1-k)*20}px)`});
+   const p=eio(seg(L,.3,1.1));$("bar").style.width=(p*100)+"%";$("passed").textContent=Math.round(p*100)+" passed";$("passed").style.opacity=.3+.7*p}
+  // S7
+  {const L=t-10.6;const n1=Math.floor(cl(seg(L,.1,.6))*cmd1.length),n2=Math.floor(cl(seg(L,.65,1.1))*cmd2.length);
+   const cur="\u2588";
+   $("c1").innerHTML=hl("$ "+cmd1.slice(0,n1)+(L<.65&&L>0?cur:""));$("c2").innerHTML=hl(n2>0?"$ "+cmd2.slice(0,n2)+(L<1.1?cur:""):"");
+   $("end").style.opacity=eo(seg(L,1.0,1.3))}
+}
+function hl(s){return s.replace(/^\$/,'<span style="color:#2563eb">$</span>').replace(/(--install-global)/,'<span style="color:#059669">$1</span>').replace(/\u2588/,'<span style="color:#2563eb">\u2588</span>')}
+function s2svg_vis(k){}
+window.__seek=t=>render(t);window.__T=T;window.__ready=true;render(0);
+</script></body></html>
