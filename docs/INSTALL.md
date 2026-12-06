@@ -30,10 +30,10 @@ python -m pytest .agents/tests -m static
 
 ```bash
 python .agents/tools/skill_sync.py --json                      # dry run: shows what would be copied
-python .agents/tools/skill_sync.py --install-global            # copies skills to every harness folder found
+python .agents/tools/skill_sync.py --install-global            # creates/updates global skill folders
 ```
 
-Without `--apply` nothing is written. The tool reports one `status` per target.
+Both `--install-global` and `--apply` write files. With neither flag, the command is a dry run. Review the list before applying: differing canonical files in target folders are replaced.
 
 ### Manual copy
 
@@ -64,13 +64,12 @@ Repeat with `.codex\skills`, `.gemini\antigravity\skills` or `.agents\skills` as
 
 ## 3. Per harness notes
 
-- **Claude Code**: start `claude` in the project. `AGENTS.md` is read as project instructions
-  (add a one-line `CLAUDE.md` that says "Read AGENTS.md" if your version prefers `CLAUDE.md`).
+- **Claude Code**: start `claude` in the project. add a project-root `CLAUDE.md` referencing `.agents/AGENTS.md` (for example `@.agents/AGENTS.md`) if it is not already included by your project instructions.
   Invoke skills with `/welcome`, `/sup`, `/goodbye`, `/plan-loop`, or by describing the task.
-- **Codex**: run `codex` in the project. It reads `AGENTS.md` natively and finds skills in
+- **Codex**: run `codex` in the project. Add a reference to `.agents/AGENTS.md` in the project-root `AGENTS.md`; the nested clone is not the project root. The sync tool installs skills in
   `~/.codex/skills/`.
 - **Antigravity/Gemini**: open the project; skills are discovered from
-  `~/.gemini/antigravity/skills/`. Point its rules file at `AGENTS.md` if needed.
+  `~/.gemini/antigravity/skills/`. Point its project rules or instructions at `.agents/AGENTS.md` if needed. Discovery and invocation vary by harness version.
 
 ## 4. First run
 

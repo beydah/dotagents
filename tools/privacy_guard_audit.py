@@ -91,7 +91,8 @@ def scan_text(rel: str, text: str, deny_terms: list[str]) -> list[dict]:
             if rx.search(line):
                 hits.append({"level": "warn", "rule": rule, "file": rel, "line": n})
         for m in EMAIL.finditer(line):
-            if not m.group(1).lower().endswith(PLACEHOLDER_DOMAINS):
+            domain = m.group(1).lower()
+            if not any(domain == allowed or domain.endswith("." + allowed) for allowed in PLACEHOLDER_DOMAINS):
                 hits.append({"level": "warn", "rule": "email", "file": rel, "line": n})
         for term, rx in deny:
             if rx.search(line):

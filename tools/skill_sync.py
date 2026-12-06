@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import filecmp
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -58,9 +59,19 @@ def plan(source: Path, skills: list[str], targets: list[Path]) -> tuple[list[dic
     changes: list[dict] = []
     errors: list[str] = []
     for skill in skills:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", skill):
+            errors.append(f"invalid skill name: {skill!r}")
+            continue
         src = source / skill
+        if src.is_symlink():
+            errors.append(f"{skill}: symlinked source directory is not supported")
+            continue
         if not (src / "SKILL.md").is_file():
             errors.append(f"{skill}: SKILL.md not found in {source}")
+            continue
+        entries = skill_files(src)
+        if any((src / rel).is_symlink() or any(parent.is_symlink() for parent in (src / rel).parents if parent != src and src in parent.parents) for rel in entries):
+            errors.append(f"{skill}: symlinked source files are not supported")
             continue
         for root in targets:
             try:
@@ -68,8 +79,14 @@ def plan(source: Path, skills: list[str], targets: list[Path]) -> tuple[list[dic
                     continue  # the source itself, e.g. repo cloned to ~/.agents
             except OSError:
                 pass
-            for rel in skill_files(src):
+            for rel in entries:
                 dst = root / skill / rel
+                if dst.is_symlink() or any(parent.is_symlink() for parent in dst.parents):
+                    errors.append(f"{skill}: refusing symlinked destination: {dst}")
+                    continue
+                if dst.exists() and not dst.is_file():
+                    errors.append(f"{skill}: destination is not a regular file: {dst}")
+                    continue
                 if not dst.is_file() or not filecmp.cmp(src / rel, dst, shallow=False):
                     changes.append({"skill": skill, "src": str(src / rel), "dst": str(dst), "new": not dst.is_file()})
     return changes, errors
@@ -79,7 +96,7 @@ def apply(changes: list[dict]) -> None:
     for c in changes:
         dst = Path(c["dst"])
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(c["src"], dst)
+        shutil.copy2(c["src"], dst)
 
 
 def run(source: Path, home: Path, skills: list[str] | None = None, project: Path | None = None,
@@ -96,9 +113,13 @@ def run(source: Path, home: Path, skills: list[str] | None = None, project: Path
     if not source.is_dir():
         return {"status": "fail", "source": str(source), "applied": False, "count": 0, "changes": [],
                 "errors": [f"source directory missing: {source}"]}
-    changes, errors = plan(source, skills, targets)
-    if write and not errors:
-        apply(changes)
+    changes, errors = [], []
+    try:
+        changes, errors = plan(source, skills, targets)
+        if write and not errors:
+            apply(changes)
+    except OSError as exc:
+        errors.append(f"sync failed: {exc}")
     status = "fail" if errors else ("applied" if write and changes else "pass" if not changes else "changes")
     return {"status": status, "source": str(source), "skills": skills, "targets": [str(t) for t in targets],
             "applied": bool(write and not errors), "count": len(changes), "changes": changes, "errors": errors}

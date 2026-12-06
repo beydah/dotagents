@@ -80,10 +80,8 @@ copies the canonical skills there:
 | Antigravity/Gemini | `~/.gemini/antigravity/skills/` (when `~/.gemini` exists) |
 | Cross-harness fallback | `~/.agents/skills/` |
 
-The default is a dry run. `--install-global` (with `--apply`) writes. It never deletes, never
-copies `LOCAL.md`, `outputs/`, `state/` or caches, and reports one `status` per target.
-`AGENTS.md` is read natively by all three harnesses, which is why the kit keeps its
-conventions there and stays harness-neutral.
+The default is a dry run. Either `--install-global` or `--apply` writes. It never deletes, never
+copies `LOCAL.md`, `outputs/`, `state/` or caches, and reports planned changes with an overall status. Applying replaces differing canonical files. Configure project instructions to reference `.agents/AGENTS.md` as described in [INSTALL.md](INSTALL.md).
 
 ## Contracts and audits
 

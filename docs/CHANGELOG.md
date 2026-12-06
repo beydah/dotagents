@@ -6,6 +6,12 @@ All notable changes to dotagents are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Reject invalid skill names and symlinked sync destinations; report filesystem errors in JSON.
+- Preview sync without write flags in the skill-sync flow; clarify overwrite and harness setup behavior.
+- Keep live tests out of the default CI matrix and ignore local environment files.
+- Match privacy-audit placeholder email domains on DNS label boundaries.
+
 ### Added
 - `docs/` folder: CHANGELOG, CONTRIBUTING, INSTALL moved here; new ARCHITECTURE and FAQ.
 - Animated hero (`docs/assets/hero.gif`) showing skills, flows, roles, tools and tests.

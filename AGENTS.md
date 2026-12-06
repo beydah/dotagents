@@ -2,7 +2,7 @@
 
 This file is read first by every agent working inside a repository that contains this kit
 (cloned as `.agents/`). It is also the single source of truth for how the kit itself is built.
-Claude Code, Codex and Antigravity/Gemini all read `AGENTS.md`, so keep it harness-neutral.
+Keep it harness-neutral and link to it from the host project's instruction file as needed (see docs/INSTALL.md).
 
 If the host project has its own `AGENTS.md`, the file closest to the file you are editing wins.
 A `LOCAL.md` (see below) overrides the canonical kit files for that project.
@@ -35,8 +35,8 @@ A `LOCAL.md` (see below) overrides the canonical kit files for that project.
 ## Tools
 
 - A tool is `tools/<name>.py`, built on `argparse`.
-- Every tool supports `--json`. The JSON object always has a `status` field
-  (`ok`, `warn` or `error`). Exit code is non-zero on `error`.
+- Every tool supports `--json`. The JSON object always has a `status` field;
+  consult each tool's documented values. Failure (`error` or `fail`) returns a non-zero exit code.
 - Tools are read-only by default. Anything that writes needs an explicit flag such as `--apply`.
 - No secrets in output. Never print token values; print only whether they are set.
 - Only the Python standard library unless a tool documents an optional dependency.
