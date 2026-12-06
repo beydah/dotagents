@@ -95,3 +95,25 @@ Model names are defaults; LOCAL.md may pin others.
 - JSON-LD nodes already printed by the theme/template
 - Local thresholds that differ from the shared target table
 - Revision round limit, writer/judge models, credential location (never printed)
+
+## Templates and scripts
+
+Templates (copy and fill, never edit in place):
+
+| File | Use |
+|---|---|
+| [templates/content-brief.md](templates/content-brief.md) | Brief for a new item or major revision: keyword model, SERP note, sources |
+| [templates/writer-prompt.md](templates/writer-prompt.md) | Prompt for the writer agent, with rules and output format |
+| [templates/judge-report.json](templates/judge-report.json) | Judge output shape: five scores, blockers, checks |
+| [templates/revision-note.md](templates/revision-note.md) | Editor revision request with no-regression proof and +14/+28 day plan |
+| [templates/publish-checklist.md](templates/publish-checklist.md) | Final gate before human review and publish |
+
+Scripts (stdlib Python; each supports `--json` with a `status` of ok/warn/fail and `--selftest`; read-only unless `--write` is given):
+
+| Script | Use |
+|---|---|
+| [scripts/brief_builder.py](scripts/brief_builder.py) | Fill the brief template from title, keywords and sources (`--write` to save) |
+| [scripts/keyword_density.py](scripts/keyword_density.py) | Keyword count, density and first-100-words presence |
+| [scripts/readability_score.py](scripts/readability_score.py) | Flesch score, sentence and paragraph length |
+| [scripts/leak_check.py](scripts/leak_check.py) | Placeholders, TODOs, prompt text, local hosts, secret-like strings |
+| [scripts/revision_diff.py](scripts/revision_diff.py) | Compare two versions: similarity, headings and links lost or added |

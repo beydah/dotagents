@@ -23,8 +23,9 @@ ui-optimization/
   references/     exactly 5 files: ui-libraries.md (8 libraries + decision matrix), critique-and-audit.md,
                   design-foundations.md, motion-and-interaction.md, accessibility-and-states.md
                   (each command playbook and each no-subagent "Degraded role" is a section anchor)
-  scripts/        bundled design engine launcher (`impeccable`, `impeccable.cmd`) and its data
-  templates/      codex-agents/ (Codex sub-agent definitions *.toml + openai.yaml), library-selection-report.md
+  scripts/        bundled design engine launcher (`impeccable`, `impeccable.cmd`), VERSION, engine-checksums.txt, and engine/ (browser scripts, font data, command metadata)
+  templates/      codex-agents/ (Codex sub-agent definitions *.toml + openai.yaml), library-selection-report.md,
+                  design-tokens.json, DESIGN.md (skeleton), ui-review-report.md
   outputs/        run reports (library selection, critique/audit results)
   state/          cross-run state (last selection, detected stack)
 ```

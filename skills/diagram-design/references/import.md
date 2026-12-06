@@ -134,7 +134,7 @@ Fresh layout on the 4px grid, per the type reference and SKILL.md §6–§7. Exp
 
 ### Worked example
 
-[`templates/example-import-drawio.html`](../templates/example-import-drawio.html) is the output of this procedure run on `scripts/fixtures/sample-architecture.drawio` (12 nodes, 8 edges, 2 container groups) at `format=html`, `size=doc-inline`, `detail=balanced`, `audience=mixed`.
+[`templates/imports/example-import-drawio.html`](../templates/imports/example-import-drawio.html) is the output of this procedure run on `scripts/fixtures/sample-architecture.drawio` (12 nodes, 8 edges, 2 container groups) at `format=html`, `size=doc-inline`, `detail=balanced`, `audience=mixed`.
 
 What the run decided, and why:
 
@@ -270,7 +270,7 @@ Load the selected `type-*.md`. Override the grammar only when the content disagr
 
 ### Worked example
 
-[`templates/example-import-mermaid.html`](../templates/example-import-mermaid.html) redraws `scripts/fixtures/sample-flowchart.mmd` at `format=html`, `size=doc-inline`, `detail=balanced`, `audience=mixed`.
+[`templates/imports/example-import-mermaid.html`](../templates/imports/example-import-mermaid.html) redraws `scripts/fixtures/sample-flowchart.mmd` at `format=html`, `size=doc-inline`, `detail=balanced`, `audience=mixed`.
 
 | Source | Output | Reason |
 |---|---|---|
@@ -408,7 +408,7 @@ Work from the digest, not from sketch coordinates. In order:
 
 ### Worked example
 
-[`templates/example-import-excalidraw.html`](../templates/example-import-excalidraw.html) redraws `scripts/fixtures/sample-whiteboard.excalidraw` (10 IR nodes, 6 edges, 2 frames) at `format=html`, `size=doc-inline`, `detail=balanced`, `audience=mixed`.
+[`templates/imports/example-import-excalidraw.html`](../templates/imports/example-import-excalidraw.html) redraws `scripts/fixtures/sample-whiteboard.excalidraw` (10 IR nodes, 6 edges, 2 frames) at `format=html`, `size=doc-inline`, `detail=balanced`, `audience=mixed`.
 
 | Source | Output | Reason |
 |---|---|---|

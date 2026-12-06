@@ -72,3 +72,25 @@ when that tool exists.
   credentials in any generated page; redact connection strings and personal data.
 - Follow the project's design language (see the repo `AGENTS.md` or `LOCAL.md`) for styling.
 - Publishing to external systems is a separate, user-approved step.
+
+## Templates and scripts
+
+Templates (copy and fill, never edit in place):
+
+| File | Use |
+|---|---|
+| [templates/artifact-shell.html](templates/artifact-shell.html) | Single-file light-theme page shell with inline CSS and JS |
+| [templates/dashboard-section.html](templates/dashboard-section.html) | Metric cards and table section to render into the shell |
+| [templates/build-config.json](templates/build-config.json) | Build inputs, data sources, size budget and verify settings |
+| [templates/verify-checklist.md](templates/verify-checklist.md) | Post-build verification checklist with fact spot-checks |
+| [templates/changelog-entry.md](templates/changelog-entry.md) | Per-build changelog entry |
+
+Scripts (stdlib Python; each supports `--json` with a `status` of ok/warn/fail and `--selftest`; read-only unless `--write` is given):
+
+| Script | Use |
+|---|---|
+| [scripts/build_artifact.py](scripts/build_artifact.py) | Inline local CSS, JS and images into one HTML file (`--write` to save) |
+| [scripts/html_size_budget.py](scripts/html_size_budget.py) | Size breakdown and external-request budget check |
+| [scripts/link_check.py](scripts/link_check.py) | Anchors, ids and local file references (`--probe-external` for network) |
+| [scripts/data_snapshot.py](scripts/data_snapshot.py) | Row counts from SQLite (read-only), CSV and JSON sources |
+| [scripts/artifact_diff.py](scripts/artifact_diff.py) | Compare two builds: size, ids, numbers, text diff |

@@ -23,6 +23,7 @@ rem   fallback (Windows on ARM runs x64 binaries), each only when the manifest
 rem   has a line for it.
 if not defined IMPECCABLE_SKILL_DIR set "IMPECCABLE_SKILL_DIR=%~dp0.."
 if not defined IMPECCABLE_SELF set "IMPECCABLE_SELF=%~f0"
+if not defined IMPECCABLE_ENGINE_DIR set "IMPECCABLE_ENGINE_DIR=%~dp0engine"
 set "arch=x64"
 if /I "%PROCESSOR_ARCHITECTURE%"=="ARM64" set "arch=arm64"
 

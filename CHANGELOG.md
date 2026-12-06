@@ -4,6 +4,29 @@ All notable changes to dotagents are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-06
+
+### Added
+- Every skill now ships exactly 5 `references/`, 5 `templates/` and 5 `scripts/`
+  entries (large asset sets grouped into sub-folders), following progressive disclosure:
+  `SKILL.md` links each file with "read when" guidance.
+- New working stdlib scripts per skill (argparse, `--json` with `status`, `--selftest`),
+  covered by a parametrized smoke test in `tests/test_tools_audit.py`.
+- GitHub Actions CI: pytest on Linux/Windows/macOS x Python 3.11/3.13, plus privacy,
+  layout and tool-contract audits.
+
+### Changed
+- `ui-optimization` picks 5 of 8 libraries (shadcn/ui, Base UI, Radix, Sonner, Vaul,
+  cmdk, NumberFlow, pick-ui-library); its 51 playbooks were merged into 5 references.
+- `diagram-design` references consolidated from 56 files to 5 with per-type anchors.
+- `search-audit` checklists verified against official documentation (AI crawler
+  user agents, rich-result availability, Core Web Vitals).
+- `ui-optimization` description shortened to fit the 1024-character frontmatter limit.
+
+### Removed
+- RareUI, Aceternity UI, Magic UI, 21st.dev and Beautiful UI from `ui-optimization`
+  (unclear or per-item licenses, paid tiers).
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

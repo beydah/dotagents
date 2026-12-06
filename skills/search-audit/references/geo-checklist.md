@@ -7,25 +7,59 @@ signals. Do not promise citations.
 
 ## 1. Access for AI crawlers
 
-- `robots.txt` policy is deliberate per bot. Distinguish search/retrieval bots
-  from training bots: for example OAI-SearchBot and ChatGPT-User (OpenAI),
-  PerplexityBot and Perplexity-User, Claude-SearchBot and Claude-User
-  (Anthropic), Googlebot and the Google-Extended control token, Bingbot,
-  Applebot. Blocking a retrieval bot removes the site from that engine's
-  citations. Verify current bot names in each vendor's documentation.
+- `robots.txt` policy is deliberate per bot. Distinguish training bots from
+  search/retrieval bots and from user-triggered fetchers (table below).
+  Blocking a search bot removes the site from that engine's answers and
+  citations; blocking a training bot does not. Verify bot names in each
+  vendor's documentation before writing rules; they change.
 - Key content is in the initial HTML response; many AI crawlers do not execute
-  JavaScript.
+  JavaScript (practical guidance, not a vendor guarantee).
 - No blanket WAF or bot-challenge that blocks legitimate crawlers; pages return
   200 without login or interstitial.
 - Fast, stable responses; no heavy pop-ups hiding main content.
+
+### Known AI user agents (verified 2026-12-06)
+
+| Vendor | User agent | Role | robots.txt |
+| --- | --- | --- | --- |
+| OpenAI | GPTBot | Training of generative models | Honored; disallow opts out of training |
+| OpenAI | OAI-SearchBot | ChatGPT search results | Honored; disallowed sites do not appear in ChatGPT search answers (may still show as links) |
+| OpenAI | ChatGPT-User | User-initiated actions (page visits, GPT Actions); not automatic crawling | OpenAI states robots.txt rules may not apply |
+| Anthropic | ClaudeBot | Training data collection | Honored |
+| Anthropic | Claude-SearchBot | Search indexing for result quality | Honored |
+| Anthropic | Claude-User | User-requested page access | Honored |
+| Perplexity | PerplexityBot | Search index; stated not used for foundation-model training | Honored; Perplexity recommends allowing it to appear |
+| Perplexity | Perplexity-User | User-initiated visits | Generally ignores robots.txt |
+| Google | Google-Extended | robots.txt token only (no own user agent): controls use of crawled content for training future Gemini-family generative models and for grounding outside Search | Honored; does not affect Search inclusion or ranking |
+| Google | Googlebot | Search indexing, also feeds AI Overviews and AI Mode | Honored; use `nosnippet` / snippet controls to limit AI feature use |
+| Apple | Applebot | Search for Spotlight, Siri, Safari; data may also support Apple AI answers | Honored |
+| Apple | Applebot-Extended | Control token only; does not crawl; disallow opts out of foundation-model training | Honored |
+| Amazon | Amazonbot | Improves Amazon products; may train Amazon AI models | Honored (no crawl-delay) |
+| Amazon | Amzn-SearchBot | Alexa and Amazon search; not used for training | Honored |
+| Amazon | Amzn-User | User-initiated fetches | May not follow all directives |
+| Meta | meta-externalagent | Training and product indexing | Honored |
+| Meta | Meta-WebIndexer | Meta AI search quality and citations | Honored |
+| Meta | meta-externalfetcher | User-requested link retrieval | May bypass robots.txt |
+| Meta | facebookexternalhit | Link previews on Facebook, Instagram, Messenger | May bypass robots.txt |
+| Common Crawl | CCBot | Open web archive widely used for model training | Honored |
+| ByteDance | Bytespider | Crawler for ByteDance products (commonly cited for AI training) | Vendor says it honors the protocol; third-party reports of non-compliance, so enforce at CDN/WAF too |
+
+Notes: a user-triggered fetcher is not blocked reliably by robots.txt; use
+WAF or IP rules if that matters. Changes to robots.txt can take up to about 24
+hours to apply at some vendors. Do not block by IP alone: the crawler then
+cannot read robots.txt. Do not claim that blocking a training bot affects AI
+search visibility; do claim that blocking a search bot can.
 
 ## 2. `llms.txt` (optional, low confidence)
 
 A Markdown file at `/llms.txt` proposing a curated map of important pages for
 LLMs (H1 site name, short blockquote summary, sections of links with one-line
-descriptions; optional `/llms-full.txt`). Adoption is a proposal; major search
-engines have not confirmed using it for ranking or citation. Treat as a
-low-cost extra, never a priority fix, and say so in the report.
+descriptions; optional `/llms-full.txt`). It is a community proposal, not a
+standard. Google's AI features documentation says Google Search does not use
+llms.txt (or other special AI text files or markup) and that you do not need
+them to appear in AI Overviews or AI Mode. Other services may use it. Treat as
+a low-cost extra, never a priority fix, never a scoring penalty when absent,
+and say so in the report.
 
 ## 3. Entity clarity
 
@@ -65,8 +99,9 @@ low-cost extra, never a priority fix, and say so in the report.
 
 - Structured data matches visible content (see `schema-markup.md`).
 - Clean canonical URLs so citations point to the right address.
-- Sitemap with accurate lastmod; IndexNow or similar for fast Bing-family
-  discovery where relevant.
+- Sitemap with accurate lastmod; IndexNow (open protocol, supported by Bing and
+  other participating engines; Google does not use it) for fast change
+  notification where relevant.
 - Multimedia with transcripts or captions; images with alt text.
 - Main content not behind tabs that require interaction to load.
 
@@ -76,7 +111,10 @@ low-cost extra, never a priority fix, and say so in the report.
 - Manual prompt tests: ask the engines target questions and record whether the
   site is cited; repeat monthly.
 - Third-party AI-visibility trackers where available.
-- Search Console for AI feature impressions (reported within Web search totals).
+- Search Console: Google counts AI Overviews and AI Mode links in Search
+  performance data; Google's AI features documentation also describes a
+  generative AI performance report. Check which reports exist for the
+  property before promising them.
 
 ## Scoring hints
 
@@ -84,3 +122,18 @@ low-cost extra, never a priority fix, and say so in the report.
 reachable but vague, no authors, no facts. 6-7: clear entity, some citable
 facts. 8-9: strong E-E-A-T, passage-level clarity, structured data. 10: model
 source engines would quote.
+
+Last verified: 2026-12-06
+
+Sources:
+- https://developers.openai.com/api/docs/bots
+- https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+- https://docs.perplexity.ai/guides/bots
+- https://developers.google.com/crawling/docs/google-extended
+- https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+- https://developers.google.com/search/docs/appearance/ai-features
+- https://support.apple.com/en-us/119829
+- https://developer.amazon.com/amazonbot
+- https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/
+- https://commoncrawl.org/ccbot
+- https://www.indexnow.org/documentation

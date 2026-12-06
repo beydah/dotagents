@@ -358,3 +358,27 @@ commit). If a remote exists, ask **only before push**, one line.
 only under `.agents/`; `.claude/` is Claude Code's own configuration. Global
 skills live in the harness's global dir (e.g. `~/.claude/skills/`); no other
 local `.claude/skills/` is opened.
+
+## Templates
+
+Fill-in files in `templates/`.
+
+| File | Use when |
+| --- | --- |
+| `templates/implementation-plan.md` | Stage 6: skeleton of the single plan file (filled by `plan_scaffold.py`). |
+| `templates/research-notes.md` | Stage 2: record the 5 searches with source, finding and impact. |
+| `templates/question-set.md` | Stage 6: the 5 clarifying questions with recommended defaults. |
+| `templates/subagent-brief.md` | Stage 7: brief for each delegated agent (scope, forbidden paths, done criterion). |
+| `templates/closing-summary.md` | Stage 8: Completed / Blocked / Next 5 suggestions plus commits. |
+
+## Scripts
+
+Stdlib Python in `scripts/`. Each supports `--json` (with a `status` field) and `--selftest`; they are read-only unless `--write` is passed.
+
+| Script | Use when |
+| --- | --- |
+| `scripts/plan_scaffold.py` | Stage 6: create `plan-implementation-<date>-<slug>.md` from the template (`--write`). |
+| `scripts/research_log.py` | Stage 2: append numbered findings and check there are exactly 5 (`--add --write`). |
+| `scripts/brief_builder.py` | Stage 7: render a sub-agent brief from goal, scope, forbidden paths and verify command. |
+| `scripts/subagent_scope_check.py` | Stage 7: after an agent finishes, fail if it changed files outside its scope. |
+| `scripts/plan_lint.py` | Before asking for approval: required sections, row counts, placeholders, secrets. |

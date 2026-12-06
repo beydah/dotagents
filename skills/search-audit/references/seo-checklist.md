@@ -46,8 +46,9 @@ Attention / Missing.
 
 HTML fetch cannot measure these; name the tool instead of guessing:
 
-- Core Web Vitals (field data): LCP under 2.5 s, INP under 200 ms, CLS under
-  0.1. Use PageSpeed Insights or the Chrome UX Report.
+- Core Web Vitals (field data, 75th percentile, mobile and desktop separately):
+  LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less. INP replaced FID in
+  March 2024; do not report FID. Use PageSpeed Insights or the Chrome UX Report.
 - Mobile rendering and usability, JavaScript-rendered content: URL Inspection in
   Search Console or a headless browser.
 - Backlink profile and domain authority: a backlink tool; out of fetch scope.
@@ -55,7 +56,12 @@ HTML fetch cannot measure these; name the tool instead of guessing:
 
 ## Technical extras
 
-- Structured data valid (see `schema-markup.md`).
+- Structured data valid (see `schema-markup.md`); several Google rich results
+  (FAQ, HowTo, sitelinks search box and others) no longer exist, so do not
+  recommend markup for them as a ranking or CTR fix.
+- IndexNow (Bing and other participating engines, not Google) is optional for
+  fast change notification; Bing Webmaster Tools is the Bing-side counterpart
+  of Search Console.
 - Security headers and no mixed content.
 - Server-side or prerendered HTML contains the main content and links (not only
   client-rendered).
@@ -68,3 +74,11 @@ HTML fetch cannot measure these; name the tool instead of guessing:
 indexable but many duplicate or weak titles, thin pages. 6-7: sound foundation,
 specific gaps. 8-9: clean technicals, strong content, minor refinements. 10:
 model implementation. Details: `scoring-and-report.md`.
+
+Last verified: 2026-12-06
+
+Sources:
+- https://web.dev/articles/vitals
+- https://developers.google.com/search/updates
+- https://developers.google.com/search/docs/appearance/ai-features
+- https://www.indexnow.org/documentation

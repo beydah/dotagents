@@ -190,3 +190,27 @@ does not set scope. Read `git status --porcelain` before committing and stage
 only your own files by name. After committing, confirm it landed with
 `git log -1 --oneline`; do not trust command output (git maintenance errors
 like `fatal: renaming pack` do not break the commit but look as if they did).
+
+## Templates
+
+Fill-in files in `templates/`.
+
+| File | Use when |
+| --- | --- |
+| `templates/standup-tables.md` | Output: the two 5-row tables. |
+| `templates/yesterday-log.md` | Step 1: working notes for yesterday's commits and session tail. |
+| `templates/today-plan.md` | Step 2: candidate items and the chosen 5. |
+| `templates/blockers.md` | Step 2-3: blockers, waiting-on-user questions and dirty/unpushed state. |
+| `templates/standup.json` | Machine-readable stand-up; input for `standup_table.py`. |
+
+## Scripts
+
+Stdlib Python in `scripts/`. Each supports `--json` (with a `status` field) and `--selftest`; they are read-only unless `--write` is passed.
+
+| Script | Use when |
+| --- | --- |
+| `scripts/git_yesterday.py` | Step 1: one-day commit window ranked by size. |
+| `scripts/standup_table.py` | Output: render both tables from `standup.json` (warns unless 5 rows each). |
+| `scripts/dirty_repos.py` | Step 3: find repos with uncommitted work under a workspace root. |
+| `scripts/todo_extract.py` | Step 2: TODO/FIXME markers as candidate items. |
+| `scripts/push_status.py` | Step 3: ahead/behind and remote check to decide the one-line push question. |

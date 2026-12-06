@@ -226,7 +226,7 @@ Universal building blocks. Type-specialized primitives (lifeline, activation bar
 
 - Editorial callouts → [style-guide.md#primitive-annotation](references/style-guide.md#primitive-annotation)
 - Hand-drawn variant → [style-guide.md#primitive-sketchy](references/style-guide.md#primitive-sketchy)
-- Icon set (laptop, server, DB, K8s, Docker, AWS, …) → [style-guide.md#primitive-icons](references/style-guide.md#primitive-icons). Browse the gallery at [`templates/icons.html`](templates/icons.html).
+- Icon set (laptop, server, DB, K8s, Docker, AWS, …) → [style-guide.md#primitive-icons](references/style-guide.md#primitive-icons). Browse the gallery at [`templates/primitives/icons.html`](templates/primitives/icons.html).
 - Terminal / CLI-window variant → [style-guide.md#primitive-terminal](references/style-guide.md#primitive-terminal)
 - Optional explanatory motion → [export-and-animation.md#animation](references/export-and-animation.md#animation)
 
@@ -500,7 +500,7 @@ Run before producing any diagram.
 - [ ] `viewBox` expanded for the legend strip (~60px)?
 - [ ] Every font size, coord, width, height, gap divisible by 4?
 - [ ] From the installed skill directory, did `python3 scripts/self_check.py <file>` pass? (Accessible-SVG contract, single-file safety, motion basics.)
-- [ ] If animated, does the complete static/no-JS frame work, does reduced motion hide/disable playback, and is the controller copied verbatim from `templates/template-motion.html`? From a repository checkout, also run `python3 <repo-root>/scripts/verify-motion.py path/to/generated.html` plus the skin linter; from an installed skill, manually check print and static-query states on top of the self-check.
+- [ ] If animated, does the complete static/no-JS frame work, does reduced motion hide/disable playback, and is the controller copied verbatim from `templates/primitives/template-motion.html`? From a repository checkout, also run `python3 <repo-root>/scripts/verify-motion.py path/to/generated.html` plus the skin linter; from an installed skill, manually check print and static-query states on top of the self-check.
 
 **Typography:**
 
@@ -515,24 +515,24 @@ Run before producing any diagram.
 
 ## 10. Templates & Variants
 
-Every diagram ships in three variants (see `templates/`):
+Every diagram ships in three variants (see `templates/`). Layout: `templates/primitives/` (template*.html, icons.html, index.html), `templates/structure/` (architecture, flow, org and other structural examples), `templates/charts/` (data charts and quadrants), `templates/variants/` (animated and terminal examples), `templates/imports/` (drawio, excalidraw, mermaid redraws). `python3 scripts/template_index.py --json` lists them:
 
 | Variant | File pattern | When to use |
 |---|---|---|
-| **Minimal light** (default) | `templates/template.html`, `example-<type>.html` | Screenshot-ready. Diagram + title. Warm paper. |
-| **Minimal dark** | `templates/template-dark.html`, `example-<type>-dark.html` | Dark mode sites, slides, high-contrast posts. |
-| **Full editorial** | `templates/template-full.html`, `example-<type>-full.html` | Long-form posts where the diagram is the hero. |
+| **Minimal light** (default) | `templates/primitives/template.html`, `example-<type>.html` | Screenshot-ready. Diagram + title. Warm paper. |
+| **Minimal dark** | `templates/primitives/template-dark.html`, `example-<type>-dark.html` | Dark mode sites, slides, high-contrast posts. |
+| **Full editorial** | `templates/primitives/template-full.html`, `example-<type>-full.html` | Long-form posts where the diagram is the hero. |
 | **Consultant special** (quadrant only) | `example-quadrant-consultant.html` | BCG/McKinsey-style 2×2 scenario matrix. See [diagram-types-charts.md#type-quadrant](references/diagram-types-charts.md#consultant-special-2x2-scenario-matrix). |
 
 **Sketchy variant** (optional, applied to any of the above) — see [style-guide.md#primitive-sketchy](references/style-guide.md#primitive-sketchy). SVG turbulence filter wobbles strokes for a hand-drawn feel. Good for essays, not for technical docs.
 
-**Terminal variant** (optional, replaces any of the above) — see [style-guide.md#primitive-terminal](references/style-guide.md#primitive-terminal). Start from `templates/template-terminal.html`; terminal examples use the `example-<type>-terminal.html` naming pattern. Charcoal CLI-window chrome, monospace, one red-orange accent. Good for dev-tool posts; not brand-tokenized, so skip it for onboarded output.
+**Terminal variant** (optional, replaces any of the above) — see [style-guide.md#primitive-terminal](references/style-guide.md#primitive-terminal). Start from `templates/primitives/template-terminal.html`; terminal examples use the `example-<type>-terminal.html` naming pattern. Charcoal CLI-window chrome, monospace, one red-orange accent. Good for dev-tool posts; not brand-tokenized, so skip it for onboarded output.
 
 **Animation** (optional presentation layer) — see [export-and-animation.md#animation](references/export-and-animation.md#animation). Modes are `none` (default), `reveal`, `step`, and `loop`; motion never changes the static meaning or raises the complexity budget.
 
 ### To create a new diagram
 
-1. Copy the variant closest to what you want (`templates/template.html` for minimal, `templates/template-full.html` for cards, `templates/template-motion.html` only when motion is requested).
+1. Copy the variant closest to what you want (`templates/primitives/template.html` for minimal, `templates/primitives/template-full.html` for cards, `templates/primitives/template-motion.html` only when motion is requested).
 2. If behavior is load-bearing, choose a semantic pattern; then load the matching type reference linked in the visual-type guide.
 3. Replace the eyebrow, h1, and SVG body. Replace `[diagram-slug]` with the file slug and fill `<title>` / `<desc>`.
 4. If motion is requested, load `export-and-animation.md#animation`; otherwise keep mode `none` and no script.
@@ -587,7 +587,7 @@ Every diagram is an accessible figure by default:
 3. The IDs are prefixed per diagram and variant: `<slug>-title` / `<slug>-desc`, where the slug matches the file (`loop`, `loop-dark`, `loop-full`). Bare `title` / `desc` IDs are banned — two inline diagrams would otherwise share one ID, and the second could be announced with the first's name.
 4. `<title>` is the short name of the subject — roughly the page `<h1>`, and about 60 characters or fewer.
 5. `<desc>` is one sentence stating what the diagram shows in terms a reader needs without the image. Describe the content, not the geometry: “Org chart showing a command center routing work to specialist agents and escalation owners,” not “A box at the top with five boxes below it.” A shape-by-shape narration is worse than no useful description.
-6. Decorative-only SVG, such as the specimen glyphs in `templates/icons.html`, carries `aria-hidden="true"` instead.
+6. Decorative-only SVG, such as the specimen glyphs in `templates/primitives/icons.html`, carries `aria-hidden="true"` instead.
 
 ### Exporting to PNG / SVG
 

@@ -191,3 +191,27 @@ template and example: `references/returning-brief-template.md`.
 - `git add -A`, `--no-verify`, force push, `reset --hard`, or push without
   asking.
 - Close or rewrite tasks beyond the bounded B4 fixes.
+
+## Templates
+
+Fill-in files in `templates/`.
+
+| File | Use when |
+| --- | --- |
+| `templates/role-agent.md` | First-time setup: `AGENT.md` skeleton for a new role. |
+| `templates/role-rules.md` | First-time setup: `RULES.md` skeleton (bullet-list rules). |
+| `templates/role-tasks.md` | First-time setup: `TASKS.md` skeleton with Now / Next / Later / Done. |
+| `templates/where-were-we-brief.md` | Path B3: the returning brief printed in chat and saved to the report. |
+| `templates/context-cache.md` | End of a run: `state/context.md` with HEAD SHA and 10-line summary. |
+
+## Scripts
+
+Stdlib Python in `scripts/`. Each supports `--json` (with a `status` field) and `--selftest`; they are read-only unless `--write` is passed.
+
+| Script | Use when |
+| --- | --- |
+| `scripts/agents_bootstrap.py` | Path A: create the missing `.agents/` folders (`--write`). |
+| `scripts/first_time_detect.py` | Step 0: decide first-time vs returning and whether the cache is fresh. |
+| `scripts/continuity_scan.py` | Path B1: dirty file count, open TASKS items and unlinked plan files. |
+| `scripts/role_stub.py` | Path A: create the five role files for a new role (`--write`, never overwrites). |
+| `scripts/ai_config_audit.py` | Path A: audit AGENTS.md / CLAUDE.md / settings for size, local skills dir, secrets. |

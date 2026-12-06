@@ -93,3 +93,25 @@ def test_cli_json(tmp_path):
     t, tests = layout(tmp_path, {"good": VALID})
     code, out = cli("--tools-dir", t, "--tests-dir", tests, "--json")
     assert code == 0 and json.loads(out)["status"] == "pass"
+
+
+# --- skill script smoke tests -------------------------------------------------
+import json as _json
+import subprocess as _subprocess
+import sys as _sys
+from pathlib import Path as _Path
+
+_SKILL_SCRIPTS = sorted(
+    p for p in (_Path(__file__).resolve().parents[1] / "skills").glob("*/scripts/*.py")
+    if "--selftest" in p.read_text(encoding="utf-8", errors="ignore")
+)
+
+
+@pytest.mark.static
+@pytest.mark.parametrize("script", _SKILL_SCRIPTS, ids=lambda p: f"{p.parents[1].name}/{p.name}")
+def test_skill_script_selftest(script):
+    """Every skill script that offers --selftest must pass it offline with status ok."""
+    r = _subprocess.run([_sys.executable, str(script), "--selftest", "--json"],
+                        capture_output=True, text=True, encoding="utf-8", timeout=120)
+    assert r.returncode == 0, r.stderr[-500:]
+    assert _json.loads(r.stdout)["status"] == "ok"

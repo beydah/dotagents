@@ -107,7 +107,9 @@ manifest="$dir/engine-checksums.txt"
 # candidate the launcher can exec.
 : "${IMPECCABLE_SKILL_DIR:=$skill_dir}"
 : "${IMPECCABLE_SELF:=$0}"
-export IMPECCABLE_SKILL_DIR IMPECCABLE_SELF
+# Engine support files (browser scripts, font data, command metadata) live in engine/ next to this launcher.
+: "${IMPECCABLE_ENGINE_DIR:=$dir/engine}"
+export IMPECCABLE_SKILL_DIR IMPECCABLE_SELF IMPECCABLE_ENGINE_DIR
 
 if [ -n "${IMPECCABLE_BIN:-}" ] && [ -x "${IMPECCABLE_BIN}" ]; then
   exec "${IMPECCABLE_BIN}" "$@"

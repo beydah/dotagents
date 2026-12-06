@@ -4,6 +4,7 @@ Checks: container readable, resolution matches format, duration within +-0.15 s,
 present (if spec has audio), file size. Writes <project>/contact.png (N frames tiled) for review.
 
 Usage: python motion_check.py <project> [--frames 8] [--json]
+       python motion_check.py --selftest --json   (offline contract + 1 s render smoke test)
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -32,12 +33,65 @@ def contact(path: Path, out: Path, n: int, dur: float, w: int, h: int):
                     f"fps={fps:.4f},scale={tw}:-2,tile={cols}x{rows}:padding=8:margin=8:color=white", "-frames:v", "1", str(out)], check=True)
 
 
+SKILL = Path(__file__).resolve().parent.parent
+
+
+def _run(tool, *args):
+    r = subprocess.run([sys.executable, str(SKILL / "scripts" / f"{tool}.py"), *map(str, args), "--json"],
+                       capture_output=True, text=True, encoding="utf-8", timeout=300)
+    return r, json.loads(r.stdout.strip().splitlines()[-1])
+
+
+def selftest():
+    """Offline contract checks plus a 1 s render smoke test in a temp dir."""
+    import tempfile
+    fails = []
+    txt = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    fm = re.match(r"---\r?\n(.*?)\r?\n---", txt, re.S)
+    if not (fm and re.search(r"^name: motion-loop$", fm[1], re.M) and "description:" in fm[1]):
+        fails.append("SKILL.md frontmatter")
+    for link in re.findall(r"\]\((references/[^)]+)\)", txt):
+        if not (SKILL / link).exists(): fails.append(f"missing link {link}")
+    if len(list((SKILL / "references").glob("*.md"))) != 5: fails.append("references must hold 5 files")
+    for t in ("motion_render", "motion_audio", "motion_assets"):
+        r, out = _run(t)
+        if r.returncode != 0 or out.get("status") != "ok": fails.append(f"{t} status")
+    tpl = (SKILL / "templates" / "scene.html").read_text(encoding="utf-8")
+    if re.findall(r'\[data-style="(\w+)"\]\{--bg', tpl)[:5] != ["brand", "editorial", "kinetic", "cinematic", "playful"]:
+        fails.append("scene.html styles")
+    _, fm_out = _run("motion_render", "--list-formats")
+    doc = (SKILL / "references" / "formats-and-styles.md").read_text(encoding="utf-8")
+    for name in fm_out["formats"]:
+        if f"| {name} |" not in doc: fails.append(f"format {name} undocumented")
+    with tempfile.TemporaryDirectory() as t:
+        d = Path(t)
+        (d / "spec.json").write_text(json.dumps({"format": "square", "duration": 1, "fps": 10, "style": "kinetic",
+                                                 "audio": "audio.wav", "out": "out.mp4", "offline": True}))
+        (d / "scenes.html").write_text('<section class="scene" data-start="0" data-end="1"><div class="safe">'
+            '<div class="h1" data-anim="rise">Test</div><div class="big" data-anim="count" data-to="42">0</div></div></section>', encoding="utf-8")
+        (d / "cues.json").write_text(json.dumps({"duration": 1, "mood": "calm", "sfx": [{"t": 0.1, "type": "pop"}]}))
+        _, a = _run("motion_audio", d / "cues.json", "--out", "audio.wav")
+        if a.get("status") != "ok": fails.append("audio render")
+        _, v = _run("motion_render", d, "--scale", "0.25")
+        if v.get("status") != "ok": fails.append("video render")
+        else:
+            _, c = _run("motion_check", d, "--frames", "4")
+            if c.get("status") not in ("ok", "fail") or not c.get("probe", {}).get("audio")                or abs((c["probe"].get("duration") or 0) - 1) >= .15                or not all("resolution" in i for i in c.get("issues", [])):
+                fails.append("check result")
+    res = {"status": "ok" if not fails else "fail", "selftest": True, "failures": fails}
+    print(json.dumps(res))
+    sys.exit(0 if not fails else 1)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("project", nargs="?")
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true", help="offline contract + render smoke test")
     a = ap.parse_args()
+    if a.selftest:
+        selftest()
     if not a.project:
         print(json.dumps({"status": "ok", "checks": ["readable", "resolution", "duration", "fps", "audio", "size"]}))
         return

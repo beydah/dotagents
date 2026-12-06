@@ -72,7 +72,7 @@ Check: `python scripts/motion_render.py --list-formats --json`.
    External audio files are mixed via `files`. TTS (`scripts/motion_tts.py`) is
    **experimental; do not use it unless the user explicitly asks.** Details: [references/audio.md](references/audio.md).
 6. **Write** - project folder: `spec.json`, `scenes.html`, optional `extra.js`, `cues.json`,
-   `assets/`. Template contract: top of `templates/scene.html`; samples in `templates/examples/`.
+   `assets/`. Template contract: top of `templates/scene.html`; samples in `templates/examples/`; blank `templates/spec.json`, `templates/cues.json` and `templates/judge-report.json` (rubric scorecard) are copy-ready.
 7. **Preview** - `motion_render.py <project> --preview-frames 6 --scale 0.5`.
 8. **Render** - `motion_render.py <project>`, then `motion_check.py <project>`.
 9. **Judge** - score `contact.png` and the check output with
@@ -101,4 +101,4 @@ Check: `python scripts/motion_render.py --list-formats --json`.
 | `scripts/motion_check.py` | resolution/duration/fps/audio validation + contact sheet |
 | `scripts/motion_tts.py` | Windows TTS (experimental, only on request) |
 
-Test: `python -m pytest tests -m static` (contract + 1 s render smoke test).
+Test: `python scripts/motion_check.py --selftest --json` (offline: contract checks + 1 s render smoke test in a temp dir; prints `{"status": "ok"}`, exit 0).

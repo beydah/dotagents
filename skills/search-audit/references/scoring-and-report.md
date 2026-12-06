@@ -77,8 +77,8 @@ Full findings are in the report.
 5. GEO analysis: E-E-A-T, Content for AI Synthesis, Technical GEO.
 6. AEO analysis: Featured Snippet Eligibility, Structured Answer Formats, Voice
    Search Readiness.
-7. Not assessed (tool needed): Core Web Vitals, mobile rendering,
-   backlinks, indexing coverage, with the tool to use.
+7. Not assessed (tool needed): Core Web Vitals (LCP, INP, CLS; FID is retired),
+   mobile rendering, backlinks, indexing coverage, with the tool to use.
 8. Priority recommendations matrix: Priority | Issue | Dimension | Effort | Impact.
 9. What is working well: strengths with evidence.
 10. Glossary (Full audit only): SEO, GEO, AEO in plain words.
@@ -95,3 +95,12 @@ alternating row shading `F8F9FA`, header with domain, footer page numbers.
 - No secrets or personal data in the report.
 - Save the report under the output folder with name
   `search-audit-<domain>-<YYYY-MM-DD>`.
+
+Last verified: 2026-12-06
+
+The scoring model is an internal convention, not an official standard. Facts
+referenced from other files (Core Web Vitals, bot names, rich-result status)
+are verified in those files.
+
+Sources:
+- https://web.dev/articles/vitals

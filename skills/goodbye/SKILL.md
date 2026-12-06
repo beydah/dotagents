@@ -283,3 +283,27 @@ does not set scope. Read `git status --porcelain` before committing and stage
 only your own files by name. After committing, confirm it landed with
 `git log -1 --oneline`; do not trust command output (git maintenance errors
 like `fatal: renaming pack` do not break the commit but look as if they did).
+
+## Templates
+
+Fill-in files in `templates/`.
+
+| File | Use when |
+| --- | --- |
+| `templates/session-report.md` | Hand-off: the full chat summary skeleton. |
+| `templates/memory-entry.md` | Step 1: dated, append-only `MEMORY.md` entry. |
+| `templates/tomorrow-tasks.md` | Step 4: the 5 evidence-backed tasks for tomorrow. |
+| `templates/skill-suggestions.md` | Step 2: the 5 unused-but-useful skills with moment and trigger. |
+| `templates/commit-message.md` | Step 5: commit message skeleton. |
+
+## Scripts
+
+Stdlib Python in `scripts/`. Each supports `--json` (with a `status` field) and `--selftest`; they are read-only unless `--write` is passed.
+
+| Script | Use when |
+| --- | --- |
+| `scripts/memory_append.py` | Step 1: append a dated entry to `MEMORY.md` (`--write`); refuses secrets. |
+| `scripts/docs_link_check.py` | Step 1: find broken relative links in Markdown docs. |
+| `scripts/uncommitted_scan.py` | Step 5: list uncommitted files per repo, flag risky ones, give a by-name staging list. |
+| `scripts/session_summary.py` | Step 4b: build the `Latest work` block for the continuity cache. |
+| `scripts/tomorrow_tasks.py` | Step 4: draft tasks from open TASKS items and TODO/FIXME markers. |

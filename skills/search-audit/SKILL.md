@@ -300,6 +300,28 @@ Use `SendUserFile` (or `present_files`, whichever is available in this environme
 
 ---
 
+## Templates and scripts
+
+Templates (copy and fill, never edit in place):
+
+| File | Use |
+|---|---|
+| [templates/audit-report.md](templates/audit-report.md) | Report skeleton: scorecard, SEO/GEO/AEO findings, priorities |
+| [templates/findings.json](templates/findings.json) | Machine-readable findings and scores, input for score_report.py |
+| [templates/schema-snippets.jsonld](templates/schema-snippets.jsonld) | Organization, Article, Product and BreadcrumbList examples |
+| [templates/robots-ai-bots.txt](templates/robots-ai-bots.txt) | robots.txt example with explicit AI crawler rules |
+| [templates/llms.txt](templates/llms.txt) | llms.txt example for AI assistants |
+
+Scripts (stdlib Python; each supports `--json` with a `status` of ok/warn/fail and `--selftest`; read-only unless `--write` is given):
+
+| Script | Use |
+|---|---|
+| [scripts/fetch_head.py](scripts/fetch_head.py) | Title, meta, canonical, hreflang, Open Graph, H1 from a URL or file |
+| [scripts/robots_check.py](scripts/robots_check.py) | robots.txt groups, sitemaps and AI bot allow/block status |
+| [scripts/sitemap_check.py](scripts/sitemap_check.py) | Sitemap validity, duplicates, lastmod, optional `--probe N` HEAD checks |
+| [scripts/jsonld_extract.py](scripts/jsonld_extract.py) | Extract and sanity-check JSON-LD blocks |
+| [scripts/score_report.py](scripts/score_report.py) | SEO/GEO/AEO scores from findings.json (`--write` stores them) |
+
 ## Important principles
 
 **Audit the whole site, not just the starting URL.** The URL the user provides is a starting point, not the whole picture. Always crawl key pages before drawing conclusions. A recommendation like "add a Team page" or "create Case Studies" is only valid if those things genuinely don't exist anywhere on the site — which you can only know after checking. If you found a Team page at /team, say so. If Case Studies exist at /work, note that they exist and evaluate their SEO quality rather than suggesting they be created.

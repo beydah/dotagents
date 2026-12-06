@@ -124,9 +124,9 @@ Two of these rules live in a formula rather than a drawing, so they are executab
 
 ### Examples
 
-- `templates/example-bar.html` — minimal light
-- `templates/example-bar-dark.html` — minimal dark
-- `templates/example-bar-full.html` — full editorial
+- `templates/charts/example-bar.html` — minimal light
+- `templates/charts/example-bar-dark.html` — minimal dark
+- `templates/charts/example-bar-full.html` — full editorial
 
 ---
 
@@ -382,18 +382,18 @@ The binding contract is the slopegraph's, one level up: the path declares its ra
 
 ### Examples
 
-- `templates/example-line.html` — minimal light
-- `templates/example-line-dark.html` — minimal dark
-- `templates/example-line-full.html` — full editorial
-- `templates/example-slopegraph.html` — slopegraph, minimal light
-- `templates/example-slopegraph-dark.html` — slopegraph, minimal dark
-- `templates/example-slopegraph-full.html` — slopegraph, full editorial
-- `templates/example-ridgeline.html` — ridgeline, minimal light
-- `templates/example-ridgeline-dark.html` — ridgeline, minimal dark
-- `templates/example-ridgeline-full.html` — ridgeline, full editorial
-- `templates/example-bump.html` — bump chart, minimal light
-- `templates/example-bump-dark.html` — bump chart, minimal dark
-- `templates/example-bump-full.html` — bump chart, full editorial
+- `templates/charts/example-line.html` — minimal light
+- `templates/charts/example-line-dark.html` — minimal dark
+- `templates/charts/example-line-full.html` — full editorial
+- `templates/charts/example-slopegraph.html` — slopegraph, minimal light
+- `templates/charts/example-slopegraph-dark.html` — slopegraph, minimal dark
+- `templates/charts/example-slopegraph-full.html` — slopegraph, full editorial
+- `templates/charts/example-ridgeline.html` — ridgeline, minimal light
+- `templates/charts/example-ridgeline-dark.html` — ridgeline, minimal dark
+- `templates/charts/example-ridgeline-full.html` — ridgeline, full editorial
+- `templates/charts/example-bump.html` — bump chart, minimal light
+- `templates/charts/example-bump-dark.html` — bump chart, minimal dark
+- `templates/charts/example-bump-full.html` — bump chart, full editorial
 
 ---
 
@@ -587,15 +587,15 @@ What each binding buys, and what it costs to omit:
 
 ### Examples
 
-- `templates/example-scatter.html` — minimal light
-- `templates/example-scatter-dark.html` — minimal dark
-- `templates/example-scatter-full.html` — full editorial
-- `templates/example-bubble.html` — bubble, minimal light
-- `templates/example-bubble-dark.html` — bubble, minimal dark
-- `templates/example-bubble-full.html` — bubble, full editorial
-- `templates/example-beeswarm.html` — beeswarm, minimal light
-- `templates/example-beeswarm-dark.html` — beeswarm, minimal dark
-- `templates/example-beeswarm-full.html` — beeswarm, full editorial
+- `templates/charts/example-scatter.html` — minimal light
+- `templates/charts/example-scatter-dark.html` — minimal dark
+- `templates/charts/example-scatter-full.html` — full editorial
+- `templates/charts/example-bubble.html` — bubble, minimal light
+- `templates/charts/example-bubble-dark.html` — bubble, minimal dark
+- `templates/charts/example-bubble-full.html` — bubble, full editorial
+- `templates/charts/example-beeswarm.html` — beeswarm, minimal light
+- `templates/charts/example-beeswarm-dark.html` — beeswarm, minimal dark
+- `templates/charts/example-beeswarm-full.html` — beeswarm, full editorial
 
 ---
 
@@ -672,9 +672,9 @@ These rules are executable: `scripts/verify-waterfall.py` reads each bar's decla
 
 ### Examples
 
-- `templates/example-waterfall.html` — minimal light
-- `templates/example-waterfall-dark.html` — minimal dark
-- `templates/example-waterfall-full.html` — full editorial
+- `templates/charts/example-waterfall.html` — minimal light
+- `templates/charts/example-waterfall-dark.html` — minimal dark
+- `templates/charts/example-waterfall-full.html` — full editorial
 
 ---
 
@@ -722,9 +722,9 @@ Duration in pixels: `(end_week - start_week) × pitch`. Pitch = timeline_width /
 
 ### Examples
 
-- `templates/example-gantt.html` — minimal light
-- `templates/example-gantt-dark.html` — minimal dark
-- `templates/example-gantt-full.html` — full editorial
+- `templates/charts/example-gantt.html` — minimal light
+- `templates/charts/example-gantt-dark.html` — minimal dark
+- `templates/charts/example-gantt-full.html` — full editorial
 
 ---
 
@@ -747,9 +747,9 @@ Duration in pixels: `(end_week - start_week) × pitch`. Pitch = timeline_width /
 - Crowded labels without vertical offset — illegible.
 
 ### Examples
-- `templates/example-timeline.html` — minimal light
-- `templates/example-timeline-dark.html` — minimal dark
-- `templates/example-timeline-full.html` — full editorial
+- `templates/charts/example-timeline.html` — minimal light
+- `templates/charts/example-timeline-dark.html` — minimal dark
+- `templates/charts/example-timeline-full.html` — full editorial
 
 ---
 
@@ -773,10 +773,10 @@ Duration in pixels: `(end_week - start_week) × pitch`. Pitch = timeline_width /
 - Missing axis names.
 
 ### Examples
-- `templates/example-quadrant.html` — minimal light
-- `templates/example-quadrant-dark.html` — minimal dark
-- `templates/example-quadrant-full.html` — full editorial
-- `templates/example-quadrant-consultant.html` — consultant special (see below)
+- `templates/charts/example-quadrant.html` — minimal light
+- `templates/charts/example-quadrant-dark.html` — minimal dark
+- `templates/charts/example-quadrant-full.html` — full editorial
+- `templates/charts/example-quadrant-consultant.html` — consultant special (see below)
 
 ---
 
@@ -920,9 +920,9 @@ The skill's "1-focal" rule still holds: `accent` is reserved for the focal serie
 
 ### Examples
 
-- `templates/example-radar.html` — minimal light. 4 storage backends × 5 workload dimensions, MinIO focal.
-- `templates/example-radar-dark.html` — minimal dark, same data.
-- `templates/example-radar-full.html` — full editorial: container framing + 4 cards (one per backend) with varied widths + footer.
+- `templates/charts/example-radar.html` — minimal light. 4 storage backends × 5 workload dimensions, MinIO focal.
+- `templates/charts/example-radar-dark.html` — minimal dark, same data.
+- `templates/charts/example-radar-full.html` — full editorial: container framing + 4 cards (one per backend) with varied widths + footer.
 
 ---
 
@@ -1061,9 +1061,9 @@ The minimal examples use the full 1000×520 canvas. The full-editorial example p
 
 ### Examples
 
-- `templates/example-polar.html` — minimal light.
-- `templates/example-polar-dark.html` — minimal dark with the same dataset and geometry.
-- `templates/example-polar-full.html` — full editorial with three unequal summary cards and unchanged chart geometry.
+- `templates/charts/example-polar.html` — minimal light.
+- `templates/charts/example-polar-dark.html` — minimal dark with the same dataset and geometry.
+- `templates/charts/example-polar-full.html` — full editorial with three unequal summary cards and unchanged chart geometry.
 
 ---
 
@@ -1138,9 +1138,9 @@ Over budget → split into two linked Sankeys (e.g. an overview stage-1→stage-
 
 ### Examples
 
-- `templates/example-sankey.html` — minimal light. A month of CI compute (12,000 minutes) splitting into test/build/lint stages, merging into passed/failed/flaked outcomes; the flaky-rerun path is the one accent flow.
-- `templates/example-sankey-dark.html` — minimal dark, same data.
-- `templates/example-sankey-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
+- `templates/charts/example-sankey.html` — minimal light. A month of CI compute (12,000 minutes) splitting into test/build/lint stages, merging into passed/failed/flaked outcomes; the flaky-rerun path is the one accent flow.
+- `templates/charts/example-sankey-dark.html` — minimal dark, same data.
+- `templates/charts/example-sankey-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
 
 ---
 
@@ -1209,6 +1209,6 @@ Watch the smallest cell hardest: it is the one that grid snapping and gutters di
 
 ### Examples
 
-- `templates/example-treemap.html` — minimal light
-- `templates/example-treemap-dark.html` — minimal dark
-- `templates/example-treemap-full.html` — full editorial
+- `templates/charts/example-treemap.html` — minimal light
+- `templates/charts/example-treemap-dark.html` — minimal dark
+- `templates/charts/example-treemap-full.html` — full editorial

@@ -114,9 +114,9 @@ Rules:
 - Legend floating inside the diagram area.
 
 ### Examples
-- `templates/example-architecture.html` — minimal light
-- `templates/example-architecture-dark.html` — minimal dark
-- `templates/example-architecture-full.html` — full editorial
+- `templates/structure/example-architecture.html` — minimal light
+- `templates/structure/example-architecture-dark.html` — minimal dark
+- `templates/structure/example-architecture-full.html` — full editorial
 
 ---
 
@@ -142,9 +142,9 @@ Rules:
 - Unlabeled decision branches.
 
 ### Examples
-- `templates/example-flowchart.html` — minimal light
-- `templates/example-flowchart-dark.html` — minimal dark
-- `templates/example-flowchart-full.html` — full editorial
+- `templates/structure/example-flowchart.html` — minimal light
+- `templates/structure/example-flowchart-dark.html` — minimal dark
+- `templates/structure/example-flowchart-full.html` — full editorial
 
 ---
 
@@ -274,12 +274,12 @@ If you exceed, split: overview (happy path) + detail (failure / refresh path).
 - Open arrowhead on return messages (returns stay filled + dashed).
 
 ### Examples
-- `templates/example-sequence.html` — minimal light (cold-cache happy path)
-- `templates/example-sequence-dark.html` — minimal dark
-- `templates/example-sequence-full.html` — full editorial
-- `templates/example-sequence-oauth.html` — special: bearer call + `alt` refresh (light)
-- `templates/example-sequence-oauth-dark.html` — same special, dark
-- `templates/example-sequence-oauth-full.html` — same special, full editorial
+- `templates/structure/example-sequence.html` — minimal light (cold-cache happy path)
+- `templates/structure/example-sequence-dark.html` — minimal dark
+- `templates/structure/example-sequence-full.html` — full editorial
+- `templates/structure/example-sequence-oauth.html` — special: bearer call + `alt` refresh (light)
+- `templates/structure/example-sequence-oauth-dark.html` — same special, dark
+- `templates/structure/example-sequence-oauth-full.html` — same special, full editorial
 
 ---
 
@@ -303,9 +303,9 @@ If you exceed, split: overview (happy path) + detail (failure / refresh path).
 - Unlabeled transitions (the whole point is *what triggers this*).
 
 ### Examples
-- `templates/example-state.html` — minimal light
-- `templates/example-state-dark.html` — minimal dark
-- `templates/example-state-full.html` — full editorial
+- `templates/structure/example-state.html` — minimal light
+- `templates/structure/example-state-dark.html` — minimal dark
+- `templates/structure/example-state-full.html` — full editorial
 
 ---
 
@@ -333,9 +333,9 @@ If you exceed, split: overview (happy path) + detail (failure / refresh path).
 - Fields padded to equal-height boxes — natural height by content is fine.
 
 ### Examples
-- `templates/example-er.html` — minimal light
-- `templates/example-er-dark.html` — minimal dark
-- `templates/example-er-full.html` — full editorial
+- `templates/structure/example-er.html` — minimal light
+- `templates/structure/example-er-dark.html` — minimal dark
+- `templates/structure/example-er-full.html` — full editorial
 
 ---
 
@@ -386,9 +386,9 @@ Max 5 tables, max 8 column rows shown per table, max 6 FK edges, max 2 accent el
 
 ### Examples
 
-- `templates/example-db-schema.html` — minimal light
-- `templates/example-db-schema-dark.html` — minimal dark
-- `templates/example-db-schema-full.html` — full editorial
+- `templates/structure/example-db-schema.html` — minimal light
+- `templates/structure/example-db-schema-dark.html` — minimal dark
+- `templates/structure/example-db-schema-full.html` — full editorial
 
 ---
 
@@ -456,9 +456,9 @@ Seven is the ceiling rather than the target. Three compartments per box makes a 
 
 ### Examples
 
-- `templates/example-uml-class.html` — minimal light
-- `templates/example-uml-class-dark.html` — minimal dark
-- `templates/example-uml-class-full.html` — full editorial
+- `templates/structure/example-uml-class.html` — minimal light
+- `templates/structure/example-uml-class-dark.html` — minimal dark
+- `templates/structure/example-uml-class-full.html` — full editorial
 
 ---
 
@@ -505,9 +505,9 @@ Over budget: collapse a leaf cluster into one aggregate node labelled with its c
 
 ### Examples
 
-- `templates/example-dependency.html` — minimal light
-- `templates/example-dependency-dark.html` — minimal dark
-- `templates/example-dependency-full.html` — full editorial
+- `templates/structure/example-dependency.html` — minimal light
+- `templates/structure/example-dependency-dark.html` — minimal dark
+- `templates/structure/example-dependency-full.html` — full editorial
 
 ---
 
@@ -555,9 +555,9 @@ Over budget → split into one deployment diagram per environment.
 
 ### Examples
 
-- `templates/example-deployment.html` — minimal light
-- `templates/example-deployment-dark.html` — minimal dark
-- `templates/example-deployment-full.html` — full editorial
+- `templates/structure/example-deployment.html` — minimal light
+- `templates/structure/example-deployment-dark.html` — minimal dark
+- `templates/structure/example-deployment-full.html` — full editorial
 
 ---
 
@@ -584,9 +584,9 @@ Over budget → split into one deployment diagram per environment.
 - Coral on root AND a leaf.
 
 ### Examples
-- `templates/example-tree.html` — minimal light
-- `templates/example-tree-dark.html` — minimal dark
-- `templates/example-tree-full.html` — full editorial
+- `templates/structure/example-tree.html` — minimal light
+- `templates/structure/example-tree-dark.html` — minimal dark
+- `templates/structure/example-tree-full.html` — full editorial
 
 ---
 
@@ -633,9 +633,9 @@ Use **Org Chart** instead of **Tree** when the nodes are people, agents, teams, 
 - Floating legends in the org area. Use the standard bottom legend strip.
 
 ### Examples
-- `templates/example-org-chart.html` — minimal light
-- `templates/example-org-chart-dark.html` — minimal dark
-- `templates/example-org-chart-full.html` — full editorial
+- `templates/structure/example-org-chart.html` — minimal light
+- `templates/structure/example-org-chart-dark.html` — minimal dark
+- `templates/structure/example-org-chart-full.html` — full editorial
 
 ---
 
@@ -664,9 +664,9 @@ Use **Org Chart** instead of **Tree** when the nodes are people, agents, teams, 
 - Inconsistent layer heights without reason.
 
 ### Examples
-- `templates/example-layers.html` — minimal light
-- `templates/example-layers-dark.html` — minimal dark
-- `templates/example-layers-full.html` — full editorial
+- `templates/structure/example-layers.html` — minimal light
+- `templates/structure/example-layers-dark.html` — minimal dark
+- `templates/structure/example-layers-full.html` — full editorial
 
 ---
 
@@ -691,9 +691,9 @@ Use **Org Chart** instead of **Tree** when the nodes are people, agents, teams, 
 - Coral on multiple levels — hierarchy collapses.
 
 ### Examples
-- `templates/example-nested.html` — minimal light
-- `templates/example-nested-dark.html` — minimal dark
-- `templates/example-nested-full.html` — full editorial
+- `templates/structure/example-nested.html` — minimal light
+- `templates/structure/example-nested-dark.html` — minimal dark
+- `templates/structure/example-nested-full.html` — full editorial
 
 ---
 
@@ -716,9 +716,9 @@ Use **Org Chart** instead of **Tree** when the nodes are people, agents, teams, 
 - Arrows that snake back and forth — reorder steps so the flow is mostly straight.
 
 ### Examples
-- `templates/example-swimlane.html` — minimal light
-- `templates/example-swimlane-dark.html` — minimal dark
-- `templates/example-swimlane-full.html` — full editorial
+- `templates/structure/example-swimlane.html` — minimal light
+- `templates/structure/example-swimlane-dark.html` — minimal dark
+- `templates/structure/example-swimlane-full.html` — full editorial
 
 ---
 
@@ -774,9 +774,9 @@ Max 6 stages · max 3 content rows · 5 sentiment levels (ordinal, named — nev
 
 ### Examples
 
-- `templates/example-journey.html` — minimal light. *Trial to paid: the first week*, 5 stages, trough at "Hit the limit".
-- `templates/example-journey-dark.html` — minimal dark, same data.
-- `templates/example-journey-full.html` — full editorial: container framing + 3 varied-width summary cards + footer.
+- `templates/structure/example-journey.html` — minimal light. *Trial to paid: the first week*, 5 stages, trough at "Hit the limit".
+- `templates/structure/example-journey-dark.html` — minimal dark, same data.
+- `templates/structure/example-journey-full.html` — full editorial: container framing + 3 varied-width summary cards + footer.
 
 ---
 
@@ -825,9 +825,9 @@ Exactly 2 accent elements: the release cut line with its `RELEASE CUT` label (co
 
 ### Examples
 
-- `templates/example-story-map.html` — minimal light. *Reporting, first release*: four activities (`Find the data`, `Build the report`, `Share it`, `Trust it`), MVP/Release 2/Later slices, release cut under MVP, `Row-level permissions` flagged as the riskiest story.
-- `templates/example-story-map-dark.html` — minimal dark, same data.
-- `templates/example-story-map-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
+- `templates/structure/example-story-map.html` — minimal light. *Reporting, first release*: four activities (`Find the data`, `Build the report`, `Share it`, `Trust it`), MVP/Release 2/Later slices, release cut under MVP, `Row-level permissions` flagged as the riskiest story.
+- `templates/structure/example-story-map-dark.html` — minimal dark, same data.
+- `templates/structure/example-story-map-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
 
 ---
 
@@ -879,9 +879,9 @@ When a column's card count `n` exceeds its stated `limit`, the WIP chip's stroke
 
 ### Examples
 
-- `templates/example-kanban.html` — minimal light. Platform-team board: Backlog (3), In progress (4/3, over limit), Review (2/3), Done (2), one blocked card.
-- `templates/example-kanban-dark.html` — minimal dark, same data.
-- `templates/example-kanban-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
+- `templates/structure/example-kanban.html` — minimal light. Platform-team board: Backlog (3), In progress (4/3, over limit), Review (2/3), Done (2), one blocked card.
+- `templates/structure/example-kanban-dark.html` — minimal dark, same data.
+- `templates/structure/example-kanban-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
 
 ---
 
@@ -1376,9 +1376,9 @@ Everything else — viewBox sizing, chip positions, legend layout, dark-mode tok
 
 ### 13. Examples
 
-- `templates/example-process.html` — minimal light (quarterly survey: 11 steps, 6 divisions, data-type chips). Gallery default.
-- `templates/example-process-dark.html` — same, dark skin.
-- `templates/example-process-full.html` — same, editorial-card frame.
+- `templates/structure/example-process.html` — minimal light (quarterly survey: 11 steps, 6 divisions, data-type chips). Gallery default.
+- `templates/structure/example-process-dark.html` — same, dark skin.
+- `templates/structure/example-process-full.html` — same, editorial-card frame.
 
 ---
 
@@ -1836,15 +1836,15 @@ Before emitting SVG, verify **every** item. If any fails, fix it — don't ship.
 
 ### 9. Examples
 
-- `templates/example-high-level.html` — horizontal-only, 5 phases, light skin.
-- `templates/example-high-level-dark.html` — same, dark skin.
-- `templates/example-high-level-full.html` — same, editorial-card frame.
-- `templates/example-high-level-vertical.html` — adds vertical Orchestration + Security chevrons, Airflow bar, Keycloak cross-cutting. **Reference render of the full parametric pattern.**
-- `templates/example-high-level-vertical-dark.html` — vertical pattern, dark skin.
-- `templates/example-high-level-vertical-full.html` — vertical pattern, editorial-card frame.
-- `templates/example-datalake.html` — unclustered five-phase data stack (Sources → Ingest → Data Lake → Query → Consume), zone-based flow without a container-orchestrator boundary. The MinIO lake is the focal node; vertical concerns are flattened into the horizontal chevron banner. Light skin.
-- `templates/example-datalake-dark.html` — same, dark skin.
-- `templates/example-datalake-full.html` — same, editorial-card frame.
+- `templates/structure/example-high-level.html` — horizontal-only, 5 phases, light skin.
+- `templates/structure/example-high-level-dark.html` — same, dark skin.
+- `templates/structure/example-high-level-full.html` — same, editorial-card frame.
+- `templates/structure/example-high-level-vertical.html` — adds vertical Orchestration + Security chevrons, Airflow bar, Keycloak cross-cutting. **Reference render of the full parametric pattern.**
+- `templates/structure/example-high-level-vertical-dark.html` — vertical pattern, dark skin.
+- `templates/structure/example-high-level-vertical-full.html` — vertical pattern, editorial-card frame.
+- `templates/structure/example-datalake.html` — unclustered five-phase data stack (Sources → Ingest → Data Lake → Query → Consume), zone-based flow without a container-orchestrator boundary. The MinIO lake is the focal node; vertical concerns are flattened into the horizontal chevron banner. Light skin.
+- `templates/structure/example-datalake-dark.html` — same, dark skin.
+- `templates/structure/example-datalake-full.html` — same, editorial-card frame.
 
 ---
 
@@ -2218,9 +2218,9 @@ Above 4 lanes or 6 steps: split into two diagrams (e.g., ingestion pipeline / an
 
 ### 12. Examples
 
-- `templates/example-data-flow.html` — minimal light (the platform, 4-role × 5-step: Admin, Engineers, Scientists, Consumers). Gallery default.
-- `templates/example-data-flow-dark.html` — same, dark skin.
-- `templates/example-data-flow-full.html` — same, editorial-card frame.
+- `templates/structure/example-data-flow.html` — minimal light (the platform, 4-role × 5-step: Admin, Engineers, Scientists, Consumers). Gallery default.
+- `templates/structure/example-data-flow-dark.html` — same, dark skin.
+- `templates/structure/example-data-flow-full.html` — same, editorial-card frame.
 
 ---
 
@@ -2573,9 +2573,9 @@ Before emitting SVG, verify **every** item:
 
 ### 9. Examples
 
-- `templates/example-medallion.html` — minimal light (NatStat quarterly survey: 5 tiers, 2 path cards, Aggregated focal). Gallery default.
-- `templates/example-medallion-dark.html` — same, dark skin.
-- `templates/example-medallion-full.html` — same, editorial-card frame with subtitle + summary cards.
+- `templates/structure/example-medallion.html` — minimal light (NatStat quarterly survey: 5 tiers, 2 path cards, Aggregated focal). Gallery default.
+- `templates/structure/example-medallion-dark.html` — same, dark skin.
+- `templates/structure/example-medallion-full.html` — same, editorial-card frame with subtitle + summary cards.
 
 ---
 
@@ -2946,7 +2946,7 @@ Define each icon as `<g id="ico-…">` in `<defs>`, drawn at translate(cx, cy) w
 - `ico-key` — identity / IDP
 - `ico-monitoring` (chart-line) — observability stack
 
-If you need more icons, browse `templates/icons.html` and define matching `<symbol>` blocks.
+If you need more icons, browse `templates/primitives/icons.html` and define matching `<symbol>` blocks.
 
 ---
 
@@ -2991,9 +2991,9 @@ When this gets unwieldy:
 
 ### 12. Examples
 
-- `templates/example-dp-integration.html` — minimal light (1 footer = AD). Gallery default.
-- `templates/example-dp-integration-dark.html` — same, dark skin.
-- `templates/example-dp-integration-full.html` — same, editorial-card frame.
+- `templates/structure/example-dp-integration.html` — minimal light (1 footer = AD). Gallery default.
+- `templates/structure/example-dp-integration-dark.html` — same, dark skin.
+- `templates/structure/example-dp-integration-full.html` — same, editorial-card frame.
 
 ---
 
@@ -3292,9 +3292,9 @@ Before emitting SVG, verify **every** item:
 
 ### 9. Examples
 
-- `templates/example-dp-security-matrix.html` — minimal light (NatStat canonical: 4 roles × 8 components, focal at Data Consumers × Trino aggregated). Gallery default.
-- `templates/example-dp-security-matrix-dark.html` — same, dark skin.
-- `templates/example-dp-security-matrix-full.html` — same, editorial-card frame with subtitle + summary cards.
+- `templates/structure/example-dp-security-matrix.html` — minimal light (NatStat canonical: 4 roles × 8 components, focal at Data Consumers × Trino aggregated). Gallery default.
+- `templates/structure/example-dp-security-matrix-dark.html` — same, dark skin.
+- `templates/structure/example-dp-security-matrix-full.html` — same, editorial-card frame with subtitle + summary cards.
 
 ---
 
@@ -3778,9 +3778,9 @@ Before emitting SVG, verify **every** item:
 
 ### 9. Examples
 
-- `templates/example-it-state.html` — minimal light (NatStat canonical: 3 zones, 9 components, 8 connectors, 0 footer bars, SQL Server tinted olive). Gallery default.
-- `templates/example-it-state-dark.html` — same, dark skin.
-- `templates/example-it-state-full.html` — same, editorial-card frame with summary cards.
+- `templates/structure/example-it-state.html` — minimal light (NatStat canonical: 3 zones, 9 components, 8 connectors, 0 footer bars, SQL Server tinted olive). Gallery default.
+- `templates/structure/example-it-state-dark.html` — same, dark skin.
+- `templates/structure/example-it-state-full.html` — same, editorial-card frame with summary cards.
 
 ---
 
@@ -4076,9 +4076,9 @@ The semantic relationship stays unchanged in dark mode: one `ink`-filled hub, on
 
 ### 8. Examples
 
-- `templates/example-loop.html` — minimal light: six-station self-improving operating loop.
-- `templates/example-loop-dark.html` — the same geometry under the dark token inversion.
-- `templates/example-loop-full.html` — editorial page with the flagship loop, three summary cards, and colophon.
+- `templates/structure/example-loop.html` — minimal light: six-station self-improving operating loop.
+- `templates/structure/example-loop-dark.html` — the same geometry under the dark token inversion.
+- `templates/structure/example-loop-full.html` — editorial page with the flagship loop, three summary cards, and colophon.
 
 ---
 
@@ -4156,9 +4156,9 @@ The tick itself is a 32px horizontal line from `(tick_x, tick_y)` to `(tick_x - 
 
 ### Examples
 
-- `templates/example-fishbone.html` — minimal light. Checkout p99 latency incident, 5 categories, Data confirmed as root cause.
-- `templates/example-fishbone-dark.html` — minimal dark, same data.
-- `templates/example-fishbone-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
+- `templates/structure/example-fishbone.html` — minimal light. Checkout p99 latency incident, 5 categories, Data confirmed as root cause.
+- `templates/structure/example-fishbone-dark.html` — minimal dark, same data.
+- `templates/structure/example-fishbone-full.html` — full editorial: container framing + 3 summary cards of varied widths + footer.
 
 ---
 
@@ -4200,9 +4200,9 @@ The tick itself is a 32px horizontal line from `(tick_x, tick_y)` to `(tick_x - 
 
 ### Examples
 
-- `templates/example-wardley.html` — minimal light. AI assistant product, agent orchestration commoditising toward Product.
-- `templates/example-wardley-dark.html` — minimal dark, same map.
-- `templates/example-wardley-full.html` — full editorial: framed container + 3 varied-width cards (the moving component, a genesis-stage build, and the commodity base).
+- `templates/structure/example-wardley.html` — minimal light. AI assistant product, agent orchestration commoditising toward Product.
+- `templates/structure/example-wardley-dark.html` — minimal dark, same map.
+- `templates/structure/example-wardley-full.html` — full editorial: framed container + 3 varied-width cards (the moving component, a genesis-stage build, and the commodity base).
 
 ---
 
@@ -4231,9 +4231,9 @@ The tick itself is a 32px horizontal line from `(tick_x, tick_y)` to `(tick_x - 
 - 4+ circles where 2–3 would do.
 
 ### Examples
-- `templates/example-venn.html` — minimal light
-- `templates/example-venn-dark.html` — minimal dark
-- `templates/example-venn-full.html` — full editorial
+- `templates/structure/example-venn.html` — minimal light
+- `templates/structure/example-venn-dark.html` — minimal dark
+- `templates/structure/example-venn-full.html` — full editorial
 
 ---
 
@@ -4269,6 +4269,6 @@ Don't mix orientations on one diagram.
 - Coral on the base layer (dilutes the "apex = rare" signal).
 
 ### Examples
-- `templates/example-pyramid.html` — minimal light
-- `templates/example-pyramid-dark.html` — minimal dark
-- `templates/example-pyramid-full.html` — full editorial
+- `templates/structure/example-pyramid.html` — minimal light
+- `templates/structure/example-pyramid-dark.html` — minimal dark
+- `templates/structure/example-pyramid-full.html` — full editorial
