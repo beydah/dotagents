@@ -14,9 +14,12 @@ Start with `welcome`, verify against project rules, then record what changed wit
 
 **One checkout update, two agents.** A bike shop team shares a review skill, runs its project check, then moves from Claude Code to Codex with an open task ready.
 
-![One skill branches into three reusable copies. A second form reaches a check, leaves a trace, and a new session follows that trace.](docs/assets/dotagents-motion.gif)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/dotagents-promises.svg">
+  <img src="docs/assets/dotagents-motion.gif" width="768" alt="A lime skill branches into three matching copies. A violet decision and task wait at a checkpoint, then continue into the next session.">
+</picture>
 
-[View both paths as a static SVG](docs/assets/dotagents-promises.svg)
+[View the static illustration](docs/assets/dotagents-promises.svg) · [Replay on the project site](https://dotagents.beydahsaglam.com/#motion)
 
 - **Sync proof.** The [sync test](tests/test_skill_sync.py) updates the canonical skill and checks that the destination keeps its local override.
 - **Handoff proof.** The [daily cycle](flows/daily-cycle.md) records decisions and open work. [Welcome](skills/welcome/SKILL.md) reads those files in the next session.

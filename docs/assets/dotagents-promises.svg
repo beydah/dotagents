@@ -1,9 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 860" role="img" aria-labelledby="title desc">
-<title id="title">Share a skill and resume a session</title><desc id="desc">Review a skill, preview it, and create three copies. Check checkout, save a task, and resume in Codex.</desc>
-<rect width="800" height="860" fill="#101812"/><g font-family="Arial,sans-serif" font-weight="bold" fill="#f4f7ed">
-<text x="40" y="61" font-size="31">Define once, use across agents</text><rect x="35" y="91" width="730" height="291" rx="24" fill="#19251c" stroke="#536b59" stroke-width="2"/>
-<g fill="none" stroke="#536b59" stroke-width="6"><path d="M145 218H340M340 218L500 162H640M340 218H640M340 218L500 274H640"/></g><g fill="none" stroke-linecap="round"><path d="M150 196a29 29 0 1 0 0 44" stroke="#c7f57b" stroke-width="8"/><g stroke="#d6c7ff" stroke-width="7"><path d="M681 149a17 17 0 1 0 0 26"/><path d="M681 205a17 17 0 1 0 0 26"/><path d="M681 261a17 17 0 1 0 0 26"/></g></g><circle cx="340" cy="218" r="8" fill="#c7f57b"/>
-<g font-size="29" text-anchor="middle"><text x="130" y="345">Review skill</text><text x="367" y="345">Preview</text><text x="649" y="345">3 copies</text></g>
-<text x="40" y="454" font-size="31">Start, verify, resume</text><rect x="35" y="484" width="730" height="291" rx="24" fill="#19251c" stroke="#536b59" stroke-width="2"/>
-<path d="M130 618H670" stroke="#536b59" stroke-width="6"/><path d="M453 618H600" stroke="#c7f57b" stroke-width="8" stroke-dasharray="1 23" stroke-linecap="round"/><g fill="none" stroke="#c7f57b" stroke-width="8" stroke-linecap="round"><path d="M147 599a25 25 0 1 0 0 38"/><path d="M691 599a25 25 0 1 0 0 38"/></g><circle cx="389" cy="618" r="40" fill="#19251c" stroke="#d6c7ff" stroke-width="5"/><path d="M370 619l14 15 27-32" fill="none" stroke="#d6c7ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<g font-size="29" text-anchor="middle"><text x="137" y="733">Checkout check</text><text x="389" y="733">Task saved</text><text x="646" y="733">Ready in Codex</text></g></g></svg>
+<svg class="kinetic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 472" width="600" height="472" role="img" aria-labelledby="kinetic-title kinetic-desc">
+  <title id="kinetic-title">Shared skills and session handoffs</title>
+  <desc id="kinetic-desc">A lime module passes a preview scan and branches into three matching copies. Below it, a violet diamond and a square sit in a checkpoint until the next session picks them up.</desc>
+  <style>
+.kinetic { font-family: system-ui, "Segoe UI", sans-serif; }
+.kinetic .caption { fill: #f1f5e9; font-size: 22px; font-weight: 680; letter-spacing: -.3px; }
+.kinetic .label { fill: #c6d6c6; font-size: 20px; font-weight: 540; }
+.kinetic .stage { fill: #c7f57b; }
+.kinetic .stage-violet { fill: #dfd1ff; }
+.kinetic .trail { fill: none; stroke-width: 2.4; stroke-linecap: round; }
+.kinetic .preview-band, .kinetic .checkpoint-flare, .kinetic .flight { opacity: 0; }
+</style>
+  <defs>
+    <linearGradient id="sync-field" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#192a1e"/><stop offset="1" stop-color="#142219"/>
+    </linearGradient>
+    <linearGradient id="handoff-field" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#221f30"/><stop offset="1" stop-color="#171e21"/>
+    </linearGradient>
+    <linearGradient id="scan-light">
+      <stop stop-color="#c7f57b" stop-opacity="0"/><stop offset="1" stop-color="#c7f57b" stop-opacity=".34"/>
+    </linearGradient>
+    <pattern id="sync-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#d4ebc2" stroke-opacity=".11" stroke-width="1"/>
+    </pattern>
+    <pattern id="handoff-grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.3" fill="#e0d4fb" opacity=".19"/>
+    </pattern>
+    <clipPath id="sync-crop"><rect x="18" y="58" width="563" height="125" rx="13"/></clipPath>
+    <g id="sync-module">
+      <path fill="#c7f57b" stroke="#e3ffb2" stroke-width="1.8" d="M0-23 22-12V12L0 23-22 12V-12Z"/>
+      <path fill="#334827" stroke="#40572e" stroke-width="1.4" d="M0-9 9-4.5V4.5L0 9-9 4.5V-4.5Z"/>
+      <path d="M0-23v14m22 21-13-7.5m-31 7.5 13-7.5" fill="none" stroke="#4f6a32" stroke-width="1.2" opacity=".83"/>
+    </g>
+    <g id="decision-module"><path fill="#d6c7ff" stroke="#ece3ff" stroke-width="1.7" d="M0-13 13 0 0 13-13 0Z"/><circle r="2.6" fill="#554373"/></g>
+    <g id="task-module"><rect fill="#60557e" stroke="#d6c7ff" stroke-width="1.8" x="-10" y="-10" width="20" height="20" rx="3"/><path d="M-4 0H4" stroke="#eadfff" stroke-width="1.7" stroke-linecap="round"/></g>
+  </defs>
+  <g>
+    <rect x="1" y="1" width="598" height="226" rx="21" fill="url(#sync-field)" stroke="#5e7457" stroke-width="2"/>
+    <rect x="18" y="58" width="563" height="125" rx="13" fill="url(#sync-grid)"/>
+    <text class="caption" x="27" y="39">One skill, three matching copies</text>
+    <g fill="none" stroke="#a3bd96" stroke-opacity=".3" stroke-width="1.5">
+      <path d="M99 108H287C363 108 386 68 463 68H495"/>
+      <path d="M99 108H495"/>
+      <path d="M99 108H287C363 108 386 148 463 148H495"/>
+      <circle cx="495" cy="68" r="24"/><circle cx="495" cy="108" r="24"/><circle cx="495" cy="148" r="24"/>
+    </g>
+    <g clip-path="url(#sync-crop)">
+      <g class="preview-band"><rect x="23" y="58" width="64" height="125" fill="url(#scan-light)"/><path d="M87 60V181" stroke="#d9ffac" stroke-width="2" stroke-opacity=".86"/></g>
+      <g class="trail fork-trail" stroke="#c7f57b">
+        <path pathLength="1" stroke-dasharray="1" d="M99 108H287C363 108 386 68 463 68H495"/>
+        <path pathLength="1" stroke-dasharray="1" d="M99 108H495"/>
+        <path pathLength="1" stroke-dasharray="1" d="M99 108H287C363 108 386 148 463 148H495"/>
+      </g>
+    </g>
+    <g transform="translate(78 108)"><g class="sync-source"><use href="#sync-module"/></g></g>
+    <g class="copy-shape" style="--finish-y:68px" transform="translate(495 68) scale(.77)"><use href="#sync-module"/></g>
+    <g class="copy-shape" style="--finish-y:108px" transform="translate(495 108) scale(.77)"><use href="#sync-module"/></g>
+    <g class="copy-shape" style="--finish-y:148px" transform="translate(495 148) scale(.77)"><use href="#sync-module"/></g>
+    <text class="label" x="27" y="207">Define</text><text class="label" x="300" y="207" text-anchor="middle">Preview</text><text class="label stage" x="573" y="207" text-anchor="end">Sync</text>
+  </g>
+  <g transform="translate(0 244)">
+    <rect x="1" y="1" width="598" height="226" rx="21" fill="url(#handoff-field)" stroke="#665e7f" stroke-width="2"/>
+    <rect x="18" y="58" width="563" height="125" rx="13" fill="url(#handoff-grid)"/>
+    <text class="caption" x="27" y="39">The next session picks up the work</text>
+    <path d="M86 91H511M86 135H511" fill="none" stroke="#c0b2e3" stroke-opacity=".27" stroke-width="1.6"/>
+    <path class="trail resume-trail" d="M301 91H510M301 135H510" pathLength="1" stroke-dasharray="1" stroke="#d6c7ff" stroke-opacity=".64"/>
+    <g fill="none" stroke="#cfc3ef" stroke-opacity=".35">
+      <path d="M85 69a44 44 0 0 0 0 88m424-88a44 44 0 0 1 0 88" stroke-width="1.7"/>
+      <path d="M69 68a48 48 0 0 0 0 90m456-90a48 48 0 0 1 0 90" stroke-dasharray="4 7" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(300 113)">
+      <g class="checkpoint-flare"><rect x="-67" y="-45" width="134" height="90" rx="24" fill="none" stroke="#dccbff" stroke-width="2"/></g>
+      <rect x="-58" y="-42" width="116" height="84" rx="19" fill="#2a2638" stroke="#a394c5" stroke-opacity=".74" stroke-width="1.7"/>
+      <path d="M-33 0H33" stroke="#aa9ac6" stroke-opacity=".35"/>
+      <g class="store"><use href="#decision-module" x="0" y="-22"/><use href="#task-module" x="0" y="22"/></g>
+    </g>
+    <g opacity=".66"><use href="#decision-module" x="85" y="91"/><use href="#task-module" x="85" y="135"/><use href="#decision-module" x="509" y="91"/><use href="#task-module" x="509" y="135"/></g>
+    <g class="flight" style="--track-y:91px"><use href="#decision-module"/></g>
+    <g class="flight" style="--track-y:135px"><use href="#task-module"/></g>
+    <text class="label" x="27" y="207">Verify</text><text class="label" x="300" y="207" text-anchor="middle">Save the handoff</text><text class="label stage-violet" x="573" y="207" text-anchor="end">Resume</text>
+  </g>
+</svg>
