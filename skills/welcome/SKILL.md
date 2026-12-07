@@ -82,11 +82,12 @@ seeding the traces so the next run is "returning".
 `pyproject.toml`/`requirements.txt`, `go.mod`, `Cargo.toml`, `composer.json`,
 `Gemfile`; several = monorepo). Count surfaces with Glob (routes/pages, API
 files, tests, source files). Skip `node_modules/ .git/ dist/ build/ .next/
-vendor/ .venv/ __pycache__/`. Read `README.md`, `CONTRIBUTING.md`, a few
+vendor/ .venv/ __pycache__/`. Read the project README (root or `docs/README.md`), `CONTRIBUTING.md`, a few
 `docs/**/*.md`, `CHANGELOG.md`.
 
 **A2-A3. Bootstrap `.agents/` and bounded docs fixes.** Create only what is
-missing, never overwrite: `.agents/README.md`, `roles/<NN_role>/` stubs,
+missing, never overwrite: a kit overview at `.agents/README.md` only when
+neither `.agents/README.md` nor `.agents/docs/README.md` exists, `roles/<NN_role>/` stubs,
 `skills/welcome/{outputs,state}/`, `tools/`, `tests/`. Fix only broken relative
 links and facts that contradict code/CI; log each edit in
 `outputs/docs-changes.md`. Read `references/first-time-setup.md` for the

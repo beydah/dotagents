@@ -11,8 +11,8 @@ A `LOCAL.md` (see below) overrides the canonical kit files for that project.
 
 ```
 .agents/
-  README.md  AGENTS.md  LICENSE
-  docs/                       INSTALL, CONTRIBUTING, CHANGELOG, ARCHITECTURE, FAQ
+  AGENTS.md  LICENSE
+  docs/                       README, INSTALL, CONTRIBUTING, CHANGELOG, ARCHITECTURE, FAQ
   skills/<name>/SKILL.md      canonical skills
   tools/<name>.py             argparse tools, JSON output
   tests/test_<name>.py        pytest contract tests

@@ -6,7 +6,8 @@ Keep builds, deploys, environments and observability reliable, reproducible and 
 
 ## Start order
 
-Root `AGENTS.md`, then `.agents/README.md`, then this folder: `AGENT.md`, `RULES.md`,
+Root `AGENTS.md`, then the kit guide at `.agents/docs/README.md`,
+or `.agents/README.md` if the docs guide is absent. Then read this folder: `AGENT.md`, `RULES.md`,
 `KNOWLEDGE.md`, `MEMORY.md`, `TASKS.md`, then the project files relevant to the task.
 
 ## Responsibilities

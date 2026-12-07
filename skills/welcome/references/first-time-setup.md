@@ -15,14 +15,14 @@ what is missing, never overwrite".
 
 Count surfaces with Glob: routes/pages, API handlers, tests, source files. Skip
 `node_modules/ .git/ dist/ build/ .next/ vendor/ .venv/ __pycache__/`. Read
-`README.md`, `CONTRIBUTING.md`, a few `docs/**/*.md` and `CHANGELOG.md`; stop
+the project README (root or `docs/README.md`), `CONTRIBUTING.md`, a few `docs/**/*.md` and `CHANGELOG.md`; stop
 after the picture is clear.
 
 ## A2. `.agents/` skeleton
 
 ```
 .agents/
-  README.md            one paragraph per folder (never rewritten later)
+  README.md            create only if this and docs/README.md are both missing
   roles/<NN_role>/     AGENT.md RULES.md KNOWLEDGE.md MEMORY.md TASKS.md
   skills/welcome/      outputs/ state/
   tools/               python tools: argparse, --json, mandatory `status` field
