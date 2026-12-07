@@ -1,29 +1,43 @@
 <h1><img src="docs/assets/dotagents-logo.svg" width="220" alt="dotagents"></h1>
 
-A versioned `.agents/` kit for Claude Code, Codex, and Antigravity/Gemini.
+A versioned `.agents/` kit for Claude Code, Codex, and Antigravity/Gemini. Keep project context in files that a later session can read. Define a skill once and sync it to your configured agent tools, then use the same project workflows to plan, make, and verify the work.
 
-## Define once, use across agents
+[Quick start](#quick-start) · [Five scenes](#one-project-five-scenes) · [What's inside](#whats-inside) · [Documentation](#documentation)
 
-Write a skill once. Preview the changes, then sync the canonical files to your agent tools. Local overrides stay in place.
+## One project, five scenes
 
-## Start, verify, resume
-
-Start with `welcome`, verify against project rules, then record what changed with `goodbye`. Open the same project in your next session and pick up from its files.
-
-[Quick start](#quick-start) · [What's inside](#whats-inside) · [Documentation](#documentation) · [Project site](https://dotagents.beydahsaglam.com)
-
-**One checkout update, two agents.** A bike shop team shares a review skill, runs its project check, then moves from Claude Code to Codex with an open task ready.
+A fictional bike shop is improving checkout for customers who collect their bikes in person. The team has already decided when to show pickup instructions. Checking how those instructions read on a phone is still open. Follow that decision from one agent session through a plan, three deliverables, and a handoff.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/dotagents-promises.svg">
-  <img src="docs/assets/dotagents-motion.gif" width="768" alt="A lime skill branches into three matching copies. A violet decision and task wait at a checkpoint, then continue into the next session.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/dotagents-story-poster.png">
+  <img src="docs/assets/dotagents-motion.gif" width="768" alt="Five scenes follow a bike shop checkout update from recovered context through coordinated work, a reviewed plan, three deliverables, and results ready to review.">
 </picture>
 
-[View the static illustration](docs/assets/dotagents-promises.svg) · [Replay on the project site](https://dotagents.beydahsaglam.com/#motion)
+[View the static poster](docs/assets/dotagents-story-poster.png) · [Explore the scenes on the project site](https://dotagents.beydahsaglam.com/#motion) · [Film source](docs/assets/src/dotagents-film.py)
 
-- **Sync proof.** The [sync test](tests/test_skill_sync.py) updates the canonical skill and checks that the destination keeps its local override.
-- **Handoff proof.** The [daily cycle](flows/daily-cycle.md) records decisions and open work. [Welcome](skills/welcome/SKILL.md) reads those files in the next session.
+### 1. Local memory
 
+The next session reads the pickup decision from the role's `MEMORY.md` and finds the mobile check in `TASKS.md`. Those files live with the project, so a session in a different configured agent can read the same context when it opens that project. [See how welcome resumes work](skills/welcome/SKILL.md) · [Follow the daily handoff](flows/daily-cycle.md)
+
+### 2. Orchestration
+
+With the decision recovered, the agent reads the project's `AGENTS.md` and active role. A flow puts the relevant skills and tools in order and defines what each step hands to the next one. The team can reuse that flow the next time it changes checkout. [Read the project conventions](AGENTS.md) · [Explore the flow recipes](flows/)
+
+### 3. Planning
+
+Before changing checkout, `plan-loop` researches the options, clarifies scope, and writes down how the team will verify the work. The team approves the plan before implementation. Independent pieces can go to different agents, with the coordinator checking the results against the plan. [Read the planning and verification steps](skills/plan-loop/SKILL.md)
+
+### 4. Production
+
+The approved plan leads to three different outputs for the same checkout update.
+
+- A short pickup explainer, rendered from code as an MP4. [motion-loop](skills/motion-loop/SKILL.md)
+- A single-file HTML pickup guide, rebuilt from project data and checked before release. [artifact-build](skills/artifact-build/SKILL.md)
+- Help-center copy grounded in the shop's policy and prepared for human review. [content-loop](skills/content-loop/SKILL.md)
+
+### 5. Tools and tests
+
+The team runs the project's mobile check and records the result for the next session. dotagents' Python tools and pytest suite also run from the shell, independent of the agent. The role audit checks the handoff file contract, and the static tests check kit behavior such as keeping local overrides during skill sync. The project check belongs to the shop's checkout. The kit checks cover the scaffolding that makes the work repeatable. [Role audit](tools/role_contract_audit.py) · [Sync tests](tests/test_skill_sync.py) · [CI workflow](.github/workflows/ci.yml)
 
 ## Quick start
 

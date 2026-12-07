@@ -1,0 +1,51 @@
+{
+  "project": "Bike shop pickup",
+  "durationPerScene": 3.6,
+  "scenes": [
+    {
+      "id": "memory",
+      "label": "Local memory",
+      "headline": "Start with what you already know.",
+      "detail": "A later agent session reads the saved pickup decision and open mobile check from the project’s role files.",
+      "from": "Saved decision",
+      "to": "Context recovered",
+      "evidence": "https://github.com/beydah/dotagents/blob/main/skills/welcome/SKILL.md"
+    },
+    {
+      "id": "orchestration",
+      "label": "Orchestration",
+      "headline": "Give each part of the work an owner.",
+      "detail": "Project instructions establish the rules. A role and a workflow connect the skills and tools the checkout update needs.",
+      "from": "Recovered context",
+      "to": "Coordinated work",
+      "evidence": "https://github.com/beydah/dotagents/blob/main/AGENTS.md"
+    },
+    {
+      "id": "planning",
+      "label": "Planning",
+      "headline": "Turn research into an executable plan.",
+      "detail": "The workflow checks evidence and scope, defines what done means and uses human approval before implementation. Work can be delegated when it helps.",
+      "from": "Tradeoffs and evidence",
+      "to": "Reviewed plan",
+      "evidence": "https://github.com/beydah/dotagents/blob/main/skills/plan-loop/SKILL.md"
+    },
+    {
+      "id": "production",
+      "label": "Production",
+      "headline": "Make the outputs the project needs.",
+      "detail": "Build a pickup explainer with motion-loop, a single-file HTML guide with artifact-build and source-grounded help content with content-loop.",
+      "from": "Reviewed plan",
+      "to": "Video · HTML · content",
+      "evidence": "https://github.com/beydah/dotagents#whats-inside"
+    },
+    {
+      "id": "verification",
+      "label": "Tools & tests",
+      "headline": "Make the checks repeatable.",
+      "detail": "Run Python tools and pytest outside the agent. Role contracts and static checks verify the kit’s structure, and results can inform the next handoff.",
+      "from": "Outputs and project state",
+      "to": "Results ready to review",
+      "evidence": "https://github.com/beydah/dotagents/blob/main/.github/workflows/ci.yml"
+    }
+  ]
+}
