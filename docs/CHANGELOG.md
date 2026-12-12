@@ -22,6 +22,8 @@ All notable changes to dotagents are recorded here. The format follows
 - `tools/toon_convert.py`: TOON/JSON conversion, validation and Markdown migration.
 - `tools/flow_lint.py`: flow schema and reference checks, generated mermaid.
 - `tools/flow_run.py`: dry-run walker and safe executor for `auto` steps with approval gates.
+- `goodbye` and `welcome` ship a vendored `scripts/_toon.py` so globally installed copies work
+  outside the kit; a test keeps the copies identical to `tools/_toon.py`.
 
 ### Fixed
 - Reject invalid skill names and symlinked sync destinations; report filesystem errors in JSON.

@@ -85,3 +85,9 @@ def test_convert_json_round_trip(tmp_path):
     src.write_text(json.dumps({"a": [{"b": 1}, {"b": 2}]}), encoding="utf-8")
     r = subprocess.run([sys.executable, str(CONVERT), "to-toon", str(src)], capture_output=True, text=True)
     assert r.stdout.strip() == "a[2]{b}:\n  1\n  2"
+
+
+def test_vendored_codec_copies_match():
+    canon = (ROOT / "tools" / "_toon.py").read_bytes()
+    copies = sorted(ROOT.glob("skills/*/scripts/_toon.py"))
+    assert copies and all(c.read_bytes() == canon for c in copies)

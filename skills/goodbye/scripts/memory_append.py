@@ -19,11 +19,14 @@ FIELDS = ["date", "title", "fact", "why", "follow_up"]
 
 
 def _toon():
-    """Import the kit's stdlib TOON codec (tools/_toon.py) from the nearest parent kit."""
+    """Import the stdlib TOON codec: the vendored scripts/_toon.py (a copy of the kit's
+    tools/_toon.py, kept identical by tests) or, failing that, the nearest parent kit's."""
     import importlib.util
     here = os.path.dirname(os.path.abspath(__file__))
-    for _ in range(6):
-        cand = os.path.join(here, "tools", "_toon.py")
+    for i in range(6):
+        cand = os.path.join(here, "_toon.py") if i == 0 else os.path.join(here, "tools", "_toon.py")
+        if i == 0 and not os.path.isfile(cand):
+            cand = os.path.join(here, "tools", "_toon.py")
         if os.path.isfile(cand):
             spec = importlib.util.spec_from_file_location("_toon", cand)
             mod = importlib.util.module_from_spec(spec)
