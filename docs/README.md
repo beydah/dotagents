@@ -1,43 +1,22 @@
-<h1><img src="assets/dotagents-logo.svg" width="220" alt="dotagents"></h1>
+<img src="assets/dotagents-logo.svg" width="100%" alt="dotagents — New agent. Same project.">
 
-**Carry project context between coding sessions.** Sync one canonical skill set to Claude Code, Codex, or Antigravity/Gemini. Use the same project files to plan, delegate, produce, and verify the work.
+# dotagents
 
-[Quick start](#quick-start) · [Five scenes](#one-project-five-scenes) · [What's inside](#whats-inside) · [Documentation](#documentation)
+Keep project conventions, open tasks and reusable skills in one `.agents/` folder. A new coding session can read the same handoff even when you switch from Claude Code to Codex or Gemini.
 
-## One project, five scenes
+[Quick start](#quick-start) · [Interactive example](https://dotagents.beydahsaglam.com/#motion) · [Token benchmark](#token-benchmark) · [Documentation](#documentation)
 
-A fictional bike shop is improving checkout for customers who collect their bikes in person. The team has already decided when to show pickup instructions. Checking how those instructions read on a phone is still open. Follow that decision from one agent session through a plan, three deliverables, and a handoff.
+## What happens when you switch tools?
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/dotagents-story-poster.png">
-  <img src="assets/dotagents-motion.gif" width="768" alt="Five scenes follow a bike shop checkout update from recovered context through coordinated work, a reviewed plan, three deliverables, and results ready to review.">
-</picture>
+A real example from a chat UI fix. The API returned HTTP 200, yet the reply never appeared. Here is one way to carry that investigation across sessions.
 
-[View the static poster](assets/dotagents-story-poster.png) · [Explore the scenes on the project site](https://dotagents.beydahsaglam.com/#motion) · [Film source](assets/src/dotagents-film.py)
+| Step | Project evidence | Next action |
+| --- | --- | --- |
+| Capture | The server sends `delta`. The UI expects `chunk`. | Record the mismatch and browser acceptance check in the role’s `TASKS.toon`. |
+| Resume | [welcome](../skills/welcome/SKILL.md) reads the open task and Git changes. | Ask the next agent to handle the event the server actually sends. |
+| Verify | A browser fixture replays a `delta` event. | Confirm the answer is visible, then record the result with [goodbye](../skills/goodbye/SKILL.md). |
 
-### 1. Local memory
-
-The next session reads the pickup decision from the role's `MEMORY.toon` and finds the mobile check in `TASKS.toon`. Those files live with the project, so a session in a different configured agent can read the same context when it opens that project. [See how welcome resumes work](../skills/welcome/SKILL.md) · [Follow the daily handoff](../flows/daily-cycle.toon)
-
-### 2. Orchestration
-
-With the decision recovered, the agent reads the project's `AGENTS.md` and active role. A flow puts the relevant skills and tools in order and defines what each step hands to the next one. The team can reuse that flow the next time it changes checkout. [Read the project conventions](../AGENTS.md) · [Explore the flow recipes](../flows/)
-
-### 3. Planning
-
-Before changing checkout, `plan-loop` researches the options, clarifies scope, and writes down how the team will verify the work. The team approves the plan before implementation. Independent pieces can go to different agents, with the coordinator checking the results against the plan. [Read the planning and verification steps](../skills/plan-loop/SKILL.md)
-
-### 4. Production
-
-The approved plan leads to three different outputs for the same checkout update.
-
-- A short pickup explainer, rendered from code as an MP4. [video-gen](../skills/video-gen/SKILL.md)
-- A single-file HTML pickup guide, rebuilt from project data and checked before release. [artifact-gen](../skills/artifact-gen/SKILL.md)
-- Help-center copy grounded in the shop's policy and prepared for human review. [content-loop](../skills/content-loop/SKILL.md)
-
-### 5. Tools and tests
-
-The team runs the project's mobile check and records the result for the next session. dotagents' Python tools and pytest suite also run from the shell, independent of the agent. The role audit checks the handoff file contract, and the static tests check kit behavior such as keeping local overrides during skill sync. The project check belongs to the shop's checkout. The kit checks cover the scaffolding that makes the work repeatable. [Role audit](../tools/role_contract_audit.py) · [Sync tests](../tests/test_skill_sync.py) · [CI workflow](../.github/workflows/ci.yml)
+You choose what to record. Keep private session history local. See the [daily cycle](../flows/daily-cycle.toon) and [project conventions](../AGENTS.md).
 
 ## Quick start
 
@@ -71,6 +50,19 @@ Run the offline kit checks with `python -m pytest .agents/tests -m static` after
 Add `--prune` to remove files a skill no longer ships (never `LOCAL.md`, `outputs/` or `state/`). See the [install guide](INSTALL.md) for manual setup and troubleshooting. See the [onboarding flow](../flows/new-project-onboarding.toon) for syncing and checking parity after a shared skill changes.
 
 Put project-wide facts such as test commands in `.agents/LOCAL.md` and skill-specific settings in `.agents/skills/<name>/LOCAL.md`.
+
+## Token benchmark
+
+<img src="assets/dotagents-promises.svg" width="100%" alt="TOON 15,811 input tokens, compact JSON 16,946, two-space JSON 22,096.">
+
+We decoded ten role rule files and ten flows at `ae4865b`, verified data equivalence and counted each file separately with tiktoken 0.14.0 (`o200k_base`). The savings depend on data shape. These counts measure prompt size only.
+
+| Dataset | TOON | Compact JSON | Two-space JSON |
+| --- | ---: | ---: | ---: |
+| Role rules | 2,733 | 3,211 | 4,650 |
+| Flows | 13,078 | 13,735 | 17,446 |
+
+[Run the comparison](assets/src/benchmark.py) · [Explore the chart](https://dotagents.beydahsaglam.com/#tokens)
 
 ## What's inside
 
