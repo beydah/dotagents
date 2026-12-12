@@ -80,7 +80,7 @@ negative-prompt support. Imagen is deprecated (2026); do not plan with it.
    lock list.
 5. **Validate**: `python scripts/prompt_pack.py outputs/<job>/prompt-pack.json --json` until
    `status` is `ok` (or `warn` with each warning explained). Start from `templates/prompt-pack.json`.
-6. **Hand-off**: write `outputs/<job>/prompts.md` - one copy-ready block per image (model, ratio,
+6. **Hand-off**: write `outputs/<job>/prompts.toon` - one copy-ready block per image (model, ratio,
    refs to attach, prompt, negative/`--no`), then the revision prompt template.
 7. **Review loop**: when results come back, judge with the rubric and append revision prompts
    (`Fix: ... -> ... Keep: ...`), max 3 rounds per image.
@@ -123,3 +123,18 @@ large = opus / luna / pro. Global install: copy this folder without `outputs/` a
 | [templates/prompt-pack.json](templates/prompt-pack.json) | Example generative pack: character refs, two images, one edit |
 | [scripts/render_image.py](scripts/render_image.py) | Template fill + Playwright/Pillow render; `--list-presets`, `--selftest` |
 | [scripts/prompt_pack.py](scripts/prompt_pack.py) | Validate a prompt pack against model limits; `--selftest` |
+
+## Structured outputs
+
+Use TOON for reusable records and reports. Fill the matching template with verified values. Keep native formats for executable configs, web pages, media, public copy and protocol files. Read older Markdown reports when resuming. Preserve local overrides.
+
+- Templates: `templates/asset-brief.toon`, `templates/image-review.toon`, `templates/og-image.html`, `templates/prompt-pack.json`, `templates/social-card.html`
+- References: `references/code-rendering.md`, `references/example-asset-brief.toon`, `references/generative-prompting.md`, `references/judge-rubric.md`, `references/model-limits.json`
+
+### Offline checks
+
+Use `--input FILE --json` with the JSON shape shown below or `--selftest` for a built-in example.
+
+- `scripts/crop_box.py` — Calculate a centered crop rectangle for a target aspect ratio. `{"width":1200,"height":1000,"ratio":0.8}`
+- `scripts/contrast_ratio.py` — Compute relative luminance contrast between two sRGB hex colors. `{"foreground":"#ffffff","background":"#000000"}`
+- `scripts/asset_budget.py` — List images exceeding the requested byte budget. `{"limit":500,"bytes":{"cover":450,"detail":650}}`

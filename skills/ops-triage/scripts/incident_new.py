@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Create a new incident note from templates/incident.md (dry run unless --write).
+"""Create a new incident note from templates/incident.toon (dry run unless --write).
 
-File name: <dir>/YYMMDD_<slug>.md; an existing file is never overwritten (-2, -3 suffixes).
+File name: <dir>/YYMMDD_<slug>.toon; an existing file is never overwritten (-2, -3 suffixes).
 Usage:
   python incident_new.py "Site returns 502" --system web --dir docs/incidents --write --json
   python incident_new.py --selftest --json
@@ -15,7 +15,7 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
-TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "incident.md"
+TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "incident.toon"
 
 
 def slugify(title: str) -> str:
@@ -26,12 +26,13 @@ def slugify(title: str) -> str:
 def plan(title: str, base: Path, system: str = "", day: date | None = None, template: Path = TEMPLATE):
     day = day or date.today()
     stem = f"{day:%y%m%d}_{slugify(title)}"
-    path, n = base / f"{stem}.md", 2
+    path, n = base / f"{stem}.toon", 2
     while path.exists():
-        path, n = base / f"{stem}-{n}.md", n + 1
+        path, n = base / f"{stem}-{n}.toon", n + 1
     body = template.read_text(encoding="utf-8")
-    body = (body.replace("{{title}}", title).replace("{{date}}", day.isoformat())
-            .replace("{{system}}", system or "-").replace("{{status}}", "open"))
+    values = dict(title=title, date=day.isoformat(), system=system or "-", status="open")
+    body = re.sub(r'"\{\{(title|date|system|status)\}\}"',
+                  lambda m: json.dumps(values[m[1]], ensure_ascii=False), body)
     return path, body
 
 
@@ -40,7 +41,7 @@ def selftest() -> dict:
         p1, body = plan("Disk full on app server!", Path(t), "linux", date(2026, 1, 2))
         p1.write_text(body, encoding="utf-8")
         p2, _ = plan("Disk full on app server!", Path(t), "linux", date(2026, 1, 2))
-    ok = p1.name == "260102_disk-full-on-app-server.md" and p2.name.endswith("-2.md") and "{{" not in body
+    ok = p1.name == "260102_disk-full-on-app-server.toon" and p2.name.endswith("-2.toon") and "{{" not in body
     return {"status": "ok" if ok else "fail"}
 
 

@@ -24,8 +24,8 @@ ui-optimization/
                   design-foundations.md, motion-and-interaction.md, accessibility-and-states.md
                   (each command playbook and each no-subagent "Degraded role" is a section anchor)
   scripts/        bundled design engine launcher (`impeccable`, `impeccable.cmd`), VERSION, engine-checksums.txt, and engine/ (browser scripts, font data, command metadata); vendored upstream engine kept as-is, the documented exception to the 5-files-per-folder limit
-  templates/      codex-agents.txt (bundle of the Codex sub-agent definitions ui_optimization_*.toml + openai.yaml, one `=== <file> ===` section each), library-selection-report.md,
-                  design-tokens.json, DESIGN.md (skeleton), ui-review-report.md
+  templates/      codex-agents.txt (bundle of the Codex sub-agent definitions ui_optimization_*.toml + openai.yaml, one name/body record per file), library-selection-report.toon,
+                  design-tokens.json, DESIGN.md (skeleton), ui-review-report.toon
   outputs/        run reports (library selection, critique/audit results)
   state/          cross-run state (last selection, detected stack)
 ```
@@ -70,7 +70,7 @@ Before editing UI (and in every critique/audit report as a recommendations secti
 2. **Name the needs.** From the request plus a critique pass, list the concrete gaps and classify each: *primitives* (accessible dialog/menu/popover/select/tabs), *styled components* (a coherent component set and theming), *motion* (value transitions, sheets, feedback timing, hero reveals authored in CSS per [motion-and-interaction.md](references/motion-and-interaction.md#motion-patterns-without-effects-libraries)), *specific widget* (toast, drawer/bottom sheet, command palette, animated number), *library choice itself* (the team is unsure what to adopt), *AI-interface patterns* (chat, streaming, approval cards).
 3. **Score.** For each of the 8: fit to stack (0-3, hard 0 if a React-only install is impossible and it has no pattern value) + fit to needs (0-3) + accessibility (0-2) + cost/weight and consistency with libraries already installed (0-2). Libraries already in the project get +1 (consistency beats novelty). Never stack two primitive layers (Radix and Base UI) in one install; choose one and use the other only as a reference.
 4. **Pick exactly 5.** Highest scores, with at least one primitives/system source and at least one specific-widget source when such a need exists. Mode guard: Operate and Read surfaces take at most one motion-led pick (NumberFlow or Vaul chosen mainly for motion); Persuade and Experience may take two. No effects library is installed; larger motion is CSS.
-5. **State why.** Output a table (library, role in this project, score, concrete change it drives) using [templates/library-selection-report.md](templates/library-selection-report.md); save to `outputs/library-selection-YYYY-MM-DD.md` and `state/last-selection.json`.
+5. **State why.** Output a table (library, role in this project, score, concrete change it drives) using [templates/library-selection-report.toon](templates/library-selection-report.toon); save to `outputs/library-selection-YYYY-MM-DD.toon` and `state/last-selection.json`.
 6. **Apply.** Make the improvements with the picked libraries: install only what the user's project can run (React + bundler), preferring the shadcn CLI path when `components.json` exists; respect existing tokens/DESIGN.md; keep each change small and verifiable. **Non-React projects** (plain HTML, CMS themes, Vue/Svelte without ports, native): do not install; use the picks as pattern references (behavior, ARIA, timing, layout) and reimplement natively. NumberFlow also ships a framework-agnostic web component, which may be installed in non-React web projects.
 7. **Verify.** Keyboard pass, screen-reader labels, reduced-motion behavior, bundle impact noted, screenshots at shipping sizes.
 
@@ -150,3 +150,9 @@ After init writes PRODUCT.md, resume without rerunning `impeccable context`; ini
 **Foundations:** `/ui-optimization foundations` runs `<skill-base-dir>/scripts/impeccable foundations` and walks the user through the product-foundations roadmap (secrets, 404 page, icons, CI and more); `/ui-optimization foundations <id>` fixes that one item. Load [references/design-foundations.md#foundations](references/design-foundations.md#foundations) when the user invokes it.
 
 **Never repair drift as a side effect of a design task.** A `CONTEXT_STALE` finding is reported, not acted on, unless the user asks. The one exception is a finding marked `auto`, which the next write to that file performs anyway.
+## Structured outputs
+
+Use TOON for reusable records and reports. Fill the matching template with verified values. Keep native formats for executable configs, web pages, media, public copy and protocol files. Read older Markdown reports when resuming. Preserve local overrides.
+
+- Templates: `templates/codex-agents.txt`, `templates/design-tokens.json`, `templates/DESIGN.md`, `templates/library-selection-report.toon`, `templates/ui-review-report.toon`
+- References: `references/accessibility-and-states.md`, `references/critique-and-audit.md`, `references/design-foundations.md`, `references/motion-and-interaction.md`, `references/ui-libraries.md`

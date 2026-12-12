@@ -53,6 +53,44 @@ Put project-wide facts such as test commands in `.agents/LOCAL.md` and skill-spe
 
 ## Token benchmark
 
+### Five formats, one table
+
+<img src="assets/format-study.svg" width="100%" alt="CSV 2659, DOCX extracted text 2712, TOON 2944, Markdown 3276, compact JSON 3703 tokens.">
+
+We took 109 public rules from ten roles at [14d9c1a](https://github.com/beydah/dotagents/tree/14d9c1a/roles). All five decoders restored every field in order. CSV used the fewest tokens on this flat table. TOON used 20.5% fewer tokens than compact JSON.
+
+| Format | Input tokens | Bytes | Encode ms | Decode ms | Round trip |
+| --- | ---: | ---: | ---: | ---: | --- |
+| TOON | 2,944 | 11,701 | 5.109 | 10.361 | 109/109 |
+| Compact JSON | 3,703 | 15,182 | 0.313 | 0.138 | 109/109 |
+| Markdown table | 3,276 | 12,282 | 0.184 | 0.290 | 109/109 |
+| CSV | 2,659 | 11,250 | 0.591 | 0.406 | 109/109 |
+| DOCX table | 2,712 | 38,877 | 245.866 | 115.031 | 109/109 |
+
+DOCX tokens count tab-separated text extracted from the table. Bytes count the saved file. Times are medians of 21 in-memory runs on Windows AMD64 with Python 3.14.6. They depend on the library and hardware. The benchmark uses o200k_base.
+
+### How much role context does one QA task need?
+
+We kept a 27-token browser regression request fixed and varied only the role files. This simulation measures input size. It does not measure answer quality or assume a tool loads every file by default.
+
+| Context supplied | Files | Total input tokens |
+| --- | ---: | ---: |
+| Request only | 0 | 27 |
+| QA rules | 1 | 300 |
+| QA role | 5 | 1,456 |
+| All ten roles | 50 | 14,321 |
+
+[Explore both experiments](https://dotagents.beydahsaglam.com/#tokens) · [Read the benchmark code](assets/src/format-study.py)
+
+Run from a full clone using Python 3.11+ in a virtual environment.
+
+```sh
+python -m pip install tiktoken==0.14.0 python-docx==1.2.0
+python docs/assets/src/format-study.py
+```
+
+### Earlier study with rules and flows
+
 <img src="assets/dotagents-promises.svg" width="100%" alt="TOON 15,811 input tokens, compact JSON 16,946, two-space JSON 22,096.">
 
 We decoded ten role rule files and ten flows at `ae4865b`, verified data equivalence and counted each file separately with tiktoken 0.14.0 (`o200k_base`). The savings depend on data shape. These counts measure prompt size only.
@@ -65,6 +103,9 @@ We decoded ten role rule files and ten flows at `ae4865b`, verified data equival
 [Run the comparison](assets/src/benchmark.py) · [Explore the chart](https://dotagents.beydahsaglam.com/#tokens)
 
 ## What's inside
+
+Each of the 15 shared skills has five templates, five references and five script entries. A vendored engine counts as one entry. Use TOON for structured handoffs and reports. Runnable configs, media and tool entry points keep their native format. [Browse the five welcome templates](../skills/welcome/templates/).
+
 
 The kit ships fifteen [skills](../skills/), ten [roles](../roles/), ten [flows](../flows/), fifteen [tools](../tools/) and fifteen [test files](../tests/). Every skill has `references/`, `scripts/` and `templates/` with at most five files each; `tools/skill_lint.py` checks it.
 

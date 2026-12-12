@@ -306,7 +306,7 @@ Templates (copy and fill, never edit in place):
 
 | File | Use |
 |---|---|
-| [templates/audit-report.md](templates/audit-report.md) | Report skeleton: scorecard, SEO/GEO/AEO findings, priorities |
+| [templates/audit-report.toon](templates/audit-report.toon) | Report skeleton: scorecard, SEO/GEO/AEO findings, priorities |
 | [templates/findings.json](templates/findings.json) | Machine-readable findings and scores, input for score_report.py |
 | [templates/schema-snippets.jsonld](templates/schema-snippets.jsonld) | Organization, Article, Product and BreadcrumbList examples |
 | [templates/robots-ai-bots.txt](templates/robots-ai-bots.txt) | robots.txt example with explicit AI crawler rules |
@@ -335,3 +335,10 @@ Scripts (stdlib Python; each supports `--json` with a `status` of ok/warn/fail a
 **GEO and AEO are emerging disciplines.** If the client seems unfamiliar with these terms, briefly explain them in plain English before diving into the findings. A sentence or two is enough.
 
 **Make the report earn its download.** The DOCX/PDF should feel like something an agency charged for — not a printout of the chat. Use the full visual design, be specific with evidence, and make every table and section genuinely informative.
+
+## Structured outputs
+
+Use TOON for reusable records and reports. Fill the matching template with verified values. Keep native formats for executable configs, web pages, media, public copy and protocol files. Read older Markdown reports when resuming. Preserve local overrides.
+
+- Templates: `templates/audit-report.toon`, `templates/findings.json`, `templates/llms.txt`, `templates/robots-ai-bots.txt`, `templates/schema-snippets.jsonld`
+- References: `references/aeo-checklist.md`, `references/geo-checklist.md`, `references/schema-markup.md`, `references/scoring-and-report.md`, `references/seo-checklist.md`

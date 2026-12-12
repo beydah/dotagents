@@ -21,7 +21,7 @@ incident folder, which tools may run where. Nothing host-specific belongs in thi
 
 1. **Symptom.** One sentence: what is broken, since when, what changed, who is affected.
 2. **Open the record.** `python $S/incident_new.py "<title>" --system <system> --dir <incident dir> --write --json`
-   (default dir `docs/incidents/`; template `templates/incident.md`).
+   (default dir `docs/incidents/`; template `templates/incident.toon`).
 3. **Collect evidence, read-only.**
    - `python $S/endpoint_check.py --url <url> --json` (HTTP status, latency, TLS validity, days to expiry).
    - `python $S/port_exposure_check.py --host <own host> --ports <list> --json` (only hosts the user owns).
@@ -50,6 +50,13 @@ Never write secret values anywhere; never ask the user for tokens or passwords; 
 | `scripts/endpoint_check.py` | HTTP + TLS reachability and certificate expiry |
 | `scripts/port_exposure_check.py` | open-port check with a misleading-network guard |
 | `references/triage-checklist.md` | first five minutes, symptom -> first check, approval gates |
-| `templates/incident.md` | incident record template |
+| `templates/incident.toon` | incident record template |
 
 Every script supports `--json` (with `status`) and an offline `--selftest --json`.
+
+## Structured outputs
+
+Use TOON for reusable records and reports. Fill the matching template with verified values. Keep native formats for executable configs, web pages, media, public copy and protocol files. Read older Markdown reports when resuming. Preserve local overrides.
+
+- Templates: `templates/impact-summary.toon`, `templates/incident.toon`, `templates/postmortem.toon`, `templates/recovery-plan.toon`, `templates/timeline.toon`
+- References: `references/example-impact-summary.toon`, `references/example-postmortem.toon`, `references/example-recovery-plan.toon`, `references/example-timeline.toon`, `references/triage-checklist.md`

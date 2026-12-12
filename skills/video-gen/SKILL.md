@@ -149,3 +149,10 @@ dark styles, too many SFX, vague prompt adjectives, character drift between scen
 
 Selftests (offline, stdlib only, print `{"status": "ok"}`): run each script with `--selftest --json`.
 `motion_check.py --selftest --smoke --json` adds a real 1 s render.
+
+## Structured outputs
+
+Use TOON for reusable records and reports. Fill the matching template with verified values. Keep native formats for executable configs, web pages, media, public copy and protocol files. Read older Markdown reports when resuming. Preserve local overrides.
+
+- Templates: `templates/cues.json`, `templates/example-reel-15s.html`, `templates/judge-report.json`, `templates/scene.html`, `templates/spec.json`
+- References: `references/code-mode.md`, `references/formats-and-styles.md`, `references/generative.md`, `references/model-limits.json`, `references/model-limits.md`

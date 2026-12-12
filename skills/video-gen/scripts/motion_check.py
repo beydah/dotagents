@@ -44,7 +44,7 @@ def _run(tool, *args):
 
 def _limits(folder):
     """Files per folder (recursive, .gitkeep excluded)."""
-    return sum(1 for f in (SKILL / folder).rglob("*") if f.is_file() and f.name != ".gitkeep")
+    return sum(1 for f in (SKILL / folder).rglob("*") if f.is_file() and "__pycache__" not in f.parts and f.name != ".gitkeep")
 
 
 def selftest(smoke=False):

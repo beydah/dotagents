@@ -54,7 +54,7 @@ For head/SEO signals on a few pages, `python .agents/tools/page_head_check.py <u
 
 ## 3. Visual review wave (parallel, no network, at most 5 sub-agents, smallest model tier)
 
-One sub-agent per `review_groups` entry, briefed with `templates/reviewer-prompt.md`. Each reads
+One sub-agent per `review_groups` entry, briefed with `templates/reviewer-prompt.toon`. Each reads
 its sites' contact sheets (`RUN/sheets/`) and spelling candidates and writes
 `RUN/review-<n>.json` per `templates/review.schema.json`.
 
@@ -87,6 +87,13 @@ LOCAL.md names a publish target; save the HTML locally in the same step).
 | `templates/config.example.json` | run config (sites, limits, review groups) |
 | `templates/selection.example.json` | shape of `selection.json` |
 | `templates/review.schema.json` | reviewer output contract |
-| `templates/reviewer-prompt.md` | brief for the visual reviewer sub-agents |
+| `templates/reviewer-prompt.toon` | brief for the visual reviewer sub-agents |
 
 Every script supports `--json` (with `status`) and an offline `--selftest --json`.
+
+## Structured outputs
+
+Use TOON for reusable records and reports. Fill the matching template with verified values. Keep native formats for executable configs, web pages, media, public copy and protocol files. Read older Markdown reports when resuming. Preserve local overrides.
+
+- Templates: `templates/config.example.json`, `templates/retest-report.toon`, `templates/review.schema.json`, `templates/reviewer-prompt.toon`, `templates/selection.example.json`
+- References: `references/example-keyboard-review.toon`, `references/example-link-review.toon`, `references/example-mobile-review.toon`, `references/example-retest-report.toon`, `references/safety-and-severity.md`

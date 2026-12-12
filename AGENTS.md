@@ -50,7 +50,7 @@ read, validate and run it, while it stays compact and readable for models and pe
 - Generated results never go next to the canonical `SKILL.md`; no other files at skill root
   except an optional `LOCAL.md`.
 - The `description` is what harnesses match against, so it must carry the trigger phrases.
-- `references/`, `scripts/` and `templates/` hold at most five files each (a vendored engine
+- `references/`, `scripts/` and `templates/` hold exactly five entries each (a vendored engine
   folder marked with a `.vendored` file counts as one). Merge before adding a sixth.
 - Generator skills are named `<medium>-gen` (`artifact-gen`, `diagram-gen`, `image-gen`,
   `video-gen`, `audio-gen`). They start with an intake of exactly five questions, each with a
