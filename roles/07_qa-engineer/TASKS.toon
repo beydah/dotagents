@@ -1,0 +1,8 @@
+role: 07_qa-engineer
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Map acceptance criteria to tests for one feature.,""
+  T02,open,Run the static suite and record the baseline.,""
+  T03,open,Create the bug-report template.,""
+  T04,done,Role folder created,2026-12-06

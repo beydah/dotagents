@@ -1,0 +1,53 @@
+name: new-project-onboarding
+version: 1
+description: "First-time setup of the kit in a repository - bootstrap .agents/, adopt a role, record a git baseline, audit agent configuration and privacy."
+est_time: 20-30 min
+skills[2]: welcome,plan-loop
+tools[5]: skill_sync.py,agents_layout_audit.py,role_contract_audit.py,privacy_guard_audit.py,tools_audit.py
+roles[3]: 01_product-manager,08_devops-engineer,10_technical-writer
+note: Commands run from the kit root. In a consuming project the kit lives in `.agents/`; pass `--root <project>` or `--root <project>/.agents` as each tool documents.
+purpose: "Turn a bare repository into one an agent can work in safely: roles adopted, rules written down, git baseline recorded, agent configuration and privacy audited."
+use_when[1]:
+  - "First `/welcome` in a repository (the skill detects no role memory), or an explicit \"set this project up for agents\"."
+avoid_when[2]:
+  - "The repository already has role memory and skill outputs: run `/welcome` in returning mode (it writes the \"where were we\" brief) or start `daily-cycle`."
+  - "Read-only exploration of someone else's repository: onboarding writes files."
+inputs[3]:
+  - A repository with git initialized (or permission to run `git init`).
+  - The role to adopt (default `01_product-manager`; see `roles/`).
+  - "Optional: build/test commands and site URLs for `LOCAL.md`."
+steps[13]{id,kind,auto,text,run}:
+  s1a,tool,true,Confirm the kit is intact (dry run) and.,python tools/skill_sync.py --json
+  s1b,tool,true,(cont. step 1),python tools/agents_layout_audit.py --root . --json
+  s2,script,true,"Decide the mode. If it says returning, stop and follow the returning path of skill `welcome`.",python skills/welcome/scripts/first_time_detect.py --root <project> --json
+  s3,command,false,"Record the git baseline, current branch, last five commits. If the tree is dirty, ask whether to commit or stash before touching anything.",git status --porcelain
+  s4,script,true,"Bootstrap the surface (dry run), review, then add `--write`.",python skills/welcome/scripts/agents_bootstrap.py --root <project> --json
+  s5,script,false,Create the role skeleton if the role is missing.,python skills/welcome/scripts/role_stub.py --root <project> --role 01_product-manager --write
+  s6,skill,false,"Invoke skill `welcome` (first-time mode). Adopt the role: read `AGENT.md`, `RULES.toon`, `KNOWLEDGE.toon`; fill `KNOWLEDGE.toon` from the repository (stack, entry points, commands). Write the baseline as the first dated entry of `MEMORY.toon`.",""
+  s7a,script,true,"Audit configuration and privacy: (add `--deny-term <word>` for each private name that must never appear).",python skills/welcome/scripts/ai_config_audit.py --root <project> --json
+  s7b,tool,true,(cont. step 7),python tools/privacy_guard_audit.py --root <project> --json
+  s7c,tool,true,(cont. step 7),python tools/role_contract_audit.py --root <project>/.agents --json
+  s8,manual,false,"Create `LOCAL.md` (project facts: commands, URLs, paths) from what step 6 found.",""
+  s9,command,false,Run (in the kit) and the project's own tests if known.,python -m pytest tests -m static
+  s10,manual,false,Propose three first tasks and write them to `roles/<role>/TASKS.toon`. For larger goals hand over to `plan-and-delegate`.,""
+failure[5]:
+  - "`agents_bootstrap.py` would overwrite an existing file: never force; show the diff and ask."
+  - "Not a git repo: ask before `git init`; without consent, onboard with a \"no baseline\" note."
+  - "`privacy_guard_audit.py` returns `fail` (secret, private path, tracked `.env`): untrack with `git rm --cached <file>`, add to `.gitignore`, and tell the user to rotate any credential that was ever committed. Do not print the secret value in chat or logs."
+  - "`role_contract_audit.py` fails (missing role file, case duplicate): create the file from `role_stub.py` or rename; re-run before continuing."
+  - "Tests fail: report which, do not hide them; onboarding is not done with red tests."
+outputs[4]:
+  - "`roles/<role>/KNOWLEDGE.toon`, `MEMORY.toon`, `TASKS.toon` with real project facts."
+  - `LOCAL.md` and the `.agents/` surface.
+  - "Onboarding brief in chat: stack, risks, audit status, first tasks."
+  - `skills/welcome/state/context.md` (written by the skill).
+done[5]:
+  - "Role files contain project facts, not template text."
+  - `MEMORY.toon` has a dated baseline entry.
+  - `ai_config_audit` and `privacy_guard_audit` have no `fail`; no secret is tracked.
+  - Static tests pass.
+  - The user saw the three proposed tasks; nothing was pushed to a remote.
+related[3]{flow,why}:
+  skill-sync,installs skills globally; step 1 reuses it.
+  daily-cycle,the normal rhythm after onboarding.
+  plan-and-delegate,for the first large task.

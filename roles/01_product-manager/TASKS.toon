@@ -1,0 +1,8 @@
+role: 01_product-manager
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Write the product one-pager and acceptance-criteria template.,""
+  T02,open,List open risks and dependencies.,""
+  T03,open,Review role files for stale rules.,""
+  T04,done,Role folder created,2026-12-05

@@ -3,12 +3,15 @@
 
 Contract
   * folder name matches `NN_kebab-name` (e.g. 01_product-manager)
-  * required files: AGENT.md, RULES.md, KNOWLEDGE.md, MEMORY.md, TASKS.md (all non-empty)
-  * optional: PLAN.md and PLAN-archive.md; anything else is reported as an extra (warn)
+  * required files: AGENT.md (Markdown) and RULES.toon, KNOWLEDGE.toon, MEMORY.toon, TASKS.toon
+    (TOON, https://toonformat.dev); every .toon file must decode
+  * optional: PLAN.toon and PLAN-archive.toon; anything else is reported as an extra (warn)
+  * legacy Markdown role files (RULES.md, KNOWLEDGE.md, MEMORY.md, TASKS.md, PLAN.md) fail:
+    convert them with `tools/toon_convert.py md-role`
   * forbidden legacy files: README.md, HOBBY.md, ENVIRONMENT.md, RESEARCH.md
-  * MEMORY.md is append-only: dated entries (`## YYYY-MM-DD` or `- YYYY-MM-DD`) must not go
-    backwards in time (warn)
-  * RULES.md should contain at least one bullet
+  * RULES.toon has a non-empty `rules` table with unique ids
+  * TASKS.toon `tasks` rows use a status from `statuses` (default open/doing/done/dropped)
+  * MEMORY.toon is append-only: `entries` dates must not go backwards in time (warn)
 
 `--root` may be the `.agents` folder, a project containing `.agents/`, or the `roles/` folder.
 Status: pass | warn | fail.
@@ -21,11 +24,15 @@ import re
 import sys
 from pathlib import Path
 
-REQUIRED = ("AGENT.md", "RULES.md", "KNOWLEDGE.md", "MEMORY.md", "TASKS.md")
-OPTIONAL = ("PLAN.md", "PLAN-archive.md")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _toon  # noqa: E402
+
+REQUIRED = ("AGENT.md", "RULES.toon", "KNOWLEDGE.toon", "MEMORY.toon", "TASKS.toon")
+OPTIONAL = ("PLAN.toon", "PLAN-archive.toon")
+LEGACY_MD = ("rules.md", "knowledge.md", "memory.md", "tasks.md", "plan.md", "plan-archive.md")
+STATUSES = ["open", "doing", "done", "dropped"]
 FORBIDDEN = ("readme.md", "hobby.md", "environment.md", "research.md")
 NAME = re.compile(r"^\d{2}_[a-z0-9]+(-[a-z0-9]+)*$")
-DATE = re.compile(r"^(?:#{1,4}\s*|[-*]\s*)\[?(\d{4}-\d{2}-\d{2})")
 
 
 def roles_dir(root: Path) -> Path:
@@ -50,19 +57,40 @@ def audit_role(role: Path) -> list[tuple[str, str]]:
     for low in FORBIDDEN:
         if low in files:
             out.append(("fail", f"forbidden legacy file {files[low]}"))
+    for low in LEGACY_MD:
+        if low in files:
+            out.append(("fail", f"legacy Markdown role file {files[low]}: convert with tools/toon_convert.py md-role"))
     for name in files.values():
-        if name not in REQUIRED + OPTIONAL and name.lower() not in FORBIDDEN:
+        if name not in REQUIRED + OPTIONAL and name.lower() not in FORBIDDEN + LEGACY_MD:
             out.append(("warn", f"extra file {name}"))
-    rules = role / "RULES.md"
-    if rules.is_file() and rules.read_text(encoding="utf-8", errors="replace").strip():
-        if not re.search(r"^\s*[-*]\s+\S", rules.read_text(encoding="utf-8", errors="replace"), re.M):
-            out.append(("warn", "RULES.md has no bullet rules"))
-    mem = role / "MEMORY.md"
-    if mem.is_file():
-        dates = [m.group(1) for line in mem.read_text(encoding="utf-8", errors="replace").splitlines()
-                 if (m := DATE.match(line.strip()))]
+    data = {}
+    for name in REQUIRED[1:] + OPTIONAL:
+        f = role / name
+        if f.is_file() and f.read_text(encoding="utf-8", errors="replace").strip():
+            try:
+                data[name] = _toon.load(f)
+            except _toon.ToonError as e:
+                out.append(("fail", f"{name} is not valid TOON: {e}"))
+    rules = data.get("RULES.toon")
+    if rules is not None:
+        rows = rules.get("rules") if isinstance(rules, dict) else None
+        if not rows:
+            out.append(("warn", "RULES.toon has no rules"))
+        else:
+            ids = [r.get("id") for r in rows if isinstance(r, dict)]
+            if len(ids) != len(set(ids)) or None in ids:
+                out.append(("fail", "RULES.toon rule ids must be present and unique"))
+    tasks = data.get("TASKS.toon")
+    if isinstance(tasks, dict):
+        allowed = tasks.get("statuses") or STATUSES
+        for r in tasks.get("tasks", []):
+            if isinstance(r, dict) and r.get("status") not in allowed:
+                out.append(("fail", f"TASKS.toon task {r.get('id')} has unknown status {r.get('status')!r}"))
+    mem = data.get("MEMORY.toon")
+    if isinstance(mem, dict):
+        dates = [str(e.get("date", "")) for e in mem.get("entries", []) if isinstance(e, dict)]
         if dates != sorted(dates):
-            out.append(("warn", "MEMORY.md dated entries are not chronological (append-only log)"))
+            out.append(("warn", "MEMORY.toon entries are not chronological (append-only log)"))
     return out
 
 

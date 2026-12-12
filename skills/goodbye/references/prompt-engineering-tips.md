@@ -12,7 +12,7 @@ better next session. Include things done well, not only failures.
 | Give the file or path | Agent searched broadly | "In `src/a/b.py`, function `c`..." |
 | One task per request | Mixed asks, one half forgotten | Split, or number the items |
 | Say what NOT to touch | Unwanted edits | "Do not change the public API." |
-| Name constraints once, in a rules file | Same rule repeated 3 times | Move it to `AGENTS.md` or `RULES.md` |
+| Name constraints once, in a rules file | Same rule repeated 3 times | Move it to `AGENTS.md` or `RULES.toon` |
 | Paste the exact error | Paraphrased failure, guesswork | Paste the full message and command |
 | Give examples of the desired output | Several format retries | Show one sample row or section |
 | Ask for a plan before large work | Large wrong turn | "List the steps first; wait for OK." |
@@ -22,7 +22,7 @@ better next session. Include things done well, not only failures.
 | Verify, do not trust | "Done" accepted without a check | "Run X and show the output." |
 | Provide the audience | Wrong tone or depth | "For a non-technical reader, 5 lines." |
 | Keep instructions positive and specific | "Don't be verbose" ignored | "Answer in at most 5 bullets." |
-| Capture decisions as they happen | Same decision rediscovered | "Add this to MEMORY.md." |
+| Capture decisions as they happen | Same decision rediscovered | "Add this to MEMORY.toon." |
 
 ## Selection procedure
 

@@ -1,0 +1,19 @@
+role: 08_devops-engineer
+file: knowledge
+to_fill[3]:
+  - "Hosts, environments and access paths."
+  - Deploy commands and approval steps.
+  - On-call and escalation contacts.
+facts[12]{topic,fact,updated}:
+  pipelines,"Build once, promote the same artifact.",""
+  pipelines,"Fail fast: lint, tests, then build.",""
+  pipelines,Cache with explicit keys; log durations.,""
+  operations,Health checks and readiness probes defined.,""
+  operations,Runbooks for top failure modes.,""
+  operations,"Disk, memory and certificate expiry monitored.",""
+  recovery,RPO and RTO written down.,""
+  recovery,Restore drill each quarter.,""
+  recovery,Backups stored off the primary host.,""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

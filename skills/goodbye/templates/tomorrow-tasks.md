@@ -1,7 +1,7 @@
 # Tasks for tomorrow - <YYYY-MM-DD>
 
 Exactly five when evidence exists; fewer is fine, never invented. Cross-check
-each against MEMORY.md and the changelog before listing it.
+each against MEMORY.toon and the changelog before listing it.
 
 | # | What (starts with a verb) | Evidence (session moment or file:line) | Why tomorrow |
 |---|---------------------------|----------------------------------------|--------------|

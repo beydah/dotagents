@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Create the five-file role skeleton under `.agents/roles/<NN_role-name>/`.
 
-Files: AGENT.md, RULES.md, KNOWLEDGE.md, MEMORY.md, TASKS.md. AGENT/RULES/TASKS
-come from ../templates/role-*.md when present. Dry-run by default; --write
+Files: AGENT.md (Markdown) plus RULES.toon, KNOWLEDGE.toon, MEMORY.toon, TASKS.toon (TOON),
+rendered from ../templates/role-*.{md,toon} when present. Dry-run by default; --write
 creates only files that do not exist yet (existing role docs are never
 overwritten).
 """
@@ -14,10 +14,13 @@ import re
 import sys
 import tempfile
 
-FILES = {"AGENT.md": "role-agent.md", "RULES.md": "role-rules.md", "TASKS.md": "role-tasks.md"}
-FALLBACK = {"AGENT.md": "# {{ROLE}}\n\n## Mission\n\n", "RULES.md": "# Rules\n\n- \n",
-            "TASKS.md": "# Tasks\n\n- [ ] \n",
-            "KNOWLEDGE.md": "# Knowledge\n\n", "MEMORY.md": "# Memory (append-only)\n\n"}
+FILES = {"AGENT.md": "role-agent.md", "RULES.toon": "role-rules.toon", "TASKS.toon": "role-tasks.toon",
+         "KNOWLEDGE.toon": "role-knowledge.toon", "MEMORY.toon": "role-memory.toon"}
+FALLBACK = {"AGENT.md": "# {{ROLE}}\n\n## Mission\n\n",
+            "RULES.toon": "role: {{ROLE}}\nfile: rules\nrules: []\n",
+            "TASKS.toon": "role: {{ROLE}}\nfile: tasks\nstatuses[4]: open,doing,done,dropped\ntasks: []\n",
+            "KNOWLEDGE.toon": "role: {{ROLE}}\nfile: knowledge\nfacts: []\n",
+            "MEMORY.toon": "role: {{ROLE}}\nfile: memory\nentries: []\n"}
 
 
 def add_args(p):

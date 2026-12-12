@@ -1,0 +1,6 @@
+role: 06_backend-engineer
+file: memory
+rule: "Append-only: add entries at the end; never edit or delete existing ones."
+entries[2]{date,title,fact,why,follow_up}:
+  2026-12-06,role created,role created from the dotagents kit (0.2.0).,"give this role persistent rules, knowledge, memory and tasks, with clear boundaries and handoffs.",run `/welcome 06_backend-engineer` to fill `KNOWLEDGE.md` from the project.
+  2026-12-12,role files moved to TOON,"RULES, KNOWLEDGE, MEMORY, TASKS (and PLAN) are now .toon files; AGENT.md stays Markdown.","Flows and role state become machine-readable for tools (flow_lint, flow_run, role_contract_audit).",Edit role files as TOON; append memory with skills/goodbye/scripts/memory_append.py.

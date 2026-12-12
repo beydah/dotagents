@@ -1,6 +1,6 @@
 # Architecture
 
-dotagents is a plain folder of Markdown and small Python scripts. It has no runtime and no
+dotagents is a plain folder of Markdown, TOON data files and small Python scripts. It has no runtime and no
 server. The repository root is the `.agents/` folder itself, so every path below is relative
 to that folder.
 
@@ -9,7 +9,7 @@ to that folder.
 | Block | Where | What it is |
 |---|---|---|
 | Skill | `skills/<name>/SKILL.md` | A reusable procedure the agent loads when its trigger phrases match |
-| Flow | `flows/<name>.md` | A recipe that chains skills and tools: order, output paths, approval gates |
+| Flow | `flows/<name>.toon` | A recipe that chains skills and tools: order, output paths, approval gates |
 | Role | `roles/NN_kebab-name/` | A persistent persona with rules, knowledge, memory and a task queue |
 | Tool | `tools/<name>.py` | An `argparse` script that prints JSON with a `status` field; read-only by default |
 | Test | `tests/test_<name>.py` | A pytest contract check, marked `static` or `live` |

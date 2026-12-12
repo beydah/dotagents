@@ -1,0 +1,8 @@
+role: 10_technical-writer
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Inventory existing docs and mark stale ones.,""
+  T02,open,Create the glossary.,""
+  T03,open,Verify the install guide from a clean checkout.,""
+  T04,done,Role folder created,2026-12-06

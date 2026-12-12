@@ -1,0 +1,58 @@
+name: daily-cycle
+version: 1
+description: "Start-to-end working day - stand-up, focused work with small commits, and a session close that preserves memory, rules and tomorrow's tasks."
+est_time: 10 min start + 15-20 min close (work time not counted)
+skills[3]: sup,goodbye,welcome
+tools[2]: daily_git_activity.py,role_contract_audit.py
+roles[2]: 01_product-manager,10_technical-writer
+note: "Commands run from the kit root (this repository, or the `.agents/` folder of a consuming project). Skill scripts live in `skills/<skill>/scripts/`, shared tools in `tools/`."
+purpose: "Give each working day a consistent beginning and end so decisions, commits and next steps are never lost between sessions."
+use_when[2]:
+  - "Every working day that touches the repository: `/sup` in the morning, `/goodbye` at the end."
+  - "When someone asks \"what did we do yesterday and what should we do today\"."
+avoid_when[2]:
+  - "First visit to a repository with no role memory: run `new-project-onboarding` first."
+  - "When you only need a one-off deep audit or a plan: use `site-health-check` or `plan-and-delegate`; `sup` is a 5-10 minute tour, not an audit."
+inputs[3]:
+  - Git history of the repository (and of sibling repos if the workspace holds several).
+  - "Harness session logs of the previous day, if available."
+  - "The adopted role's `TASKS.toon`, `MEMORY.toon`, `RULES.toon` under `roles/<role>/`."
+steps[17]{id,kind,auto,text,run}:
+  s1a,script,true,"Gather facts for the stand-up (read-only): (add `--date YYYY-MM-DD` after a weekend or holiday, `--top 10` to widen the ranking). - Cross-check with (use `--scan-dir <dir>` when several repos sit under one folder).",python skills/sup/scripts/git_yesterday.py --repo . --json
+  s1b,script,true,(cont. step 1),python skills/sup/scripts/dirty_repos.py --root . --depth 2 --json
+  s1c,script,true,(cont. step 1),python skills/sup/scripts/push_status.py --repo . --json
+  s1d,script,true,(cont. step 1),python skills/sup/scripts/todo_extract.py --repo . --limit 20 --json
+  s1e,tool,true,(cont. step 1),python tools/daily_git_activity.py --repo . --days 1 --json
+  s2,script,false,"Invoke skill `sup`. It builds the \"yesterday\" and \"today\" tables, exactly five rows each, columns When / What / Why / How / Net Value. To render them from a JSON file (see `skills/sup/templates/standup.json` for the shape).",python skills/sup/scripts/standup_table.py --input standup.json --write skills/sup/outputs/<YYYY-MM-DD>_standup.md
+  s3,manual,false,"Decision: if `dirty_repos.py` lists repos with uncommitted work, decide per repo to commit (by file name) or record it as a blocker in the \"today\" table.",""
+  s4,manual,false,Copy the chosen tasks into `roles/<role>/TASKS.toon` as in progress. For multi-part work switch to `plan-and-delegate`.,""
+  s5a,command,false,"Work. Commit in small steps, staging files by name (never). Append decisions to `MEMORY.toon` (append-only) (omit `--write` for a dry run).",git add -A
+  s5b,script,false,(cont. step 5),"python skills/goodbye/scripts/memory_append.py --file roles/<role>/MEMORY.toon --title \"<short title>\" --entry \"<text>\" --write"
+  s6,manual,false,"When the user states a new rule, append it to `roles/<role>/RULES.toon` and follow it immediately.",""
+  s7a,script,true,"At the end invoke skill `goodbye`. Its helpers: flags files that must not be committed (env files, secrets). finds broken doc links. confirms role folders still match the contract after edits.",python skills/goodbye/scripts/uncommitted_scan.py --repo .
+  s7b,script,false,(cont. step 7),"python skills/goodbye/scripts/session_summary.py --repo . --since \"midnight\" --write skills/goodbye/outputs/<YYYY-MM-DD>_session.md"
+  s7c,script,true,(cont. step 7),python skills/goodbye/scripts/docs_link_check.py --root .
+  s7d,tool,true,(cont. step 7),python tools/role_contract_audit.py --root . --json
+  s7e,script,false,(cont. step 7),python skills/goodbye/scripts/tomorrow_tasks.py --root . --write skills/goodbye/outputs/<YYYY-MM-DD>_tomorrow.md
+  s8,manual,false,"Commit what remains, by file name. Ask exactly one line before any push.",""
+failure[5]:
+  - "`git_yesterday.py` returns no commits: widen with `--date`, or fall back to harness session logs; say \"no commits found\" in the table instead of inventing rows."
+  - "Not a git repo or script error: report the error text, continue the stand-up from session logs and `TASKS.toon`, and flag the missing evidence."
+  - "`uncommitted_scan.py` flags a secret-like file: do not commit it; add it to `.gitignore`, tell the user, and continue with the remaining files."
+  - "`role_contract_audit.py` reports `fail`: fix the role folder (missing file, case duplicate) before the final commit."
+  - "Commit hook fails: fix the cause and create a new commit; never bypass hooks."
+outputs[4]:
+  - Two stand-up tables in chat; optional `skills/sup/outputs/<YYYY-MM-DD>_standup.md`.
+  - `skills/goodbye/outputs/<YYYY-MM-DD>_session.md` and `..._tomorrow.md`.
+  - "Updated `TASKS.toon`, `MEMORY.toon`, optionally `RULES.toon`."
+  - Commits on the working branch.
+done[5]:
+  - "Both tables have five evidence-backed rows (or an explicit \"no evidence\" note)."
+  - "Working tree is clean, or every leftover is explained."
+  - Tomorrow's five tasks are written down.
+  - New rules are in `RULES.toon`; decisions are in `MEMORY.toon`.
+  - No secret was committed; no push happened without confirmation.
+related[3]{flow,why}:
+  new-project-onboarding,run once before the first cycle.
+  plan-and-delegate,for tasks too big for one day.
+  skill-sync,after a skill was edited during the day.

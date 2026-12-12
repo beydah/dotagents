@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Append one dated entry to an append-only MEMORY.md.
+"""Append one dated entry to an append-only MEMORY.toon.
 
-Dry-run by default (prints the entry). With --write the entry is appended at
-the end of the file; existing text is never rewritten. Refuses entries that
-look like they contain secrets. The check mode (no --entry) verifies that the
-dated headings in the file are in ascending order.
+MEMORY.toon holds an `entries[N]{date,title,fact,why,follow_up}` table. Dry-run by
+default (prints the new row). With --write one row is appended at the end of the table and
+the row count is bumped; existing rows are never rewritten. Refuses entries that look like
+they contain secrets. The check mode (no --entry) verifies that entry dates ascend.
 """
 import argparse
 import datetime
@@ -15,13 +15,31 @@ import sys
 import tempfile
 
 SECRET = re.compile(r"(?i)\b(api[_-]?key|token|password|secret)\s*[:=]\s*\S{8,}")
-HEAD = re.compile(r"^## (\d{4}-\d{2}-\d{2})", re.M)
+FIELDS = ["date", "title", "fact", "why", "follow_up"]
+
+
+def _toon():
+    """Import the kit's stdlib TOON codec (tools/_toon.py) from the nearest parent kit."""
+    import importlib.util
+    here = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(6):
+        cand = os.path.join(here, "tools", "_toon.py")
+        if os.path.isfile(cand):
+            spec = importlib.util.spec_from_file_location("_toon", cand)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+        here = os.path.dirname(here)
+    raise SystemExit("tools/_toon.py not found above this script")
 
 
 def add_args(p):
-    p.add_argument("--file", default="MEMORY.md")
-    p.add_argument("--entry", default="", help="entry text (markdown)")
-    p.add_argument("--title", default="", help="short title after the date")
+    p.add_argument("--file", default="MEMORY.toon")
+    p.add_argument("--entry", default="", help="the decision or fact")
+    p.add_argument("--title", default="", help="short title")
+    p.add_argument("--why", default="", help="why it matters")
+    p.add_argument("--follow-up", dest="follow_up", default="", help="next step, if any")
+    p.add_argument("--role", default="", help="role folder name, used when the file is new")
     p.add_argument("--date", default=datetime.date.today().isoformat())
     p.add_argument("--write", action="store_true", help="append to the file")
 
@@ -34,34 +52,49 @@ def read(path):
 
 
 def run(a):
+    T = _toon()
     text = read(a.file)
-    dates = HEAD.findall(text)
+    doc = T.loads(text) if text.strip() else {"role": getattr(a, "role", "") or "", "file": "memory",
+                                               "rule": "Append-only: add entries at the end; never edit or delete existing ones.",
+                                               "entries": []}
+    entries = doc.setdefault("entries", [])
+    dates = [str(e.get("date", "")) for e in entries]
     ordered = dates == sorted(dates)
     if not a.entry:
-        return {"status": "ok" if ordered else "warn", "entries": len(dates), "ordered": ordered}
-    if SECRET.search(a.entry):
+        return {"status": "ok" if ordered else "warn", "entries": len(entries), "ordered": ordered}
+    blob = " ".join([a.entry, a.title, getattr(a, "why", ""), getattr(a, "follow_up", "")])
+    if SECRET.search(blob):
         return {"status": "fail", "error": "entry looks like it contains a secret"}
-    heading = f"## {a.date}" + (f" - {a.title}" if a.title else "")
-    block = f"\n{heading}\n{a.entry.strip()}\n"
+    row = {"date": a.date, "title": a.title or a.entry[:40], "fact": a.entry.strip(),
+           "why": getattr(a, "why", ""), "follow_up": getattr(a, "follow_up", "")}
+    if dates and a.date < dates[-1]:
+        return {"status": "fail", "error": f"date {a.date} is before the last entry {dates[-1]} (append-only)"}
+    new = dict(doc)
+    new["entries"] = entries + [row]
+    out = T.dumps(new) + "\n"
+    # Append-only guarantee: the old rows must survive byte-for-byte as decoded values.
+    assert T.loads(out)["entries"][: len(entries)] == entries
     if a.write:
-        with open(a.file, "a", encoding="utf-8", newline="\n") as fh:
-            fh.write(block if text.endswith("\n") or not text else "\n" + block)
-    return {"status": "ok", "entry": block, "written": bool(a.write)}
+        with open(a.file, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(out)
+    return {"status": "ok", "entry": row, "written": bool(a.write)}
 
 
 def selftest():
+    def ns(**kw):
+        base = dict(file=path, entry="", title="", why="", follow_up="", role="01_dev", date="", write=False)
+        base.update(kw)
+        return argparse.Namespace(**base)
     with tempfile.TemporaryDirectory() as tmp:
-        path = os.path.join(tmp, "MEMORY.md")
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write("# Memory\n\n## 2026-01-01\nold entry\n")
-        res = run(argparse.Namespace(file=path, entry="new fact", title="t", date="2026-01-02",
-                                     write=True))
+        path = os.path.join(tmp, "MEMORY.toon")
+        first = run(ns(entry="old entry", title="t0", date="2026-01-01", write=True))
+        res = run(ns(entry="new fact", title="t", date="2026-01-02", write=True))
         text = read(path)
-        bad = run(argparse.Namespace(file=path, entry="token = abcdefghijkl", title="",
-                                     date="2026-01-03", write=True))
-        chk = run(argparse.Namespace(file=path, entry="", title="", date="", write=False))
-    okay = res["written"] and text.startswith("# Memory\n\n## 2026-01-01\nold entry\n") \
-        and "new fact" in text and bad["status"] == "fail" and chk["entries"] == 2
+        bad = run(ns(entry="token = abcdefghijkl", date="2026-01-03", write=True))
+        back = run(ns(entry="late", date="2025-01-01", write=True))
+        chk = run(ns())
+    okay = first["written"] and res["written"] and "new fact" in text and "entries[2]" in text \
+        and bad["status"] == "fail" and back["status"] == "fail" and chk["entries"] == 2
     return {"status": "ok" if okay else "fail", "check": "append-only, secret refusal, order"}
 
 

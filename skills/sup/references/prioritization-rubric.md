@@ -30,7 +30,7 @@ Sort by total; break ties by urgency.
 
 1. **Why today** must have an answer: left half-done, failing in production, or
    blocking the next job. No answer means no row.
-2. **Cross-check stale items.** Search `MEMORY.md` and the changelog for the same
+2. **Cross-check stale items.** Search `MEMORY.toon` and the changelog for the same
    topic; if a closure record exists, do not suggest it and note the staleness
    in one line.
 3. **No large refactors or audits.** Those belong to `/welcome`, `/plan-loop`

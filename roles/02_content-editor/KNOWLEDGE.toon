@@ -1,0 +1,24 @@
+role: 02_content-editor
+file: knowledge
+to_fill[4]:
+  - "Brand voice, audience and tone."
+  - "Content types and where they live (CMS, files, tracker)."
+  - Keyword list and internal-link map.
+  - Approved source list and review contacts.
+facts[16]{topic,fact,updated}:
+  brief checklist,"Audience, search intent and primary keyword agreed.",""
+  brief checklist,Source list attached; each source dated and trusted.,""
+  brief checklist,"Target URL, content type and length range known.",""
+  brief checklist,Reviewer and approval path named.,""
+  writing checklist,Answer the main question in the first paragraph.,""
+  writing checklist,One H1; H2/H3 nested without skipping levels.,""
+  writing checklist,"Short paragraphs, concrete examples, defined terms.",""
+  writing checklist,FAQ answers are self-contained.,""
+  writing checklist,Descriptive internal links; cite primary sources where appropriate.,""
+  pre-review checklist,Quality tool run; all dimensions >= 80.,""
+  pre-review checklist,"No leaks: draft markers, internal names, test data.",""
+  pre-review checklist,"Names, numbers and dates re-checked against sources.",""
+  pre-review checklist,Meta title and description drafted.,""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

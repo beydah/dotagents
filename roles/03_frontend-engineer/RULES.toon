@@ -1,0 +1,16 @@
+role: 03_frontend-engineer
+file: rules
+note: New user rules are appended with the date and apply immediately.
+rules[12]{id,added,rule}:
+  R01,"",Reuse existing tokens and components before adding new ones.
+  R02,"","Every interactive element has hover, focus, active, disabled and error states."
+  R03,"",Keyboard access and visible focus are mandatory; contrast meets WCAG AA.
+  R04,"","Test at mobile, tablet and desktop widths before declaring a change done."
+  R05,"",Motion is purposeful and honours `prefers-reduced-motion`.
+  R06,"",No new dependency without user approval and a size/benefit note.
+  R07,"","Keep rollback simple: small commits, one concern each."
+  R08,"","Fix the root cause in the shared component, not on each page."
+  R09,"",Stage files by name; never `git add -A`; never `--no-verify`; never force push or `reset --hard`; ask before every push.
+  R10,"","Never put secrets, tokens, `.env` content or personal data into reports, docs, logs, mails or commits."
+  R11,"",Prefer read-only discovery; no write to external or live systems without explicit user approval.
+  R12,"","Record decisions and assumptions in `MEMORY.toon`, append-only and dated."

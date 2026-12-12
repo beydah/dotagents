@@ -1,0 +1,8 @@
+role: 04_seo-specialist
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Run a baseline search-audit on the primary site.,""
+  T02,open,Agree the keyword model with the content editor.,""
+  T03,open,Define the recurring site-health-check schedule.,""
+  T04,done,Role folder created,2026-12-05

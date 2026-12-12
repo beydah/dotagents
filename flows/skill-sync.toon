@@ -1,0 +1,46 @@
+name: skill-sync
+version: 1
+description: "Propagate the canonical skills to every harness folder (and optionally to a project) with skill_sync.py, and prove parity with skill_parity_check.py."
+est_time: 5-10 min
+skills[1]: welcome
+tools[4]: skill_sync.py,skill_parity_check.py,tools_audit.py,agents_layout_audit.py
+roles[2]: 08_devops-engineer,10_technical-writer
+note: Commands run from the kit root. `skills/` is the single source of truth.
+purpose: "Keep one canonical copy of each skill and make the same version visible to Claude Code, Codex, the generic agents folder and Antigravity/Gemini, while preserving designated local override files. Canonical files at the destination are replaced on apply."
+use_when[2]:
+  - "A skill was edited or added, the kit was updated with `git pull`, or a new machine is set up."
+  - A harness reports a stale or missing skill.
+avoid_when[2]:
+  - "To distribute project-specific overrides: put those in the skill's `LOCAL.md`, which is never copied or overwritten."
+  - "To delete a skill from targets: the tool never deletes; remove old copies by hand after confirming with the user."
+inputs[3]:
+  - Canonical folder `skills/` (default `--source`).
+  - "Existing target folders: `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, `~/.gemini/antigravity/skills` (only when `~/.gemini` exists, or with `--all-harnesses`)."
+  - "Optional project: `--project DIR` adds `DIR/.agents/skills` when that folder exists."
+steps[9]{id,kind,auto,text,run}:
+  s1a,command,false,"Run the contract tests and static audits: Fix failures first; syncing a broken skill spreads the breakage.",python -m pytest tests -m static
+  s1b,tool,true,(cont. step 1),python tools/tools_audit.py --json
+  s1c,tool,true,(cont. step 1),python tools/agents_layout_audit.py --root . --json
+  s2,tool,true,"Dry run (default, writes nothing). Add `--skills welcome,sup` to limit, `--all-harnesses` to include Antigravity, `--project <dir>` to include a project. Read the JSON: `status` is `pass` (already in sync) or `changes` (pending), with the list of changed files.",python tools/skill_sync.py --json
+  s3,manual,false,"Decision: for any target file that is newer than canonical, someone edited the copy. Port the edit back into `skills/<name>/` and re-run step 2; do not overwrite it.",""
+  s4,tool,true,"Apply (or `--apply --project DIR` for project targets). Expect `status: applied`. `outputs/` and `state/` folders are never copied.",python tools/skill_sync.py --install-global --json
+  s5,tool,true,Verify parity (`--skill <name>` to limit). Every canonical skill must report identical md5 to each installed copy.,python tools/skill_parity_check.py --require-all --json
+  s6,manual,false,Re-run step 2; it must now report `pass` with no pending file.,""
+  s7,manual,false,Open a fresh agent session and confirm one skill (for example `welcome`) is discovered.,""
+failure[5]:
+  - "`status: fail` from `skill_sync.py`: read the error (bad `--source`, unreadable target), fix the path, re-run the dry run before applying."
+  - "`skill_parity_check.py` reports a drifted copy: diff it against canonical; if the copy has wanted edits port them back, then re-apply."
+  - "A skill is reported as \"extra\" (installed but not canonical): warning only; ask the user whether to remove it manually. Never delete automatically."
+  - "A legacy skill with an overlapping trigger is still installed (for example an older UI skill): remove it by hand after approval so two skills do not both trigger."
+  - "Permission error on a harness folder: skip that target, report it, apply the rest."
+outputs[2]:
+  - Updated skill copies in the harness folders.
+  - JSON of the final dry run and of the parity check (paste the `status` lines in chat; save to `skills/welcome/outputs/<YYYY-MM-DD>_skill-sync.json` if a record is wanted).
+done[4]:
+  - Static tests and audits pass before and after.
+  - Final dry run shows `pass`; parity check shows `pass`.
+  - No local-only edit was overwritten; `LOCAL.md` files untouched.
+  - Only canonical skill folders were touched in global locations.
+related[2]{flow,why}:
+  new-project-onboarding,uses this flow as its first step.
+  daily-cycle,run after a skill edit during the day.

@@ -21,8 +21,8 @@ contributing is mostly writing clear files and keeping the contracts green.
 | Skill | `skills/<name>/SKILL.md` | YAML frontmatter with `name` and `description`; subfolders `references/`, `scripts/`, `templates/`, `outputs/`, `state/` |
 | Tool | `tools/<name>.py` | `argparse`, `--json`, mandatory `status` field, read-only by default |
 | Test | `tests/test_<name>.py` | pytest, marked `static` or `live` |
-| Flow | `flows/<name>.md` | Purpose, Trigger, Inputs, Steps, Outputs, Done criteria |
-| Role | `roles/NN_kebab-name/` | `AGENT.md`, `RULES.md`, `KNOWLEDGE.md`, `MEMORY.md`, `TASKS.md` |
+| Flow | `flows/<name>.toon` | Purpose, Trigger, Inputs, Steps, Outputs, Done criteria |
+| Role | `roles/NN_kebab-name/` | `AGENT.md`, `RULES.toon`, `KNOWLEDGE.toon`, `MEMORY.toon`, `TASKS.toon` |
 
 ## Workflow
 

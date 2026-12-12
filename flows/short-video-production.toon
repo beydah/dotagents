@@ -1,0 +1,50 @@
+name: short-video-production
+version: 1
+description: "Produce a 10-30 second vertical or horizontal video from HTML scenes with the motion-loop skill, scored by a director-judge loop (threshold 80)."
+est_time: 45-90 min
+skills[1]: motion-loop
+tools[1]: privacy_guard_audit.py
+roles[3]: 05_video-producer,02_content-editor,01_product-manager
+note: "Commands run from the kit root. A project folder is `skills/motion-loop/outputs/<YYYY-MM-DD>_<slug>/` and holds `spec.json`, `scenes.html`, optional `extra.js`, `assets/`, `cues.json`."
+purpose: "Turn a message and some assets into a finished MP4 for Instagram, TikTok or YouTube Shorts."
+use_when[1]: "\"Make a video\", \"prepare a reel\", \"short\", \"animated promo\" with a topic and platform."
+avoid_when[3]:
+  - "Live-action or realistic people: the skill makes typography, graphics, SVG, images and ready-made clips only."
+  - "Videos longer than a few minutes, or editing an existing footage timeline."
+  - "Uploading: this flow never posts to a platform."
+inputs[3]:
+  - "Message, call to action, length (default 15-30 s), aspect ratio (9:16 or 16:9)."
+  - "Brand tokens and assets (logo, fonts, images, clips) from `LOCAL.md`."
+  - "Machine requirements: Python with Playwright (Chromium) and numpy; ffmpeg is bundled via imageio-ffmpeg."
+steps[11]{id,kind,auto,text,run}:
+  s1,script,true,Check tools (offline contract and a one-second render smoke test). Report missing pieces.,python skills/motion-loop/scripts/motion_check.py --selftest --json
+  s2,script,true,"Write a one-paragraph brief and a scene list (time, visual, text, audio). Create the project folder and `spec.json` from `skills/motion-loop/templates/spec.json` (lists valid formats).",python skills/motion-loop/scripts/motion_render.py --list-formats
+  s3,script,true,Bring assets in. Get the user's OK before any download (videos become silent VP9 WebM; `--audio-only` extracts WAV).,python skills/motion-loop/scripts/motion_assets.py <src> --project <dir> --name <clip> --start 0 --dur 4 --width 1080 --json
+  s4,skill,false,Invoke skill `motion-loop`. The director writes `scenes.html` (and `extra.js`) using `window.__seek(t)` timing.,""
+  s5a,script,true,"Audio: edit `cues.json` (template in `templates/cues.json`) and run. For narration (experimental, Windows only) then list it under `files` in `cues.json`.",python skills/motion-loop/scripts/motion_audio.py <dir>/cues.json --out <dir>/audio.wav --json
+  s5b,script,true,(cont. step 5),"python skills/motion-loop/scripts/motion_tts.py \"<text>\" --out <dir>/voice.wav --rate 0"
+  s6,script,true,Preview cheaply.,python skills/motion-loop/scripts/motion_render.py <dir> --preview-frames 6 --scale 0.5
+  s7,script,true,Full render.,python skills/motion-loop/scripts/motion_render.py <dir> --json
+  s8,script,true,"Verify; it checks resolution, duration (+-0.15 s), fps, audio stream, size, and writes `contact.png`.",python skills/motion-loop/scripts/motion_check.py <dir> --frames 8 --json
+  s9,manual,false,"The judge scores out of 100 using `references/judge-rubric.md` (hook in the first two seconds, legibility on mobile, pacing, brand fit, audio balance). Below 80, revise the named weakness and re-render.",""
+  s10,tool,true,Export final MP4 and a poster frame; keep scene HTML so edits stay cheap. Optionally run on the project folder.,python tools/privacy_guard_audit.py --root <dir> --json
+failure[7]:
+  - "Playwright or Chromium missing: install per the skill's setup notes; if the user declines, stop and report."
+  - "Clip will not decode: transcode with `motion_assets.py` (H.264 MP4 is unsupported by the bundled Chromium); never reference raw MP4 in scenes."
+  - "`motion_check.py` duration or resolution mismatch: fix `spec.json` and re-render, not the scene timing."
+  - "No audio stream although the spec requires one: regenerate `audio.wav` and confirm the `audio` key in `spec.json`."
+  - "Score stuck below 80 after three rounds: simplify (fewer scenes, bigger type) or ask the user which criterion to relax."
+  - "Text outside safe areas: move it inside the platform margins in `scenes.html`."
+  - "TTS unavailable (non-Windows): use on-screen text and music only."
+outputs[2]:
+  - "In `skills/motion-loop/outputs/<YYYY-MM-DD>_<slug>/`: final MP4, `contact.png`, poster frame, `scenes.html`, `spec.json`, `cues.json`, judge report (`templates/judge-report.json`)."
+  - "Frames, WAV and intermediate MP4 are gitignored by the skill."
+done[4]:
+  - Score at least 80; `motion_check.py` reports no failure.
+  - Length and aspect ratio match the request; text inside platform safe areas.
+  - Only assets supplied by the user or licensed for use appear.
+  - Nothing was uploaded to a platform.
+related[3]{flow,why}:
+  content-creation,script and copy for the video.
+  architecture-diagram,diagrams can be reused as scenes.
+  release-artifact,to present the video page to stakeholders.

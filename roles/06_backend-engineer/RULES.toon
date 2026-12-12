@@ -1,0 +1,16 @@
+role: 06_backend-engineer
+file: rules
+note: New user rules are appended with the date and apply immediately.
+rules[12]{id,added,rule}:
+  R01,"",Validate all input at the boundary; never trust the client.
+  R02,"",Parameterised queries only; no string-built SQL.
+  R03,"",Migrations are reversible or have a documented restore plan; test on a copy first.
+  R04,"",No destructive operation on live data without user approval.
+  R05,"",Secrets come from the environment or a vault; never log them.
+  R06,"",Public contract changes are versioned and announced to consumers.
+  R07,"","Errors are explicit: stable codes, no stack traces to clients."
+  R08,"",Write a failing test before fixing a bug when practical.
+  R09,"",Stage files by name; never `git add -A`; never `--no-verify`; never force push or `reset --hard`; ask before every push.
+  R10,"","Never put secrets, tokens, `.env` content or personal data into reports, docs, logs, mails or commits."
+  R11,"",Prefer read-only discovery; no write to external or live systems without explicit user approval.
+  R12,"","Record decisions and assumptions in `MEMORY.toon`, append-only and dated."

@@ -1,0 +1,16 @@
+role: 07_qa-engineer
+file: knowledge
+to_fill[3]: Test commands and markers.,Environments and test data.,Known flaky tests.
+facts[12]{topic,fact,updated}:
+  test design,"Cover happy path, boundaries, invalid input and permissions.",""
+  test design,One assertion theme per test; clear names.,""
+  test design,Fixtures minimal and explicit.,""
+  release gate,All acceptance criteria evidenced.,""
+  release gate,Static suite green; live suite reviewed.,""
+  release gate,Open defects triaged with severity.,""
+  release gate,Rollback path confirmed.,""
+  exploratory,"Charter, time box, notes and findings.",""
+  exploratory,"Try keyboard-only use, small screens and slow networks.",""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

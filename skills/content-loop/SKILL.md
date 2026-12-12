@@ -28,7 +28,7 @@ the repo's `LOCAL.md`, never here.
    references, keyword lists, rubrics, flows, tools) are part of it.
 2. **No LOCAL.md but `.agents/` exists:** create `LOCAL.md` from the
    "Product slots" list below, filled from the repo's `AGENTS.md`,
-   `.agents/tools/`, `.agents/flows/` and `.agents/roles/*/RULES.md`. Write
+   `.agents/tools/`, `.agents/flows/` and `.agents/roles/*/RULES.toon`. Write
    `TODO (verify)` for anything you cannot confirm; never invent. Tell the user
    in one line.
 3. **No `.agents/` at all:** do not scaffold; run with this generic version and
@@ -68,7 +68,7 @@ the repo's `LOCAL.md`, never here.
   different (mid-tier) model. Parallel agents get disjoint file scopes.
 - The user's editor note beats a rule; apply the note and report the conflict.
 - Every new editor lesson becomes a principle first (in LOCAL.md or the role
-  RULES.md); a hard tool gate only where breaking it really causes harm. Too
+  RULES.toon); a hard tool gate only where breaking it really causes harm. Too
   many rules produce robotic text.
 - Writing to a CMS, tracker or any external system needs the user's explicit
   approval. So does any git push.

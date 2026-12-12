@@ -1,0 +1,16 @@
+role: 09_data-analyst
+file: knowledge
+to_fill[3]: Data sources and access paths.,Metric dictionary.,Dashboard inventory and owners.
+facts[12]{topic,fact,updated}:
+  metrics,"One definition per metric: numerator, denominator, window.",""
+  metrics,Distinguish leading and lagging indicators.,""
+  metrics,Segment before concluding on averages.,""
+  quality,Compare totals with a second source.,""
+  quality,"Check time zones, currencies and deduplication.",""
+  quality,Track data freshness.,""
+  statistics,Check sample size and variance before calling a difference.,""
+  statistics,Fix the success metric before an experiment starts.,""
+  statistics,"Report confidence intervals, not only point values.",""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

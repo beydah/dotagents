@@ -17,7 +17,7 @@ A fictional bike shop is improving checkout for customers who collect their bike
 
 ### 1. Local memory
 
-The next session reads the pickup decision from the role's `MEMORY.md` and finds the mobile check in `TASKS.md`. Those files live with the project, so a session in a different configured agent can read the same context when it opens that project. [See how welcome resumes work](../skills/welcome/SKILL.md) · [Follow the daily handoff](../flows/daily-cycle.md)
+The next session reads the pickup decision from the role's `MEMORY.toon` and finds the mobile check in `TASKS.toon`. Those files live with the project, so a session in a different configured agent can read the same context when it opens that project. [See how welcome resumes work](../skills/welcome/SKILL.md) · [Follow the daily handoff](../flows/daily-cycle.toon)
 
 ### 2. Orchestration
 
@@ -68,13 +68,13 @@ Run the offline kit checks with `python -m pytest .agents/tests -m static` after
 - **Antigravity/Gemini** is included when `~/.gemini` exists or you pass `--all-harnesses`. The target is `~/.gemini/antigravity/skills/`. Point the project rules at `.agents/AGENTS.md` as needed. Discovery and invocation depend on the harness version and configuration.
 - **Cross-harness fallback** copies to `~/.agents/skills/`. Discovery depends on the harness.
 
-See the [install guide](INSTALL.md) for manual setup and troubleshooting. See the [sync flow](../flows/skill-sync.md) for checking parity after a shared skill changes.
+See the [install guide](INSTALL.md) for manual setup and troubleshooting. See the [sync flow](../flows/skill-sync.toon) for checking parity after a shared skill changes.
 
 Put project-wide facts such as test commands in `.agents/LOCAL.md` and skill-specific settings in `.agents/skills/<name>/LOCAL.md`.
 
 ## What's inside
 
-The kit ships ten each of [skills](../skills/), [roles](../roles/), [flows](../flows/), [tools](../tools/), and [test files](../tests/).
+The kit ships ten [skills](../skills/), ten [roles](../roles/), ten [flows](../flows/), thirteen [tools](../tools/) and their [test files](../tests/).
 
 | Skills | Purpose |
 | --- | --- |
@@ -83,15 +83,15 @@ The kit ships ten each of [skills](../skills/), [roles](../roles/), [flows](../f
 | [`content-loop`](../skills/content-loop/SKILL.md), [`search-audit`](../skills/search-audit/SKILL.md) | Review content before publishing and audit pages for search readiness. |
 | [`diagram-design`](../skills/diagram-design/SKILL.md), [`artifact-build`](../skills/artifact-build/SKILL.md), [`motion-loop`](../skills/motion-loop/SKILL.md), [`ui-optimization`](../skills/ui-optimization/SKILL.md) | Make diagrams, rebuild HTML artifacts, produce short videos, and polish interfaces. |
 
-- **Roles** use a five-file contract for instructions, rules, knowledge, dated memory, and tasks. The [daily-cycle flow](../flows/daily-cycle.md) shows how a handoff updates those files.
-- **Flows** name their triggers, inputs, ordered steps, expected outputs, and done criteria. See [plan and delegate](../flows/plan-and-delegate.md) for an example.
-- **Tools and tests** give you read-only audits by default, JSON with a `status` field, and static checks for kit contracts. [CI](../.github/workflows/ci.yml) runs on Linux, macOS, and Windows.
+- **Roles** use a five-file contract: `AGENT.md` for instructions, plus rules, knowledge, append-only memory and tasks as [TOON](https://toonformat.dev) tables that tools can read and audit. The [daily-cycle flow](../flows/daily-cycle.toon) shows how a handoff updates those files.
+- **Flows** are TOON recipes with inputs, typed steps (tool, script, skill, approval), outputs and done criteria; `flow_lint.py` validates them and `flow_run.py` walks them and runs the safe steps. See [plan and delegate](../flows/plan-and-delegate.toon) for an example.
+- **Tools and tests** give you read-only audits by default, JSON with a `status` field, and static checks for kit contracts. [CI](../.github/workflows/ci.yml) runs on Linux and Windows.
 
 ## How the pieces fit
 
 - [AGENTS.md](https://agents.md/) gives your agent project instructions. [Agent Skills](https://agentskills.io/specification) defines how a skill is packaged. dotagents uses both conventions and adds project roles and repeatable flows.
 - [Vercel Skills](https://github.com/vercel-labs/skills) and [Skillshare](https://github.com/runkids/skillshare) handle skill distribution. dotagents pairs a previewable sync with a starter kit you can inspect, including LOCAL.md overrides, role files and offline contract checks.
-- [Superpowers](https://github.com/obra/superpowers) and [Spec Kit](https://github.com/github/spec-kit) provide structured development workflows. The [dotagents daily cycle](../flows/daily-cycle.md) covers opening and closing a project session, with decisions and unfinished work stored in role files.
+- [Superpowers](https://github.com/obra/superpowers) and [Spec Kit](https://github.com/github/spec-kit) provide structured development workflows. The [dotagents daily cycle](../flows/daily-cycle.toon) covers opening and closing a project session, with decisions and unfinished work stored in role files.
 
 ## Documentation
 

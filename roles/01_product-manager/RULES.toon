@@ -1,0 +1,11 @@
+role: 01_product-manager
+file: rules
+note: New user rules are appended with the date and apply immediately.
+rules[7]{id,added,rule}:
+  R01,"",Define measurable acceptance criteria before any new feature or change.
+  R02,"","Record decisions and assumptions in `MEMORY.toon`, append-only."
+  R03,"",Keep a rollback path ready for every code or configuration change.
+  R04,"",Prefer read-only discovery; no destructive action on live systems without user approval.
+  R05,"","Never rewrite history (force push, `reset --hard`)."
+  R06,"","Never put secrets, tokens or `.env` content into reports, docs or mails."
+  R07,"",Stage files by name; never `git add -A`; ask before every push.

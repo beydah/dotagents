@@ -10,10 +10,10 @@ never invent tasks.
    reviewed".
 2. Latest `outputs/report-YYYY-MM-DD.md` - proposals and `needs_review` items,
    labelled "open from last /welcome, status unknown".
-3. Role files: open `- [ ]` in `TASKS.md`, `PLAN.md`, last ~10 dated `MEMORY.md`
-   entries, `RULES.md`.
+3. Role files: open `- [ ]` in `TASKS.toon`, `PLAN.toon`, last ~10 dated `MEMORY.toon`
+   entries, `RULES.toon`.
 4. `.agents/skills/*/outputs/*` - plan files are task sources; a plan absent from
-   `TASKS.md`/`MEMORY.md` is "not linked to TASKS yet".
+   `TASKS.toon`/`MEMORY.toon` is "not linked to TASKS yet".
 5. `git status --porcelain` - uncommitted work summary.
 6. Harness session logs (see `session-sources.md`), last 3 days, best effort.
 
@@ -63,7 +63,7 @@ a1b2c3d fix: retry on timeout | working tree clean
 - [unlinked plan] plan-implementation-...-retry.md - not linked to TASKS yet
 
 ## Role fixes
-- TASKS.md - ticked "add retry helper" - commit a1b2c3d
+- TASKS.toon - ticked "add retry helper" - commit a1b2c3d
 
 ## Next 3 tasks
 1. What: Fix failing export test. Evidence: tests/test_export.py:42. Done when: pytest passes. Risk: low.

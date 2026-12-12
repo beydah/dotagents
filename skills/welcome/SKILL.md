@@ -55,9 +55,9 @@ what was installed in one line; skip silently if already up to date.
 
 - no `.agents/` directory;
 - a role was requested (or roles exist) but the role folder is missing or
-  lacks `TASKS.md` / `MEMORY.md`;
+  lacks `TASKS.toon` / `MEMORY.toon`;
 - no continuity traces at all: no `.agents/skills/welcome/state/context.md`
-  (legacy: `outputs/context.md`), no role `TASKS.md`/`MEMORY.md` entries, no
+  (legacy: `outputs/context.md`), no role `TASKS.toon`/`MEMORY.toon` entries, no
   `.agents/skills/*/outputs/*`, and no harness session log for this root.
 
 State the detected mode and why in one line. A first-time run ends by
@@ -125,10 +125,10 @@ what is missing):
 2. Latest `outputs/report-YYYY-MM-DD.md` — its proposals and `needs_review`
    items, listed separately as "open from last /welcome, status unknown".
 3. Role files for the adopted role (or all roles if none): open `- [ ]` items
-   in `TASKS.md`, current `PLAN.md`, the last ~10 dated `MEMORY.md` entries,
-   `RULES.md`.
+   in `TASKS.toon`, current `PLAN.toon`, the last ~10 dated `MEMORY.toon` entries,
+   `RULES.toon`.
 4. `.agents/skills/*/outputs/*` — plan/implementation files are task sources;
-   any plan not mentioned in a role `TASKS.md`/`MEMORY.md` is flagged
+   any plan not mentioned in a role `TASKS.toon`/`MEMORY.toon` is flagged
    "not linked to TASKS yet". Research/report files are context only.
 5. `git status --porcelain` — uncommitted work summary.
 
@@ -143,9 +143,9 @@ sections. End with one sentence: which unfinished item to resume first (most
 recent, least blocked, already half done).
 
 **B4. Role file review (bounded).** Improve the adopted role's files with at
-most **5** small fixes total (contracts: `references/role-files-guide.md`), e.g. tick `TASKS.md` items whose commit exists,
-add a missing task for an unlinked plan, move a finished `PLAN.md` section to
-`PLAN-archive.md`, fix a dead path, drop a duplicated rule. `MEMORY.md` is
+most **5** small fixes total (contracts: `references/role-files-guide.md`), e.g. tick `TASKS.toon` items whose commit exists,
+add a missing task for an unlinked plan, move a finished `PLAN.toon` section to
+`PLAN-archive.toon`, fix a dead path, drop a duplicated rule. `MEMORY.toon` is
 append-only: add one dated entry, never rewrite old ones. Each fix is listed
 in the report as `file — change — evidence`. Anything bigger becomes a
 proposal, not an edit.
@@ -200,8 +200,10 @@ Fill-in files in `templates/`.
 | File | Use when |
 | --- | --- |
 | `templates/role-agent.md` | First-time setup: `AGENT.md` skeleton for a new role. |
-| `templates/role-rules.md` | First-time setup: `RULES.md` skeleton (bullet-list rules). |
-| `templates/role-tasks.md` | First-time setup: `TASKS.md` skeleton with Now / Next / Later / Done. |
+| `templates/role-rules.toon` | First-time setup: `RULES.toon` skeleton (`rules` table: id, added, rule). |
+| `templates/role-knowledge.toon` | First-time setup: `KNOWLEDGE.toon` skeleton (`to_fill` list, `facts` table). |
+| `templates/role-memory.toon` | First-time setup: append-only `MEMORY.toon` skeleton (`entries` table). |
+| `templates/role-tasks.toon` | First-time setup: `TASKS.toon` skeleton (`tasks` table, status open/doing/done/dropped). |
 | `templates/where-were-we-brief.md` | Path B3: the returning brief printed in chat and saved to the report. |
 | `templates/context-cache.md` | End of a run: `state/context.md` with HEAD SHA and 10-line summary. |
 

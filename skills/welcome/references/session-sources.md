@@ -15,7 +15,7 @@ Never copy secrets found in transcripts.
 - Task lists: `~/.claude/tasks/<session-id>/N.json`; `status != "completed"`
   = unfinished, non-empty `blockedBy` = blocked. More reliable than prose.
 - Plans: `~/.claude/plans/*.md`, last 7 days or newest 3–5 that look related.
-- Project memory: `~/.claude/projects/<encoded-root>/memory/MEMORY.md`.
+- Project memory: `~/.claude/projects/<encoded-root>/memory/MEMORY.toon`.
 
 ## Codex
 

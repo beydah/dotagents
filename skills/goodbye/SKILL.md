@@ -3,7 +3,7 @@ name: goodbye
 description: >
   General-purpose session-closing tour, the opposite of /welcome. Triggers on
   "/goodbye", "wrap up", "end of session". Scans and
-  improves MEMORY.md files, rules in AGENT.md / AGENTS.md / CLAUDE.md, and docs
+  improves MEMORY.toon files, rules in AGENT.md / AGENTS.md / CLAUDE.md, and docs
   under .agents/ and docs/; suggests 5 unused-but-useful skills from the
   session; gives 5 concrete context/prompt-engineering tips; proposes 5 tasks
   for tomorrow; commits uncommitted changes without asking (never `git add -A`)
@@ -80,7 +80,7 @@ project does not use that structure; never invent):
 
 | Source | Scope |
 | --- | --- |
-| `MEMORY.md` (repo root and subdirs, including `.agents/**/MEMORY.md`) | accumulated project/role memory |
+| `MEMORY.toon` (repo root and subdirs, including `.agents/**/MEMORY.toon`) | accumulated project/role memory |
 | `AGENT.md`, `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md` | agent rules |
 | `.agents/**/*.md` (roles, tool READMEs; not logs) | agent-specific docs |
 | `docs/**/*.md` | general project docs |
@@ -91,7 +91,7 @@ For each file check three things:
    this session (a deleted tool still referenced, a changed command/path/API
    still in its old form, a finished TODO still open)? Evidence is code/git
    state; never change anything without evidence.
-2. **Contradiction** — do two files (e.g. `AGENT.md` vs `MEMORY.md`, or two
+2. **Contradiction** — do two files (e.g. `AGENT.md` vs `MEMORY.toon`, or two
    role files) state conflicting rules or facts on the same topic? If it is
    unclear which is right, **do not fix; report as `needs_review` and ask the
    user**. The `/welcome` "forbidden" boundary applies here too: do not
@@ -100,19 +100,19 @@ For each file check three things:
 3. **Missing but important information** — did the session produce something
    costly to rediscover (a gotcha, a "why we did it this way", a new
    tool/skill/rule) that is not written anywhere? Add it to the most suitable
-   existing file (do not invent new files; follow the `MEMORY.md` format).
+   existing file (do not invent new files; follow the `MEMORY.toon` format).
 
 Allowed/forbidden limits are the same as `/welcome`: verifiable factual
 corrections are allowed; deleting sections, rewriting, interpreting decisions,
 or adding secrets/environment values is forbidden. Read
 `references/rules-and-docs-sweep.md` for the scan list and procedure, and
-`references/memory-hygiene.md` when touching any `MEMORY.md`.
+`references/memory-hygiene.md` when touching any `MEMORY.toon`.
 
 List every edit in the hand-off summary as
 `file:line — before -> after — reason`. Do not open a separate log file (the
 old `.claude/goodbye/docs-changes.md` path is abandoned).
 
-If no MEMORY.md / AGENT.md / .agents / docs structure exists, report "no
+If no MEMORY.toon / AGENT.md / .agents / docs structure exists, report "no
 structure, skipped"; do not invent.
 
 ---
@@ -174,11 +174,11 @@ No generic task without concrete evidence; if five real items do not exist,
 write fewer and say how many you found.
 
 If the same problem was found repeating a **3rd time** in Step 2 or 3 (this
-session or in `MEMORY.md` entries), an item that turns it into a permanent rule
+session or in `MEMORY.toon` entries), an item that turns it into a permanent rule
 or skill update **must** be in this list.
 
 **Cross-check an apparently open task before suggesting it.** Its text may be
-stale: `grep` `MEMORY.md` and `docs/CHANGELOG.md` (if any) for the same topic;
+stale: `grep` `MEMORY.toon` and `docs/CHANGELOG.md` (if any) for the same topic;
 if a closure record exists, do not suggest it.
 
 ---
@@ -291,7 +291,7 @@ Fill-in files in `templates/`.
 | File | Use when |
 | --- | --- |
 | `templates/session-report.md` | Hand-off: the full chat summary skeleton. |
-| `templates/memory-entry.md` | Step 1: dated, append-only `MEMORY.md` entry. |
+| `templates/memory-entry.md` | Step 1: dated, append-only `MEMORY.toon` entry. |
 | `templates/tomorrow-tasks.md` | Step 4: the 5 evidence-backed tasks for tomorrow. |
 | `templates/skill-suggestions.md` | Step 2: the 5 unused-but-useful skills with moment and trigger. |
 | `templates/commit-message.md` | Step 5: commit message skeleton. |
@@ -302,7 +302,7 @@ Stdlib Python in `scripts/`. Each supports `--json` (with a `status` field) and 
 
 | Script | Use when |
 | --- | --- |
-| `scripts/memory_append.py` | Step 1: append a dated entry to `MEMORY.md` (`--write`); refuses secrets. |
+| `scripts/memory_append.py` | Step 1: append a dated entry to `MEMORY.toon` (`--write`); refuses secrets. |
 | `scripts/docs_link_check.py` | Step 1: find broken relative links in Markdown docs. |
 | `scripts/uncommitted_scan.py` | Step 5: list uncommitted files per repo, flag risky ones, give a by-name staging list. |
 | `scripts/session_summary.py` | Step 4b: build the `Latest work` block for the continuity cache. |

@@ -23,7 +23,7 @@ after the picture is clear.
 ```
 .agents/
   README.md            create only if this and docs/README.md are both missing
-  roles/<NN_role>/     AGENT.md RULES.md KNOWLEDGE.md MEMORY.md TASKS.md
+  roles/<NN_role>/     AGENT.md RULES.toon KNOWLEDGE.toon MEMORY.toon TASKS.toon
   skills/welcome/      outputs/ state/
   tools/               python tools: argparse, --json, mandatory `status` field
   tests/               pytest, marked static or live
@@ -33,7 +33,7 @@ Checklist:
 
 - [ ] `.agents/` created only if missing; existing files untouched.
 - [ ] Role folder named `NN_kebab-case`; files as stubs (see `role-files-guide.md`).
-- [ ] `MEMORY.md` first dated entry: "role created from first /welcome run".
+- [ ] `MEMORY.toon` first dated entry: "role created from first /welcome run".
 - [ ] `skills/welcome/outputs/` and `state/` exist (plural names).
 - [ ] Skill sync / global install reported in one line.
 

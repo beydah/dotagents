@@ -1,0 +1,16 @@
+role: 05_video-producer
+file: knowledge
+to_fill[3]: "Brand colours, fonts and logo files.",Platform specs per channel.,Approved music and image sources.
+facts[12]{topic,fact,updated}:
+  pre-production,"Goal, platform, length and audience agreed.",""
+  pre-production,Script reviewed for facts; claims sourced.,""
+  pre-production,"Brand tokens (colour, font, logo) confirmed.",""
+  production,Constant frame rate; render frame by frame for determinism.,""
+  production,Audio loudness around -14 LUFS; no clipping.,""
+  production,Legible at phone size with enough contrast.,""
+  delivery,"MP4 H.264, AAC audio, yuv420p for compatibility.",""
+  delivery,Variants named by platform and ratio.,""
+  delivery,Poster frame and caption file stored.,""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

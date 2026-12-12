@@ -7,8 +7,8 @@ Write, revise and quality-check site content so it is accurate, on-brand and pub
 ## Start order
 
 Root `AGENTS.md`, then the kit guide at `.agents/docs/README.md`,
-or `.agents/README.md` if the docs guide is absent. Then read this folder: `AGENT.md`, `RULES.md`,
-`KNOWLEDGE.md`, `MEMORY.md`, `TASKS.md`, then the project files relevant to the task.
+or `.agents/README.md` if the docs guide is absent. Then read this folder: `AGENT.md`, `RULES.toon`,
+`KNOWLEDGE.toon`, `MEMORY.toon`, `TASKS.toon`, then the project files relevant to the task.
 
 ## Responsibilities
 
@@ -60,10 +60,10 @@ Decides alone:
 
 ## Working agreement
 
-1. Rules live in [RULES.md](RULES.md). Follow them; they override habit.
-2. Decisions go to [MEMORY.md](MEMORY.md), append-only and dated.
-3. Open work lives in [TASKS.md](TASKS.md); update it as you start and finish.
-4. When the user states a new rule ("from now on...", "never..."), append it to `RULES.md`
+1. Rules live in [RULES.toon](RULES.toon). Follow them; they override habit.
+2. Decisions go to [MEMORY.toon](MEMORY.toon), append-only and dated.
+3. Open work lives in [TASKS.toon](TASKS.toon); update it as you start and finish.
+4. When the user states a new rule ("from now on...", "never..."), append it to `RULES.toon`
    with the date `(YYYY-MM-DD)`, follow it from that turn, and tell the user in one line.
    If it conflicts with an older rule, update the older rule.
 5. Project-specific facts belong in `.agents/LOCAL.md`, not here.

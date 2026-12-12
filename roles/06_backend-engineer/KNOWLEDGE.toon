@@ -1,0 +1,20 @@
+role: 06_backend-engineer
+file: knowledge
+to_fill[3]:
+  - "Stack, runtime and framework versions."
+  - Environments and data stores.
+  - Service and integration inventory.
+facts[13]{topic,fact,updated}:
+  api design,Resource-oriented names; consistent status codes.,""
+  api design,"Pagination, filtering and rate limits defined.",""
+  api design,Idempotency keys for retried writes.,""
+  api design,Versioning policy written down.,""
+  data,Indexes match query patterns; check query plans.,""
+  data,"Constraints in the database, not only in code.",""
+  data,"Backups verified by restore, not by existence.",""
+  security,Least privilege for service accounts.,""
+  security,"Authorisation checked per object, not per route only.",""
+  security,Dependency audit on each release.,""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draft up to 5 evidence-backed tasks for tomorrow from repo state.
 
-Sources, in order: open `- [ ]` items in TASKS.md files, TODO/FIXME markers in
+Sources, in order: open/doing rows of TASKS.toon files, TODO/FIXME markers in
 files changed or untracked in git, and dirty-tree leftovers. Each task carries
 its evidence (file:line). Fewer than 5 is fine; nothing is invented. Output is
 a suggestion only; --write FILE saves it as Markdown.
@@ -18,6 +18,21 @@ import tempfile
 MARK = re.compile(r"\b(TODO|FIXME)\b[:\s]*(.*)")
 
 
+def _toon():
+    """Import the kit's stdlib TOON codec (tools/_toon.py) from the nearest parent kit."""
+    import importlib.util
+    here = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(6):
+        cand = os.path.join(here, "tools", "_toon.py")
+        if os.path.isfile(cand):
+            spec = importlib.util.spec_from_file_location("_toon", cand)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+        here = os.path.dirname(here)
+    raise SystemExit("tools/_toon.py not found above this script")
+
+
 def add_args(p):
     p.add_argument("--root", default=".")
     p.add_argument("--write", metavar="FILE")
@@ -25,19 +40,24 @@ def add_args(p):
 
 def collect(root):
     tasks = []
-    for tf in sorted(glob.glob(os.path.join(root, "**", "TASKS.md"), recursive=True)):
+    for tf in sorted(glob.glob(os.path.join(root, "**", "TASKS.toon"), recursive=True)):
         if ".git" in tf or "node_modules" in tf:
             continue
         with open(tf, encoding="utf-8", errors="replace") as fh:
-            for no, line in enumerate(fh, 1):
-                if line.strip().startswith("- [ ]"):
-                    tasks.append({"what": line.strip()[5:].strip(),
-                                  "evidence": f"{os.path.relpath(tf, root).replace(chr(92), '/')}:{no}"})
+            text = fh.read()
+        try:
+            rows = _toon().loads(text).get("tasks", []) if text.strip() else []
+        except ValueError:
+            continue
+        rel = os.path.relpath(tf, root).replace(chr(92), '/')
+        for r in rows:
+            if isinstance(r, dict) and r.get("status") in ("doing", "open"):
+                tasks.append({"what": str(r.get("title", "")), "evidence": f"{rel}#{r.get('id', '')}"})
     out = subprocess.run(["git", "-C", root, "status", "--porcelain"], capture_output=True, text=True)
     for line in out.stdout.splitlines() if out.returncode == 0 else []:
         rel = line[3:].strip().strip('"')
         path = os.path.join(root, rel)
-        if not os.path.isfile(path) or rel.endswith("TASKS.md"):
+        if not os.path.isfile(path) or rel.endswith("TASKS.toon"):
             continue
         try:
             with open(path, encoding="utf-8") as fh:
@@ -64,8 +84,8 @@ def run(a):
 def selftest():
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["git", "init", "-q", tmp], check=True)
-        with open(os.path.join(tmp, "TASKS.md"), "w", encoding="utf-8") as fh:
-            fh.write("- [x] done\n- [ ] ship docs\n")
+        with open(os.path.join(tmp, "TASKS.toon"), "w", encoding="utf-8") as fh:
+            fh.write("tasks[2]{id,status,title,done_at}:\n  T01,done,done,2026-01-01\n  T02,open,ship docs,\"\"\n")
         with open(os.path.join(tmp, "code.py"), "w", encoding="utf-8") as fh:
             fh.write("x = 1\n# TODO: handle errors\n")
         tasks = collect(tmp)

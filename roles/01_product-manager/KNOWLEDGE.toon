@@ -1,0 +1,11 @@
+role: 01_product-manager
+file: knowledge
+to_fill[4]:
+  - "Product list, owners and stack per product (fill in from the repository)."
+  - Release process and environments.
+  - Where reports and decisions are stored.
+  - Glossary of project terms.
+facts[3]{topic,fact,updated}:
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

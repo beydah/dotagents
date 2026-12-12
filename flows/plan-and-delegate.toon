@@ -1,0 +1,54 @@
+name: plan-and-delegate
+version: 1
+description: "Prepare, plan and execute a multi-part task with at most five sub-agents on a model ladder, then verify their output as the manager."
+est_time: 30-90 min plus implementation
+skills[2]: plan-loop,welcome
+tools[2]: tools_audit.py,role_contract_audit.py
+roles[3]: 01_product-manager,07_qa-engineer,10_technical-writer
+note: "Commands run from the kit root. The model running this flow is the MANAGER, not the implementer, and it never uses a harness's built-in plan mode."
+purpose: "Handle work too large for one pass: the manager prepares and plans, sub-agents implement inside fenced scopes, the manager verifies every file."
+use_when[1]: "A task with several independent parts, or any request carrying `/plan-loop`, or \"plan this out\"."
+avoid_when[2]:
+  - "A single-file fix or a question: just do it."
+  - "Parts that share the same files and cannot be split: serialize them or do them yourself; parallel sub-agents on one file cause conflicts."
+inputs[3]:
+  - The task or feature list.
+  - "The adopted role's `RULES.toon`, `KNOWLEDGE.toon`, `TASKS.toon`."
+  - User approval of the plan before implementation starts.
+steps[14]{id,kind,auto,text,run}:
+  s1,skill,false,Invoke skill `plan-loop` and follow its seven stages.,""
+  s2,manual,false,"Stage 1: improve the role docs the task touches (`RULES.toon`, `KNOWLEDGE.toon`); keep `MEMORY.toon` append-only.",""
+  s3,script,false,"Stage 2: five web searches. Log each as it happens The log holds exactly five findings.","python skills/plan-loop/scripts/research_log.py --file skills/plan-loop/outputs/plan-research-<YYYY-MM-DD>.md --add --query \"<q>\" --url \"<url>\" --takeaway \"<one line>\" --write"
+  s4,manual,false,"Stage 3: pick or create five skills, five Python tools, five tests the task needs.",""
+  s5,manual,false,"Stage 4: ask five clarifying questions in one message (`templates/question-set.md`); wait.",""
+  s6a,script,false,"Stage 5: scaffold and write one plan then. Fix every finding until it passes.","python skills/plan-loop/scripts/plan_scaffold.py --title \"<topic>\" --role <role-folder> --date <YYYY-MM-DD> --out-dir skills/plan-loop/outputs --write"
+  s6b,script,true,(cont. step 6),python skills/plan-loop/scripts/plan_lint.py --file <plan-file> --json
+  s7,approval,false,Stop and ask the user to approve the plan. Do not start sub-agents before a clear yes.,""
+  s8,script,false,"Stage 6: for each part (at most five) build a self-contained brief Use the cheapest adequate model tier per part; stronger models for design and review. Scopes must not overlap.","python skills/plan-loop/scripts/brief_builder.py --goal \"<goal>\" --scope <owned/path> --forbid <other/path> --model <tier> --done \"<criterion>\" --verify \"<command>\" --write <brief-file>"
+  s9a,script,true,"Stage 7: verify as the manager, never from the sub-agent's report: - read every produced file; run,,.","python skills/plan-loop/scripts/subagent_scope_check.py --repo . --allowed \"<glob>\" --forbidden \"<glob>\" --json"
+  s9b,command,false,(cont. step 9),python -m pytest tests -m static
+  s9c,tool,true,(cont. step 9),python tools/tools_audit.py --json
+  s9d,tool,true,(cont. step 9),python tools/role_contract_audit.py --root . --json
+  s10,manual,false,"Write the closing summary (`templates/closing-summary.md`): done, deferred, risks.",""
+failure[6]:
+  - "`plan_lint.py` fails: the plan is not ready; fix and re-lint, do not ask for approval yet."
+  - "User rejects or changes the plan: return to stage 4 with the new constraints; record the change in the plan file."
+  - "`subagent_scope_check.py` shows files outside scope: revert those files, re-brief with a tighter `--forbid`, and re-run the part."
+  - "A sub-agent output is wrong or partial: reject, redo once on a stronger tier; on a second failure take the part yourself or defer it and say so."
+  - "Tests fail after merge of parts: bisect by part, fix, never mark done with red tests."
+  - "A search is unreachable: log the attempt, use another source; never invent a finding."
+outputs[3]:
+  - `skills/plan-loop/outputs/plan-research-<YYYY-MM-DD>.md`
+  - `skills/plan-loop/outputs/plan-implementation-<YYYY-MM-DD>-<topic>.md`
+  - "Sub-agent briefs, implemented files, verification summary in chat."
+done[5]:
+  - The plan was approved before any sub-agent started; lint passed.
+  - At most five sub-agents; scopes did not overlap; scope check clean.
+  - Every deliverable was read by the manager; static tests pass.
+  - The plan file lists what was done and what was deferred.
+  - No harness plan mode was used.
+related[4]{flow,why}:
+  daily-cycle,"choose the day's tasks, then escalate here."
+  ui-polish-pass,typical single-part child.
+  content-creation,typical single-part child.
+  skill-sync,after the plan added or changed skills.

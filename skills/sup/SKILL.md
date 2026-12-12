@@ -115,7 +115,7 @@ in production, blocking the next job. No answer means it is not a row.
 
 **Cross-check an apparently open task/TASKS item before suggesting it.** Its
 text may be stale (e.g. a "meta description missing" item looked open though it
-had been closed weeks earlier). `grep` `MEMORY.md` and `docs/CHANGELOG.md` (if
+had been closed weeks earlier). `grep` `MEMORY.toon` and `docs/CHANGELOG.md` (if
 any) for the same topic; if a closure record exists, do not suggest it; note
 the staleness in one line.
 

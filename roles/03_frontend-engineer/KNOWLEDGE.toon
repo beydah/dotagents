@@ -1,0 +1,19 @@
+role: 03_frontend-engineer
+file: knowledge
+to_fill[3]: "Stack, build commands and design-token location.",Browser support matrix.,Component inventory.
+facts[15]{topic,fact,updated}:
+  ui checklist,"Hierarchy: one clear primary action per view.",""
+  ui checklist,Spacing and type scale come from tokens.,""
+  ui checklist,"Empty, loading, error and success states designed.",""
+  ui checklist,"Forms: labels, validation messages, autocomplete attributes.",""
+  accessibility checklist,Semantic landmarks and heading order.,""
+  accessibility checklist,Alt text and accessible names; ARIA only when native elements fail.,""
+  accessibility checklist,"Text contrast >= 4.5:1.",""
+  accessibility checklist,Logical tab order; no keyboard traps.,""
+  performance checklist,"Images sized, modern formats, lazy-loaded below the fold.",""
+  performance checklist,"Fonts preloaded, `font-display` set.",""
+  performance checklist,Reserve space for media and embeds to avoid layout shift.,""
+  performance checklist,Defer non-critical JS; budget third-party scripts.,""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

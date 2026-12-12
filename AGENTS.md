@@ -14,22 +14,41 @@ A `LOCAL.md` (see below) overrides the canonical kit files for that project.
   AGENTS.md  LICENSE
   docs/                       README, INSTALL, CONTRIBUTING, CHANGELOG, ARCHITECTURE, FAQ
   skills/<name>/SKILL.md      canonical skills
-  tools/<name>.py             argparse tools, JSON output
+  tools/<name>.py             argparse tools, JSON output (tools/_<name>.py = internal helper)
   tests/test_<name>.py        pytest contract tests
-  flows/<name>.md             recipes chaining skills and tools
-  roles/NN_kebab-name/        role folders (AGENT, RULES, KNOWLEDGE, MEMORY, TASKS)
+  flows/<name>.toon           machine-readable recipes chaining skills and tools (TOON)
+  roles/NN_kebab-name/        AGENT.md + RULES, KNOWLEDGE, MEMORY, TASKS (.toon)
   pytest.ini                  defines the static and live markers
   LOCAL.md                    optional, project-specific overrides
 ```
+
+## TOON data files
+
+Structured kit state is written in [TOON](https://toonformat.dev) (Token-Oriented Object
+Notation, spec v4.4): indentation-based objects, `key[N]: a,b` inline arrays and
+`key[N]{f1,f2}:` tables with one row per line. It decodes to the JSON data model, so tools can
+read, validate and run it, while it stays compact and readable for models and people.
+
+- Read and write it with the stdlib codec `tools/_toon.py` (`loads`, `dumps`, `load`, `dump`);
+  never hand-roll a parser. `python tools/toon_convert.py check <files>` validates files;
+  `to-json` / `to-toon` convert; `md-flow` / `md-role` migrate legacy Markdown.
+- Keep the declared counts (`[N]`) equal to the rows. Quote a value that contains a comma,
+  colon, quote or bracket, starts with `-` or `#`, or looks like a number/boolean/null.
+- Prose stays Markdown: `AGENT.md`, `SKILL.md`, `docs/`. Lists, tables and logs are TOON.
 
 ## Skills
 
 - A skill is `skills/<name>/SKILL.md` with YAML frontmatter containing `name` (equal to the
   folder name) and `description` (what it does and when to trigger it).
-- Each skill folder has five subfolders: `references/` (read-only background), `scripts/`
-  (helpers the skill runs), `templates/` (files copied or filled in), `outputs/` (generated
-  results; always plural, never `output/`), `state/` (resumable progress and caches).
-- Generated results never go next to the canonical `SKILL.md`.
+- Each skill folder has exactly five subfolders; their contents vary per skill:
+  - `references/` read-only background the skill loads on demand (Markdown, data);
+  - `scripts/` Python helpers (stdlib, `--json` with `status`, `--selftest`, read-only unless
+    `--write`); a vendored non-Python engine may live in a sub-folder when documented;
+  - `templates/` files copied or filled in (any format the skill produces);
+  - `outputs/` generated results, git-ignored (always plural, never `output/`);
+  - `state/` resumable progress and caches, git-ignored.
+- Generated results never go next to the canonical `SKILL.md`; no other files at skill root
+  except an optional `LOCAL.md`.
 - The `description` is what harnesses match against, so it must carry the trigger phrases.
 
 ## Tools
@@ -50,19 +69,31 @@ A `LOCAL.md` (see below) overrides the canonical kit files for that project.
 
 ## Flows
 
-- A flow is `flows/<name>.md`: a recipe that chains skills and tools.
-- Required sections: Purpose, Trigger, Inputs, Steps (with the skill or tool call in each
-  step), Outputs, Done criteria. Real logic stays in skills and tools; flows hold only order,
-  output paths, verification and approval gates.
+- A flow is `flows/<name>.toon`, a recipe that chains skills and tools. Keys: `name` (= file
+  stem), `version`, `description`, `est_time`, `skills[N]`, `tools[N]`, `roles[N]`, `note`,
+  `purpose`, `use_when`, `avoid_when`, `inputs`, `steps`, `failure`, `outputs`, `done`,
+  `related{flow,why}`.
+- `steps[N]{id,kind,auto,text,run}`: `id` is `s1`, `s2`, `s3a`...; `kind` is `tool`, `script`,
+  `skill`, `command`, `manual` or `approval`; `auto: true` only for read-only tool/script calls;
+  `run` is the exact command with `<placeholders>`, or `""`.
+- Real logic stays in skills and tools; flows hold only order, output paths, verification and
+  approval gates.
+- `python tools/flow_lint.py` validates every flow (references, ids, kinds, write-safety;
+  `--mermaid` prints a diagram). `python tools/flow_run.py <name>` walks a flow; with
+  `--apply --var key=value` it runs the `auto` steps and stops at the first `approval` gate.
 
 ## Roles
 
-- A role is `roles/NN_kebab-name/` with `AGENT.md`, `RULES.md`, `KNOWLEDGE.md`, `MEMORY.md`,
-  `TASKS.md`; optionally `PLAN.md` (finished sections move to `PLAN-archive.md`).
-- `RULES.md` is a bullet list. When the user states a new rule during work, append it there
-  with the date and follow it from that turn on.
-- `MEMORY.md` is append-only: dated entries are never rewritten.
-- `TASKS.md` is the live queue: open, in progress, done.
+- A role is `roles/NN_kebab-name/` with `AGENT.md` (Markdown: mission, scope, authority) and
+  four TOON files; optionally `PLAN.toon` (finished sections move to `PLAN-archive.toon`):
+  - `RULES.toon`: `rules[N]{id,added,rule}`. When the user states a new rule during work, append a
+    row with the date and follow it from that turn on.
+  - `KNOWLEDGE.toon`: `to_fill[N]` and `facts[N]{topic,fact,updated}`.
+  - `MEMORY.toon`: append-only `entries[N]{date,title,fact,why,follow_up}`; existing rows are
+    never rewritten (`skills/goodbye/scripts/memory_append.py --write` appends safely).
+  - `TASKS.toon`: the live queue, `tasks[N]{id,status,title,done_at}` with status `open`, `doing`,
+    `done` or `dropped`.
+- `python tools/role_contract_audit.py` checks the contract.
 
 ## LOCAL.md overrides
 

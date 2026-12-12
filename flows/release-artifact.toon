@@ -1,0 +1,50 @@
+name: release-artifact
+version: 1
+description: "Rebuild, verify and republish a single-file HTML artifact (dashboard, weekly report, slide page) from repository data through a build script, never by hand."
+est_time: 15-30 min
+skills[2]: artifact-build,diagram-design
+tools[2]: privacy_guard_audit.py,page_head_check.py
+roles[3]: 03_frontend-engineer,09_data-analyst,01_product-manager
+note: Commands run from the kit root.
+purpose: "Keep generated HTML pages reproducible: built by a script from real data, verified against the source of truth, and published only with permission."
+use_when[1]:
+  - "Data changed and a published page must be refreshed, a new report page is needed, or the user says \"rebuild the artifact\", \"regenerate the dashboard\", \"republish the report\"."
+avoid_when[3]:
+  - "To hand-edit generated HTML: change the source or build script and rebuild."
+  - "For diagrams drawn from scratch: use `architecture-diagram`."
+  - "For content pages in a CMS: use `content-creation`."
+inputs[3]:
+  - Build command and output path from `LOCAL.md`; otherwise `templates/build-config.json` of skill `artifact-build`.
+  - "Source data: database (SQLite), CSV or JSON files, file inventory, git history."
+  - Publishing target and permission to publish (separate from permission to build).
+steps[10]{id,kind,auto,text,run}:
+  s1,manual,false,"Read `LOCAL.md` for the build command and output paths. If missing, ask once and record it.",""
+  s2,script,true,"Snapshot the source of truth before building (also `--csv <file>`, `--json-file <file>`, `--table <name>`; `--write <path>` saves it).",python skills/artifact-build/scripts/data_snapshot.py --sqlite <db> --json
+  s3,script,false,Invoke skill `artifact-build` and run the repository's build script. To inline local assets into one self-contained file,python skills/artifact-build/scripts/build_artifact.py --entry <src/index.html> --out skills/artifact-build/outputs/<name>.html --write
+  s4a,script,true,"Verify the file: (`--probe-external` only when network use is allowed) - Compare displayed counts and dates with the step 2 snapshot. for tokens and private paths; open the file from `file://` to confirm it works as a single file.",python skills/artifact-build/scripts/html_size_budget.py --file <html> --max-bytes <n> --max-external 0 --json
+  s4b,script,true,(cont. step 4),python skills/artifact-build/scripts/link_check.py --file <html> --json
+  s4c,tool,true,(cont. step 4),python tools/privacy_guard_audit.py --root <output-folder> --json
+  s5,script,true,Compare with the previous build. Explain any large change.,python skills/artifact-build/scripts/artifact_diff.py --old <previous.html> --new <new.html> --max-size-change <percent> --json
+  s6,manual,false,Save the full HTML locally in the same step as any publish.,""
+  s7,manual,false,"Decision: publish only with explicit permission. Record version and link in `skills/artifact-build/state/`.",""
+  s8,manual,false,Commit build inputs and the saved HTML by file name.,""
+failure[6]:
+  - "Build script errors: fix the script or data source; never patch the output HTML."
+  - "Counts differ from the snapshot: the template or query is wrong; stop and fix before any publish."
+  - "`html_size_budget.py` fails (too large or external requests): inline or drop assets, or split the page."
+  - "`link_check.py` reports dead anchors or ids: fix in source, rebuild."
+  - "Privacy audit finds a secret: remove it from the source, rebuild, and tell the user to rotate it if it was ever published."
+  - "Publish fails or version conflict: re-read the live version, rebuild on top of it, retry once; otherwise keep the local copy and report."
+outputs[3]:
+  - `skills/artifact-build/outputs/<name>.html` (full local copy).
+  - "`skills/artifact-build/state/` record: version, link, date, source snapshot."
+  - Optional changelog entry from `templates/changelog-entry.md`.
+done[4]:
+  - Page numbers match the source snapshot.
+  - "Size budget, link check and privacy audit pass; HTML is self-contained and secret-free."
+  - Local copy and published version are identical.
+  - Publishing happened only after permission.
+related[3]{flow,why}:
+  architecture-diagram,when the page is a diagram.
+  site-health-check,its report can be republished with this flow.
+  daily-cycle,weekly pages are often refreshed on a fixed day.

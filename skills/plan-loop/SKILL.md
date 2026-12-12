@@ -151,10 +151,10 @@ genuinely missing and needed):
 | File | Check |
 | --- | --- |
 | `AGENT.md` | Role definition, limits and decision authority are current |
-| `KNOWLEDGE.md` | Accumulated domain/technical knowledge is still true |
-| `MEMORY.md` | Decision log (append-only); write any new decision |
-| `TASKS.md` | Open/closed items reflect reality |
-| `PLAN.md` (optional) | Current plan still valid; stale or finished sections move to `PLAN-archive.md` in the same folder (if the repo uses it) |
+| `KNOWLEDGE.toon` | Accumulated domain/technical knowledge is still true |
+| `MEMORY.toon` | Decision log (append-only); write any new decision |
+| `TASKS.toon` | Open/closed items reflect reality |
+| `PLAN.toon` (optional) | Current plan still valid; stale or finished sections move to `PLAN-archive.toon` in the same folder (if the repo uses it) |
 
 For each file check three things:
 
@@ -163,14 +163,14 @@ For each file check three things:
 2. **Stale references** — deleted/renamed files, removed tools, roles that no
    longer exist? Update.
 3. **Missing records** — a decision, task or fact from this run that should be
-   written? Add it (decision to `MEMORY.md`, task to `TASKS.md`, lasting
-   knowledge to `KNOWLEDGE.md`).
+   written? Add it (decision to `MEMORY.toon`, task to `TASKS.toon`, lasting
+   knowledge to `KNOWLEDGE.toon`).
 
 Constraints:
 
 - Unsure whether a claim is true: **do not change it**; add a "needs
   verification" note to the plan.
-- Never rewrite dated history (old `MEMORY.md` entries, archived plans).
+- Never rewrite dated history (old `MEMORY.toon` entries, archived plans).
 - This is not an audit: at most **5-8 concrete fixes**, then move on.
 
 Output format:
@@ -301,10 +301,10 @@ the plan's done criterion. Unverifiable output is not "done".
 
 **5 new task suggestions (mandatory).** After the user's tasks are finished,
 however many there were, suggest **exactly 5 new tasks**. They come from repo
-state, open `TASKS.md` items, failing tests and findings from this run; show
+state, open `TASKS.toon` items, failing tests and findings from this run; show
 evidence for each, invent none. Do not suggest work the user rejected or said
 not to mention. Suggestions are only suggestions: do not implement them or
-write them to `TASKS.md` until the user picks.
+write them to `TASKS.toon` until the user picks.
 
 **Commit.** When all tasks are done, commit in every affected repo **without
 asking**. Never `git add -A`: another session's staged files would leak into

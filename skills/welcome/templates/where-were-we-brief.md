@@ -12,10 +12,10 @@ Scope: <root> | Mode: returning | Role: <role or none>
 ## Open tasks
 | Role | Task | Source |
 |------|------|--------|
-| | | TASKS.md |
+| | | TASKS.toon |
 
 ## Unlinked plans
-- <plan file> - not mentioned in any TASKS.md or MEMORY.md
+- <plan file> - not mentioned in any TASKS.toon or MEMORY.toon
 
 ## Role fixes (max 5)
 | File | Change | Evidence |

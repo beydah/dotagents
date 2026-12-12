@@ -1,0 +1,8 @@
+role: 09_data-analyst
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Draft the metric dictionary.,""
+  T02,open,Build a baseline weekly dashboard.,""
+  T03,open,List data-quality gaps in current tracking.,""
+  T04,done,Role folder created,2026-12-06

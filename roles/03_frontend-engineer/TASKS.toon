@@ -1,0 +1,8 @@
+role: 03_frontend-engineer
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Document the design tokens and component inventory in `KNOWLEDGE.toon`.,""
+  T02,open,Run a ui-optimization pass on one key page.,""
+  T03,open,Record baseline Lighthouse scores for key pages.,""
+  T04,done,Role folder created,2026-12-05

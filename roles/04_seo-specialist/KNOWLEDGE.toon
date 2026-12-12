@@ -1,0 +1,21 @@
+role: 04_seo-specialist
+file: knowledge
+to_fill[3]:
+  - Priority sites and markets.
+  - Keyword model and target pages.
+  - Search Console and analytics access path (read-only).
+facts[14]{topic,fact,updated}:
+  technical checklist,"Status codes, redirect chains, canonical, robots, sitemap.",""
+  technical checklist,"Title about 50-60 characters, meta description about 120-160, one H1.",""
+  technical checklist,Hreflang pairs reciprocal and valid.,""
+  technical checklist,Structured data valid for the page type.,""
+  geo and aeo checklist,Direct answer near the top; question-style headings.,""
+  geo and aeo checklist,"Entities, authorship and dates explicit.",""
+  geo and aeo checklist,FAQ and list structures machine-readable.,""
+  geo and aeo checklist,Citations to primary sources.,""
+  reporting,Score before and after; top five fixes by impact.,""
+  reporting,Separate quick wins from structural work.,""
+  reporting,Link evidence; no screenshots without URLs.,""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

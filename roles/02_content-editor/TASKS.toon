@@ -1,0 +1,8 @@
+role: 02_content-editor
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Capture the brand voice in `KNOWLEDGE.toon`.,""
+  T02,open,Pick three pages for the first content-creation run.,""
+  T03,open,Build the internal-link map.,""
+  T04,done,Role folder created,2026-12-05

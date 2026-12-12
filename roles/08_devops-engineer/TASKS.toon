@@ -1,0 +1,8 @@
+role: 08_devops-engineer
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Inventory environments and deploy paths.,""
+  T02,open,Write the restore-drill checklist.,""
+  T03,open,Add a secret scan to the pipeline.,""
+  T04,done,Role folder created,2026-12-06

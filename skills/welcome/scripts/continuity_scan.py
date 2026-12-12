@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Collect the repo traces for the returning "where were we" brief.
 
-Gathers: uncommitted file count (git status --porcelain), open `- [ ]` items in
-`.agents/roles/*/TASKS.md`, and plan files in `.agents/skills/*/outputs/plan-*`
-that no role TASKS.md or MEMORY.md mentions ("not linked yet"). Read-only; a
+Gathers: uncommitted file count (git status --porcelain), open/doing task rows in
+`.agents/roles/*/TASKS.toon`, and plan files in `.agents/skills/*/outputs/plan-*`
+that no role TASKS.toon or MEMORY.toon mentions ("not linked yet"). Read-only; a
 missing folder is not an error.
 """
 import argparse
@@ -13,6 +13,21 @@ import os
 import subprocess
 import sys
 import tempfile
+
+
+def _toon():
+    """Import the kit's stdlib TOON codec (tools/_toon.py) from the nearest parent kit."""
+    import importlib.util
+    here = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(6):
+        cand = os.path.join(here, "tools", "_toon.py")
+        if os.path.isfile(cand):
+            spec = importlib.util.spec_from_file_location("_toon", cand)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+        here = os.path.dirname(here)
+    raise SystemExit("tools/_toon.py not found above this script")
 
 
 def add_args(p):
@@ -39,13 +54,17 @@ def dirty_count(root):
 def scan(root):
     agents = os.path.join(root, ".agents")
     open_tasks, corpus = [], ""
-    for tasks in sorted(glob.glob(os.path.join(agents, "roles", "*", "TASKS.md"))):
+    for tasks in sorted(glob.glob(os.path.join(agents, "roles", "*", "TASKS.toon"))):
         role = os.path.basename(os.path.dirname(tasks))
         text = read(tasks)
         corpus += text
-        open_tasks += [{"role": role, "task": l.strip()[6:].strip()}
-                       for l in text.splitlines() if l.strip().startswith("- [ ]")]
-    for mem in glob.glob(os.path.join(agents, "roles", "*", "MEMORY.md")):
+        try:
+            rows = _toon().loads(text).get("tasks", []) if text.strip() else []
+        except ValueError:
+            rows = []
+        open_tasks += [{"role": role, "task": r.get("title", "")} for r in rows
+                       if isinstance(r, dict) and r.get("status") in ("open", "doing")]
+    for mem in glob.glob(os.path.join(agents, "roles", "*", "MEMORY.toon")):
         corpus += read(mem)
     plans = glob.glob(os.path.join(agents, "skills", "*", "outputs", "plan-*"))
     unlinked = [os.path.relpath(p, root).replace("\\", "/") for p in sorted(plans)
@@ -64,8 +83,8 @@ def selftest():
     with tempfile.TemporaryDirectory() as tmp:
         role = os.path.join(tmp, ".agents", "roles", "01_dev")
         os.makedirs(role)
-        with open(os.path.join(role, "TASKS.md"), "w", encoding="utf-8") as fh:
-            fh.write("- [x] done\n- [ ] open one\n")
+        with open(os.path.join(role, "TASKS.toon"), "w", encoding="utf-8") as fh:
+            fh.write("tasks[2]{id,status,title,done_at}:\n  T01,done,done,2026-01-01\n  T02,open,open one,\"\"\n")
         out = os.path.join(tmp, ".agents", "skills", "plan-loop", "outputs")
         os.makedirs(out)
         with open(os.path.join(out, "plan-x.md"), "w", encoding="utf-8") as fh:

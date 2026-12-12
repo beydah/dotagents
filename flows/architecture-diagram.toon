@@ -1,0 +1,45 @@
+name: architecture-diagram
+version: 1
+description: "Create a branded architecture, process, sequence or data diagram from the repository's real structure, or redraw a drawio/Mermaid/Excalidraw source."
+est_time: 20-40 min
+skills[1]: diagram-design
+tools[1]: privacy_guard_audit.py
+roles[3]: 03_frontend-engineer,06_backend-engineer,10_technical-writer
+note: Commands run from the kit root.
+purpose: "Produce an accurate diagram as standalone HTML/SVG/PNG that reflects the code and configs, not memory."
+use_when[1]:
+  - "\"Draw the architecture\", \"diagram this flow\", or a `.drawio`, `.mmd` or `.excalidraw` source to restyle."
+avoid_when[2]:
+  - "A throwaway sketch inside a README: use a Mermaid block in the doc instead."
+  - "Diagrams of things that are not yet decided: write the decision first, draw afterwards."
+inputs[3]:
+  - "Subject and audience (engineers, management, customers)."
+  - "Source of truth: code, configs, schema files, or an existing diagram file."
+  - "Brand tokens from `LOCAL.md`, or a website to extract them from."
+steps[9]{id,kind,auto,text,run}:
+  s1a,script,true,"Gather facts. From an existing file, extract the intermediate representation: (`--diagram N` for multi-diagram files) (`--page N`) Each takes `--out <path>` to save the result. From the repository, list services, entry points, data stores and integrations as nodes and edges, each with a file reference.",python skills/diagram-design/scripts/mermaid_extract.py <file.mmd> --json
+  s1b,script,true,(cont. step 1),python skills/diagram-design/scripts/drawio_extract.py <file.drawio> --json
+  s1c,script,true,(cont. step 1),python skills/diagram-design/scripts/excalidraw_extract.py <file.excalidraw> --json
+  s2,script,true,"Choose the type that answers the audience's question: layer stack or architecture for systems, swimlane or flowchart for processes, ER for data, sequence for interactions, Gantt or timeline for plans. List what is available (`--group <folder>`).",python skills/diagram-design/scripts/template_index.py --json
+  s3,skill,false,"Invoke skill `diagram-design` with the node/edge list, type, size and brand tokens.",""
+  s4,script,true,Self-check the generated file.,python skills/diagram-design/scripts/self_check.py <diagram.html>
+  s5,manual,false,"Manual review: every node exists in the repo, every edge is real, labels are readable at the target size, colors carry meaning and have a legend, text alternative present.",""
+  s6,tool,true,"Check for leaks (internal hostnames, private paths, keys).",python tools/privacy_guard_audit.py --root <output-folder> --json
+  s7,skill,false,Export HTML and SVG (PNG if asked) to `skills/diagram-design/outputs/<YYYY-MM-DD>_<slug>/` and save the node/edge list beside them so the diagram can be regenerated.,""
+failure[5]:
+  - "Extractor cannot parse the source: report the line, ask for a fixed file or fall back to collecting nodes by hand from the repo."
+  - "A node or edge cannot be traced to a file or config: remove it or mark it \"assumed\" and ask the user."
+  - "`self_check.py` reports overlap or contrast issues: reduce detail, split into two diagrams, or enlarge the canvas; do not shrink fonts below legibility."
+  - "Too many nodes (more than about 25): propose a high-level view plus drill-down diagrams."
+  - "Brand tokens missing: use the skill's neutral default and say so."
+outputs[1]:
+  - "Diagram HTML, SVG, optional PNG, plus `nodes-edges` source file in `skills/diagram-design/outputs/<YYYY-MM-DD>_<slug>/`."
+done[4]:
+  - "No node or arrow that cannot be traced to a file, config or user statement."
+  - `self_check.py` passes; accessible contrast and a text alternative.
+  - No private data in labels (privacy audit clean).
+  - The user confirmed the level of detail.
+related[3]{flow,why}:
+  release-artifact,to publish the diagram page.
+  new-project-onboarding,a first architecture diagram is a good onboarding output.
+  plan-and-delegate,plans often include a diagram.

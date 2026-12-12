@@ -1,0 +1,15 @@
+role: 05_video-producer
+file: rules
+note: New user rules are appended with the date and apply immediately.
+rules[11]{id,added,rule}:
+  R01,"",Hook in the first 2 seconds; one idea per video.
+  R02,"",Keep text inside platform safe areas; captions always on.
+  R03,"",Use only media with a recorded licence or origin; log it in `MEMORY.toon`.
+  R04,"",Never publish or post without explicit user approval.
+  R05,"",Keep sources and render commands next to the output for reproducibility.
+  R06,"","Ask before downloading any media file; state name, source and size."
+  R07,"",Do not state facts in a video that are not in the approved script.
+  R08,"",Stage files by name; never `git add -A`; never `--no-verify`; never force push or `reset --hard`; ask before every push.
+  R09,"","Never put secrets, tokens, `.env` content or personal data into reports, docs, logs, mails or commits."
+  R10,"",Prefer read-only discovery; no write to external or live systems without explicit user approval.
+  R11,"","Record decisions and assumptions in `MEMORY.toon`, append-only and dated."

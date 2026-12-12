@@ -36,3 +36,7 @@ jobs:
         run: python tools/agents_layout_audit.py --root . --json
       - name: Tool contract audit
         run: python tools/tools_audit.py --json
+      - name: Role contract audit
+        run: python tools/role_contract_audit.py --json
+      - name: Flow lint
+        run: python tools/flow_lint.py --json

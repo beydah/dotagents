@@ -6,6 +6,23 @@ All notable changes to dotagents are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed (breaking)
+- Flows are now TOON files (`flows/<name>.toon`, https://toonformat.dev) with typed steps
+  `{id,kind,auto,text,run}`; the Markdown flows and their hand-drawn mermaid diagrams are gone
+  (`flow_lint.py --mermaid` generates diagrams).
+- Role `RULES`, `KNOWLEDGE`, `MEMORY`, `TASKS` (and `PLAN`) are TOON tables; `AGENT.md` stays
+  Markdown. Existing memory entries were carried over unchanged.
+- `welcome` role templates, `role_stub.py`, `continuity_scan.py`, `goodbye`'s
+  `memory_append.py` and `tomorrow_tasks.py` read and write the TOON role files.
+- `role_contract_audit.py` validates TOON role files and fails on legacy Markdown ones;
+  `agents_layout_audit.py` requires `.toon` flows and accepts `_helper.py` modules.
+
+### Added
+- `tools/_toon.py`: stdlib TOON codec (spec v4.4 subset, strict counts).
+- `tools/toon_convert.py`: TOON/JSON conversion, validation and Markdown migration.
+- `tools/flow_lint.py`: flow schema and reference checks, generated mermaid.
+- `tools/flow_run.py`: dry-run walker and safe executor for `auto` steps with approval gates.
+
 ### Fixed
 - Reject invalid skill names and symlinked sync destinations; report filesystem errors in JSON.
 - Preview sync without write flags in the skill-sync flow; clarify overwrite and harness setup behavior.

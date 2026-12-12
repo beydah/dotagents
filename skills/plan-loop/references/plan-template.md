@@ -79,7 +79,7 @@ Plain markdown; no harness plan mode.
 ## Role Doc Updates
 | File | Change | Reason |
 |------|--------|--------|
-| TASKS.md | closed 2 stale items | already merged |
+| TASKS.toon | closed 2 stale items | already merged |
 
 ## Research Summary
 1. Topic: exponential backoff with jitter is the documented default -> use it.

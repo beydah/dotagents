@@ -83,14 +83,14 @@ adds about a 60% markup with no performance gain).
 
 ### Lines to include verbatim in every prompt
 
-Sub-agents do not read `RULES.md`, so these lines go into the prompt itself
+Sub-agents do not read `RULES.toon`, so these lines go into the prompt itself
 (lessons from parallel runs):
 
 - `Do this work YOURSELF. Do not start sub-agents.`
 - `Do NOT commit. Do NOT use git stash / checkout / reset / clean: another agent is working in the same working tree in parallel.`
 - `Do NOT touch these paths: <the other agent's scope>.` (scope split by file/directory)
 - For work that could touch a live system: `Do not send requests to the live system.` Live reads/writes stay with the
-  coordinator; the repo's live-server safety rules (`LOCAL.md`/`RULES.md`:
+  coordinator; the repo's live-server safety rules (`LOCAL.md`/`RULES.toon`:
   stop on 403/429/timeout, no WAF probing, etc.) are never delegated to a
   sub-agent.
 
@@ -101,7 +101,7 @@ tree is a warning: check the parallel agents' changes in place.
 ## Task-count rule
 
 If the user gave fewer than 5 tasks, the manager finds the shortfall itself and
-**completes it to 5** from repo state, open `TASKS.md` items and failing tests.
+**completes it to 5** from repo state, open `TASKS.toon` items and failing tests.
 It never invents tasks; each extra task shows its evidence.
 
 ## Closing

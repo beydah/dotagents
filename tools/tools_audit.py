@@ -93,7 +93,8 @@ def audit(tools_dir: Path, tests_dir: Path | None = None, max_tools: int = 0) ->
         tests_dir = tools_dir.parent / "tests"
     tests_dir = Path(tests_dir)
     issues, warnings = [], []
-    tools = sorted(p for p in tools_dir.glob("*.py") if p.name != "__init__.py") if tools_dir.is_dir() else []
+    # `_name.py` files are internal helper modules (e.g. the TOON codec), not CLI tools.
+    tools = sorted(p for p in tools_dir.glob("*.py") if not p.name.startswith("_")) if tools_dir.is_dir() else []
     if not tools_dir.is_dir():
         issues.append(f"tools directory missing: {tools_dir}")
     elif not tools:

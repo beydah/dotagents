@@ -1,6 +1,6 @@
 # Memory Hygiene
 
-Rules for scanning and improving `MEMORY.md` files (project, role and
+Rules for scanning and improving `MEMORY.toon` files (project, role and
 harness auto-memory) during `goodbye` Step 1.
 
 ## What belongs in memory
@@ -16,7 +16,7 @@ harness auto-memory) during `goodbye` Step 1.
 ## Format
 
 - One dated entry per decision: `## YYYY-MM-DD` then one or two lines: decision, reason.
-- Project/role `MEMORY.md` is **append-only**: add entries, never rewrite old ones.
+- Project/role `MEMORY.toon` is **append-only**: add entries, never rewrite old ones.
   A correction is a new dated entry that supersedes the old one by reference.
 - Auto-memory indexes stay one line per entry, short, link to the detail file.
 - Convert relative dates ("yesterday", "next week") to absolute dates.
@@ -41,5 +41,5 @@ edit in the hand-off as `file:line - before -> after - reason`.
 
 ## Cross-check before suggesting an "open" item
 
-An item that looks open may already be closed. Search `MEMORY.md` and the
+An item that looks open may already be closed. Search `MEMORY.toon` and the
 changelog for the topic; if a closure record exists, do not suggest it.

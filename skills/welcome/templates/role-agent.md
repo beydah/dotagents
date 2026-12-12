@@ -8,7 +8,7 @@
 - Out of scope: <what to hand to other roles>
 
 ## Operating mode
-- Read first: RULES.md, TASKS.md, last 10 entries of MEMORY.md
+- Read first: RULES.toon, TASKS.toon, last 10 entries of MEMORY.toon
 - Prefer evidence (commands, files) over memory; mark unverified claims
 - Ask before: pushing, external writes, deleting data
 

@@ -54,7 +54,7 @@ def test_misplaced_tests_and_singular_output_fail(tmp_path):
     assert {"misplaced_tests", "singular_output"} <= types
 
 
-def test_missing_skill_md_bad_names_and_non_markdown_flow(tmp_path):
+def test_missing_skill_md_bad_names_and_non_toon_flow(tmp_path):
     mod = load()
     a = build(tmp_path / ".agents")
     (a / "skills" / "empty").mkdir()
@@ -64,7 +64,7 @@ def test_missing_skill_md_bad_names_and_non_markdown_flow(tmp_path):
     res = mod.audit(a)
     types = [f["type"] for f in res["findings"]]
     assert res["status"] == "fail"
-    assert "skill_without_skill_md" in types and types.count("bad_name") == 2 and "flow_not_markdown" in types
+    assert "skill_without_skill_md" in types and types.count("bad_name") == 2 and "flow_not_toon" in types
 
 
 def test_unknown_top_level_warns_and_cli_contract(tmp_path):

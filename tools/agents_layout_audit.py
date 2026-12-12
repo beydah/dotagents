@@ -7,9 +7,9 @@
 Checks
   fail  tests/ nested under tools/ (tests belong in `.agents/tests/`)
   fail  skill folder without SKILL.md, or a singular `output/` folder (use `outputs/`)
-  fail  case-duplicate files inside a role folder (RULES.md next to rules.md)
+  fail  case-duplicate files inside a role folder (RULES.toon next to rules.md)
   fail  a tool or test file name that is not snake_case, or a test not named test_*.py
-  fail  a flow that is not a Markdown file
+  fail  a flow that is not a TOON file (flows/<name>.toon)
   warn  unknown top-level entries (known: skills, tools, tests, roles, flows, pytest.ini, docs)
   warn  missing top-level folders skills/ or tools/
   warn  single-child "wrapper" directories that could be flattened
@@ -26,7 +26,7 @@ from pathlib import Path
 
 KNOWN_TOP = {"skills", "tools", "tests", "roles", "flows", "docs", "pytest.ini", "agents.md", "readme.md",
              "license", ".git", ".gitignore", ".github", "__pycache__", ".pytest_cache", "conftest.py"}
-SNAKE = re.compile(r"^[a-z0-9][a-z0-9_]*\.py$")
+SNAKE = re.compile(r"^_?[a-z0-9][a-z0-9_]*\.py$")  # a leading `_` marks an internal helper module
 
 
 def resolve_agents_dir(root: Path) -> Path:
@@ -88,8 +88,8 @@ def audit(root: Path) -> dict:
     flows = agents / "flows"
     if flows.is_dir():
         for f in sorted(p for p in flows.iterdir() if p.is_file()):
-            if f.suffix.lower() != ".md":
-                add("fail", "flow_not_markdown", f, "flows are Markdown recipes")
+            if f.suffix.lower() != ".toon":
+                add("fail", "flow_not_toon", f, "flows are TOON recipes (flows/<name>.toon); convert with tools/toon_convert.py md-flow")
     for d in sorted(p for p in agents.rglob("*") if p.is_dir() and not set(p.relative_to(agents).parts) & {"outputs", "state", "__pycache__", ".git"}):
         kids = list(d.iterdir())
         if len(kids) == 1 and kids[0].is_dir() and d.parent in (agents, skills, roles) and d.name not in KNOWN_TOP:

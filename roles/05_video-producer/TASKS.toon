@@ -1,0 +1,8 @@
+role: 05_video-producer
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Record brand tokens and platform specs in `KNOWLEDGE.toon`.,""
+  T02,open,Produce one 15 s pilot video.,""
+  T03,open,Create a reusable scene template.,""
+  T04,done,Role folder created,2026-12-05

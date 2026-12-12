@@ -1,0 +1,16 @@
+role: 10_technical-writer
+file: knowledge
+to_fill[3]: Doc inventory and owners.,Glossary of project terms.,Style and language conventions.
+facts[12]{topic,fact,updated}:
+  structure,"Tutorial, how-to, reference and explanation kept separate.",""
+  structure,Descriptive headings; scannable lists and tables.,""
+  structure,Examples that run as written.,""
+  maintenance,Date or version stamp on volatile pages.,""
+  maintenance,Search the repo for old names after renames.,""
+  maintenance,Link check on each release.,""
+  style,"Second person, imperative steps.",""
+  style,"Numbered steps for order, bullets otherwise.",""
+  style,Code in fences with a language tag.,""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,Link to files instead of copying large content.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

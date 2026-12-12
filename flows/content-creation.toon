@@ -1,0 +1,51 @@
+name: content-creation
+version: 1
+description: "Bring new or revised CMS content to publish-ready quality through the writer-judge loop (SEO, GEO, AEO, hook, trust), then hand off to human review."
+est_time: 30-60 min per item
+skills[2]: content-loop,search-audit
+tools[2]: content_quality_check.py,page_head_check.py
+roles[3]: 02_content-editor,04_seo-specialist,01_product-manager
+note: Commands run from the kit root.
+purpose: "Produce or revise pages, posts or records that score at least 80 on SEO, GEO, AEO, hook (FISHING) and TRUST, follow the content quality rules, and reach a human reviewer in a clean state."
+use_when[1]:
+  - "New content brief, reviewer revision notes for existing items, or \"run these ids through content-loop\"."
+avoid_when[3]:
+  - "Pure site-level technical audits: use `site-health-check`."
+  - "Writing without sources: if the brief has no sources for a claim, ask for them first."
+  - "Publishing: this flow stops at human review; publishing needs explicit permission."
+inputs[4]:
+  - "Item ids or a brief (topic, audience, primary keyword, sources)."
+  - "For revisions: the reviewer's notes, verbatim."
+  - Read access to the CMS or local content source; write access only when approved.
+  - "`LOCAL.md` with brand voice, URL patterns and thresholds."
+steps[12]{id,kind,auto,text,run}:
+  s1,skill,false,Read `LOCAL.md` and the quality rules in skill `content-loop`.,""
+  s2,script,false,Build the brief (`--source` is repeatable). Every claim must trace to a listed source.,"python skills/content-loop/scripts/brief_builder.py --title \"<title>\" --keyword \"<primary keyword>\" --source \"<url or file>\" --write skills/content-loop/outputs/<YYYY-MM-DD>_<slug>/brief.md"
+  s3,skill,false,"Invoke skill `content-loop`. The writer drafts, or revises by turning each reviewer note into a checklist item (`templates/revision-note.md`).",""
+  s4a,script,true,"Run the static checks on the draft file: (tune with `--max-sentence`, `--min-flesch`) (`--strict` to make warnings fail)",python skills/content-loop/scripts/leak_check.py --file <draft> --json
+  s4b,script,true,(cont. step 4),"python skills/content-loop/scripts/keyword_density.py --file <draft> --keyword \"<kw>\" --min 0.3 --max 2.5 --json"
+  s4c,script,true,(cont. step 4),python skills/content-loop/scripts/readability_score.py --file <draft> --json
+  s4d,tool,true,(cont. step 4),"python tools/content_quality_check.py <draft> --keyword \"<kw>\" --min-score 80 --json"
+  s5,manual,false,"The judge scores SEO, GEO, AEO, FISHING and TRUST (`templates/judge-report.json`). Loop until every dimension is at least 80 or the loop limit from `LOCAL.md` is reached.",""
+  s6,script,true,"For revisions, check no regression (a very low similarity means the revision rewrote more than the notes asked).",python skills/content-loop/scripts/revision_diff.py --old <before> --new <after> --min-similarity <0-1> --json
+  s7,tool,true,"If the item has a live URL, check its head signals; for deep issues escalate to skill `search-audit`.",python tools/page_head_check.py <url-or-html> --json
+  s8,manual,false,"Save the final text, score table and a revision log under `skills/content-loop/outputs/<YYYY-MM-DD>_<slug>/`. Present for human review; do not publish.",""
+  s9,approval,false,"After approval and with explicit permission, publish through the CMS, re-fetch the live page and confirm it matches the approved text.",""
+failure[5]:
+  - "`leak_check.py` finds a placeholder, draft marker or internal URL: remove it and re-run all checks; no item goes to review with a leak."
+  - "A dimension stays below 80 after the loop limit: stop, show the score table and blockers (missing sources, thin topic, conflicting notes) and ask the user."
+  - "Reviewer note conflicts with a quality rule or source: do not apply silently; mark it \"declined with reason\" and ask."
+  - "`revision_diff.py` shows lost sections: restore them or justify the removal in the log."
+  - "CMS write or re-fetch mismatch: roll back to the previous revision if the CMS supports it and report; never retry blindly."
+outputs[2]:
+  - "Final content file, score table and revision log in `skills/content-loop/outputs/<YYYY-MM-DD>_<slug>/`."
+  - Brief and check JSON beside them.
+done[4]:
+  - All five dimensions at least 80; static checks pass.
+  - Every revision note is marked applied or declined with a reason.
+  - "Keyword model, heading structure, FAQ, internal links and schema checked."
+  - Nothing was written to the live system without approval; live page re-fetched if published.
+related[3]{flow,why}:
+  site-health-check,finds the pages that need content work.
+  plan-and-delegate,for batches of many items.
+  release-artifact,for report pages summarizing content results.

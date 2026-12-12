@@ -7,11 +7,11 @@ sibling skills that read roles. Folder name: two digits, hyphen, kebab-case
 | File | Purpose | Edit policy |
 | --- | --- | --- |
 | `AGENT.md` | Who the role is, what it decides, what is out of scope, write scope | Update when authority or scope genuinely changes |
-| `RULES.md` | Bullet list of working rules for this role | Append a bullet when the user states a new rule, then follow it |
-| `KNOWLEDGE.md` | Durable domain/technical facts | Edit to keep true; remove what is false; no secrets |
-| `MEMORY.md` | Dated decision log | **Append-only**; never rewrite earlier entries |
-| `TASKS.md` | Open and closed work items | Tick items only with evidence (commit, test, file) |
-| `PLAN.md` (optional) | Current plan | Finished or stale sections move to `PLAN-archive.md` |
+| `RULES.toon` | Bullet list of working rules for this role | Append a bullet when the user states a new rule, then follow it |
+| `KNOWLEDGE.toon` | Durable domain/technical facts | Edit to keep true; remove what is false; no secrets |
+| `MEMORY.toon` | Dated decision log | **Append-only**; never rewrite earlier entries |
+| `TASKS.toon` | Open and closed work items | Tick items only with evidence (commit, test, file) |
+| `PLAN.toon` (optional) | Current plan | Finished or stale sections move to `PLAN-archive.toon` |
 
 ## Stub contents
 
@@ -25,11 +25,11 @@ sibling skills that read roles. Folder name: two digits, hyphen, kebab-case
 - Write scope: <paths I may edit>
 ```
 
-`RULES.md`: `- <rule> (source: user, YYYY-MM-DD)`
+`RULES.toon`: `- <rule> (source: user, YYYY-MM-DD)`
 
-`MEMORY.md`: `## YYYY-MM-DD` then `- <decision, with reason, in one or two lines>`
+`MEMORY.toon`: `## YYYY-MM-DD` then `- <decision, with reason, in one or two lines>`
 
-`TASKS.md`:
+`TASKS.toon`:
 
 ```markdown
 ## Open
@@ -43,8 +43,8 @@ sibling skills that read roles. Folder name: two digits, hyphen, kebab-case
 1. Factual accuracy: any claim contradicting code, git history or live state?
 2. Stale references: deleted files, removed tools, roles that no longer exist?
 3. Missing records: a decision, task or fact from this session not yet written?
-4. Duplicated or contradicting rules between `RULES.md` and `AGENT.md`.
-5. Unlinked plans in skill `outputs/` folders that need a `TASKS.md` item.
+4. Duplicated or contradicting rules between `RULES.toon` and `AGENT.md`.
+5. Unlinked plans in skill `outputs/` folders that need a `TASKS.toon` item.
 
 If unsure a claim is true, do not change it; note "needs verification".
 Anything larger than a small fix becomes a proposal, not an edit.

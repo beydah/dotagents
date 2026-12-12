@@ -1,0 +1,8 @@
+role: 06_backend-engineer
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Draw the current architecture with diagram-design.,""
+  T02,open,List endpoints without tests.,""
+  T03,open,Write the migration and rollback checklist.,""
+  T04,done,Role folder created,2026-12-06
