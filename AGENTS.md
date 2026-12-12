@@ -57,8 +57,12 @@ read, validate and run it, while it stays compact and readable for models and pe
   recommended default; with no user channel they take the defaults and list them as assumptions.
   Where a medium can be made either way, the skill offers `-code` (rendered from code) and
   `-generative` (prompt packs for generative models) modes.
-- Project data a skill reads (keyword lists, site configs, rubrics) lives in
-  `.agents/data/<skill>/`, never inside the synced skill folder, so `skill_sync --prune` keeps it.
+- Project data a skill reads or writes (keyword lists, site configs, rubrics, outputs) stays
+  inside the skill: `state/` for inputs and memory, `outputs/` for results. `skill_sync` never
+  copies or prunes those two folders, so the data survives every sync. No `.agents/data/`.
+- A consumer project's `.agents/` keeps exactly 5 flows and 5 roles, and its skills, tools and
+  tests each a multiple of 5 (tests in Python only). Check with
+  `python tools/agents_layout_audit.py --root <project> --consumer`.
 - `python tools/skill_lint.py` checks all of the above; `--project` checks a project's copies
   (outputs allowed, `LOCAL.md` required).
 

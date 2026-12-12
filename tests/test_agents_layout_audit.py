@@ -73,3 +73,21 @@ def test_unknown_top_level_warns_and_cli_contract(tmp_path):
     code, out = cli("--root", a, "--json")
     data = json.loads(out)
     assert code == 0 and data["status"] == "warn" and data["findings"][0]["type"] == "unknown_top_level"
+
+
+def test_consumer_size_contract(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ala", Path(__file__).resolve().parents[1] / "tools" / "agents_layout_audit.py")
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    a = tmp_path / ".agents"
+    for i in range(5):
+        (a / "flows").mkdir(parents=True, exist_ok=True); (a / "flows" / f"f{i}.toon").write_text("name: x\n")
+        (a / "roles" / f"0{i}_r").mkdir(parents=True)
+        (a / "skills" / f"s{i}").mkdir(parents=True); (a / "skills" / f"s{i}" / "SKILL.md").write_text("x")
+        (a / "tools").mkdir(exist_ok=True); (a / "tools" / f"t{i}.py").write_text("")
+        (a / "tests").mkdir(exist_ok=True); (a / "tests" / f"test_t{i}.py").write_text("")
+    assert mod.audit(tmp_path, consumer=True)["status"] == "pass"
+    (a / "tests" / "js").mkdir(); (a / "data").mkdir(); (a / "flows" / "f5.toon").write_text("name: y\n")
+    kinds = {f["type"] for f in mod.audit(tmp_path, consumer=True)["findings"]}
+    assert {"size_contract", "non_python_test", "data_folder"} <= kinds
+    assert mod.audit(tmp_path)["counts"]["fail"] == 0
