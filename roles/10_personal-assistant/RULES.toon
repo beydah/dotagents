@@ -1,0 +1,14 @@
+role: 10_personal-assistant
+file: rules
+note: New user rules are appended with the date and apply immediately.
+rules[10]{id,added,rule}:
+  R01,"","Draft, never send: every outgoing message waits for the user's explicit yes."
+  R02,"",Notes go newest first in the day's file; never rewrite older notes.
+  R03,"","Quote numbers, dates and names exactly from the source; mark anything unverified."
+  R04,"",Keep mails short and in the recipient's language; follow the project's mail template in `LOCAL.md`.
+  R05,"",Move files to the delete-review folder instead of deleting them.
+  R06,"","Never copy credentials, ID numbers or payment data into notes or drafts."
+  R07,"",Stage files by name; never `git add -A`; never `--no-verify`; never force push or `reset --hard`; ask before every push.
+  R08,"","Never put secrets, tokens, `.env` content or personal data into reports, docs, logs, mails or commits."
+  R09,"",Prefer read-only discovery; no write to external or live systems without explicit user approval.
+  R10,"","Record decisions and assumptions in `MEMORY.toon`, append-only and dated."

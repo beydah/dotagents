@@ -31,8 +31,8 @@ Before changing checkout, `plan-loop` researches the options, clarifies scope, a
 
 The approved plan leads to three different outputs for the same checkout update.
 
-- A short pickup explainer, rendered from code as an MP4. [videogen](../skills/videogen/SKILL.md)
-- A single-file HTML pickup guide, rebuilt from project data and checked before release. [artifact-build](../skills/artifact-build/SKILL.md)
+- A short pickup explainer, rendered from code as an MP4. [video-gen](../skills/video-gen/SKILL.md)
+- A single-file HTML pickup guide, rebuilt from project data and checked before release. [artifact-gen](../skills/artifact-gen/SKILL.md)
 - Help-center copy grounded in the shop's policy and prepared for human review. [content-loop](../skills/content-loop/SKILL.md)
 
 ### 5. Tools and tests
@@ -65,23 +65,24 @@ Run the offline kit checks with `python -m pytest .agents/tests -m static` after
 
 - **Claude Code** uses `~/.claude/skills/`. Reference `.agents/AGENTS.md` from the project-root `CLAUDE.md`, for example with `@.agents/AGENTS.md`.
 - **Codex** uses `~/.codex/skills/`. Reference `.agents/AGENTS.md` from the project-root `AGENTS.md`.
-- **Antigravity/Gemini** is included when `~/.gemini` exists or you pass `--all-harnesses`. The target is `~/.gemini/antigravity/skills/`. Point the project rules at `.agents/AGENTS.md` as needed. Discovery and invocation depend on the harness version and configuration.
+- **Gemini CLI and Antigravity** are included when `~/.gemini` exists or you pass `--all-harnesses`. The targets are `~/.gemini/skills/` and `~/.gemini/antigravity/skills/`. Point the project rules at `.agents/AGENTS.md` as needed. Discovery and invocation depend on the harness version and configuration.
 - **Cross-harness fallback** copies to `~/.agents/skills/`. Discovery depends on the harness.
 
-See the [install guide](INSTALL.md) for manual setup and troubleshooting. See the [sync flow](../flows/skill-sync.toon) for checking parity after a shared skill changes.
+Add `--prune` to remove files a skill no longer ships (never `LOCAL.md`, `outputs/` or `state/`). See the [install guide](INSTALL.md) for manual setup and troubleshooting. See the [onboarding flow](../flows/new-project-onboarding.toon) for syncing and checking parity after a shared skill changes.
 
 Put project-wide facts such as test commands in `.agents/LOCAL.md` and skill-specific settings in `.agents/skills/<name>/LOCAL.md`.
 
 ## What's inside
 
-The kit ships ten [skills](../skills/), ten [roles](../roles/), ten [flows](../flows/), thirteen [tools](../tools/) and their [test files](../tests/).
+The kit ships fifteen [skills](../skills/), ten [roles](../roles/), ten [flows](../flows/), fifteen [tools](../tools/) and fifteen [test files](../tests/). Every skill has `references/`, `scripts/` and `templates/` with at most five files each; `tools/skill_lint.py` checks it.
 
 | Skills | Purpose |
 | --- | --- |
 | [`welcome`](../skills/welcome/SKILL.md), [`sup`](../skills/sup/SKILL.md), [`goodbye`](../skills/goodbye/SKILL.md) | Open or resume a session, build a stand-up from Git evidence, and prepare a handoff. |
 | [`plan-loop`](../skills/plan-loop/SKILL.md) | Plan, delegate, and verify multi-part work. |
-| [`content-loop`](../skills/content-loop/SKILL.md), [`search-audit`](../skills/search-audit/SKILL.md) | Review content before publishing and audit pages for search readiness. |
-| [`diagram-design`](../skills/diagram-design/SKILL.md), [`artifact-build`](../skills/artifact-build/SKILL.md), [`videogen`](../skills/videogen/SKILL.md), [`audiogen`](../skills/audiogen/SKILL.md), [`ui-optimization`](../skills/ui-optimization/SKILL.md) | Make diagrams, rebuild HTML artifacts, produce short videos, and polish interfaces. |
+| [`content-loop`](../skills/content-loop/SKILL.md), [`search-audit`](../skills/search-audit/SKILL.md), [`site-check-up`](../skills/site-check-up/SKILL.md) | Bring content to publish quality, audit search readiness, and sweep live sites for errors. |
+| [`artifact-gen`](../skills/artifact-gen/SKILL.md), [`diagram-gen`](../skills/diagram-gen/SKILL.md), [`image-gen`](../skills/image-gen/SKILL.md), [`video-gen`](../skills/video-gen/SKILL.md), [`audio-gen`](../skills/audio-gen/SKILL.md) | Generate HTML artifacts, diagrams, images, videos and audio, each from code (`-code`) or as prompt packs for generative models (`-generative`). Every generator starts with five intake questions. |
+| [`video-edit`](../skills/video-edit/SKILL.md), [`ui-optimization`](../skills/ui-optimization/SKILL.md), [`ops-triage`](../skills/ops-triage/SKILL.md) | Edit real footage for delivery, polish interfaces, and triage server incidents read-only first. |
 
 - **Roles** use a five-file contract: `AGENT.md` for instructions, plus rules, knowledge, append-only memory and tasks as [TOON](https://toonformat.dev) tables that tools can read and audit. The [daily-cycle flow](../flows/daily-cycle.toon) shows how a handoff updates those files.
 - **Flows** are TOON recipes with inputs, typed steps (tool, script, skill, approval), outputs and done criteria; `flow_lint.py` validates them and `flow_run.py` walks them and runs the safe steps. See [plan and delegate](../flows/plan-and-delegate.toon) for an example.
@@ -93,9 +94,55 @@ The kit ships ten [skills](../skills/), ten [roles](../roles/), ten [flows](../f
 - [Vercel Skills](https://github.com/vercel-labs/skills) and [Skillshare](https://github.com/runkids/skillshare) handle skill distribution. dotagents pairs a previewable sync with a starter kit you can inspect, including LOCAL.md overrides, role files and offline contract checks.
 - [Superpowers](https://github.com/obra/superpowers) and [Spec Kit](https://github.com/github/spec-kit) provide structured development workflows. The [dotagents daily cycle](../flows/daily-cycle.toon) covers opening and closing a project session, with decisions and unfinished work stored in role files.
 
+## FAQ
+
+### What is dotagents?
+A folder of skills, flows, roles, tools and tests that you clone into a project as `.agents/`.
+Your agent (Claude Code, Codex, Gemini CLI or Antigravity) reads it as shared conventions and
+reusable procedures. See [ARCHITECTURE.md](ARCHITECTURE.md).
+
+### How do I install it?
+Clone it as `.agents`, then run `python .agents/tools/skill_sync.py --install-global`. Full
+steps per OS and harness are in [INSTALL.md](INSTALL.md).
+
+### Do I need Python?
+Python 3.9 or newer for the tools and tests, using only the standard library. `pytest` is
+needed to run the tests. Playwright and ffmpeg are optional, for `video-gen` and `audio-gen` only.
+
+### A skill does not trigger. What should I check?
+The folder name must equal the skill name, `SKILL.md` must start with YAML frontmatter, and
+the skill must be copied to the harness's global folder (run `skill_sync` again). Restart the
+agent session afterwards. Try naming the skill directly or using `/welcome` where the harness supports that syntax.
+
+### How do I customize a skill for my project without forking?
+Create `.agents/LOCAL.md` or `.agents/skills/<name>/LOCAL.md`. The skill reads it first and it
+wins on conflict. It is never overwritten by updates. See the LOCAL.md section in
+[ARCHITECTURE.md](ARCHITECTURE.md).
+
+### How do I update the kit?
+`git -C .agents pull`, then `python .agents/tools/skill_sync.py --install-global`, then run the
+static tests. Your `LOCAL.md` files and your outputs are untouched.
+
+### Will skill_sync overwrite or delete my files?
+It is a dry run unless you pass `--apply` or `--install-global`. It deletes nothing unless you add
+`--prune`, which removes only files the source no longer ships. It never copies `LOCAL.md`, `outputs/`, `state/` or caches, and reports the planned file changes. Applying replaces differing canonical files in targets.
+
+### Where do generated results go?
+In the skill's own `outputs/` folder (plural) and resumable progress in `state/`. Both are
+gitignored. Keep a local copy of anything you publish elsewhere.
+
+### Can I use it with only one harness?
+Yes. `skill_sync` copies to every harness folder it finds; copy by hand to just one if you
+prefer (the manual table is in [INSTALL.md](INSTALL.md)). See the per-harness instructions in [INSTALL.md](INSTALL.md) to expose `.agents/AGENTS.md` to your agent.
+
+### How do I add my own skill, tool or role?
+Follow the checklists in [CONTRIBUTING.md](CONTRIBUTING.md) and the contracts in
+[AGENTS.md](../AGENTS.md), then run `python -m pytest tests -m static`. Keep project-specific
+facts in `LOCAL.md`, not in canonical files.
+
 ## Documentation
 
-- [Installation](INSTALL.md) and [FAQ](FAQ.md)
+- [Installation](INSTALL.md) and the [FAQ](#faq) above
 - [Architecture and project overrides](ARCHITECTURE.md)
 - [Contributing](CONTRIBUTING.md), [changelog](CHANGELOG.md), and [releases](https://github.com/beydah/dotagents/releases)
 - [MIT License](../LICENSE)

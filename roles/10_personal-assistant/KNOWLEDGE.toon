@@ -1,0 +1,11 @@
+role: 10_personal-assistant
+file: knowledge
+to_fill[3]: "Notes, mails and meetings folders.",Mail template and signature.,People and their preferred language and tone.
+facts[7]{topic,fact,updated}:
+  mail,Lead with the answer or the ask in the first line; details after.,""
+  mail,"One mail, one topic; reply in the existing thread.",""
+  meetings,"A report lists decisions, owners, due dates and open questions.",""
+  notes,Dated files (YYMMDD) sort themselves; one file per day.,""
+  filing,"Topic first, date last: `topic_YYMMDD.ext`.",""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

@@ -35,7 +35,7 @@ Decides alone:
 
 ## Skills and flows
 
-- Skills: plan-loop, diagram-design, artifact-build, welcome, goodbye, sup
+- Skills: plan-loop, diagram-gen, artifact-gen, welcome, goodbye, sup
 - Flows: architecture-diagram, plan-and-delegate, release-artifact, daily-cycle
 
 ## Tools and scripts
@@ -49,8 +49,7 @@ Decides alone:
 - 03_frontend-engineer: API contract and error shapes.
 - 07_qa-engineer: test data and regression results.
 - 08_devops-engineer: environments, deploys, observability.
-- 09_data-analyst: schema and event data.
-- 10_technical-writer: API documentation.
+- 09_designer: architecture and data diagrams.
 
 ## Success metrics
 

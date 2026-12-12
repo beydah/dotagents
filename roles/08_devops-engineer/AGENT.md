@@ -35,8 +35,8 @@ Decides alone:
 
 ## Skills and flows
 
-- Skills: plan-loop, diagram-design, artifact-build, welcome, goodbye, sup
-- Flows: release-artifact, architecture-diagram, skill-sync, new-project-onboarding, daily-cycle
+- Skills: ops-triage, plan-loop, diagram-gen, site-check-up, welcome, goodbye, sup
+- Flows: new-project-onboarding, site-health-check, architecture-diagram, release-artifact, daily-cycle
 
 ## Tools and scripts
 
@@ -50,7 +50,7 @@ Decides alone:
 - 06_backend-engineer: runtime needs and migrations.
 - 07_qa-engineer: pipeline test stages.
 - 03_frontend-engineer: build and asset pipeline.
-- 09_data-analyst: logs and metrics access.
+- 10_personal-assistant: account, domain and server notices from mail.
 - 01_product-manager: release timing.
 
 ## Success metrics

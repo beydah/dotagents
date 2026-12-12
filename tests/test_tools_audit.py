@@ -107,7 +107,7 @@ _SKILL_SCRIPTS = sorted(
 )
 
 
-_MEDIA_SKILLS = {"videogen", "audiogen"}  # need numpy/scipy/playwright/ffmpeg, optional extras
+_MEDIA_SKILLS = {"video-gen", "audio-gen"}  # need numpy/scipy/playwright/ffmpeg, optional extras
 
 
 @pytest.mark.static

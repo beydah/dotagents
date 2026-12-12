@@ -11,7 +11,7 @@ contributing is mostly writing clear files and keeping the contracts green.
   private domains, e-mail addresses, keys or tokens in any file.
 - Prefer editing an existing file to adding a new one. Do not add root-level Markdown files
   beyond README and AGENTS; long-form docs live in `docs/` (INSTALL, CONTRIBUTING, CHANGELOG,
-  ARCHITECTURE, FAQ). See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit.
+  ARCHITECTURE). See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit.
 - Everything is written in English.
 
 ## What you can contribute

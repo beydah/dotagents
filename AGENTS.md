@@ -12,7 +12,7 @@ A `LOCAL.md` (see below) overrides the canonical kit files for that project.
 ```
 .agents/
   AGENTS.md  LICENSE
-  docs/                       README, INSTALL, CONTRIBUTING, CHANGELOG, ARCHITECTURE, FAQ
+  docs/                       README (with FAQ), INSTALL, CONTRIBUTING, CHANGELOG, ARCHITECTURE (max 5)
   skills/<name>/SKILL.md      canonical skills
   tools/<name>.py             argparse tools, JSON output (tools/_<name>.py = internal helper)
   tests/test_<name>.py        pytest contract tests
@@ -50,10 +50,20 @@ read, validate and run it, while it stays compact and readable for models and pe
 - Generated results never go next to the canonical `SKILL.md`; no other files at skill root
   except an optional `LOCAL.md`.
 - The `description` is what harnesses match against, so it must carry the trigger phrases.
+- `references/`, `scripts/` and `templates/` hold at most five files each (a vendored engine
+  folder marked with a `.vendored` file counts as one). Merge before adding a sixth.
+- Generator skills are named `<medium>-gen` (`artifact-gen`, `diagram-gen`, `image-gen`,
+  `video-gen`, `audio-gen`). They start with an intake of exactly five questions, each with a
+  recommended default; with no user channel they take the defaults and list them as assumptions.
+  Where a medium can be made either way, the skill offers `-code` (rendered from code) and
+  `-generative` (prompt packs for generative models) modes.
+- `python tools/skill_lint.py` checks all of the above; `--project` checks a project's copies
+  (outputs allowed, `LOCAL.md` required).
 
 ## Tools
 
-- A tool is `tools/<name>.py`, built on `argparse`.
+- A tool is `tools/<name>.py`, built on `argparse`. Keep the number of tools and of test files
+  a multiple of five: merge or split rather than leave a stray one.
 - Every tool supports `--json`. The JSON object always has a `status` field;
   consult each tool's documented values. Failure (`error` or `fail`) returns a non-zero exit code.
 - Tools are read-only by default. Anything that writes needs an explicit flag such as `--apply`.

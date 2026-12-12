@@ -6,6 +6,31 @@ All notable changes to dotagents are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-12
+
+### Changed (breaking)
+- Fifteen canonical skills. Generators follow `<medium>-gen`: `artifact-build` is now
+  `artifact-gen`, `diagram-design` is `diagram-gen`, `videogen` is `video-gen`, `audiogen` is
+  `audio-gen`; old names stay as trigger words.
+- Every generator starts with an intake of five questions with recommended defaults.
+- `references/`, `scripts/`, `templates/` hold at most five files per skill; `diagram-gen`
+  templates went from ~150 files to 5 galleries, `video-gen` references from 11 to 5.
+- `welcome`: `role_stub.py` merged into `agents_bootstrap.py --role`, role templates into one
+  `role-skeleton.txt`. `goodbye`: `session_summary.py` merged into `tomorrow_tasks.py --summary`.
+- Roles `09_data-analyst` and `10_technical-writer` replaced by `09_designer` and
+  `10_personal-assistant`, the roles used most in practice.
+- Flow `skill-sync` replaced by `video-delivery`; all flows rewritten with `trigger` and `limits`,
+  intake and approval steps, and only read-only steps marked `auto`.
+- `docs/FAQ.md` folded into the README (docs/ holds five files).
+
+### Added
+- `image-gen` skill with `-code` (HTML/SVG rendered to PNG at platform sizes) and `-generative`
+  (prompt packs for current image models) modes.
+- `video-edit`, `site-check-up` and `ops-triage` skills, generalised from real projects with
+  self-contained scripts.
+- `tools/skill_lint.py` (skill contract: frontmatter, five subfolders, file limits, intake) in CI;
+  `tests/test_toon.py` split from `test_toon_convert.py` (15 tools, 15 test files).
+
 ### Changed (breaking)
 - `motion-loop` is replaced by `videogen` (same `-code` HTML scene pipeline plus a `-generative`
   Veo/Kling prompt mode); `audiogen` joins the kit for code-composed music beds and SFX.

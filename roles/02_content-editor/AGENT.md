@@ -35,7 +35,7 @@ Decides alone:
 
 ## Skills and flows
 
-- Skills: content-loop, search-audit, welcome, goodbye, sup
+- Skills: content-loop, search-audit, image-gen, welcome, goodbye, sup
 - Flows: content-creation, site-health-check, daily-cycle
 
 ## Tools and scripts
@@ -48,7 +48,7 @@ Decides alone:
 
 - 04_seo-specialist: keyword model in, audit findings back.
 - 03_frontend-engineer: templates, schema and layout needs.
-- 10_technical-writer: shared terminology and style.
+- 10_personal-assistant: mail and meeting drafts that reuse published copy.
 - 01_product-manager: priorities and release gate.
 
 ## Success metrics

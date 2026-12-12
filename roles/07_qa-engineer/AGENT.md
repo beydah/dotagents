@@ -35,7 +35,7 @@ Decides alone:
 
 ## Skills and flows
 
-- Skills: plan-loop, artifact-build, ui-optimization, welcome, goodbye, sup
+- Skills: plan-loop, site-check-up, ui-optimization, artifact-gen, welcome, goodbye, sup
 - Flows: release-artifact, ui-polish-pass, site-health-check, daily-cycle
 
 ## Tools and scripts
@@ -50,7 +50,7 @@ Decides alone:
 - 03_frontend-engineer: UI defects and fixes.
 - 06_backend-engineer: API defects and fixtures.
 - 08_devops-engineer: pipelines and environments.
-- 10_technical-writer: documented behaviour.
+- 09_designer: visual regressions and screenshots.
 
 ## Success metrics
 

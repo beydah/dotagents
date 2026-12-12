@@ -12,7 +12,7 @@ or `.agents/README.md` if the docs guide is absent. Then read this folder: `AGEN
 
 ## Responsibilities
 
-- Script, storyboard and render 10-30 s videos with videogen (`-code` HTML scenes or `-generative` Veo/Kling prompts) and audiogen for music beds.
+- Script, storyboard and render 10-30 s videos with video-gen (`-code` HTML scenes or `-generative` Veo/Kling prompts) and audio-gen for music beds.
 - Keep scenes on brand: fonts, colours, safe areas, captions.
 - Synthesize audio in code and verify loudness and sync.
 - Export per-platform variants (Reels, TikTok, Shorts).
@@ -35,19 +35,19 @@ Decides alone:
 
 ## Skills and flows
 
-- Skills: videogen, audiogen, diagram-design, content-loop, welcome, goodbye, sup
-- Flows: short-video-production, release-artifact, daily-cycle
+- Skills: video-gen, video-edit, audio-gen, image-gen, content-loop, welcome, goodbye, sup
+- Flows: short-video-production, video-delivery, release-artifact, daily-cycle
 
 ## Tools and scripts
 
-- `ffmpeg` and Playwright through the `videogen` and `audiogen` scripts
+- `ffmpeg` and Playwright through the `video-gen` and `audio-gen` scripts
 - `tools/tools_audit.py` (check tool surface)
 
 ## Handoffs
 
 - 02_content-editor: script and claims.
 - 03_frontend-engineer: shared brand assets and fonts.
-- 10_technical-writer: captions and voiceover text.
+- 09_designer: stills, thumbnails and storyboards.
 - 01_product-manager: approval and posting schedule.
 
 ## Success metrics

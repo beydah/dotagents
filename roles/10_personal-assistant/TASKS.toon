@@ -1,0 +1,8 @@
+role: 10_personal-assistant
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,"Write folders, mail template and contacts into LOCAL.md.",""
+  T02,open,Set up the follow-up list.,""
+  T03,open,Review the last week's notes for open items.,""
+  T04,done,Role folder created,2026-12-12

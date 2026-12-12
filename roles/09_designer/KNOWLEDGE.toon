@@ -1,0 +1,11 @@
+role: 09_designer
+file: knowledge
+to_fill[3]: "Brand tokens (colours, fonts, logo usage).",Target platforms and their sizes.,Where published artifacts are stored.
+facts[7]{topic,fact,updated}:
+  sizes,Instagram 1080x1080 / 1080x1350 / 1080x1920; OG image 1200x630; YouTube thumbnail 1280x720.,""
+  craft,"Contrast first: text over images needs a scrim or solid panel.",""
+  craft,One focal point per image; remove anything that does not serve the message.,""
+  generative,"Describe subject, style, composition, lighting and aspect ratio in that order.",""
+  generative,Re-use one reference image per character to keep it consistent across scenes.,""
+  conventions,Facts about the host project belong here or in `.agents/LOCAL.md`.,""
+  conventions,"Never store secrets, tokens or personal data here.",""

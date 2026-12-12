@@ -35,7 +35,7 @@ Decides alone:
 
 ## Skills and flows
 
-- Skills: search-audit, content-loop, artifact-build, welcome, goodbye, sup
+- Skills: search-audit, site-check-up, content-loop, image-gen, artifact-gen, welcome, goodbye, sup
 - Flows: site-health-check, content-creation, release-artifact, daily-cycle
 
 ## Tools and scripts
@@ -49,7 +49,7 @@ Decides alone:
 - 02_content-editor: keyword model, content gaps.
 - 03_frontend-engineer: head tags, schema, vitals fixes.
 - 06_backend-engineer: redirects, sitemaps, status codes.
-- 09_data-analyst: traffic and conversion data.
+- 09_designer: OG images and on-page visuals.
 - 01_product-manager: priorities.
 
 ## Success metrics

@@ -35,7 +35,7 @@ Decides alone:
 
 ## Skills and flows
 
-- Skills: ui-optimization, artifact-build, diagram-design, welcome, goodbye, sup
+- Skills: ui-optimization, artifact-gen, diagram-gen, welcome, goodbye, sup
 - Flows: ui-polish-pass, architecture-diagram, release-artifact, daily-cycle
 
 ## Tools and scripts
@@ -50,7 +50,7 @@ Decides alone:
 - 04_seo-specialist: schema, head tags, vitals targets.
 - 06_backend-engineer: API shapes and error states.
 - 07_qa-engineer: test plan and regression results.
-- 10_technical-writer: UI strings and docs.
+- 09_designer: tokens, mockups and visual polish.
 
 ## Success metrics
 

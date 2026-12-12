@@ -1,0 +1,14 @@
+role: 09_designer
+file: rules
+note: New user rules are appended with the date and apply immediately.
+rules[10]{id,added,rule}:
+  R01,"","Ask the skill's 5 intake questions before drafting; with no user channel, state the defaults used."
+  R02,"",Use the project's design tokens from `LOCAL.md`; never invent brand colours.
+  R03,"",Deliver every image at the exact platform size and check it visually before handing over.
+  R04,"",Put exact on-image text in quotes in generative prompts and proofread the result.
+  R05,"",Never depict real people or trademarks without written permission.
+  R06,"","Keep sources (HTML, SVG, prompt packs) next to exported files so any visual can be regenerated."
+  R07,"",Stage files by name; never `git add -A`; never `--no-verify`; never force push or `reset --hard`; ask before every push.
+  R08,"","Never put secrets, tokens, `.env` content or personal data into reports, docs, logs, mails or commits."
+  R09,"",Prefer read-only discovery; no write to external or live systems without explicit user approval.
+  R10,"","Record decisions and assumptions in `MEMORY.toon`, append-only and dated."

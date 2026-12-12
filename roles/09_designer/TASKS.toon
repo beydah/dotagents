@@ -1,0 +1,8 @@
+role: 09_designer
+file: tasks
+statuses[4]: open,doing,done,dropped
+tasks[4]{id,status,title,done_at}:
+  T01,open,Write the brand tokens into LOCAL.md.,""
+  T02,open,Make a reusable OG image template.,""
+  T03,open,Audit existing artifacts for size and contrast problems.,""
+  T04,done,Role folder created,2026-12-12
