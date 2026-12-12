@@ -7,6 +7,8 @@ All notable changes to dotagents are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed (breaking)
+- `motion-loop` is replaced by `videogen` (same `-code` HTML scene pipeline plus a `-generative`
+  Veo/Kling prompt mode); `audiogen` joins the kit for code-composed music beds and SFX.
 - Flows are now TOON files (`flows/<name>.toon`, https://toonformat.dev) with typed steps
   `{id,kind,auto,text,run}`; the Markdown flows and their hand-drawn mermaid diagrams are gone
   (`flow_lint.py --mermaid` generates diagrams).
@@ -18,6 +20,10 @@ All notable changes to dotagents are recorded here. The format follows
   `agents_layout_audit.py` requires `.toon` flows and accepts `_helper.py` modules.
 
 ### Added
+- `skill_sync.py --prune` removes files that the source no longer has from synced skill folders
+  (never `LOCAL.md`, `outputs/`, `state/`, never other skills); Gemini CLI (`~/.gemini/skills`)
+  is now a target next to Antigravity.
+- CI uses `actions/checkout@v5` and `actions/setup-python@v6` (Node 24).
 - `tools/_toon.py`: stdlib TOON codec (spec v4.4 subset, strict counts).
 - `tools/toon_convert.py`: TOON/JSON conversion, validation and Markdown migration.
 - `tools/flow_lint.py`: flow schema and reference checks, generated mermaid.

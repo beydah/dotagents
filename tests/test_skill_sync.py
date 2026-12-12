@@ -52,7 +52,7 @@ def test_install_global_copies_all_harness_dirs_and_skips_outputs(tmp_path):
     (home / ".gemini").mkdir(parents=True)
     res = mod.run(src, home, ["sup"], write=True, global_only=True)
     assert res["status"] == "applied"
-    for rel in (".claude/skills", ".codex/skills", ".agents/skills", ".gemini/antigravity/skills"):
+    for rel in (".claude/skills", ".codex/skills", ".agents/skills", ".gemini/skills", ".gemini/antigravity/skills"):
         assert (home / rel / "sup" / "SKILL.md").is_file()
         assert (home / rel / "sup" / "references" / "a.md").is_file()
         assert not (home / rel / "sup" / "outputs").exists()
@@ -127,3 +127,29 @@ def test_apply_error_is_reported_as_json_status(tmp_path, monkeypatch):
     res = mod.run(src, home, ["welcome"], write=True)
     assert res["status"] == "fail" and not res["applied"]
     assert res["errors"]
+
+
+def test_prune_removes_stale_files_but_keeps_local_outputs_and_other_skills(tmp_path):
+    mod = load()
+    src, home = tmp_path / "skills", tmp_path / "home"
+    make_skill(src, "sup")
+    mod.run(src, home, ["sup"], write=True, global_only=True)
+    dst = home / ".claude" / "skills" / "sup"
+    (dst / "templates").mkdir()
+    (dst / "templates" / "old.md").write_text("stale", encoding="utf-8")
+    (dst / "LOCAL.md").write_text("mine", encoding="utf-8")
+    (dst / "outputs").mkdir()
+    (dst / "outputs" / "run.txt").write_text("keep", encoding="utf-8")
+    other = home / ".claude" / "skills" / "other" / "SKILL.md"
+    other.parent.mkdir()
+    other.write_text("not ours", encoding="utf-8")
+    assert mod.run(src, home, ["sup"])["pruned"] == []
+    res = mod.run(src, home, ["sup"], prune=True)
+    assert res["status"] == "changes" and [Path(p["dst"]).name for p in res["pruned"]] == ["old.md"]
+    assert (dst / "templates" / "old.md").exists()
+    res = mod.run(src, home, ["sup"], write=True, global_only=True, prune=True)
+    assert res["status"] == "applied"
+    assert not (dst / "templates").exists()
+    assert (dst / "LOCAL.md").read_text(encoding="utf-8") == "mine"
+    assert (dst / "outputs" / "run.txt").exists() and other.exists()
+    assert mod.run(src, home, ["sup"], prune=True)["status"] == "pass"

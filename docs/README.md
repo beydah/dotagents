@@ -31,7 +31,7 @@ Before changing checkout, `plan-loop` researches the options, clarifies scope, a
 
 The approved plan leads to three different outputs for the same checkout update.
 
-- A short pickup explainer, rendered from code as an MP4. [motion-loop](../skills/motion-loop/SKILL.md)
+- A short pickup explainer, rendered from code as an MP4. [videogen](../skills/videogen/SKILL.md)
 - A single-file HTML pickup guide, rebuilt from project data and checked before release. [artifact-build](../skills/artifact-build/SKILL.md)
 - Help-center copy grounded in the shop's policy and prepared for human review. [content-loop](../skills/content-loop/SKILL.md)
 
@@ -81,7 +81,7 @@ The kit ships ten [skills](../skills/), ten [roles](../roles/), ten [flows](../f
 | [`welcome`](../skills/welcome/SKILL.md), [`sup`](../skills/sup/SKILL.md), [`goodbye`](../skills/goodbye/SKILL.md) | Open or resume a session, build a stand-up from Git evidence, and prepare a handoff. |
 | [`plan-loop`](../skills/plan-loop/SKILL.md) | Plan, delegate, and verify multi-part work. |
 | [`content-loop`](../skills/content-loop/SKILL.md), [`search-audit`](../skills/search-audit/SKILL.md) | Review content before publishing and audit pages for search readiness. |
-| [`diagram-design`](../skills/diagram-design/SKILL.md), [`artifact-build`](../skills/artifact-build/SKILL.md), [`motion-loop`](../skills/motion-loop/SKILL.md), [`ui-optimization`](../skills/ui-optimization/SKILL.md) | Make diagrams, rebuild HTML artifacts, produce short videos, and polish interfaces. |
+| [`diagram-design`](../skills/diagram-design/SKILL.md), [`artifact-build`](../skills/artifact-build/SKILL.md), [`videogen`](../skills/videogen/SKILL.md), [`audiogen`](../skills/audiogen/SKILL.md), [`ui-optimization`](../skills/ui-optimization/SKILL.md) | Make diagrams, rebuild HTML artifacts, produce short videos, and polish interfaces. |
 
 - **Roles** use a five-file contract: `AGENT.md` for instructions, plus rules, knowledge, append-only memory and tasks as [TOON](https://toonformat.dev) tables that tools can read and audit. The [daily-cycle flow](../flows/daily-cycle.toon) shows how a handoff updates those files.
 - **Flows** are TOON recipes with inputs, typed steps (tool, script, skill, approval), outputs and done criteria; `flow_lint.py` validates them and `flow_run.py` walks them and runs the safe steps. See [plan and delegate](../flows/plan-and-delegate.toon) for an example.

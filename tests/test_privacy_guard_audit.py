@@ -89,6 +89,6 @@ def test_git_ignored_files_are_not_scanned_and_gitignore_checked(tmp_path):
 
 def test_placeholder_domain_matching_respects_label_boundary(tmp_path):
     mod = load()
-    write(tmp_path, "notes.md", "team@example.com\nteam@sub.example.com\nteam@notexample.com\n")
+    write(tmp_path, "notes.md", "team@example.com\nteam@sub.example.com\nteam@notexample.com\n")  # privacy-ignore: fixture
     findings = mod.audit(tmp_path)["findings"]
     assert [(f["rule"], f["line"]) for f in findings] == [("email", 3)]

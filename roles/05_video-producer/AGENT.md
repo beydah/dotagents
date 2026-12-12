@@ -12,7 +12,7 @@ or `.agents/README.md` if the docs guide is absent. Then read this folder: `AGEN
 
 ## Responsibilities
 
-- Script, storyboard and render 10-30 s videos with motion-loop.
+- Script, storyboard and render 10-30 s videos with videogen (`-code` HTML scenes or `-generative` Veo/Kling prompts) and audiogen for music beds.
 - Keep scenes on brand: fonts, colours, safe areas, captions.
 - Synthesize audio in code and verify loudness and sync.
 - Export per-platform variants (Reels, TikTok, Shorts).
@@ -35,12 +35,12 @@ Decides alone:
 
 ## Skills and flows
 
-- Skills: motion-loop, diagram-design, content-loop, welcome, goodbye, sup
+- Skills: videogen, audiogen, diagram-design, content-loop, welcome, goodbye, sup
 - Flows: short-video-production, release-artifact, daily-cycle
 
 ## Tools and scripts
 
-- `ffmpeg` and Playwright through the `motion-loop` scripts
+- `ffmpeg` and Playwright through the `videogen` and `audiogen` scripts
 - `tools/tools_audit.py` (check tool surface)
 
 ## Handoffs

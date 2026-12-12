@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the canonical skills are present, well formed and identical to their installed copies.
 
-For every skill (default: the canonical ten) it verifies:
+For every skill (default: the canonical skills) it verifies:
   * `<skills-dir>/<name>/SKILL.md` exists with YAML frontmatter containing `name` (equal to the
     folder name) and a non-empty `description`;
   * no singular `output/` folder (the convention is `outputs/`);
@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-CANONICAL_SKILLS = ("plan-loop", "welcome", "goodbye", "sup", "content-loop", "motion-loop",
+CANONICAL_SKILLS = ("plan-loop", "welcome", "goodbye", "sup", "content-loop", "videogen", "audiogen",
                     "search-audit", "diagram-design", "artifact-build", "ui-optimization")
 REPO = Path(__file__).resolve().parents[1]
 _FM = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.S)

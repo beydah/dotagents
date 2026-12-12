@@ -103,6 +103,10 @@ tokens, site URLs, approval contacts) go in `.agents/LOCAL.md`, or in
 conflict, `LOCAL.md` wins. Do not edit canonical files to hold project facts, so the kit can be
 updated by `git pull`.
 
+Every skill copied into a consumer project (`<project>/.agents/skills/<name>/`) carries a
+`LOCAL.md`, even if it only says "no local overrides", so an agent can tell a synced copy from
+a hand-edited one. `skill_sync.py` never copies or overwrites `LOCAL.md`.
+
 ## Commit rules
 
 Always:

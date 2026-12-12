@@ -1,11 +1,10 @@
-"""motion-loop check: verify a rendered video against its spec and make a contact sheet for the judge.
+"""videogen check: verify a rendered video against its spec and make a contact sheet for the judge.
 
 Checks: container readable, resolution matches format, duration within +-0.15 s, fps, audio stream
 present (if spec has audio), file size. Writes <project>/contact.png (N frames tiled) for review.
 
 Usage: python motion_check.py <project> [--frames 8] [--json]
-       python motion_check.py --selftest --json   (offline contract)
-       python motion_check.py --selftest --render-smoke --json   (requires media dependencies)
+       python motion_check.py --selftest --json   (offline contract + 1 s render smoke test)
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -43,19 +42,21 @@ def _run(tool, *args):
     return r, json.loads(r.stdout.strip().splitlines()[-1])
 
 
-def selftest(render_smoke=False):
-    """Offline contracts; opt in to the media render smoke test."""
+def selftest():
+    """Offline contract checks plus a 1 s render smoke test in a temp dir."""
     import tempfile
-    fails = []
+    fails, skipped = [], []
     txt = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     fm = re.match(r"---\r?\n(.*?)\r?\n---", txt, re.S)
-    if not (fm and re.search(r"^name: motion-loop$", fm[1], re.M) and "description:" in fm[1]):
+    if not (fm and re.search(r"^name: videogen$", fm[1], re.M) and "description:" in fm[1]):
         fails.append("SKILL.md frontmatter")
     for link in re.findall(r"\]\((references/[^)]+)\)", txt):
         if not (SKILL / link).exists(): fails.append(f"missing link {link}")
-    if len(list((SKILL / "references").glob("*.md"))) != 5: fails.append("references must hold 5 files")
-    for t in ("motion_render", "motion_assets"):
-        # These metadata commands have no optional dependencies.
+    code_refs = ("flow", "formats-and-styles", "motion-rules", "audio", "judge-rubric")
+    gen_refs = ("generative-flow", "model-limits", "prompt-patterns", "prompt-snippets", "research-skills")
+    for ref in code_refs + gen_refs:
+        if not (SKILL / "references" / f"{ref}.md").exists(): fails.append(f"missing reference {ref}.md")
+    for t in ("motion_render", "motion_audio", "motion_assets"):
         r, out = _run(t)
         if r.returncode != 0 or out.get("status") != "ok": fails.append(f"{t} status")
     tpl = (SKILL / "templates" / "scene.html").read_text(encoding="utf-8")
@@ -65,11 +66,6 @@ def selftest(render_smoke=False):
     doc = (SKILL / "references" / "formats-and-styles.md").read_text(encoding="utf-8")
     for name in fm_out["formats"]:
         if f"| {name} |" not in doc: fails.append(f"format {name} undocumented")
-    # Check audio source syntax without importing optional NumPy.
-    compile((SKILL / "scripts" / "motion_audio.py").read_text(encoding="utf-8"), "motion_audio.py", "exec")
-    if not render_smoke:
-        print(json.dumps({"status": "ok" if not fails else "fail", "selftest": True, "failures": fails}))
-        sys.exit(0 if not fails else 1)
     with tempfile.TemporaryDirectory() as t:
         d = Path(t)
         (d / "spec.json").write_text(json.dumps({"format": "square", "duration": 1, "fps": 10, "style": "kinetic",
@@ -80,12 +76,13 @@ def selftest(render_smoke=False):
         _, a = _run("motion_audio", d / "cues.json", "--out", "audio.wav")
         if a.get("status") != "ok": fails.append("audio render")
         _, v = _run("motion_render", d, "--scale", "0.25")
-        if v.get("status") != "ok": fails.append("video render")
+        if v.get("env") == "browser": skipped.append(f"video render (environment: {v.get('error')})")
+        elif v.get("status") != "ok": fails.append("video render")
         else:
             _, c = _run("motion_check", d, "--frames", "4")
             if c.get("status") not in ("ok", "fail") or not c.get("probe", {}).get("audio")                or abs((c["probe"].get("duration") or 0) - 1) >= .15                or not all("resolution" in i for i in c.get("issues", [])):
                 fails.append("check result")
-    res = {"status": "ok" if not fails else "fail", "selftest": True, "failures": fails}
+    res = {"status": "ok" if not fails else "fail", "selftest": True, "failures": fails, "skipped": skipped}
     print(json.dumps(res))
     sys.exit(0 if not fails else 1)
 
@@ -95,11 +92,10 @@ def main():
     ap.add_argument("project", nargs="?")
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--selftest", action="store_true", help="offline contract checks")
-    ap.add_argument("--render-smoke", action="store_true", help="also run the media render smoke test with --selftest")
+    ap.add_argument("--selftest", action="store_true", help="offline contract + render smoke test")
     a = ap.parse_args()
     if a.selftest:
-        selftest(a.render_smoke)
+        selftest()
     if not a.project:
         print(json.dumps({"status": "ok", "checks": ["readable", "resolution", "duration", "fps", "audio", "size"]}))
         return

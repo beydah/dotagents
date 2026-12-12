@@ -1,4 +1,4 @@
-"""motion-loop audio: synthesize a music bed + sound effects in code (numpy), or mix external files.
+"""videogen audio: synthesize a music bed + sound effects in code (numpy), or mix external files.
 
 cues.json:
   {"duration": 15, "bpm": 100, "mood": "upbeat|calm|cinematic|none",
@@ -140,12 +140,33 @@ def write_wav(path, x):
         w.writeframes((st * 32767).astype(np.int16).tobytes())
 
 
+def selftest():
+    """Offline: synthesize one cue, write it to WAV and read it back. No TTS, no network."""
+    import tempfile
+    failures = []
+    x = sfx("chime")
+    if not len(x) or not np.isfinite(x).all():
+        failures.append("chime sfx is empty or non-finite")
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "selftest.wav"
+        write_wav(out, x)
+        y = read_wav(out)
+    if len(y) != len(x):
+        failures.append(f"WAV round trip changed length: {len(y)} != {len(x)}")
+    return {"status": "ok" if not failures else "fail", "selftest": "motion_audio.py", "failures": failures}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cues", nargs="?")
     ap.add_argument("--out", default="audio.wav")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true", help="offline self-check (no TTS/network)")
     a = ap.parse_args()
+    if a.selftest:
+        res = selftest()
+        print(json.dumps(res, ensure_ascii=False))
+        sys.exit(0 if res["status"] == "ok" else 1)
     if not a.cues:
         res = {"status": "ok", "sfx": ["whoosh", "hit", "click", "pop", "rise", "chime", "tick", "swoosh_down"],
                "moods": ["upbeat", "calm", "cinematic", "none"]}

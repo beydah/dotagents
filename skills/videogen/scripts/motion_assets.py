@@ -1,4 +1,4 @@
-"""motion-loop assets: bring an image or video (local path or URL) into <project>/assets/.
+"""videogen assets: bring an image or video (local path or URL) into <project>/assets/.
 
 Images are copied (optionally resized). Videos are trimmed and transcoded to VP9 WebM without
 audio, because Playwright's Chromium build cannot decode H.264 MP4. Audio can be pulled out
@@ -26,7 +26,7 @@ def fetch(src: str, tmpdir: Path) -> Path:
     if src.startswith(("http://", "https://")):
         name = src.split("?")[0].rstrip("/").split("/")[-1] or "download"
         dst = tmpdir / name
-        req = urllib.request.Request(src, headers={"User-Agent": "motion-loop/1.0"})
+        req = urllib.request.Request(src, headers={"User-Agent": "videogen/1.0"})
         with urllib.request.urlopen(req, timeout=60) as r, open(dst, "wb") as f:
             shutil.copyfileobj(r, f)
         return dst
@@ -34,6 +34,25 @@ def fetch(src: str, tmpdir: Path) -> Path:
     if not p.exists():
         raise FileNotFoundError(src)
     return p
+
+
+def selftest():
+    """Offline: extension sets are disjoint and local fetch resolves / rejects correctly. No network, no ffmpeg."""
+    import tempfile
+    failures = []
+    if (IMG & VID) or (IMG & AUD) or (VID & AUD):
+        failures.append("extension sets overlap")
+    with tempfile.TemporaryDirectory() as tmp:
+        local = Path(tmp) / "clip.png"
+        local.write_bytes(b"\x89PNG\r\n\x1a\n")
+        if fetch(str(local), Path(tmp)) != local.resolve():
+            failures.append("fetch() did not resolve a local path")
+        try:
+            fetch(str(Path(tmp) / "missing.png"), Path(tmp))
+            failures.append("missing local file was not rejected")
+        except FileNotFoundError:
+            pass
+    return {"status": "ok" if not failures else "fail", "selftest": "motion_assets.py", "failures": failures}
 
 
 def main():
@@ -46,7 +65,12 @@ def main():
     ap.add_argument("--width", type=int, default=1080)
     ap.add_argument("--audio-only", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true", help="offline self-check (no network/ffmpeg)")
     a = ap.parse_args()
+    if a.selftest:
+        res = selftest()
+        print(json.dumps(res, ensure_ascii=False))
+        sys.exit(0 if res["status"] == "ok" else 1)
     if not a.src:
         print(json.dumps({"status": "ok", "image": sorted(IMG), "video": sorted(VID), "audio": sorted(AUD)}))
         return

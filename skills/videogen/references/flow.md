@@ -1,4 +1,4 @@
-# motion-loop flow
+# videogen flow
 
 ## Roles
 - **Director** (you): brief -> storyboard -> scene code -> render.

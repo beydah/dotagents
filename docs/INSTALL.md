@@ -1,7 +1,7 @@
 # Installing dotagents
 
 Requirements: `git`, Python 3.9 or newer, and `pytest` if you want to run the tests
-(`python -m pip install pytest`). Optional: Playwright and ffmpeg for `motion-loop`.
+(`python -m pip install pytest`). Optional: Playwright and ffmpeg for `videogen` and `audiogen`.
 
 ## 1. Clone into your project
 
@@ -94,7 +94,7 @@ python -m pytest .agents/tests -m static
 
 Delete the `.agents/` folder and remove the copied skill folders from the global locations
 listed above (only the ten names from this kit: `plan-loop`, `welcome`, `goodbye`, `sup`,
-`content-loop`, `motion-loop`, `search-audit`, `diagram-design`, `artifact-build`,
+`content-loop`, `videogen`, `audiogen`, `search-audit`, `diagram-design`, `artifact-build`,
 `ui-optimization`).
 
 ## Troubleshooting

@@ -67,5 +67,5 @@ def test_require_all_and_cli_json(tmp_path):
     (tmp_path / "skills").mkdir()
     code, out = cli("--skills-dir", tmp_path / "skills", "--home", tmp_path, "--require-all", "--json")
     data = json.loads(out)
-    assert code == 1 and data["status"] == "fail" and len(data["skills"]) == 10
+    assert code == 1 and data["status"] == "fail" and len(data["skills"]) == len(mod.CANONICAL_SKILLS) if (mod := load()) else False
     assert "ui-optimization" in {s["skill"] for s in data["skills"]}

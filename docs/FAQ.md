@@ -11,7 +11,7 @@ steps per OS and harness are in [INSTALL.md](INSTALL.md).
 
 ### 3. Do I need Python?
 Python 3.9 or newer for the tools and tests, using only the standard library. `pytest` is
-needed to run the tests. Playwright and ffmpeg are optional, for `motion-loop` only.
+needed to run the tests. Playwright and ffmpeg are optional, for `videogen` and `audiogen` only.
 
 ### 4. A skill does not trigger. What should I check?
 The folder name must equal the skill name, `SKILL.md` must start with YAML frontmatter, and
