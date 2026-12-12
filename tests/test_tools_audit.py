@@ -107,10 +107,19 @@ _SKILL_SCRIPTS = sorted(
 )
 
 
+_MEDIA_SKILLS = {"videogen", "audiogen"}  # need numpy/scipy/playwright/ffmpeg, optional extras
+
+
 @pytest.mark.static
 @pytest.mark.parametrize("script", _SKILL_SCRIPTS, ids=lambda p: f"{p.parents[1].name}/{p.name}")
 def test_skill_script_selftest(script):
     """Every skill script that offers --selftest must pass it offline with status ok."""
+    import importlib.util as _ilu
+    import shutil as _shutil
+    if script.parents[1].name in _MEDIA_SKILLS:
+        missing = [m for m in ("numpy", "scipy", "playwright") if _ilu.find_spec(m) is None]
+        if missing or _shutil.which("ffmpeg") is None:
+            pytest.skip(f"optional media dependencies missing: {missing or ['ffmpeg']}")
     r = _subprocess.run([_sys.executable, str(script), "--selftest", "--json"],
                         capture_output=True, text=True, encoding="utf-8", timeout=120)
     assert r.returncode == 0, r.stderr[-500:]
