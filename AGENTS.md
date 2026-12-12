@@ -57,6 +57,8 @@ read, validate and run it, while it stays compact and readable for models and pe
   recommended default; with no user channel they take the defaults and list them as assumptions.
   Where a medium can be made either way, the skill offers `-code` (rendered from code) and
   `-generative` (prompt packs for generative models) modes.
+- Project data a skill reads (keyword lists, site configs, rubrics) lives in
+  `.agents/data/<skill>/`, never inside the synced skill folder, so `skill_sync --prune` keeps it.
 - `python tools/skill_lint.py` checks all of the above; `--project` checks a project's copies
   (outputs allowed, `LOCAL.md` required).
 

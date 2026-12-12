@@ -10,7 +10,7 @@ Checks
   fail  case-duplicate files inside a role folder (RULES.toon next to rules.md)
   fail  a tool or test file name that is not snake_case, or a test not named test_*.py
   fail  a flow that is not a TOON file (flows/<name>.toon)
-  warn  unknown top-level entries (known: skills, tools, tests, roles, flows, pytest.ini, docs)
+  warn  unknown top-level entries (known: skills, tools, tests, roles, flows, data, pytest.ini, docs)
   warn  missing top-level folders skills/ or tools/
   warn  single-child "wrapper" directories that could be flattened
 
@@ -24,7 +24,7 @@ import re
 import sys
 from pathlib import Path
 
-KNOWN_TOP = {"skills", "tools", "tests", "roles", "flows", "docs", "pytest.ini", "agents.md", "readme.md",
+KNOWN_TOP = {"skills", "tools", "tests", "roles", "flows", "docs", "data", "pytest.ini", "agents.md", "readme.md",
              "license", ".git", ".gitignore", ".github", "__pycache__", ".pytest_cache", "conftest.py"}
 SNAKE = re.compile(r"^_?[a-z0-9][a-z0-9_]*\.py$")  # a leading `_` marks an internal helper module
 
