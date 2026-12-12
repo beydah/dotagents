@@ -61,7 +61,8 @@ read, validate and run it, while it stays compact and readable for models and pe
   inside the skill: `state/` for inputs and memory, `outputs/` for results. `skill_sync` never
   copies or prunes those two folders, so the data survives every sync. No `.agents/data/`.
 - A consumer project's `.agents/` keeps exactly 5 flows and 5 roles, and its skills, tools and
-  tests each a multiple of 5 (tests in Python only). Check with
+  tests each a multiple of 5 (tests in Python only); `tools/` and `tests/` hold at most 25 files
+  each, helpers and `conftest.py` included. Check with
   `python tools/agents_layout_audit.py --root <project> --consumer`.
 - `python tools/skill_lint.py` checks all of the above; `--project` checks a project's copies
   (outputs allowed, `LOCAL.md` required).

@@ -91,3 +91,6 @@ def test_consumer_size_contract(tmp_path):
     kinds = {f["type"] for f in mod.audit(tmp_path, consumer=True)["findings"]}
     assert {"size_contract", "non_python_test", "data_folder"} <= kinds
     assert mod.audit(tmp_path)["counts"]["fail"] == 0
+    for i in range(5, 26):
+        (a / "tests" / f"test_x{i}.py").write_text("")
+    assert any("at most 25" in f["message"] for f in mod.audit(tmp_path, consumer=True)["findings"])

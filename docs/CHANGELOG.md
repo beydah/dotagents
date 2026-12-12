@@ -10,7 +10,8 @@ All notable changes to dotagents are recorded here. The format follows
 - Project data lives in the skill's own `state/` / `outputs/`; the short-lived `.agents/data/`
   folder is gone.
 - `agents_layout_audit.py --consumer` checks a project's size contract: exactly 5 flows and 5
-  roles, skills/tools/tests in multiples of 5, Python-only tests, no `data/` folder.
+  roles, skills/tools/tests in multiples of 5 with at most 25 files in tools/ and tests/,
+  Python-only tests, no `data/` folder.
 
 ## [0.3.0] - 2026-12-12
 

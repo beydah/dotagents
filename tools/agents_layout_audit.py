@@ -16,7 +16,8 @@ Checks
 
 With `--consumer` (a project's `.agents/`, not the kit) the size contract is checked too (fail):
   exactly 5 flows and exactly 5 roles; skills, tools (*.py, `_helpers` excluded) and tests
-  (test_*.py) each a multiple of 5; tests/ holds only Python (no js/, node or fixture folders
+  (test_*.py) each a multiple of 5; tools/ and tests/ hold at most 25 files each (every file
+  counts, helpers and conftest included); tests/ holds only Python (no js/, node or fixture folders
   beside conftest.py and pytest.ini); no `data/` folder (project data lives in the skill's state/).
 
 Status: pass | warn | fail.
@@ -112,6 +113,12 @@ def audit(root: Path, consumer: bool = False) -> dict:
         for label, n in (("skills", n_skills), ("tools", n_tools), ("tests", n_tests)):
             if n == 0 or n % 5:
                 add("fail", "size_contract", label, f"{n} {label}; must be a non-zero multiple of 5")
+        for label, folder in (("tools", tools), ("tests", tests)):
+            if folder.is_dir():
+                n_files = sum(1 for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts
+                              and ".pytest_cache" not in p.parts)
+                if n_files > 25:
+                    add("fail", "size_contract", label, f"{label}/ holds {n_files} files; at most 25")
         if tests.is_dir():
             for e in tests.iterdir():
                 if e.name in ("__pycache__", "conftest.py", "pytest.ini", "__init__.py"):
