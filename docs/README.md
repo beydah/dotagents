@@ -1,4 +1,4 @@
-<img src="assets/dotagents-logo.svg" width="100%" alt="dotagents — New agent. Same project.">
+<img src="./assets/banner.svg" alt="dotagents — Portable .agents/ Layer" width="100%" />
 
 # dotagents
 
