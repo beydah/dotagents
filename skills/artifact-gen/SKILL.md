@@ -45,10 +45,10 @@ them as **Assumptions** in the report. Skip a question only when the brief alrea
    local CSS/JS/images into one file: `python scripts/build_artifact.py --entry <in.html> --out <out.html> --write`.
 4. **Verify** (see Quality bar): `html_size_budget.py`, `link_check.py`, `artifact_diff.py` against
    the previous build, then render at desktop and mobile widths (browser pane or Playwright
-   screenshot; a small-tier sub-agent can do the visual pass) and fill `templates/verify-checklist.toon`.
+   screenshot; a small-tier sub-agent can do the visual pass) and fill `templates/build-record.toon`.
 5. **Save locally in the same step as any publish.** The full HTML stays in `outputs/` (or the
    `LOCAL.md` path). Republish to the existing artifact as a new version; never delete old versions.
-6. **Changelog and report**: append `templates/changelog-entry.toon`; report files written, facts
+6. **Changelog and report**: fill the `changelog` block of `templates/build-record.toon`; report files written, facts
    checked, publish link (if any), assumptions and risks.
 
 ## Quality bar (judge rubric)
@@ -93,11 +93,11 @@ Global install: copy this folder (without `outputs/`, `state/`) into the harness
 | [references/verification-checklist.md](references/verification-checklist.md) | Full post-build checklist, before publishing |
 | [references/publishing.md](references/publishing.md) | Publishing, republishing as a new version, local copy |
 | [templates/artifact-shell.html](templates/artifact-shell.html) | Light-theme single-file page shell (inline CSS/JS) |
+| [templates/paged-artifact.html](templates/paged-artifact.html) | Paged single-file artifact shell (one slide section per page, pips, prev/next, keyboard, `#sN`); filled by `build_artifact.py --paged-build` |
 | [templates/dashboard-section.html](templates/dashboard-section.html) | Metric cards and table section for the shell |
 | [templates/build-config.json](templates/build-config.json) | Build inputs, sources, size budget, verify settings |
-| [templates/verify-checklist.toon](templates/verify-checklist.toon) | Per-build verification record with fact spot-checks |
-| [templates/changelog-entry.toon](templates/changelog-entry.toon) | Per-build changelog entry |
-| [scripts/build_artifact.py](scripts/build_artifact.py) | Inline local CSS, JS and images into one HTML file (`--write`) |
+| [templates/build-record.toon](templates/build-record.toon) | Per-build verification record with fact spot-checks plus the changelog entry |
+| [scripts/build_artifact.py](scripts/build_artifact.py) | Inline local CSS, JS and images into one HTML file (`--write`); `--paged-build DIR` / `--paged-check FILE` build and verify a paged artifact from page fragments |
 | [scripts/html_size_budget.py](scripts/html_size_budget.py) | Size breakdown and external-request budget |
 | [scripts/link_check.py](scripts/link_check.py) | Anchors, ids, local refs (`--probe-external` for network) |
 | [scripts/data_snapshot.py](scripts/data_snapshot.py) | Row counts from SQLite (read-only), CSV and JSON |
@@ -110,5 +110,5 @@ Outputs go to `outputs/` (git-ignored); resumable state to `state/`.
 
 Use TOON for reusable records and reports. Fill the matching template with verified values. Keep native formats for executable configs, web pages, media, public copy and protocol files. Read older Markdown reports when resuming. Preserve local overrides.
 
-- Templates: `templates/artifact-shell.html`, `templates/build-config.json`, `templates/changelog-entry.toon`, `templates/dashboard-section.html`, `templates/verify-checklist.toon`
+- Templates: `templates/artifact-shell.html`, `templates/build-config.json`, `templates/build-record.toon`, `templates/dashboard-section.html`, `templates/paged-artifact.html`
 - References: `references/build-pipeline.md`, `references/data-sources.md`, `references/publishing.md`, `references/single-file-html.md`, `references/verification-checklist.md`

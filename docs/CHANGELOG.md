@@ -7,6 +7,8 @@ All notable changes to dotagents are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- `artifact-gen`: paged (slide-style) artifact shell `templates/paged-artifact.html` with `build_artifact.py --paged-build/--paged-check`;
+  `build-record.toon` merges the verify checklist and changelog entry (templates stay at 5).
 - Project data lives in the skill's own `state/` / `outputs/`; the short-lived `.agents/data/`
   folder is gone.
 - `agents_layout_audit.py --consumer` checks a project's size contract: exactly 5 flows and 5
