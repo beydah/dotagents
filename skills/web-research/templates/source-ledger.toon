@@ -1,0 +1,4 @@
+title: Source Ledger
+sources[2]{id,tier,date,url,takeaway}:
+  S1,T1,2026-11-01,"https://example.org/docs/spec","Primary specification takeaway"
+  S2,T2,2026-10-15,"https://example.org/blog/bench","Independent benchmark result"

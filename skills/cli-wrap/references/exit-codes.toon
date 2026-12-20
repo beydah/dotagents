@@ -1,0 +1,7 @@
+title: Canonical CLI Exit Codes
+codes[5]{code,name,meaning,retryable}:
+  0,OK,"Command succeeded or dry-run completed cleanly",false
+  1,RUNTIME_ERROR,"Operational failure upstream error or failed check",true
+  2,USAGE_ERROR,"Invalid arguments missing required flags or malformed input",false
+  3,AUTH_ERROR,"Missing expired or insufficient credentials",false
+  4,CONFLICT,"State drift or precondition failed requiring refresh",false

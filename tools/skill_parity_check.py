@@ -24,9 +24,13 @@ import re
 import sys
 from pathlib import Path
 
-CANONICAL_SKILLS = ("plan-loop", "welcome", "goodbye", "sup", "content-loop", "search-audit",
-                    "site-check-up", "ui-optimization", "artifact-gen", "diagram-gen", "image-gen",
-                    "video-gen", "audio-gen", "ops-triage", "wp-live-change")
+CANONICAL_SKILLS = (
+    "plan-loop", "welcome", "goodbye", "sup", "content-loop", "search-audit",
+    "site-check-up", "ui-optimization", "artifact-gen", "diagram-gen", "image-gen",
+    "video-gen", "audio-gen", "ops-triage", "wp-live-change",
+    "security-audit", "code-review", "debug-and-verify", "context-guard", "release-gate",
+    "blender-gen", "codebase-rea", "web-research", "browser-qa", "cli-wrap",
+)
 REPO = Path(__file__).resolve().parents[1]
 SYNCED = ("references", "scripts", "templates", "tests")
 IGNORED = {"__pycache__", ".pytest_cache", "node_modules"}

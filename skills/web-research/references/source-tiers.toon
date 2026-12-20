@@ -1,0 +1,6 @@
+title: Source Authority Tiers
+tiers[4]{tier,label,examples,min_usage_rule}:
+  T1,primary,"Official docs specs RFCs release notes peer-reviewed papers source code","Required anchor for technical facts pricing and API limits"
+  T2,reputable_secondary,"Maintainer talks engineering postmortems independent benchmarks","Valid for operational trade-offs and real-world latency"
+  T3,community,"GitHub issues forum threads practitioner write-ups","Use to spot regressions edge cases and workarounds only"
+  T4,weak,"Undated blogs SEO listicles unsourced social posts","Never cite alone for a decision-driving claim"

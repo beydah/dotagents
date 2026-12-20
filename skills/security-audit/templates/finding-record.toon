@@ -1,0 +1,12 @@
+template: finding-record
+id: F01
+title: "<concise vulnerability title>"
+severity: high
+status: needs_validation
+attack_class: AC01
+location: "<file:line>"
+principal: "<untrusted actor>"
+resource: "<affected data or action>"
+evidence: "<exact source path from entrypoint to sink>"
+disproof_check: "<controls verified absent>"
+minimal_fix: "<smallest safe remediation>"

@@ -1,0 +1,7 @@
+template: simplification-plan
+date: YYYY-MM-DD
+target: "<module>"
+lines_before: 0
+estimated_lines_after: 0
+deletions[1]: "<redundant wrapper or dead branch>"
+verification_command: "<pytest-or-build>"

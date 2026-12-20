@@ -132,8 +132,15 @@ def test_missing_file_map_entry_warns(tmp_path):
     assert res["status"] == "warn" and res["findings"][0]["rule"] == "file-map"
 
 
+def test_description_over_1024_chars_fails(tmp_path):
+    d = make(tmp_path, "sup")
+    (d / "SKILL.md").write_text(f"---\nname: sup\ndescription: {'x' * 1025}\n---\nBody.\n", encoding="utf-8")
+    res = load().run(tmp_path)
+    assert res["status"] == "fail" and "description-length" in rules(res)
+
+
 def test_kit_skills_pass_and_cli_reports_json():
     r = subprocess.run([sys.executable, str(TOOL), "--json"], capture_output=True, text=True, encoding="utf-8")
     data = json.loads(r.stdout)
-    assert data["skills"] >= 15
+    assert data["skills"] >= 25
     assert data["status"] in ("pass", "warn"), [f for f in data["findings"] if f["level"] == "fail"]

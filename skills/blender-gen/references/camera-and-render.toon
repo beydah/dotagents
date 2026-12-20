@@ -1,0 +1,7 @@
+title: Camera Framing and Render Settings
+rules[5]{id,topic,default_setting,notes}:
+  CR01,focal_length,"50mm to 85mm for hero products and 35mm for rooms","Prevents wide-angle barrel distortion on product silhouettes"
+  CR02,fill_ratio,"Subject occupies 55% to 78% of frame height with breathing room","Avoids cropped edges and tiny illegible hero silhouettes"
+  CR03,clipping,"Set clip_start >= 0.01m and clip_end <= 500m for product scenes","Prevents Z-fighting in EEVEE and viewport depth precision loss"
+  CR04,samples,"Cycles 64 to 128 samples with OpenImageDenoise enabled","Balances crisp soft shadows against headless CPU render time"
+  CR05,turntable,"Rotate empty parent linear 0 to 360 degrees over 120 frames at 30fps","Linear interpolation prevents ease-in/out hiccups on seamless loops"

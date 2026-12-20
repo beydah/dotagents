@@ -6,6 +6,25 @@ All notable changes to dotagents are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Expanded canonical skills from 15 to 25 (strict multiple-of-5 kit contract), each with 5 TOON references, 5 TOON templates, 5 stdlib `--json`/`--selftest` scripts and 5 static pytest suites:
+  - `security-audit`, `code-review`, `debug-and-verify`, `context-guard`, `release-gate`,
+  - `blender-gen` (`-code` headless `bpy` + `-generative` 3D prompt packs, 5-question intake),
+  - `codebase-rea`, `web-research`, `browser-qa`, `cli-wrap`.
+- Added 5 new English verb-noun TOON flows (10 -> 15): `run-security-audit`, `review-code-changes`,
+  `verify-release-readiness`, `audit-context-and-codebase`, `produce-3d-and-research`.
+- `tools/skill_lint.py` now parses multi-line folded YAML frontmatter descriptions and enforces the
+  1024-character frontmatter `description` ceiling (`description-length`).
+
+### Changed
+- Upgraded 5 existing skills:
+  - `ui-optimization`: added Hallmark/anti-AI-slop floor reference and `scripts/tokens_check.py --css` static checks (`transition: all`, `100vw`, `:focus-visible`, `prefers-reduced-motion`, generic purple-blue gradients).
+  - `search-audit`: `scripts/robots_check.py` now separates `crawler_tiers` (`search_retrieval` vs `training` vs `user_fetchers`) and flags accidentally blocked AI search retrieval bots; enriched `geo-checklist.toon`.
+  - `video-gen`: added `motion_check.py --check-cues` pacing/SFX density gate and product-inspection shotcraft direction in `code-mode.toon`.
+  - `diagram-gen`: `scripts/self_check.py` reports non-blocking editorial warnings (drop-shadow clutter, missing `viewBox`); enriched `style-guide.toon`.
+  - `image-gen`: added `github_social` (1280x640) and `poster` (1080x1528) presets plus source-data cover boundary rule `L8`.
+- `tools/skill_sync.py` and `tools/skill_parity_check.py` updated `CANONICAL_SKILLS` to all 25 skills.
+
 ### Changed (breaking)
 - New skill folder contract: `references/` (5 files, one extension, `.toon`), `templates/`
   (5 files, one extension), `scripts/` (5 `.py`), new `tests/` (5 `test_<script>.py`, static),

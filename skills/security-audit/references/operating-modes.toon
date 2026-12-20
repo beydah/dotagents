@@ -1,0 +1,12 @@
+topic: operating-modes
+version: 1
+default_mode: guidance
+modes[4]{mode,trigger,writes_outputs,subagents}:
+  guidance,"Security question, triage, or focused check",false,optional
+  diff-review,"Single commit, PR, or branch security review",false,optional-checker
+  unit-review,"Full codebase read-only audit split into file units",true,parallel-hunters
+  threat-model,"User asks for an explicit threat model draft",true,none
+rules[3]:
+  - Loading this skill never authorizes a full audit or file creation without user intent.
+  - Diff review uses the last unit-review baseline when available to avoid duplicate noise.
+  - Ask one clarifying question if scope could mean guidance or a full codebase audit.

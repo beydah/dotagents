@@ -1,0 +1,9 @@
+title: Browser QA Run Plan
+base_url: "http://localhost:3000"
+viewports[3]{label,width,height}:
+  mobile,375,812
+  tablet,768,1024
+  desktop,1440,900
+flows[2]{id,route,assertion}:
+  F1,/,"Hero renders and primary CTA navigates cleanly"
+  F2,/login,"Invalid submit shows accessible inline error"

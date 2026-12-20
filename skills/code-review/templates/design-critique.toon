@@ -1,0 +1,6 @@
+template: design-critique
+date: YYYY-MM-DD
+subject: "<doc-or-module>"
+simplifications[1]: "<what can be removed or reused>"
+risks[1]: "<unmitigated failure mode>"
+open_questions[1]: "<unresolved ambiguity>"

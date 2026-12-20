@@ -1,0 +1,6 @@
+template: release-brief
+date: YYYY-MM-DD
+product: "<name>"
+version: "<semver>"
+channels[1]: web-app
+git_ref: "<commit-or-tag>"

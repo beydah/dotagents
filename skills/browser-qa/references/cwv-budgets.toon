@@ -1,0 +1,6 @@
+title: Core Web Vitals Budgets
+metrics[4]{metric,unit,good_max,needs_improvement_max}:
+  lcp_ms,ms,2500,4000
+  inp_ms,ms,200,500
+  cls,score,0.1,0.25
+  ttfb_ms,ms,800,1800

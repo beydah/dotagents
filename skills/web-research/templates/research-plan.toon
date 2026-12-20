@@ -1,0 +1,8 @@
+title: Research Plan
+question: "Which option best fits the target constraints?"
+domain: frameworks_and_clis
+max_age_days: 365
+queries[3]{id,angle,query}:
+  Q1,official_spec,"<topic> official docs"
+  Q2,disconfirming,"<topic> limitations issues"
+  Q3,comparison,"<topic> benchmark comparison"

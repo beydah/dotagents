@@ -1,0 +1,7 @@
+title: Freshness Decay Policy by Domain
+domains[5]{domain,max_age_days,reason,override_rule}:
+  ai_models_and_pricing,90,"Models quotas and APIs change quarterly","Require official pricing/release page check"
+  security_advisories,30,"CVEs and patches evolve weekly","Check latest NVD or vendor advisory"
+  cloud_and_saas_limits,180,"Plan limits and SDK versions shift semi-annually","Verify current docs page"
+  frameworks_and_clis,365,"Major releases happen yearly","Pin to tested major version"
+  standards_and_rfcs,1825,"Protocols stabilize across years","Confirm no superseding RFC exists"

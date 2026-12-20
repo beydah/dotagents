@@ -1,0 +1,7 @@
+title: Credential and Secret Scoping Rules
+rules[5]{id,rule,safe_pattern,forbidden_pattern}:
+  AS01,env_only,"Read API keys from os.environ or credential store","Passing --api-key secret on CLI argv"
+  AS02,no_echo,"Redact tokens in logs errors and JSON output","Printing Authorization headers on debug"
+  AS03,least_scope,"Request minimum read/write scope per subcommand","Requiring admin token for read-only list"
+  AS04,no_disk_dump,"Never write raw tokens into outputs/ or temp files","Caching bearer token in plain JSON"
+  AS05,explicit_env_doc,"Document required env var names in --help and .env.example","Silent fallback to undocumented home files"

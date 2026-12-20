@@ -1,0 +1,5 @@
+title: PBR Material Card
+materials[3]{name,base_hex,metallic,roughness,clearcoat}:
+  matte_body,#1f242c,0.0,0.58,0.0
+  brushed_alloy,#b8bec8,1.0,0.28,0.0
+  smoked_glass,#262d36,0.0,0.08,0.3

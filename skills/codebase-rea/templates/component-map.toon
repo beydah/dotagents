@@ -1,0 +1,5 @@
+title: Component Ownership Map
+components[3]{name,layer,path,inbound_edges,outbound_edges}:
+  cli,entrypoint,src/cli.py,0,2
+  engine,domain,src/engine.py,2,0
+  store,infra,src/store.py,1,1

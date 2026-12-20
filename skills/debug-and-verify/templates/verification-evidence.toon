@@ -1,0 +1,7 @@
+template: verification-evidence
+date: YYYY-MM-DD
+claim: "<what is complete>"
+command: "<exact command run>"
+exit_code: 0
+summary: "<passed/skipped counts>"
+untested_gaps[1]: "<none or explicit gap>"

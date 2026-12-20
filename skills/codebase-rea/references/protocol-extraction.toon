@@ -1,0 +1,7 @@
+title: Protocol and Boundary Surface Inventory
+surfaces[5]{surface,patterns,capture_fields,risk_if_missed}:
+  http_routes,"@app.get router.post app.route Next route.ts","method path auth response","Silent breaking API change"
+  cli_flags,"argparse click commander yargs","command flag default exit_code","Broken automation wrappers"
+  env_vars,"os.environ process.env getenv","name required default secret","Crash on deploy or leaked config"
+  storage_io,"sqlite postgres redis s3 local_fs","table key schema migration","Data corruption on upgrade"
+  ipc_events,"webhook queue pubsub websocket","topic payload retry_policy","Dropped async messages"

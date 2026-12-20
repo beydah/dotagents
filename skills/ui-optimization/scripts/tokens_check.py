@@ -66,6 +66,42 @@ def check(path):
     return {"status": status, "file": str(p), "missing": missing, "failures": failures, "hints": hints, "pairs": pairs}
 
 
+SLOP_CSS_RULES = [
+    ("transition-all", re.compile(r"transition\s*:\s*all\b", re.I),
+     "avoid transition: all; animate explicit GPU-friendly properties"),
+    ("viewport-100vw", re.compile(r"\b100vw\b", re.I),
+     "avoid 100vw width (causes horizontal scrollbar on desktop); use 100%"),
+    ("purple-blue-gradient", re.compile(r"(?:from-purple-|#7c3aed|#8b5cf6).{0,80}(?:to-blue-|#3b82f6|#2563eb)", re.I),
+     "generic purple-to-blue gradient detected; use intentional brand tokens"),
+]
+
+
+def check_css(target):
+    """Scan a CSS/TSX/JSX file or directory for Hallmark/Taste-skill anti-slop defects."""
+    root = Path(target)
+    if not root.exists():
+        return {"status": "error", "error": f"path not found: {root}"}
+    files = [root] if root.is_file() else sorted(
+        p for p in root.rglob("*")
+        if p.is_file() and p.suffix.lower() in {".css", ".scss", ".tsx", ".jsx"}
+        and not (set(p.parts) & {"node_modules", ".next", "dist", "build", ".git"})
+    )
+    findings = []
+    for f in files:
+        txt = f.read_text(encoding="utf-8", errors="replace")
+        rel = f.name if root.is_file() else f.relative_to(root).as_posix()
+        for rule, rx, msg in SLOP_CSS_RULES:
+            if rx.search(txt):
+                findings.append({"rule": rule, "file": rel, "detail": msg})
+        if re.search(r"outline\s*:\s*(?:none|0)\b", txt, re.I) and ":focus-visible" not in txt:
+            findings.append({"rule": "focus-visible", "file": rel,
+                             "detail": "outline removed without :focus-visible replacement"})
+        if re.search(r"@keyframes\b", txt, re.I) and "prefers-reduced-motion" not in txt:
+            findings.append({"rule": "reduced-motion", "file": rel,
+                             "detail": "@keyframes declared without prefers-reduced-motion fallback"})
+    return {"status": "fail" if findings else "ok", "files_scanned": len(files), "findings": findings}
+
+
 def selftest():
     r = check(DEFAULT)
     assert r["status"] in ("ok", "fail") and r["pairs"], r
@@ -74,6 +110,12 @@ def selftest():
         f = Path(t, "t.json")
         f.write_text(json.dumps({"color": {"bg": "#ffffff", "surface": "#ffffff", "ink": "#cccccc", "accent": "#000"}}), encoding="utf-8")
         assert check(f)["status"] == "fail"
+        bad_css = Path(t, "bad.css")
+        bad_css.write_text("a { transition: all 0.2s; outline: none; }\n", encoding="utf-8")
+        assert check_css(bad_css)["status"] == "fail"
+        good_css = Path(t, "good.css")
+        good_css.write_text("a { transition: color 0.15s; } a:focus-visible { outline: 2px solid currentColor; }\n", encoding="utf-8")
+        assert check_css(good_css)["status"] == "ok"
     assert check("missing.toon")["status"] == "error"
     return {"status": "ok", "selftest": "passed"}
 
@@ -81,10 +123,11 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("file", nargs="?", default=str(DEFAULT))
+    ap.add_argument("--css", help="scan CSS/TSX/JSX file or directory for anti-slop defects")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
-    r = selftest() if a.selftest else check(a.file)
+    r = selftest() if a.selftest else (check_css(a.css) if a.css else check(a.file))
     print(json.dumps(r, ensure_ascii=False) if a.json else "\n".join(f"{k}: {v}" for k, v in r.items()))
     return 0 if r["status"] == "ok" else 1
 

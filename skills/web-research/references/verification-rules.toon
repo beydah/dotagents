@@ -1,0 +1,7 @@
+title: Claim Verification and Contradiction Rules
+rules[5]{id,rule,threshold,action_on_fail}:
+  VR01,"High-impact claims need at least one T1 or two T2 sources","1 T1 or 2 T2","Downgrade confidence to unverified"
+  VR02,"Numbers dates and quotas must preserve exact scope and date","exact date","Attach retrieval date and caveat"
+  VR03,"Contradictions between sources must be surfaced side by side","both cited","Explain why they differ (version/plan)"
+  VR04,"No bare domain links when a specific doc page exists","deep link","Locate canonical section URL"
+  VR05,"Separate direct quotes from synthesis","explicit mark","Never blend paraphrase into quote"

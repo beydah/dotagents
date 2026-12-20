@@ -1,0 +1,7 @@
+title: CLI Wrapper Packaging Checklist
+items[5]{id,artifact,purpose,gate}:
+  PK01,cli_entrypoint,"Single clean entrypoint with argparse and --json",cli_contract_check.py
+  PK02,command_schema,"Exported flags and defaults for agent discovery",schema_extract.py
+  PK03,exit_codes,"Explicit non-zero exit on errors without bare except pass",exit_code_audit.py
+  PK04,auth_hygiene,"Zero hardcoded keys or interactive prompts",auth_scope_check.py
+  PK05,smoke_tests,"At least one static test verifying --help and --json",wrapper_scaffold_check.py

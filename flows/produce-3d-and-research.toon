@@ -1,0 +1,39 @@
+name: produce-3d-and-research
+version: 1
+description: "Combine grounded primary-source research, deterministic Blender 3D scene generation and agent-ready CLI wrapping for technical product launches and tooling."
+trigger: "The user wants grounded technical research, a procedural 3D Blender asset/render, or an agent-ready CLI wrapper for a workflow."
+est_time: 20-45 min
+skills[3]: web-research,blender-gen,cli-wrap
+tools[1]: tools_audit.py
+roles[2]: 09_designer,01_product-manager
+note: Run from the kit root; in a consumer repo prefix paths with `.agents/`. Generator runs always begin with the 5-question intake.
+purpose: "Turn researched technical specs into verified 3D assets or deterministic JSON-first CLIs with repeatable quality gates."
+use_when[1]: "Researching benchmarks or tools, producing Blender product renders/GLB assets, or wrapping scripts into reliable CLIs."
+avoid_when[1]: "Pure 2D diagrams or social video editing; use `draw-architecture-diagram` or `produce-short-video`."
+inputs[2]:
+  - Research question, 3D scene brief, or target API/script to wrap.
+  - Target output folder under the active skill's `outputs/`.
+steps[7]{id,kind,auto,text,run}:
+  s1,approval,false,"Run the 5-question intake (for `blender-gen`) or confirm research/CLI scope with recommended defaults.",""
+  s2,script,true,Check local Blender installation and version without side effects.,python skills/blender-gen/scripts/blender_probe.py --json
+  s3,skill,false,"Execute `web-research` (source-tiered ledger), `blender-gen` (-code or -generative), or `cli-wrap` per approved scope.",""
+  s4,script,true,Verify research source tiers or Blender scene spec budget.,python skills/blender-gen/scripts/scene_spec_check.py --spec <spec> --json
+  s5,script,true,Verify wrapped CLI scripts satisfy --json status and non-interactive safety.,python skills/cli-wrap/scripts/cli_contract_check.py --script <script> --json
+  s6,script,true,Verify research brief conciseness and caveats when delivering research.,python skills/web-research/scripts/brief_compact.py --doc <brief> --json
+  s7,approval,false,"Present verified renders, GLB manifests, research briefs or CLI wrappers for sign-off.",""
+failure[2]:
+  - "Blender unavailable locally: deliver validated scene spec, bpy script and generative prompt pack cleanly."
+  - "Research relies only on Tier 3/4 sources: fetch primary Tier 1 documentation before finalizing claims."
+outputs[2]:
+  - Verified 3D renders/manifests, source-cited research brief, or tested CLI wrapper.
+  - All validation JSON outputs saved under the active skill's `outputs/`.
+done[3]:
+  - Scope or 5-question intake confirmed with defaults logged.
+  - Relevant deterministic checks (scene spec, citation verify, CLI contract) passed.
+  - Deliverables stay strictly inside declared poly, word or safety budgets.
+limits[2]:
+  - Never fabricate citations, benchmarks or rendered measurements.
+  - Never publish assets or run destructive CLI actions without explicit approval.
+related[2]{flow,why}:
+  produce-short-video,incorporating 3D Blender renders into launch reels.
+  publish-artifact,publishing research comparisons as an interactive artifact.

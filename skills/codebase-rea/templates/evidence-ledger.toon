@@ -1,0 +1,4 @@
+title: Architecture Evidence Ledger
+claims[2]{id,claim,path,line,kind}:
+  C01,"CLI entry dispatches subcommands via argparse",src/cli.py,1,observed
+  C02,"Core engine has zero external dependencies",src/engine.py,1,observed

@@ -1,0 +1,7 @@
+title: Evidence Citation Rules
+rules[5]{id,rule,enforcement,failure_action}:
+  EV01,"Every claim cites a relative path and valid line number",scripts/evidence_ledger.py,"Reject uncited claim"
+  EV02,"Separate observed source facts from inferred runtime behavior",manual_review,"Tag inference explicitly"
+  EV03,"Check git HEAD or commit SHA when mapping a moving branch",entrypoint_scan,"Record commit context"
+  EV04,"Ignore vendor node_modules dist and cache directories",all_scripts,"Exclude build artifacts"
+  EV05,"Never paste secret values found in .env files into ledgers",manual_review,"Record key names only"

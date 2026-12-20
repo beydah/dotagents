@@ -1,0 +1,5 @@
+template: hypothesis-log
+date: YYYY-MM-DD
+bug_id: "<id>"
+attempts[1]{num,hypothesis,test_run,outcome}:
+  1,"<hypothesis>","<command>","<confirmed|disproved>"

@@ -1,0 +1,11 @@
+template: audit-report
+date: YYYY-MM-DD
+repo: "<repo-name>"
+commit: "<sha>"
+mode: unit-review
+summary: "<executive summary>"
+counts:
+  confirmed: 0
+  needs_validation: 0
+  rejected: 0
+limitations[1]: "<what static inspection could not verify>"

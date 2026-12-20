@@ -1,0 +1,7 @@
+topic: privacy-and-permissions
+version: 1
+checks[4]{id,platform,requirement}:
+  PP01,iOS,"Every protected API usage has non-empty NS*UsageDescription explaining concrete user benefit"
+  PP02,iOS,"Apps using required-reason APIs ship PrivacyInfo.xcprivacy"
+  PP03,Android,"No unused dangerous permissions (CAMERA/LOCATION/READ_CONTACTS) in AndroidManifest.xml"
+  PP04,Web,"Privacy policy and cookie/analytics consent match actual tracking scripts"

@@ -1,0 +1,7 @@
+title: Clean-Room Parity Status Definitions
+statuses[5]{status,meaning,blocks_release,required_proof}:
+  verified,"Behavior matches reference on automated test",false,"Passing parity test reference"
+  equivalent,"Intentional ergonomic delta documented and approved",false,"Recorded rationale and test"
+  partial,"Core happy path works edge cases missing",true,"List of missing edge cases"
+  missing,"Feature not implemented yet",true,"Tracking item or explicit defer"
+  divergent,"Contradicts reference spec unexpectedly",true,"Minimal reproducer and fix plan"

@@ -1,0 +1,7 @@
+title: Console and Network Gate Thresholds
+rules[5]{id,signal,threshold,severity}:
+  CN01,uncaught_exception,"0 allowed",fail
+  CN02,console_error,"0 allowed unless explicitly allowlisted",fail
+  CN03,hydration_mismatch,"0 React/Next/Vue hydration errors",fail
+  CN04,http_5xx,"0 server errors across all requests",fail
+  CN05,http_4xx_asset,"0 missing JS CSS font or image assets",fail

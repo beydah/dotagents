@@ -1,0 +1,5 @@
+title: Viewport Geometry Report
+rows[3]{label,width,overflow_x_px,clipped_controls,status}:
+  mobile,375,0,0,pass
+  tablet,768,0,0,pass
+  desktop,1440,0,0,pass

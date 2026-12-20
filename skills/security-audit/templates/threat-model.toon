@@ -1,0 +1,8 @@
+template: threat-model
+date: YYYY-MM-DD
+repo: "<repo-name>"
+principals[3]: anonymous,authenticated,admin
+assets[2]: "<primary-data-store>","<auth-credentials>"
+trust_boundaries[2]{boundary,controls,assumptions}:
+  public-to-api,"<auth + schema validation>","<assumed reverse proxy>"
+  app-to-db,"<parameterized queries + RLS>","<service role server-only>"

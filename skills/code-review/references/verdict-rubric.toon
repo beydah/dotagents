@@ -1,0 +1,7 @@
+topic: verdict-rubric
+version: 1
+severities[3]{level,meaning,blocks_merge}:
+  blocking,"Correctness bug, data loss, security flaw, broken contract, or missing critical test",true
+  important,"Maintainability hazard, YAGNI bloat, weak error handling, or unclear boundary",false
+  nit,"Optional naming or minor clarity polish",false
+verdicts[3]: approve,request-changes,comment

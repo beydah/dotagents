@@ -1,0 +1,7 @@
+title: Pre-Render Gate Checklist
+checks[5]{id,check,status,note}:
+  RC01,"Default scene cleared and metric units set",pending,"Verify scale_length 1.0"
+  RC02,"Hero rests cleanly on Z=0 shadow plane",pending,"No floating gap"
+  RC03,"Camera framing fills 55% to 78% of frame",pending,"Run camera_frame_check.py"
+  RC04,"AgX or Filmic view transform active",pending,"Avoid raw Standard clipping"
+  RC05,"Outputs stay inside declared budget",pending,"Run export_manifest_check.py"

@@ -1,0 +1,9 @@
+template: readiness-report
+date: YYYY-MM-DD
+product: "<name>"
+verdict: CLEAR
+critical_blockers: []
+warnings: []
+manual_checks_remaining[2]:
+  - Verify live demo credentials before submission
+  - Confirm public privacy policy URL loads 200

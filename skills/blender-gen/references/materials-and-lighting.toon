@@ -1,0 +1,8 @@
+title: PBR Materials and Studio Lighting
+color_management: AgX
+rules[5]{id,area,guideline,avoid}:
+  ML01,pbr,"Use Principled BSDF with metallic 0 or 1 and roughness 0.08 to 0.92","Never set roughness to 0.0 on matte plastics or metallic to 0.5 on painted metal"
+  ML02,key_light,"Use soft area key light at 35 to 50 degrees off camera axis","Avoid harsh point lights that create aliased specular spikes"
+  ML03,fill_and_rim,"Balance 3 to 1 key-to-fill ratio with a subtle rim light for silhouette","Avoid flat ambient world lighting that erases form"
+  ML04,backdrop,"Use a curved cyclorama or shadow catcher plane with matching floor contact","Never leave products floating in empty gray void"
+  ML05,textures,"Pack or reference relative textures sized power-of-two up to 2048px","Never hardcode absolute user machine paths in shader nodes"

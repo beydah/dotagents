@@ -1,0 +1,7 @@
+topic: output-compaction
+version: 1
+rules[4]{id,rule}:
+  OC01,"Pass -q or --json to test and audit tools so only signal reaches stdout."
+  OC02,"Collapse repeated identical log lines with repeat counts."
+  OC03,"Extract first/last lines plus lines matching ERROR, FAIL, WARN, or Traceback."
+  OC04,"Write full raw logs to ignored outputs/ and quote only the compact summary in chat."

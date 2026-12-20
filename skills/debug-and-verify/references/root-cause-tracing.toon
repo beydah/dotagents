@@ -1,0 +1,8 @@
+topic: root-cause-tracing
+version: 1
+steps[5]{order,action}:
+  1,Capture the exact failure line and actual runtime value (not inferred)
+  2,Trace upward to the caller that supplied the bad state or argument
+  3,Identify the boundary where invalid data entered without validation
+  4,Fix the origin boundary and add defense-in-depth at the sink if high risk
+  5,Remove all temporary diagnostic logging before committing

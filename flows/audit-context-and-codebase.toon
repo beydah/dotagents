@@ -1,0 +1,39 @@
+name: audit-context-and-codebase
+version: 1
+description: "Map an unfamiliar codebase into evidence-backed architecture specs while auditing agent context budgets, skill trigger overlaps and progressive disclosure hygiene."
+trigger: "The user wants to reverse-engineer a repo, map architecture before a major refactor, or trim agent context bloat."
+est_time: 15-30 min
+skills[2]: codebase-rea,context-guard
+tools[2]: skill_lint.py,agents_layout_audit.py
+roles[2]: 01_product-manager,06_backend-engineer
+note: Run from the kit root; in a consumer repo prefix paths with `.agents/`. Strictly read-only analysis.
+purpose: "Establish verified architectural ground truth and keep agent startup context lean and collision-free."
+use_when[1]: "Onboarding onto a large unfamiliar repo, planning a rewrite, or expanding a repo's skill set."
+avoid_when[1]: "Small isolated single-file edits that do not touch architecture or agent configuration."
+inputs[2]:
+  - Target repository root (`<root>`).
+  - Skills directory path (`<skills_dir>`) when auditing agent configuration.
+steps[7]{id,kind,auto,text,run}:
+  s1,script,true,Scan repository build manifests and executable entrypoints.,python skills/codebase-rea/scripts/entrypoint_scan.py --root <root> --json
+  s2,script,true,Build static internal dependency graph and flag two-cycles.,python skills/codebase-rea/scripts/dependency_graph.py --root <root> --json
+  s3,script,true,Inventory HTTP routes and environment variable boundaries.,python skills/codebase-rea/scripts/protocol_surface.py --root <root> --json
+  s4,script,true,Measure AGENTS.md and skill discovery startup token budget.,python skills/context-guard/scripts/context_budget.py --root <root> --json
+  s5,script,true,Detect lexical trigger collisions across sibling skill descriptions.,python skills/context-guard/scripts/trigger_overlap.py --skills-dir <skills_dir> --json
+  s6,skill,false,"Invoke `codebase-rea` and `context-guard` to write the evidence-backed architecture map and trim any bloated prompts.",""
+  s7,approval,false,"Review the architecture evidence ledger and context trim proposals before editing files.",""
+failure[2]:
+  - "Startup token budget exceeds threshold: move long procedures out of SKILL.md into references/*.toon."
+  - "Trigger overlap detected: sharpen positive verbs and add explicit Not for sibling clauses."
+outputs[2]:
+  - Verified architecture brief and evidence ledger in `skills/codebase-rea/outputs/`.
+  - Context budget and overlap audit in `skills/context-guard/outputs/`.
+done[3]:
+  - Entrypoints imports and protocol surfaces extracted from source.
+  - Every architectural claim cites an existing file and line number.
+  - Startup token budget and trigger overlap checks pass cleanly.
+limits[2]:
+  - Never fabricate architecture claims without source line citations.
+  - Never delete docs or trim rules without approval.
+related[2]{flow,why}:
+  onboard-new-project,setting up .agents/ after mapping the repo.
+  plan-and-delegate-work,turning architecture findings into an execution plan.

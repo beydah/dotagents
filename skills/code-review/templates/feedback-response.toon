@@ -1,0 +1,6 @@
+template: feedback-response
+date: YYYY-MM-DD
+comment_ref: "<reviewer-comment>"
+verified_against: "<file:line-or-test>"
+decision: accept
+rationale: "<technical reason>"

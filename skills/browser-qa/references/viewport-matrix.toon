@@ -1,0 +1,6 @@
+title: Mandatory Responsive Viewport Matrix
+viewports[4]{label,width,height,must_check}:
+  mobile_narrow,375,812,"No horizontal scroll tappable targets >= 44px sticky header clear"
+  tablet_portrait,768,1024,"Grid reflows cleanly sidebar drawer toggles without overlap"
+  desktop_std,1440,900,"Primary nav unclipped tables readable hero above fold"
+  desktop_wide,1920,1080,"Max content width bounded no awkward stretched single-column lines"

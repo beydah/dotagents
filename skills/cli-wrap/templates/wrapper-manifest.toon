@@ -1,0 +1,6 @@
+title: Wrapper Directory Manifest
+files[4]{path,role,required}:
+  cli.py,entrypoint,true
+  README.md,docs,true
+  test_cli.py,tests,true
+  .env.example,config,false

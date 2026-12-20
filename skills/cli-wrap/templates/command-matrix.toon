@@ -1,0 +1,5 @@
+title: Subcommand Matrix
+commands[3]{command,mutates,dry_run_default,idempotent,json_output}:
+  list,false,false,true,true
+  sync,true,true,true,true
+  status,false,false,true,true

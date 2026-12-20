@@ -34,3 +34,16 @@ def test_unreadable(tmp_path):
     f.write_text("{", encoding="utf-8")
     code, out = run("tokens_check", f, "--json")
     assert code == 1 and out["status"] == "error"
+
+
+def test_css_slop_floor_catches_and_passes(tmp_path):
+    bad = tmp_path / "bad.css"
+    bad.write_text(".btn { width: 100vw; transition: all 0.3s; outline: none; }\n", encoding="utf-8")
+    code, out = run("tokens_check", "--css", bad, "--json")
+    assert code == 1 and out["status"] == "fail"
+    rules = {f["rule"] for f in out["findings"]}
+    assert {"transition-all", "viewport-100vw", "focus-visible"} <= rules
+    good = tmp_path / "good.css"
+    good.write_text(".btn { width: 100%; transition: opacity 0.2s; } .btn:focus-visible { outline: 2px solid #2563eb; }\n", encoding="utf-8")
+    code2, out2 = run("tokens_check", "--css", good, "--json")
+    assert code2 == 0 and out2["status"] == "ok"

@@ -1,0 +1,8 @@
+topic: systematic-debugging
+version: 1
+phases[4]{phase,name,rule}:
+  1,Root-Cause Investigation,"Read full error stack, reproduce reliably, inspect recent diff and inputs before editing"
+  2,Pattern Analysis,"Compare working vs failing path; verify assumptions about types, env, and ordering"
+  3,Single Hypothesis,"Form one testable hypothesis; change one variable at a time; revert failed probes"
+  4,Minimal Fix & Lock,"Write failing regression test, implement smallest root fix, verify full suite"
+stop_rule: "After 3 failed fix attempts, stop patching and re-examine architecture or data flow."

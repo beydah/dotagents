@@ -1,0 +1,7 @@
+topic: release-targets
+version: 1
+channels[4]{channel,primary_risks,key_checks}:
+  web-app,"Broken build, exposed secrets, missing meta/headers, unverified migrations","build + lint + env + headers + browser smoke"
+  ios-app-store,"Guideline 2.1 broken demo login, 5.1.1 privacy manifest mismatch, missing purpose strings","Info.plist + PrivacyInfo.xcprivacy + live demo credentials"
+  google-play,"Target SDK drift, undeclared sensitive permissions, broken Data Safety declaration","AndroidManifest + targetSdk + Data Safety parity"
+  cli-package,"Missing LICENSE/CHANGELOG, unpinned lockfile, broken entrypoint, leaked .env","package metadata + clean install smoke + secret scan"

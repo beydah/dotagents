@@ -1,0 +1,8 @@
+topic: yagni-simplicity
+version: 1
+principles[5]{id,rule,red_flag}:
+  Y01,"Delete before adding: solve with existing stdlib or repo helpers first","New helper library for a single call site"
+  Y02,"No single-implementation interfaces or speculative plugin hooks","AbstractBaseFactory with one concrete subclass"
+  Y03,"Prefer flat control flow and early returns over deep nesting","Functions exceeding 4 indentation levels or 80 lines"
+  Y04,"Do not duplicate state or wrap a simple call in a pass-through layer","One-line wrapper functions that hide error context"
+  Y05,"Keep diffs surgical: do not reformat unrelated files in a bugfix PR","Large noise diffs hiding the real 10-line fix"

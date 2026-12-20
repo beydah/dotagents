@@ -1,0 +1,8 @@
+topic: receiving-feedback
+version: 1
+rules[5]{id,rule}:
+  RF01,"Read the referenced code and tests before agreeing with any review comment."
+  RF02,"Never reply with performative praise ('Great catch!') before verifying the claim."
+  RF03,"If a suggestion conflicts with an existing contract or test, explain the conflict with evidence."
+  RF04,"Clarify ambiguous multi-part feedback before editing multiple files."
+  RF05,"Fix verified defects one by one and re-run tests after each fix."

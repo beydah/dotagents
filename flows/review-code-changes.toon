@@ -1,0 +1,39 @@
+name: review-code-changes
+version: 1
+description: "Run an independent multi-lens code review and verification pass: score diff risk, check complexity and dead code, verify root-cause tests, and block merge on unverified claims."
+trigger: "The user asks to review a PR, diff, branch, or bugfix before merging."
+est_time: 15-30 min
+skills[2]: code-review,debug-and-verify
+tools[1]: tools_audit.py
+roles[2]: 06_backend-engineer,07_qa-engineer
+note: Run from the kit root; in a consumer repo prefix paths with `.agents/`. Keep review findings evidence-backed.
+purpose: "Catch logic defects, regressions, complexity spikes and unverified fixes before code lands on main."
+use_when[1]: "Reviewing a feature branch, bugfix diff or refactor before merge."
+avoid_when[1]: "Full security threat modeling; use `run-security-audit` instead."
+inputs[2]:
+  - Target repository path (`<root>`) and base branch or diff range.
+  - Latest test execution output.
+steps[7]{id,kind,auto,text,run}:
+  s1,script,true,Score changed files by risk hotspots and diff size.,python skills/code-review/scripts/diff_risk_scan.py --root <root> --json
+  s2,script,true,Check modified files against cyclomatic and length complexity budgets.,python skills/code-review/scripts/complexity_budget.py --root <root> --json
+  s3,script,true,Scan for newly introduced dead code or unused symbols.,python skills/code-review/scripts/dead_code_scan.py --root <root> --json
+  s4,script,true,Verify test-to-source ratio and flaky pattern hygiene.,python skills/debug-and-verify/scripts/flaky_pattern_scan.py --root <root> --json
+  s5,skill,false,"Invoke `code-review` and `debug-and-verify` to inspect the diff across correctness, security and test evidence lenses.",""
+  s6,script,true,Check that the completed review report includes verdicts and file citations.,python skills/code-review/scripts/review_report_check.py --report <report> --json
+  s7,approval,false,"Deliver severity-ranked review comments and wait for author sign-off before merging.",""
+failure[2]:
+  - "Test suite fails or was skipped: fail verification under the Iron Law until fresh passing evidence exists."
+  - "Diff too large to review cleanly: split findings by risk hotspot first."
+outputs[2]:
+  - Structured review report in `skills/code-review/outputs/`.
+  - Clear approve / request-changes verdict with file and line citations.
+done[3]:
+  - Diff risk complexity and flaky test checks completed.
+  - Every finding cites exact file line and concrete fix.
+  - Fresh test output verified before approval.
+limits[2]:
+  - Never rubber-stamp without reading the actual changed code and test output.
+  - Never merge or push automatically without explicit approval.
+related[2]{flow,why}:
+  run-security-audit,deepening review on auth or crypto changes.
+  verify-release-readiness,gating the release after merge.

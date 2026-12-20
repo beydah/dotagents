@@ -1,0 +1,3 @@
+title: Console Capture Log
+entries[1]{level,source,message}:
+  info,app,"Boot complete"

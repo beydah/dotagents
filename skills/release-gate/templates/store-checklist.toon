@@ -1,0 +1,9 @@
+template: store-checklist
+date: YYYY-MM-DD
+platform: ios-and-android
+items[5]{check,status,notes}:
+  demo_account_verified,pending,""
+  privacy_manifest_matches_sdks,pending,""
+  purpose_strings_complete,pending,""
+  account_deletion_present,pending,""
+  support_and_privacy_urls_200,pending,""

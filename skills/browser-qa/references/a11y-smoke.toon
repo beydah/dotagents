@@ -1,0 +1,7 @@
+title: Accessibility Smoke Checks
+checks[5]{id,check,pass_criteria,tool_hook}:
+  A01,keyboard_reach,"Every primary CTA and form input reachable via Tab",a11y_trace_check.py
+  A02,no_focus_trap,"Modal Escape closes dialog and restores trigger focus",a11y_trace_check.py
+  A03,named_controls,"Icon-only buttons expose non-empty aria-label or text",a11y_trace_check.py
+  A04,landmarks,"Single main landmark and logical h1 to h3 hierarchy",a11y_trace_check.py
+  A05,focus_visible,"Focused controls show clear focus ring on keyboard tab",manual_screenshot

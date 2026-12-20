@@ -1,0 +1,6 @@
+title: CLI Wrapper Specification
+name: example-cli
+version: "0.1.0"
+default_dry_run: true
+json_flag: "--json"
+auth_env_var: EXAMPLE_API_TOKEN

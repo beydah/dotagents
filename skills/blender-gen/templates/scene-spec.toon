@@ -1,0 +1,15 @@
+title: Scene Specification Template
+mode: code
+profile: web_glb
+engine: CYCLES
+resolution_w: 1920
+resolution_h: 1080
+samples: 64
+subject_height_m: 0.30
+camera_focal_mm: 65
+camera_distance_m: 1.10
+clip_start_m: 0.01
+clip_end_m: 100.0
+triangles_est: 24000
+objects_est: 12
+textures_max_px: 2048

@@ -1,0 +1,10 @@
+topic: goldfish-critique
+version: 1
+personas[4]{persona,question}:
+  naive-reader,"What undefined terms, magic constants, or hidden assumptions block a newcomer?"
+  skeptical-architect,"Which layer, dependency, or config knob can be deleted without losing requirements?"
+  hostile-critic,"How does this fail under partial outage, bad input, retries, or 10x data growth?"
+  pragmatic-lead,"Are edge cases, rollbacks, and exact commands unambiguous enough to ship?"
+rules[2]:
+  - Start each review pass from the diff and files on disk, never from author intent claims.
+  - Deduplicate findings and rank by user impact rather than volume of nits.

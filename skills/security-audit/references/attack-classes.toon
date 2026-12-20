@@ -1,0 +1,11 @@
+topic: attack-classes
+version: 1
+classes[8]{id,name,check_focus}:
+  AC01,Broken Access Control / IDOR,"Missing ownership or tenant predicate; relying only on UI/middleware or mutable JWT claims"
+  AC02,Auth & Session Lifecycle,"Deleted/revoked sessions still valid; token fixation; missing step-up or rotation"
+  AC03,Injection,"SQL concatenation, command injection (shell=True/exec), template/XSS sinks, path traversal"
+  AC04,SSRF & Egress,"Unvalidated user URLs fetched server-side, redirect bypasses, metadata IP reachability"
+  AC05,Secret Exposure,"Hardcoded tokens, private keys in client bundles (NEXT_PUBLIC_/VITE_), secrets in logs"
+  AC06,Parser & Resource Exhaustion,"Untrusted XML/YAML/HTML/archive/regex parsing without size or time bounds"
+  AC07,Race & State Machine,"TOCTOU double-spend, replayable one-time codes, non-atomic balance or quota checks"
+  AC08,Supply Chain & Config,"Unpinned dependencies, permissive CORS with credentials, missing webhook signature checks"

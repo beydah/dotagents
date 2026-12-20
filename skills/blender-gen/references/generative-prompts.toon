@@ -1,0 +1,7 @@
+title: Generative 3D Concept and Text-to-3D Prompt Structure
+blocks[5]{order,block,purpose,example}:
+  1,subject_form,"Exact object silhouette proportions and functional parts","Compact matte graphite desktop 3D printer enclosure with smoked glass door"
+  2,materials,"Explicit surface roughness metalness and wear level","Bead-blasted aluminum frame matte charcoal polymer panels subtle chamfered edges"
+  3,orthographic_views,"Request clean A-pose or front-side-three-quarter turnaround","Clean three-quarter hero angle plus orthographic front and side references"
+  4,lighting_neutrality,"Neutral studio lighting so textures bake without baked harsh shadows","Even diffused studio softbox lighting neutral mid-gray backdrop"
+  5,exclusions,"Ban floating debris watermarks text overlays and merged parts","No text watermarks human hands extra props or clipped edges"

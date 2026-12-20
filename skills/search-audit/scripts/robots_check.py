@@ -23,7 +23,13 @@ from urllib.parse import urlparse
 UA = "search-audit-script/1.0"
 AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
            "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended",
-           "Applebot-Extended", "CCBot", "Bytespider", "Amazonbot", "meta-externalagent"]
+           "Applebot-Extended", "CCBot", "Bytespider", "Amazonbot", "Amzn-SearchBot",
+           "meta-externalagent", "Meta-WebIndexer"]
+BOT_TIERS = {
+    "search_retrieval": ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Amzn-SearchBot", "Meta-WebIndexer"],
+    "training": ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider", "Amazonbot", "meta-externalagent"],
+    "user_fetchers": ["ChatGPT-User", "Claude-User", "Perplexity-User"],
+}
 
 
 def load(source, timeout=15):
@@ -89,9 +95,13 @@ def analyze(text):
     unspecified = [b for b, s in bots.items() if s == "unspecified"]
     if len(unspecified) == len(bots):
         issues.append("no_explicit_ai_bot_rules")
+    tiers = {tier: {b: bots[b] for b in names} for tier, names in BOT_TIERS.items()}
+    search_blocked = [b for b, s in tiers["search_retrieval"].items() if s == "blocked"]
+    if search_blocked:
+        issues.append(f"ai_search_retrieval_blocked:{','.join(search_blocked)}")
     status = "fail" if star_blocked or not groups else ("warn" if issues else "ok")
     return {"status": status, "groups": len(groups), "sitemaps": sitemaps,
-            "ai_bots": bots, "issues": issues,
+            "ai_bots": bots, "crawler_tiers": tiers, "issues": issues,
             "ai_blocked": [b for b, s in bots.items() if s == "blocked"]}
 
 

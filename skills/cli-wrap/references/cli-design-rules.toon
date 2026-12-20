@@ -1,0 +1,7 @@
+title: Agent-Ready CLI Design Rules
+rules[5]{id,principle,requirement,anti_pattern}:
+  CD01,deterministic_io,"Support --json flag that prints one valid JSON object to stdout","Mixing ANSI banners into JSON stdout"
+  CD02,non_interactive,"Never hang waiting for stdin prompts; fail fast with exit 2 if required arg missing","Calling input() inside automated flows"
+  CD03,safe_mutations,"Default write/delete subcommands to dry-run until --apply is passed","Destructive action on bare invocation"
+  CD04,idempotency,"Repeating the same command produces the same end state or clean no-op","Duplicate records on retry"
+  CD05,self_describing,"Provide --help with concise usage and exit code notes","Undocumented positional magic"

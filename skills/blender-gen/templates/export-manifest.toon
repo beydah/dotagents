@@ -1,0 +1,5 @@
+title: Export Manifest
+profile: web_glb
+artifacts[2]{path,format,max_mb,required}:
+  outputs/hero_render.png,png,8.0,true
+  outputs/hero_asset.glb,glb,5.0,true

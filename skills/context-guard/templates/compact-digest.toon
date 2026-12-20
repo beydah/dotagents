@@ -1,0 +1,6 @@
+template: compact-digest
+date: YYYY-MM-DD
+source_log: "<path>"
+total_lines: 0
+error_lines: 0
+key_signals[1]: "<top error or summary>"

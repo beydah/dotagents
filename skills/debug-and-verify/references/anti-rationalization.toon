@@ -1,0 +1,8 @@
+topic: anti-rationalization
+version: 1
+traps[5]{excuse,reality}:
+  "It should work now","Confidence is not evidence; run the command"
+  "Only a 1-line edit","One-line edits cause syntax, import, and edge-case breaks"
+  "Linter passed","Lint checks style, not runtime behavior or contracts"
+  "Previous run passed","Stale output predates your last edit"
+  "Too slow to run tests","Run the targeted test plus full contract suite before claiming done"

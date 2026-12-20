@@ -1,0 +1,9 @@
+topic: verification-gate
+version: 1
+iron_law: "No completion or pass claim without fresh verification command output in the current turn."
+steps[5]{order,step}:
+  1,Identify the exact command that proves the claim (tests + lint + build)
+  2,Execute the full command fresh after the final edit
+  3,Read complete stdout/stderr and verify exit code 0
+  4,Confirm zero unintended regressions or untracked scratch files
+  5,State only what the command actually proved (plus any untested gap)

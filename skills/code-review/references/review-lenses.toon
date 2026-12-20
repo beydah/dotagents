@@ -1,0 +1,9 @@
+topic: review-lenses
+version: 1
+lenses[6]{order,lens,focus}:
+  1,Correctness,"Regressions, edge cases, null/empty states, error propagation, concurrency"
+  2,Boundaries,"Auth/role checks, API DTO contracts, schema/migration safety, side-effect isolation"
+  3,Simplicity,"Could this reuse an existing helper or delete lines instead of adding layers?"
+  4,Verification,"Do new tests actually fail before the fix and avoid mocking away the real contract?"
+  5,Comprehension,"Can a reader with zero session context understand naming, invariants, and failure modes?"
+  6,Performance,"N+1 queries, unbounded loops, unnecessary re-renders, bundle bloat"

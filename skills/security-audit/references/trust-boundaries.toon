@@ -1,0 +1,8 @@
+topic: trust-boundaries
+version: 1
+elements[5]{element,questions_to_answer}:
+  principals,"Who calls this system (anonymous, authenticated user, tenant member, admin, service)?"
+  entrypoints,"Which HTTP routes, RPC methods, webhooks, queues, CLI flags, or file parsers accept untrusted input?"
+  state_stores,"Where do sessions, tokens, roles, grants, and tenant-scoped rows live?"
+  boundaries,"Where does input cross from untrusted caller to privileged operation or cross-tenant data?"
+  invariants,"Which security properties must always hold (tenant isolation, server-derived identity, deny-by-default)?"

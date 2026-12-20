@@ -1,0 +1,7 @@
+title: Visual Screenshot Determinism Rules
+rules[5]{id,requirement,why,how}:
+  VR01,"Lock viewport width and deviceScaleFactor","Prevents spurious diff noise","Explicitly set 1440x900 @1x and 375x812 @2x"
+  VR02,"Wait for document.fonts.ready","Prevents FOUT font fallback diffs","Await font load before screenshot"
+  VR03,"Mask live clocks relative timestamps and random avatars","Prevents non-deterministic diffs","Use deterministic fixtures or mask locators"
+  VR04,"Disable non-essential infinite animations during capture","Avoids mid-frame spinner diffs","Prefer prefers-reduced-motion reduce"
+  VR05,"Save screenshots into outputs/ with route and viewport in filename","Keeps evidence traceable","outputs/home_375x812.png"

@@ -1,0 +1,7 @@
+title: Five-Phase Codebase Reconnaissance Workflow
+phases[5]{phase,name,goal,primary_tool}:
+  1,manifest_and_entries,"Identify runtime languages build manifests and entrypoints",scripts/entrypoint_scan.py
+  2,module_topology,"Map internal import graph fan-in hubs and cycles",scripts/dependency_graph.py
+  3,wire_and_env,"Extract routes IPC channels CLI flags and env vars",scripts/protocol_surface.py
+  4,evidence_ledger,"Bind every design claim to a verified file and line range",scripts/evidence_ledger.py
+  5,parity_gate,"Track behavioral parity for ports refactors or clean-room specs",scripts/parity_matrix_check.py

@@ -1,0 +1,8 @@
+topic: mobile-store-rules
+version: 1
+top_rejection_causes[5]{id,cause,guard}:
+  MS01,"Demo reviewer account fails or requires 2FA without test code","Verify demo login on production/staging backend before submit"
+  MS02,"Privacy declaration omits third-party analytics/crash SDKs","Cross-check PrivacyInfo.xcprivacy and Play Data Safety against lockfile SDKs"
+  MS03,"Placeholder text, dead links, or 'coming soon' buttons visible","Scan strings and verify privacy policy + support URLs return 200"
+  MS04,"Account creation offered without in-app account deletion path","Confirm user-accessible deletion flow when sign-up exists"
+  MS05,"Outdated Android targetSdkVersion below current Play floor","Check build.gradle targetSdk against Google Play yearly mandate"

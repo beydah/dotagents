@@ -1,0 +1,4 @@
+title: Extracted Protocol Surface
+endpoints[2]{kind,name,source_path,line,auth_required}:
+  http,"GET /health",src/server.py,18,false
+  env,APP_API_KEY,src/config.py,9,true

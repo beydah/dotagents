@@ -1,0 +1,6 @@
+title: Geometry Budgets and Export Targets
+profiles[4]{profile,max_tris,max_objects,max_file_mb,formats}:
+  web_glb,50000,40,5.0,glb
+  mobile_ar,35000,25,4.0,glb|usdz
+  realtime_game,120000,80,15.0,glb|fbx
+  hero_render,500000,200,50.0,blend|png|exr

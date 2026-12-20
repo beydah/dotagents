@@ -1,0 +1,6 @@
+template: budget-report
+date: YYYY-MM-DD
+workspace: "<repo>"
+estimated_startup_tokens: 0
+oversized_files: []
+status: pass

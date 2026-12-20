@@ -2,7 +2,7 @@ title: Design foundations
 purpose: "New-work (world, comp), craft floor, shape, init, document, extract, bolder, quieter, distill, colorize, typeset, layout, foundations, Operate/Read guidance and degraded documenter / asset-producer roles."
 load_when: "New surfaces, redesigns, design-system capture, the refine/enhance commands; craft-floor right before any UI edit."
 format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
-sections[203]{id,level,heading}:
+sections[204]{id,level,heading}:
   intro,1,Overview
   craft-floor,2,craft-floor
   craft-floor-2,3,Craft floor
@@ -206,7 +206,8 @@ sections[203]{id,level,heading}:
   input-contract-2,4,Input Contract
   the-job,4,The job
   output-contract-2,4,Output Contract
-items[842]{section,kind,text}:
+  hallmark-slop-floor,3,Hallmark & Anti-AI-Slop Floor
+items[847]{section,kind,text}:
   intro,p,"Build and visual-system playbooks: product context, new work (world, comp, region map), modes, craft floor, typography, color, layout and spacing, intensity (bolder, quieter, distill), design-system capture, foundations roadmap, and native platform guidance."
   intro,p,"Sections: [craft-floor](#craft-floor) · [craft](#craft) · [init](#init) · [shape](#shape) · [new-work](#new-work) · [new-work-world](#new-work-world) · [new-work-comp](#new-work-comp) · [region-map](#region-map) · [mode-persuade](#mode-persuade) · [mode-operate](#mode-operate) · [mode-read](#mode-read) · [operate](#operate) · [visualize](#visualize) · [typeset](#typeset) · [colorize](#colorize) · [layout](#layout) · [bolder](#bolder) · [quieter](#quieter) · [distill](#distill) · [document](#document) · [extract](#extract) · [foundations](#foundations) · [ios](#ios) · [android](#android) · [degraded/documenter](#degraded-documenter) · [degraded/asset-producer](#degraded-asset-producer)"
   craft-floor-2,p,"Load this after the direction is settled, and build without announcing the checklist. A pinned brief or the committed visual world overrides anything here except a line marked as a ban; your own habit does not. When the design hook is active it already enforces the mechanical checks below as you edit: act on its findings instead of re-auditing each rule."
@@ -1049,3 +1050,8 @@ items[842]{section,kind,text}:
   the-job,p,"Codex: the imagegen skill's built-in `image_gen` path is the native tool here; prefer it for generation and editing, with the crop as the input image."
   the-job,p,"Do not redesign. Do not add objects, restyle, or reinterpret; the comp was approved as it is. Do not touch the page code, the spec, or the comp. Do not produce anything the spec does not list; a region the parent forgot goes back as a one-line note, not a plate."
   output-contract-2,p,"Return one line per raster region: `<id> <plate path> <WxH> <score%|unscored> <accepted|needs_parent_review|blocked> <one-line note or ->`. Then `blockers` (missing spec, missing comp, no image capability, exhausted key) and `assumptions`, each global and minimal. Nothing else: no summary, no praise, no implementation advice. The parent runs `impeccable build-phase advance` to verify the plates against the same spec; a visual acceptance does not override a failing gate."
+  hallmark-slop-floor,p,"Non-waivable quality floor (run `scripts/tokens_check.py --css <dir> --json` before finishing):"
+  hallmark-slop-floor,li,"Ban `transition: all`, `100vw` widths (use `100%`), and `overflow-x: hidden` masking layout bugs (prefer `overflow-x: clip`)."
+  hallmark-slop-floor,li,"Ban generic purple-to-blue gradients, emoji icons in UI chrome, nested card-in-card boxes, and invented testimonials, metrics or fake logo walls."
+  hallmark-slop-floor,li,"Require `:focus-visible` whenever focus outlines are customized and `prefers-reduced-motion` whenever `@keyframes` motion is declared."
+  hallmark-slop-floor,li,"Keep visual verification sweeps token-budget-aware: batch 375px, 768px and 1440px screenshots in one pass instead of looping screenshot-by-screenshot."

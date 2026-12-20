@@ -1,0 +1,10 @@
+topic: tdd-discipline
+version: 1
+cycle[3]{step,requirement}:
+  Red,"Write one focused test for the defect or behavior and watch it fail for the expected assertion"
+  Green,"Write the simplest production code that makes the test pass"
+  Refactor,"Clean duplication while keeping all tests green"
+rules[3]:
+  - Never delete or loosen an existing assertion just to pass a new change.
+  - Prefer testing real module boundaries over mocking internal private helpers.
+  - Mark offline unit/contract tests clearly separate from network/live tests.

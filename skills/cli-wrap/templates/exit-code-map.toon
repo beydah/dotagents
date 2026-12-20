@@ -1,0 +1,6 @@
+title: Wrapper Exit Code Map
+codes[4]{code,condition,json_status}:
+  0,"Success or clean dry-run",pass
+  1,"Runtime or upstream failure",fail
+  2,"Invalid CLI usage or schema",fail
+  3,"Missing auth env variable",fail

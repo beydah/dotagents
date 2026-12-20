@@ -1,0 +1,9 @@
+topic: disproof-gate
+version: 1
+statuses[3]: confirmed,needs_validation,rejected
+requirements[5]{id,rule}:
+  DG01,"Every finding starts as a candidate; a fresh skeptical pass actively tries to disprove it."
+  DG02,"Confirm reachability from an untrusted entrypoint to the vulnerable sink in actual source code."
+  DG03,"Verify no upstream middleware, validator, ORM parameterization, or RLS policy already neutralizes it."
+  DG04,"Without sandboxed runtime reproduction, runtime-dependent issues stay needs_validation, never confirmed."
+  DG05,"Separate primitives (weaknesses needing a second bug) from standalone exploitable findings."

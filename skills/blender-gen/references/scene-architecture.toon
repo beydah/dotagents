@@ -1,0 +1,9 @@
+title: Blender Scene Architecture Rules
+unit_system: METRIC
+scale_length: 1.0
+rules[5]{id,stage,requirement,why}:
+  SA01,reset,"Clear default meshes lights and cameras at script start","Guarantees reproducible headless builds independent of user startup files"
+  SA02,collections,"Group assets into Hero Studio Cameras Lights collections","Keeps complex scenes inspectable and toggles studio layers cleanly"
+  SA03,origin,"Place hero resting base at world Z=0 centered on X=0 Y=0","Simplifies turntable rotation and ground shadow catcher placement"
+  SA04,transforms,"Apply location rotation and scale before modifiers and export","Prevents skewed bevels and broken physics or glTF bounds"
+  SA05,naming,"Use lowercase snake_case object and material names","Avoids platform path issues and makes scripts self-documenting"

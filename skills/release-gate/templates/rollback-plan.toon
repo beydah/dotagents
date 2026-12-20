@@ -1,0 +1,8 @@
+template: rollback-plan
+date: YYYY-MM-DD
+release_version: "<semver>"
+previous_good_ref: "<sha-or-tag>"
+steps[3]{order,action}:
+  1,Promote previous deployment or revert named release commit
+  2,Verify health endpoint and critical user sign-in flow
+  3,Record rollback cause in role MEMORY.toon

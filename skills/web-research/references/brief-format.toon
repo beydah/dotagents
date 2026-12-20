@@ -1,0 +1,7 @@
+title: Executive Research Brief Format
+sections[5]{order,section,max_words,content}:
+  1,decision_headline,60,"Single concrete recommendation with main trade-off"
+  2,key_findings,250,"3 to 5 bulleted findings each with inline source ID"
+  3,option_comparison,200,"Compact table across the exact criteria that matter"
+  4,risks_and_unknowns,120,"Disconfirming evidence gaps and assumptions"
+  5,cited_sources,150,"Deduplicated source ledger with tier and date"

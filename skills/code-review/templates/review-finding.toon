@@ -1,0 +1,8 @@
+template: review-finding
+id: R01
+severity: blocking
+lens: Correctness
+location: "<file:line>"
+issue: "<observed defect>"
+impact: "<concrete user or system failure>"
+suggestion: "<smallest fix>"

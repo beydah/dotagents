@@ -1,0 +1,5 @@
+title: Behavioral Parity Matrix
+items[3]{id,capability,priority,status,proof}:
+  PM01,"Parse input payload",P0,verified,tests/test_parse.py
+  PM02,"Emit JSON exit codes",P0,verified,tests/test_cli.py
+  PM03,"Verbose trace logging",P2,partial,"Flag pending"

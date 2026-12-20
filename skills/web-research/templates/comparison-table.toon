@@ -1,0 +1,4 @@
+title: Option Comparison Table
+options[2]{option,strength,weakness,cost_model,fit}:
+  OptionA,"Strong primary docs","Smaller ecosystem",open_source,high
+  OptionB,"Wide integrations","Higher maintenance",commercial,medium

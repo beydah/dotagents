@@ -1,0 +1,8 @@
+template: pr-review
+date: YYYY-MM-DD
+target: "<branch-or-pr>"
+verdict: comment
+blocking_count: 0
+important_count: 0
+nit_count: 0
+summary: "<high-signal summary>"

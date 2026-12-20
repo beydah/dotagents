@@ -1,0 +1,6 @@
+template: trim-plan
+date: YYYY-MM-DD
+target_file: "<path>"
+current_lines: 0
+target_lines: 0
+move_to_references[1]: "<section to offload>"

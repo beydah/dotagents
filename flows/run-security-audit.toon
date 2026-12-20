@@ -1,0 +1,41 @@
+name: run-security-audit
+version: 1
+description: "Run an evidence-backed security audit on a codebase: map attack surfaces, scan for leaked secrets and dangerous sinks, apply adversarial disproof to every finding, and gate the final report."
+trigger: "The user asks for a security audit, vulnerability review, threat model or pre-launch security gate."
+est_time: 20-45 min
+skills[2]: security-audit,code-review
+tools[1]: privacy_guard_audit.py
+roles[2]: 06_backend-engineer,07_qa-engineer
+note: Run from the kit root; in a consumer repo prefix paths with `.agents/`. All automated scans are strictly read-only.
+purpose: "Identify real, exploitable security issues with source evidence while eliminating false positives through adversarial disproof."
+use_when[1]: "Before shipping a major feature, exposing a new API endpoint, or auditing an inherited repository."
+avoid_when[2]:
+  - "Live active penetration testing against third-party hosts without explicit written scope."
+  - "Pure style or refactor review; use `review-code-changes` instead."
+inputs[2]:
+  - Target repository root path (`<root>`).
+  - Optional threat-model scope or compliance focus.
+steps[7]{id,kind,auto,text,run}:
+  s1,script,true,Map entrypoints auth middleware routes and storage surfaces.,python skills/security-audit/scripts/surface_map.py --root <root> --json
+  s2,script,true,Scan text files for high-confidence leaked secrets without printing values.,python skills/security-audit/scripts/secret_scan.py --root <root> --json
+  s3,script,true,Scan code for dangerous execution SQL injection and XSS sinks.,python skills/security-audit/scripts/sink_scan.py --root <root> --json
+  s4,tool,true,Run privacy guard audit to confirm no local paths or private strings leak.,python tools/privacy_guard_audit.py --root <root> --json
+  s5,skill,false,"Invoke `security-audit` to triage each candidate finding and run adversarial disproof before keeping it.",""
+  s6,script,true,Verify the finding ledger and release report gate.,python skills/security-audit/scripts/report_gate.py --report <report> --json
+  s7,approval,false,"Present verified findings ranked by severity and get approval before applying security patches.",""
+failure[2]:
+  - "High false-positive count in sink scan: narrow `--root` to application source and exclude test fixtures."
+  - "Missing proof of reachability: downgrade candidate to informational or drop per adversarial disproof rules."
+outputs[2]:
+  - Verified security findings ledger in `skills/security-audit/outputs/`.
+  - Prioritized remediation plan awaiting approval.
+done[3]:
+  - Surface map secret scan and sink scan completed read-only.
+  - Every retained finding passed adversarial disproof with file and line proof.
+  - No secret values were printed or written to reports.
+limits[2]:
+  - Never read real `.env` files or print credential values.
+  - Never modify code or push patches until the approval gate passes.
+related[2]{flow,why}:
+  review-code-changes,reviewing security fixes before merge.
+  verify-release-readiness,running the full pre-ship release gate.

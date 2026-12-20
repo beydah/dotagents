@@ -1,0 +1,6 @@
+template: workspace-hygiene
+date: YYYY-MM-DD
+agents_md_tokens: 0
+skills_count: 0
+over_1024_descriptions: 0
+status: pass

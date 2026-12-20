@@ -1,0 +1,7 @@
+template: bug-repro
+date: YYYY-MM-DD
+symptom: "<observed failure>"
+command: "<exact repro command>"
+expected: "<expected outcome>"
+actual: "<actual error/exit code>"
+root_cause: "<verified origin>"

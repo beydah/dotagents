@@ -1,0 +1,7 @@
+template: diff-review
+date: YYYY-MM-DD
+ref: "<branch-or-commit>"
+files_reviewed: 0
+verdict: pass
+findings: []
+residual_risks: []

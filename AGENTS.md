@@ -67,7 +67,7 @@ read, validate and run it, while it stays compact and readable for models and pe
 - The `description` is what harnesses match against: say what the skill does, when to use it
   (trigger phrases) and which sibling skill to use instead.
 - Generator skills are named `<medium>-gen` (`artifact-gen`, `diagram-gen`, `image-gen`,
-  `video-gen`, `audio-gen`). They start with an intake of exactly five questions, each with a
+  `video-gen`, `audio-gen`, `blender-gen`). They start with an intake of exactly five questions, each with a
   recommended default; with no user channel they take the defaults and list them as assumptions.
   Where a medium can be made either way, the skill offers `-code` (rendered from code) and
   `-generative` (prompt packs for generative models) modes.

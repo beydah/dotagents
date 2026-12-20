@@ -1,0 +1,4 @@
+title: Wrapper Auth Profile
+vars[2]{env_var,required,scope,secret}:
+  EXAMPLE_API_TOKEN,true,read_write,true
+  EXAMPLE_BASE_URL,false,config,false

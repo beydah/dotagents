@@ -1,0 +1,5 @@
+title: Core Web Vitals Summary
+lcp_ms: 1450
+inp_ms: 85
+cls: 0.02
+ttfb_ms: 210

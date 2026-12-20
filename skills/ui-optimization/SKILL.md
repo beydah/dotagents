@@ -63,7 +63,7 @@ All take `--json` (with `status`) and `--selftest`; all are read-only unless not
 | `scripts/stack_detect.py --root <project> [--write]` | stack and gate for library selection; `--write` saves `outputs/stack.toon` |
 | `scripts/library_select.py --needs ... --gate ... --mode ...` | scored draft of the 5 picks from the matrix, with the mode guard and one-primitive-layer rule |
 | `scripts/report_check.py <report.toon>` | validate a filled library-selection or ui-review report |
-| `scripts/tokens_check.py [tokens.toon]` | WCAG contrast and missing core tokens |
+| `scripts/tokens_check.py [tokens.toon] [--css <dir>]` | WCAG contrast, missing core tokens, and Hallmark/anti-slop CSS floor checks (`transition: all`, `100vw`, `:focus-visible`, `prefers-reduced-motion`) |
 | `scripts/engine/engine_check.py` | launcher, VERSION, checksums and engine files present, without running the engine |
 
 ## Templates

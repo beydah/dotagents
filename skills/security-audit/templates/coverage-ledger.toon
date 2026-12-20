@@ -1,0 +1,6 @@
+template: coverage-ledger
+date: YYYY-MM-DD
+repo: "<repo-name>"
+units[2]{unit_id,paths,attack_classes,status,reviewer_notes}:
+  U01,"src/auth/**","AC01,AC02",pending,""
+  U02,"src/api/**","AC01,AC03,AC04",pending,""

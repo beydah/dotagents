@@ -1,0 +1,40 @@
+name: verify-release-readiness
+version: 1
+description: "Run the end-to-end pre-release gate across web/mobile manifests, lockfile hygiene, privacy claims, browser QA viewports and release verdict scoring."
+trigger: "The user says prepare release, check store compliance, run pre-ship checklist or verify release readiness."
+est_time: 20-40 min
+skills[3]: release-gate,browser-qa,security-audit
+tools[1]: privacy_guard_audit.py
+roles[2]: 07_qa-engineer,08_devops-engineer
+note: Run from the kit root; in a consumer repo prefix paths with `.agents/`. All checks are read-only until release approval.
+purpose: "Prevent broken deploys, store rejections, console crashes and leaked secrets by gating every release mechanically."
+use_when[1]: "Preparing a production web deploy, mobile App Store/Play Store submission, or tagged release."
+avoid_when[1]: "Early exploratory prototypes not intended for external users."
+inputs[3]:
+  - Target repository root (`<root>`).
+  - Exported browser QA console/network/CWV traces if verifying a live web UI.
+  - Privacy disclosure manifest when shipping mobile or SaaS builds.
+steps[7]{id,kind,auto,text,run}:
+  s1,script,true,Check web release headers build config and deployment readiness.,python skills/release-gate/scripts/web_release_check.py --root <root> --json
+  s2,script,true,Audit dependency lockfiles for hygiene and deterministic installs.,python skills/release-gate/scripts/lockfile_hygiene.py --root <root> --json
+  s3,script,true,Verify mobile store manifests and version metadata when present.,python skills/release-gate/scripts/mobile_manifest_check.py --root <root> --json
+  s4,tool,true,Run privacy guard audit across tracked files.,python tools/privacy_guard_audit.py --root <root> --json
+  s5,skill,false,"Invoke `browser-qa` on critical flows (375px, 768px, 1440px) and `release-gate` to assemble the readiness checklist.",""
+  s6,script,true,Evaluate final release go/no-go verdict from checklist.,python skills/release-gate/scripts/readiness_verdict.py --checklist <checklist> --json
+  s7,approval,false,"Present go/no-go verdict with blockers and obtain explicit approval before tagging or pushing.",""
+failure[2]:
+  - "Any P0 blocker (console error, secret leak, missing version bump): return NO-GO verdict and list exact fixes."
+  - "Live browser unavailable: mark browser QA checks unverified and block automatic go verdict."
+outputs[2]:
+  - Release readiness verdict record in `skills/release-gate/outputs/`.
+  - Browser QA viewport, console and CWV evidence in `skills/browser-qa/outputs/`.
+done[3]:
+  - Manifests lockfiles and privacy guard passed with zero blockers.
+  - Browser QA passed across mobile tablet and desktop viewports.
+  - Explicit human approval obtained before release push.
+limits[2]:
+  - Never deploy, publish to stores or push git tags automatically.
+  - Never downgrade a P0 failure without documented user sign-off.
+related[2]{flow,why}:
+  run-security-audit,running deep threat analysis before launch.
+  check-site-health,auditing live production pages after deploy.

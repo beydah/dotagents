@@ -1,0 +1,7 @@
+title: Codebase Reconnaissance Brief
+repo: example-repo
+primary_language: python
+entrypoints_count: 1
+modules_count: 10
+cycles_count: 0
+summary: "Replace with verified two-sentence system summary backed by evidence-ledger.toon"

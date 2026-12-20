@@ -56,11 +56,16 @@ def frontmatter(text: str) -> dict[str, str]:
     end = text.find("\n---", 3)
     if end < 0:
         return {}
-    out = {}
+    out: dict[str, str] = {}
+    key: str | None = None
     for line in text[3:end].splitlines():
         m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
         if m:
-            out[m.group(1)] = m.group(2).strip().strip('"\'')
+            key = m.group(1)
+            val = m.group(2).strip().strip('"\'')
+            out[key] = "" if val in (">", "|", ">-", "|-") else val
+        elif key and line.startswith((" ", "\t")):
+            out[key] = (out[key] + " " + line.strip()).strip()
     return out
 
 
@@ -121,6 +126,8 @@ def lint_skill(d: Path, count: int, project: bool) -> list[dict]:
         add("fail", "frontmatter", f"name {fm.get('name')!r} != folder {name!r}")
     if not fm.get("description"):
         add("fail", "frontmatter", "description missing")
+    elif len(fm["description"]) > 1024:
+        add("fail", "description-length", f"description is {len(fm['description'])} chars (max 1024)")
     for sub in SUBDIRS:
         if not (d / sub).is_dir():
             add("fail", "layout", f"{sub}/ missing")

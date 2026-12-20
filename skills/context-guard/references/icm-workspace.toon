@@ -1,0 +1,7 @@
+topic: icm-workspace
+version: 1
+principles[4]{id,principle}:
+  IW01,"Folder hierarchy IS the routing map: one clear owner per directory."
+  IW02,"Separate durable source-of-truth docs from ephemeral outputs/."
+  IW03,"Avoid deep wrapper directories with only one child folder."
+  IW04,"Prefer TOON tables over prose walls for inventories, rules, and state."

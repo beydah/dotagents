@@ -1,0 +1,8 @@
+topic: trigger-hygiene
+version: 1
+rules[5]{id,rule}:
+  TH01,"Front-load primary intent and trigger phrases in the first 160 characters."
+  TH02,"Keep YAML description strictly <= 1024 characters."
+  TH03,"End every description with 'Not for <adjacent task> (<sibling-skill>)' to prevent routing collisions."
+  TH04,"Avoid vague catch-all words like 'any task' or 'all web work'."
+  TH05,"Audit Jaccard token overlap across sibling skill descriptions whenever adding new skills."

@@ -1,0 +1,7 @@
+title: Blender-Gen Intake Answers
+answers[5]{q,question,selected,default_used}:
+  1,"Mode and deliverable","code PNG hero and GLB asset",true
+  2,"Subject and scale in meters","hero product 0.30m on cyclorama",true
+  3,"Aesthetic and materials","industrial matte and brushed metal PBR",true
+  4,"Engine resolution and frames","Cycles 1920x1080 64 samples hero still",true
+  5,"Poly and export budget","web_glb <= 50k tris 5 MB",true

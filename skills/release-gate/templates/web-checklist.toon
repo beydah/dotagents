@@ -1,0 +1,8 @@
+template: web-checklist
+date: YYYY-MM-DD
+items[5]{check,status,notes}:
+  build_and_typecheck_pass,pending,""
+  lockfile_present_and_clean,pending,""
+  env_example_no_secrets,pending,""
+  migrations_and_rls_reviewed,pending,""
+  browser_smoke_verified,pending,""

@@ -1,0 +1,4 @@
+title: Claim Verification Matrix
+claims[2]{id,impact,claim,sources,confidence}:
+  C1,high,"Core API supports streaming responses","S1|S2",verified
+  C2,medium,"Cold start under 100ms in region A",S2,moderate

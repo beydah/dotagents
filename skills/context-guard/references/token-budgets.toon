@@ -1,0 +1,8 @@
+topic: token-budgets
+version: 1
+targets[5]{surface,soft_limit_chars,hard_limit_chars,why}:
+  skill_description,400,1024,"Always loaded in global discovery prompt"
+  skill_md_body,6000,16000,"Keep under ~150-300 lines; move specs to references/"
+  agents_md_root,8000,16000,"Loaded on every turn; keep concise and tabular"
+  role_memory_toon,12000,24000,"Archive older entries instead of growing infinitely"
+  pasted_log_chunk,2000,4000,"Summarize counts + failing lines; never paste 500 green lines"

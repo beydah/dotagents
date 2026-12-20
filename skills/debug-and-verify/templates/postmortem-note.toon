@@ -1,0 +1,6 @@
+template: postmortem-note
+date: YYYY-MM-DD
+title: "<defect title>"
+root_cause: "<why it happened>"
+fix_commit: "<sha>"
+regression_guard: "<test or lint preventing recurrence>"

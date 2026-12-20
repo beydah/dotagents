@@ -1,0 +1,7 @@
+template: tdd-cycle
+date: YYYY-MM-DD
+test_file: "<path>"
+red_command: "<command>"
+red_error: "<expected failure message>"
+green_command: "<command>"
+green_exit: 0

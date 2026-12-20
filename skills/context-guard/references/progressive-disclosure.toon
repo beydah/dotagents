@@ -1,0 +1,9 @@
+topic: progressive-disclosure
+version: 1
+layers[3]{layer,loaded_when,holds}:
+  1-discovery,"Always at session start","Skill name + intent-driven description (with Not-for exclusions)"
+  2-activation,"Only when task matches trigger","Concise SKILL.md router with numbered steps and file map"
+  3-execution,"On demand inside a step","references/*.toon, templates/*, and deterministic scripts/*.py"
+rules[2]:
+  - Never duplicate reference tables verbatim inside SKILL.md.
+  - Execute deterministic scripts for parsing and counting instead of reading raw files into context.

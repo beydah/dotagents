@@ -1,0 +1,7 @@
+title: Architecture Layer Classification
+layers[5]{layer,examples,allowed_dependencies,smell_signal}:
+  entrypoint,"CLI main HTTP server worker boot","orchestration domain infra","Business logic embedded directly in CLI parser"
+  orchestration,"Use cases workflows job runners","domain infra","Circular imports back into entrypoint"
+  domain,"Pure models rules parsers calculators","none or stdlib","Direct DB or HTTP calls inside domain models"
+  infra,"DB clients HTTP adapters filesystem cache","domain","Leaky vendor types exposed to callers"
+  tests,"Unit integration contract fixtures","all layers","Tests importing private mutable globals"

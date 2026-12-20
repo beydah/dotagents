@@ -1,0 +1,7 @@
+title: Structured JSON Envelope Contract
+fields[5]{field,type,required,description}:
+  status,string,true,"One of ok pass warn fail applied changes"
+  data,object_or_array,false,"Command payload for read/list operations"
+  changes,array,false,"Planned or applied mutations for dry-run/apply commands"
+  errors,array,false,"Actionable machine-readable error messages"
+  meta,object,false,"Optional pagination cursor timing or version metadata"

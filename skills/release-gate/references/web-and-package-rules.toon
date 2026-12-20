@@ -1,0 +1,8 @@
+topic: web-and-package-rules
+version: 1
+checks[5]{id,rule}:
+  WP01,"Commit lockfiles (package-lock.json, pnpm-lock.yaml, Cargo.lock, uv.lock) for reproducible builds."
+  WP02,"Keep .env.example complete with blank/placeholder secret values; never commit .env."
+  WP03,"Verify CHANGELOG or release notes record user-visible changes and breaking migrations."
+  WP04,"Confirm CI workflow targets supported runtimes (e.g. Node 20/22/24, Python 3.10+)."
+  WP05,"Verify production security headers (CSP, X-Content-Type-Options, Referrer-Policy) when hosting web apps."

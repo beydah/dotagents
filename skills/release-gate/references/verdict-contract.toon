@@ -1,0 +1,7 @@
+topic: verdict-contract
+version: 1
+verdicts[3]{verdict,meaning}:
+  BLOCKED,"One or more critical compliance, security, or build blockers remain open"
+  CLEAR,"Zero critical static blockers; manual account/listing/human checks still required before shipping"
+  NOT_CHECKED,"Target directory did not match the expected platform manifest"
+disclaimer: "Static pre-submission checks catch known rejection causes but never guarantee store approval."

@@ -1,0 +1,7 @@
+title: Multi-Angle Search Strategy
+steps[5]{step,angle,query_pattern,purpose}:
+  1,official_spec,"<topic> official documentation changelog","Ground baseline behavior and current version"
+  2,disconfirming,"<topic> limitations issues breaking changes","Surface real failure modes hype hides"
+  3,comparison,"<option_a> vs <option_b> benchmark migration","Expose switching costs and trade-offs"
+  4,recency,"<topic> release notes current year","Catch deprecations and pricing shifts"
+  5,practitioner,"<topic> production lessons postmortem","Validate operational reality at scale"
