@@ -55,12 +55,12 @@ the series stays consistent. Name outputs `<topic>-<preset>-NN_YYMMDD.png`.
 Check: `python scripts/render_image.py --list-presets --json`.
 
 1. **Plan** one line per image: preset, headline, support, CTA, visual element. Read
-   [references/code-rendering.md](references/code-rendering.md) for sizes, safe zones and type ramp.
+   [references/code-rendering.md](code-rendering.md) for sizes, safe zones and type ramp.
 2. **Template**: copy `templates/social-card.html` (feed/story) or `templates/og-image.html`
    (OG/banner/thumb) into `outputs/<job>/`, adjust layout; never edit the canonical templates in place.
 3. **Vars**: write `vars.json` with every `{{placeholder}}` plus brand token overrides.
 4. **Render**: `python scripts/render_image.py --template outputs/<job>/card.html --vars outputs/<job>/vars.json --preset portrait --scale 2 --out outputs/<job>/card-portrait_YYMMDD.png --json`.
    No Chromium: `--engine pillow --vars ... --preset square --out ...` (simple card only).
-5. **Judge** with [references/judge-rubric.md](references/judge-rubric.md) (a small-tier sub-agent
+5. **Judge** with [references/judge-rubric.md](judge-rubric.md) (a small-tier sub-agent
    looks at the PNG); fix template/vars and re-render until >= 80. Max 3 rounds, then report.
 6. **Series**: same template for every slide/size; only vars change.

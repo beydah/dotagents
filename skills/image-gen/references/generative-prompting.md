@@ -61,8 +61,8 @@ third parties, no imitation of a living artist by name.
 ## Generative-mode procedure (moved from SKILL.md)
 
 No API calls and no keys: the skill writes the pack; the user (or an approved later step) runs it.
-Read [references/generative-prompting.md](references/generative-prompting.md) every run and
-[references/model-limits.json](references/model-limits.json) for ratios, reference counts and
+Read [references/generative-prompting.md](generative-prompting.md) every run and
+[references/model-limits.json](model-limits.json) for ratios, reference counts and
 negative-prompt support. Imagen is deprecated (2026); do not plan with it.
 
 1. **Route the model** per image (table in the reference); one line with the reason.
