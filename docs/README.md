@@ -44,7 +44,7 @@ Run the offline kit checks with `python -m pytest -m static` from `.agents/` aft
 
 - **Claude Code** uses `~/.claude/skills/`. Reference `.agents/AGENTS.md` from the project-root `CLAUDE.md`, for example with `@.agents/AGENTS.md`.
 - **Codex** uses `~/.codex/skills/`. Reference `.agents/AGENTS.md` from the project-root `AGENTS.md`.
-- **Gemini CLI and Antigravity** are included when `~/.gemini` exists or you pass `--all-harnesses`. The targets are `~/.gemini/skills/` and `~/.gemini/antigravity/skills/`. Point the project rules at `.agents/AGENTS.md` as needed. Discovery and invocation depend on the harness version and configuration.
+- **Gemini CLI and Antigravity** are included when `~/.gemini` exists or you pass `--all-harnesses`. The targets are `~/.gemini/skills/`, `~/.gemini/config/skills/` (Antigravity global discovery), and `~/.gemini/antigravity/skills/`. Point the project rules at `.agents/AGENTS.md` as needed. Discovery and invocation depend on the harness version and configuration.
 - **Cross-harness fallback** copies to `~/.agents/skills/`. Discovery depends on the harness.
 
 Add `--prune` to remove files a skill no longer ships (never `LOCAL.md` or `outputs/`; a leftover empty `state/` from older versions is removed, one with data is reported). See the [install guide](INSTALL.md) for manual setup and troubleshooting. See the [onboarding flow](../flows/onboard-new-project.toon) for syncing and checking parity after a shared skill changes.

@@ -73,9 +73,14 @@ def synced_files(skill: Path) -> list[str]:
 
 
 def installed_roots(home: Path) -> list[tuple[str, Path]]:
-    return [("claude", home / ".claude" / "skills"), ("codex", home / ".codex" / "skills"),
-            ("agents", home / ".agents" / "skills"),
-            ("antigravity", home / ".gemini" / "antigravity" / "skills")]
+    return [
+        ("claude", home / ".claude" / "skills"),
+        ("codex", home / ".codex" / "skills"),
+        ("agents", home / ".agents" / "skills"),
+        ("gemini-cli", home / ".gemini" / "skills"),
+        ("gemini-config", home / ".gemini" / "config" / "skills"),
+        ("antigravity", home / ".gemini" / "antigravity" / "skills"),
+    ]
 
 
 def check(skills_dir: Path, home: Path, skills=CANONICAL_SKILLS, require_all: bool = False) -> dict:

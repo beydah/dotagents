@@ -43,7 +43,7 @@ Copy each folder from `.agents/skills/` into the global skills folder of your ha
 |---|---|
 | Claude Code | `~/.claude/skills/` |
 | Codex | `~/.codex/skills/` |
-| Antigravity/Gemini | `~/.gemini/antigravity/skills/` |
+| Antigravity/Gemini | `~/.gemini/config/skills/`, `~/.gemini/skills/`, `~/.gemini/antigravity/skills/` |
 | Cross-harness fallback | `~/.agents/skills/` |
 
 macOS and Linux:

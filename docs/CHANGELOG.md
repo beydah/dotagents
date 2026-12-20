@@ -4,7 +4,7 @@ All notable changes to dotagents are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.4.0] - 2026-12-20
 
 ### Added
 - Expanded canonical skills from 15 to 25 (strict multiple-of-5 kit contract), each with 5 TOON references, 5 TOON templates, 5 stdlib `--json`/`--selftest` scripts and 5 static pytest suites:
@@ -15,6 +15,9 @@ All notable changes to dotagents are recorded here. The format follows
   `verify-release-readiness`, `audit-context-and-codebase`, `produce-3d-and-research`.
 - `tools/skill_lint.py` now parses multi-line folded YAML frontmatter descriptions and enforces the
   1024-character frontmatter `description` ceiling (`description-length`).
+- `tools/skill_sync.py` and `tools/skill_parity_check.py` now also target and verify
+  `~/.gemini/config/skills/` (Antigravity global discovery root) alongside `~/.gemini/skills/` and
+  `~/.gemini/antigravity/skills/`.
 
 ### Changed
 - Upgraded 5 existing skills:

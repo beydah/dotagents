@@ -8,7 +8,8 @@ Targets (global, per user):
   ~/.codex/skills             Codex
   ~/.agents/skills            generic agents folder
   ~/.gemini/skills            Gemini CLI  (only when ~/.gemini exists, or --all-harnesses)
-  ~/.gemini/antigravity/skills  Antigravity (same condition)
+  ~/.gemini/config/skills     Antigravity global config (same condition)
+  ~/.gemini/antigravity/skills  Antigravity legacy skills (same condition)
 Cursor and MiniMax Code read ~/.claude, ~/.codex and ~/.agents skills, so they need no target of their own.
 OpenBot imports zipped skills: `--openbot-dist dist/openbot` writes one zip per skill to import in its UI.
 Optional project targets: `--project DIR` adds `DIR/.agents/skills` when that folder exists.
@@ -54,7 +55,11 @@ REPO = Path(__file__).resolve().parents[1]
 def global_roots(home: Path, all_harnesses: bool = False) -> list[Path]:
     roots = [home / ".claude" / "skills", home / ".codex" / "skills", home / ".agents" / "skills"]
     if all_harnesses or (home / ".gemini").is_dir():
-        roots += [home / ".gemini" / "skills", home / ".gemini" / "antigravity" / "skills"]
+        roots += [
+            home / ".gemini" / "skills",
+            home / ".gemini" / "config" / "skills",
+            home / ".gemini" / "antigravity" / "skills",
+        ]
     return roots
 
 

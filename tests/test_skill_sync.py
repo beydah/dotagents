@@ -54,7 +54,7 @@ def test_install_global_copies_all_harness_dirs_and_skips_outputs(tmp_path):
     (home / ".gemini").mkdir(parents=True)
     res = mod.run(src, home, ["sup"], write=True, global_only=True)
     assert res["status"] == "applied"
-    for rel in (".claude/skills", ".codex/skills", ".agents/skills", ".gemini/skills", ".gemini/antigravity/skills"):
+    for rel in (".claude/skills", ".codex/skills", ".agents/skills", ".gemini/skills", ".gemini/config/skills", ".gemini/antigravity/skills"):
         assert (home / rel / "sup" / "SKILL.md").is_file()
         assert (home / rel / "sup" / "references" / "a.md").is_file()
         assert (home / rel / "sup" / "tests" / "test_a.py").is_file()
