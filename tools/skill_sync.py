@@ -8,6 +8,8 @@ Targets (global, per user):
   ~/.agents/skills            generic agents folder
   ~/.gemini/skills            Gemini CLI  (only when ~/.gemini exists, or --all-harnesses)
   ~/.gemini/antigravity/skills  Antigravity (same condition)
+Cursor and MiniMax Code read ~/.claude, ~/.codex and ~/.agents skills, so they need no target of their own.
+OpenBot imports zipped skills: `--openbot-dist dist/openbot` writes one zip per skill to import in its UI.
 Optional project targets: `--project DIR` adds `DIR/.agents/skills` when that folder exists.
 
 Rules:
@@ -35,7 +37,7 @@ from pathlib import Path
 
 CANONICAL_SKILLS = ("plan-loop", "welcome", "goodbye", "sup", "content-loop", "search-audit",
                     "site-check-up", "ui-optimization", "artifact-gen", "diagram-gen", "image-gen",
-                    "video-gen", "audio-gen", "video-edit", "ops-triage")
+                    "video-gen", "audio-gen", "ops-triage", "wp-live-change")
 SKIP_PARTS = {"outputs", "state", "__pycache__", ".pytest_cache", "node_modules"}
 REPO = Path(__file__).resolve().parents[1]
 
@@ -172,6 +174,23 @@ def run(source: Path, home: Path, skills: list[str] | None = None, project: Path
             "pruned": pruned, "errors": errors}
 
 
+def openbot_dist(source: Path, skills: list[str], out: Path) -> list[str]:
+    """Write one importable zip per skill for OpenBot (it stores imported skills as app-managed zips)."""
+    import zipfile
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    for name in skills:
+        src = source / name
+        if not (src / "SKILL.md").is_file():
+            continue
+        dest = out / f"{name}.zip"
+        with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
+            for f in skill_files(src):
+                z.write(src / f, (Path(name) / f).as_posix())
+        written.append(str(dest))
+    return written
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", type=Path, default=REPO / "skills", help="canonical skills directory")
@@ -182,9 +201,16 @@ def main(argv=None) -> int:
     ap.add_argument("--install-global", action="store_true", help="write only the global harness directories")
     ap.add_argument("--all-harnesses", action="store_true", help="include Gemini CLI and Antigravity even if ~/.gemini is absent")
     ap.add_argument("--prune", action="store_true", help="also remove files the source no longer has (synced skills only)")
+    ap.add_argument("--openbot-dist", type=Path, metavar="DIR", help="write <skill>.zip files for OpenBot import into DIR and exit")
     ap.add_argument("--json", action="store_true", help="print JSON")
     a = ap.parse_args(argv)
     skills = [s.strip() for s in a.skills.split(",") if s.strip()] if a.skills else None
+    if a.openbot_dist:
+        names = skills or sorted(p.name for p in a.source.iterdir() if (p / "SKILL.md").is_file())
+        files = openbot_dist(a.source, names, a.openbot_dist)
+        res = {"status": "pass" if files else "fail", "openbot_zips": files}
+        print(json.dumps(res, ensure_ascii=False, indent=2) if a.json else f"{res['status']}: {len(files)} zip(s) in {a.openbot_dist}")
+        return 0 if files else 1
     res = run(a.source, a.home, skills, a.project, write=a.apply or a.install_global,
               global_only=a.install_global, all_harnesses=a.all_harnesses, prune=a.prune)
     if a.json:

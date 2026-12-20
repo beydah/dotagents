@@ -10,7 +10,7 @@ note: "Run commands from the kit root (flow_run.py uses it as the working direct
 purpose: "Turn a message and some assets into a finished MP4 for Instagram, TikTok or YouTube Shorts."
 use_when[1]: "A short animated, typographic or motion-graphics video is needed."
 avoid_when[3]:
-  - "Editing real recorded footage: use `video-delivery` (skill `video-edit`)."
+  - "Editing real recorded footage: use `video-delivery` (skill `video-gen` edit mode)."
   - "Generative AI video prompts (Veo, Kling): run skill `video-gen` in `-generative` mode directly."
   - "Uploading: this flow never posts to a platform."
 inputs[3]:
@@ -22,7 +22,7 @@ steps[13]{id,kind,auto,text,run}:
   s2,script,true,"Check the toolchain with the offline contract test plus a one-second render smoke test.",python skills/video-gen/scripts/motion_check.py --selftest --smoke --json
   s3,script,true,"List the valid formats, then create `<dir>` with a `spec.json` from `skills/video-gen/templates/spec.json` and a scene list.",python skills/video-gen/scripts/motion_render.py --list-formats --json
   s4,approval,false,"Ask the user before downloading or importing any asset that did not come from them.",""
-  s5,script,false,"Import each clip as a silent VP9 WebM into the project (`--audio-only` extracts WAV).",python skills/video-gen/scripts/motion_assets.py <src> --project <dir> --name <clip> --start 0 --dur 4 --width 1080 --json
+  s5,script,false,"Import each clip as a silent VP9 WebM into the project (`--audio-only` extracts WAV).",python skills/video-gen/scripts/motion_check.py import <src> --project <dir> --name <clip> --start 0 --dur 4 --width 1080 --json
   s6,skill,false,"Invoke skill `video-gen` (`-code`) so the director writes `scenes.html` and optional `extra.js` timed through `window.__seek(t)`.",""
   s7a,script,false,"Compose the music bed and SFX in code with skill `audio-gen` from its JSON spec.",python skills/audio-gen/scripts/audio_compose.py <dir>/music.json --out <dir>/music.wav --json
   s7b,script,false,"Optionally synthesize a narration track (experimental, Windows only) and list it under `files` in `cues.json`.","python skills/video-gen/scripts/motion_audio.py --tts \"<text>\" --out <dir>/voice.wav --json"
@@ -33,7 +33,7 @@ steps[13]{id,kind,auto,text,run}:
   s11,tool,true,"Scan the project folder for private paths and secrets before handing the video over.",python tools/privacy_guard_audit.py --root <dir> --json
 failure[5]:
   - "Playwright or Chromium missing: install per the skill's setup notes; if the user declines, stop and report."
-  - "Clip will not decode: transcode with `motion_assets.py`; never reference raw MP4 in scenes."
+  - "Clip will not decode: transcode with `motion_check.py import`; never reference raw MP4 in scenes."
   - "`motion_check.py` duration or resolution mismatch: fix `spec.json` and re-render, not the scene timing."
   - "Score stuck below 80 after three rounds: simplify (fewer scenes, bigger type) or ask the user which criterion to relax."
   - "TTS unavailable (non-Windows): use on-screen text and music only."

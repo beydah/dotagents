@@ -1,0 +1,20 @@
+site: ""
+date: ""
+request: ""
+target:
+  kind: ""
+  id: ""
+  field: ""
+channel: ""
+transport_reason: ""
+before:
+  backup_path: ""
+  sha256: ""
+change: ""
+expected_signature: ""
+dependencies[0]:
+approval:
+  asked: ""
+  answer: ""
+rollback: ""
+verify[3]: anonymous read-back,three breakpoints,cache purged and warmed

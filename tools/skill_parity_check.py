@@ -23,7 +23,7 @@ from pathlib import Path
 
 CANONICAL_SKILLS = ("plan-loop", "welcome", "goodbye", "sup", "content-loop", "search-audit",
                     "site-check-up", "ui-optimization", "artifact-gen", "diagram-gen", "image-gen",
-                    "video-gen", "audio-gen", "video-edit", "ops-triage")
+                    "video-gen", "audio-gen", "ops-triage", "wp-live-change")
 REPO = Path(__file__).resolve().parents[1]
 _FM = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.S)
 

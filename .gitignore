@@ -12,3 +12,4 @@ LOCAL.md
 .venv/
 venv/
 node_modules/
+dist/

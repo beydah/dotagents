@@ -7,6 +7,11 @@ All notable changes to dotagents are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- `video-edit` merged into `video-gen` as `-edit` mode: one `scripts/edit_footage.py` replaces
+  `video_edit.py`, `subtitles.py`, `transcribe.py`, `frames.py` and `timeline_length.py`;
+  `motion_assets.py` became `motion_check.py import`; one `templates/report.toon` for all modes.
+- New skill `wp-live-change`: safe live WordPress changes (backup, transport ladder, read-back,
+  changelog, rollback), merged from four project skills.
 - `artifact-gen`: paged (slide-style) artifact shell `templates/paged-artifact.html` with `build_artifact.py --paged-build/--paged-check`;
   `build-record.toon` merges the verify checklist and changelog entry (templates stay at 5).
 - Project data lives in the skill's own `state/` / `outputs/`; the short-lived `.agents/data/`

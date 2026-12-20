@@ -1,0 +1,22 @@
+site: ""
+target: ""
+channel: ""
+transport: ""
+transport_reason: ""
+before_sha256: ""
+after_sha256: ""
+readback:
+  channel: ""
+  status: ""
+  evidence: ""
+breakpoints[3]{device,width,result}:
+  mobile,375,""
+  tablet,768,""
+  desktop,1440,""
+cache:
+  purged: ""
+  warmed: ""
+  broken_assets: ""
+changelog_line: ""
+rollback: ""
+open_items[0]:
