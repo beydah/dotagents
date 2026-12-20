@@ -1,5 +1,5 @@
 incident: ""
-timezone: ""
+timezone: UTC
 events: []
 evidence: []
 gaps: []

@@ -1,0 +1,87 @@
+title: GEO Checklist (Generative Engine Optimization)
+purpose: "GEO signals: AI crawler access and known AI user agents, llms.txt, entity clarity, E-E-A-T, citable content, technical GEO, measurement, scoring hints"
+load_when: "workflow step 3: GEO analysis"
+format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
+sections[10]{id,level,heading}:
+  intro,1,Overview
+  1-access-for-ai-crawlers,2,1. Access for AI crawlers
+  known-ai-user-agents-verified,3,Known AI user agents (verified 2026-12-06)
+  2-llmstxt-optional-low-confidence,2,"2. `llms.txt` (optional, low confidence)"
+  3-entity-clarity,2,3. Entity clarity
+  4-e-e-a-t-evidence,2,4. E-E-A-T evidence
+  5-citable-content-patterns,2,5. Citable content patterns
+  6-technical-geo,2,6. Technical GEO
+  7-measurement-name-tools-do,2,"7. Measurement (name tools, do not guess)"
+  scoring-hints,2,Scoring hints
+items[71]{section,kind,text}:
+  intro,p,"GEO means being retrievable, understandable and citable by AI answer systems (Google AI Overviews and AI Mode, ChatGPT search, Perplexity, Gemini, Copilot). There is no guaranteed ranking lever; these are evidence-based readiness signals. Do not promise citations."
+  1-access-for-ai-crawlers,li,`robots.txt` policy is deliberate per bot. Distinguish training bots from search/retrieval bots and from user-triggered fetchers (table below). Blocking a search bot removes the site from that engine's answers and citations; blocking a training bot does not. Verify bot names in each vendor's documentation before writing rules; they change.
+  1-access-for-ai-crawlers,li,"Key content is in the initial HTML response; many AI crawlers do not execute JavaScript (practical guidance, not a vendor guarantee)."
+  1-access-for-ai-crawlers,li,No blanket WAF or bot-challenge that blocks legitimate crawlers; pages return 200 without login or interstitial.
+  1-access-for-ai-crawlers,li,"Fast, stable responses; no heavy pop-ups hiding main content."
+  known-ai-user-agents-verified,table-head,Vendor | User agent | Role | robots.txt
+  known-ai-user-agents-verified,row,OpenAI | GPTBot | Training of generative models | Honored; disallow opts out of training
+  known-ai-user-agents-verified,row,OpenAI | OAI-SearchBot | ChatGPT search results | Honored; disallowed sites do not appear in ChatGPT search answers (may still show as links)
+  known-ai-user-agents-verified,row,"OpenAI | ChatGPT-User | User-initiated actions (page visits, GPT Actions); not automatic crawling | OpenAI states robots.txt rules may not apply"
+  known-ai-user-agents-verified,row,Anthropic | ClaudeBot | Training data collection | Honored
+  known-ai-user-agents-verified,row,Anthropic | Claude-SearchBot | Search indexing for result quality | Honored
+  known-ai-user-agents-verified,row,Anthropic | Claude-User | User-requested page access | Honored
+  known-ai-user-agents-verified,row,Perplexity | PerplexityBot | Search index; stated not used for foundation-model training | Honored; Perplexity recommends allowing it to appear
+  known-ai-user-agents-verified,row,Perplexity | Perplexity-User | User-initiated visits | Generally ignores robots.txt
+  known-ai-user-agents-verified,row,"Google | Google-Extended | robots.txt token only (no own user agent): controls use of crawled content for training future Gemini-family generative models and for grounding outside Search | Honored; does not affect Search inclusion or ranking"
+  known-ai-user-agents-verified,row,"Google | Googlebot | Search indexing, also feeds AI Overviews and AI Mode | Honored; use `nosnippet` / snippet controls to limit AI feature use"
+  known-ai-user-agents-verified,row,"Apple | Applebot | Search for Spotlight, Siri, Safari; data may also support Apple AI answers | Honored"
+  known-ai-user-agents-verified,row,Apple | Applebot-Extended | Control token only; does not crawl; disallow opts out of foundation-model training | Honored
+  known-ai-user-agents-verified,row,Amazon | Amazonbot | Improves Amazon products; may train Amazon AI models | Honored (no crawl-delay)
+  known-ai-user-agents-verified,row,Amazon | Amzn-SearchBot | Alexa and Amazon search; not used for training | Honored
+  known-ai-user-agents-verified,row,Amazon | Amzn-User | User-initiated fetches | May not follow all directives
+  known-ai-user-agents-verified,row,Meta | meta-externalagent | Training and product indexing | Honored
+  known-ai-user-agents-verified,row,Meta | Meta-WebIndexer | Meta AI search quality and citations | Honored
+  known-ai-user-agents-verified,row,Meta | meta-externalfetcher | User-requested link retrieval | May bypass robots.txt
+  known-ai-user-agents-verified,row,"Meta | facebookexternalhit | Link previews on Facebook, Instagram, Messenger | May bypass robots.txt"
+  known-ai-user-agents-verified,row,Common Crawl | CCBot | Open web archive widely used for model training | Honored
+  known-ai-user-agents-verified,row,"ByteDance | Bytespider | Crawler for ByteDance products (commonly cited for AI training) | Vendor says it honors the protocol; third-party reports of non-compliance, so enforce at CDN/WAF too"
+  known-ai-user-agents-verified,p,"Notes: a user-triggered fetcher is not blocked reliably by robots.txt; use WAF or IP rules if that matters. Changes to robots.txt can take up to about 24 hours to apply at some vendors. Do not block by IP alone: the crawler then cannot read robots.txt. Do not claim that blocking a training bot affects AI search visibility; do claim that blocking a search bot can."
+  2-llmstxt-optional-low-confidence,p,"A Markdown file at `/llms.txt` proposing a curated map of important pages for LLMs (H1 site name, short blockquote summary, sections of links with one-line descriptions; optional `/llms-full.txt`). It is a community proposal, not a standard. Google's AI features documentation says Google Search does not use llms.txt (or other special AI text files or markup) and that you do not need them to appear in AI Overviews or AI Mode. Other services may use it. Treat as a low-cost extra, never a priority fix, never a scoring penalty when absent, and say so in the report."
+  3-entity-clarity,li,Organization (and Person for authors) named consistently across pages.
+  3-entity-clarity,li,"`Organization` schema: name, url, logo, `sameAs` to official profiles (LinkedIn, Wikipedia/Wikidata when they exist, social)."
+  3-entity-clarity,li,"About page explains who runs the site, history, location, credentials."
+  3-entity-clarity,li,"Consistent NAP (name, address, phone) wherever shown."
+  3-entity-clarity,li,"Brand mentions on third-party sites (reviews, press, directories) corroborate the entity; note it as an off-site item to check."
+  4-e-e-a-t-evidence,table-head,Signal | Check
+  4-e-e-a-t-evidence,row,"Experience | First-hand detail: photos, case data, \"we tested\""
+  4-e-e-a-t-evidence,row,Expertise | Named authors with credentials and bio pages
+  4-e-e-a-t-evidence,row,"Authoritativeness | Citations by others, awards, certifications, press"
+  4-e-e-a-t-evidence,row,"Trust | Contact details, policies, HTTPS, transparent ownership, corrections policy"
+  5-citable-content-patterns,li,Direct claim or answer in the first one to two sentences of a section.
+  5-citable-content-patterns,li,"Specific facts: numbers, dates, named sources, definitions, comparisons; statistics with a cited origin."
+  5-citable-content-patterns,li,"Self-contained passages: each section makes sense lifted out of context (engines retrieve passages, not pages)."
+  5-citable-content-patterns,li,Descriptive headings that mirror real questions.
+  5-citable-content-patterns,li,Tables and lists for comparisons and steps.
+  5-citable-content-patterns,li,"Original data, quotes from named experts, unique frameworks: what a generic summary cannot replicate."
+  5-citable-content-patterns,li,Outbound citations to authoritative sources.
+  5-citable-content-patterns,li,"Visible \"last updated\" date and genuine updates."
+  5-citable-content-patterns,li,"Consistency: one fact stated one way across the site."
+  6-technical-geo,li,Structured data matches visible content (see `schema-markup.toon`).
+  6-technical-geo,li,Clean canonical URLs so citations point to the right address.
+  6-technical-geo,li,"Sitemap with accurate lastmod; IndexNow (open protocol, supported by Bing and other participating engines; Google does not use it) for fast change notification where relevant."
+  6-technical-geo,li,Multimedia with transcripts or captions; images with alt text.
+  6-technical-geo,li,Main content not behind tabs that require interaction to load.
+  7-measurement-name-tools-do,li,Referral traffic from AI engines in analytics (referrer domains of the engines).
+  7-measurement-name-tools-do,li,"Manual prompt tests: ask the engines target questions and record whether the site is cited; repeat monthly."
+  7-measurement-name-tools-do,li,Third-party AI-visibility trackers where available.
+  7-measurement-name-tools-do,li,"Search Console: Google counts AI Overviews and AI Mode links in Search performance data; Google's AI features documentation also describes a generative AI performance report. Check which reports exist for the property before promising them."
+  scoring-hints,p,"1-3: AI bots blocked or content only in JavaScript, no entity signals. 4-5: reachable but vague, no authors, no facts. 6-7: clear entity, some citable facts. 8-9: strong E-E-A-T, passage-level clarity, structured data. 10: model source engines would quote."
+  scoring-hints,p,"Last verified: 2026-12-06"
+  scoring-hints,p,"Sources:"
+  scoring-hints,li,"https://developers.openai.com/api/docs/bots"
+  scoring-hints,li,"https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+  scoring-hints,li,"https://docs.perplexity.ai/guides/bots"
+  scoring-hints,li,"https://developers.google.com/crawling/docs/google-extended"
+  scoring-hints,li,"https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers"
+  scoring-hints,li,"https://developers.google.com/search/docs/appearance/ai-features"
+  scoring-hints,li,"https://support.apple.com/en-us/119829"
+  scoring-hints,li,"https://developer.amazon.com/amazonbot"
+  scoring-hints,li,"https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/"
+  scoring-hints,li,"https://commoncrawl.org/ccbot"
+  scoring-hints,li,"https://www.indexnow.org/documentation"

@@ -1,0 +1,669 @@
+title: Accessibility and states
+purpose: "harden, onboard, clarify, adapt (web and native): errors, i18n, edge cases, empty states, UX copy, responsive and device adaptation."
+load_when: "harden, onboard, clarify, adapt commands and accessibility findings."
+format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
+sections[81]{id,level,heading}:
+  intro,1,Overview
+  harden,2,harden
+  assess-hardening-needs,4,Assess Hardening Needs
+  hardening-dimensions,4,Hardening Dimensions
+  text-overflow-wrapping,5,Text Overflow & Wrapping
+  internationalization-i18n,5,Internationalization (i18n)
+  error-handling,5,Error Handling
+  edge-cases-boundary-conditions,5,Edge Cases & Boundary Conditions
+  input-validation-sanitization,5,Input Validation & Sanitization
+  accessibility-resilience,5,Accessibility Resilience
+  performance-resilience,5,Performance Resilience
+  testing-strategies,4,Testing Strategies
+  verify-hardening,4,Verify Hardening
+  onboard,2,onboard
+  assess-onboarding-needs,4,Assess Onboarding Needs
+  onboarding-principles,4,Onboarding Principles
+  show-dont-tell,5,"Show, Don't Tell"
+  make-it-optional-when-possible,5,Make It Optional (When Possible)
+  time-to-value,5,Time to Value
+  context-over-ceremony,5,Context Over Ceremony
+  respect-user-intelligence,5,Respect User Intelligence
+  design-onboarding-experiences,4,Design Onboarding Experiences
+  initial-product-onboarding,5,Initial Product Onboarding
+  feature-discovery-adoption,5,Feature Discovery & Adoption
+  guided-tours-walkthroughs,5,Guided Tours & Walkthroughs
+  interactive-tutorials,5,Interactive Tutorials
+  documentation-help,5,Documentation & Help
+  empty-state-design,4,Empty State Design
+  what-will-be-here,5,What Will Be Here
+  why-it-matters,5,Why It Matters
+  how-to-get-started,5,How to Get Started
+  visual-interest,5,Visual Interest
+  contextual-help,5,Contextual Help
+  implementation-patterns,4,Implementation Patterns
+  technical-approaches,5,"Technical approaches:"
+  verify-onboarding-quality,4,Verify Onboarding Quality
+  clarify,2,clarify
+  audit-the-language,4,Audit the language
+  set-the-message-hierarchy,4,Set the message hierarchy
+  rewrite-by-function,4,Rewrite by function
+  actions-and-navigation,5,Actions and navigation
+  forms,5,Forms
+  errors-and-permissions,5,Errors and permissions
+  loading-empty-and-success-states,5,"Loading, empty, and success states"
+  help-and-instructional-text,5,Help and instructional text
+  voice-accessibility-and-localization,4,"Voice, accessibility, and localization"
+  verify,4,Verify
+  adapt,2,adapt
+  assess-adaptation-challenge,4,Assess Adaptation Challenge
+  plan-adaptation-strategy,4,Plan Adaptation Strategy
+  mobile-adaptation-desktop-mobile,5,Mobile Adaptation (Desktop → Mobile)
+  tablet-adaptation-hybrid-approach,5,Tablet Adaptation (Hybrid Approach)
+  desktop-adaptation-mobile-desktop,5,Desktop Adaptation (Mobile → Desktop)
+  print-adaptation-screen-print,5,Print Adaptation (Screen → Print)
+  email-adaptation-web-email,5,Email Adaptation (Web → Email)
+  implement-adaptations,4,Implement Adaptations
+  responsive-breakpoints,5,Responsive Breakpoints
+  layout-adaptation-techniques,5,Layout Adaptation Techniques
+  touch-adaptation,5,Touch Adaptation
+  content-adaptation,5,Content Adaptation
+  navigation-adaptation,5,Navigation Adaptation
+  verify-adaptations,4,Verify Adaptations
+  reference-material,4,Reference Material
+  responsive-design,5,Responsive Design
+  mobile-first-write-it-right,6,"Mobile-First: Write It Right"
+  breakpoints-content-driven,6,"Breakpoints: Content-Driven"
+  detect-input-method-not-just,6,"Detect Input Method, Not Just Screen Size"
+  safe-areas-handle-the-notch,6,"Safe Areas: Handle the Notch"
+  responsive-images-get-it-right,6,"Responsive Images: Get It Right"
+  srcset-with-width-descriptors,6,srcset with Width Descriptors
+  picture-element-for-art-direction,6,Picture Element for Art Direction
+  layout-adaptation-patterns,6,Layout Adaptation Patterns
+  testing-dont-trust-devtools-alone,6,"Testing: Don't Trust DevTools Alone"
+  adapt-native,2,adapt.native
+  assess-adaptation-challenge-2,4,Assess Adaptation Challenge
+  adaptation-strategies,4,Adaptation Strategies
+  phone-tablet-ipad-large-screens,5,Phone → Tablet (iPad / large screens)
+  orientation-foldables,5,Orientation & foldables
+  platform-platform-ios-android,5,Platform → platform (iOS ↔ Android)
+  web-native-porting-a-website,5,Web → native (porting a website or web app)
+  implement-verify,4,Implement & Verify
+items[582]{section,kind,text}:
+  intro,p,"Hardening (errors, i18n, edge cases, a11y), first-run and empty states, UX copy, and responsive / native adaptation."
+  intro,p,"Sections: [harden](#harden) · [onboard](#onboard) · [clarify](#clarify) · [adapt](#adapt) · [adapt.native](#adapt-native)"
+  harden,p,"Designs that only work with perfect data aren't production-ready. Harden the interface against the inputs, errors, languages, and network conditions that real users will throw at it."
+  assess-hardening-needs,p,"Identify weaknesses and edge cases:"
+  assess-hardening-needs,ol,"**Test with extreme inputs**:"
+  assess-hardening-needs,li1,"Very long text (names, descriptions, titles)"
+  assess-hardening-needs,li1,"Very short text (empty, single character)"
+  assess-hardening-needs,li1,"Special characters (emoji, RTL text, accents)"
+  assess-hardening-needs,li1,"Large numbers (millions, billions)"
+  assess-hardening-needs,li1,"Many items (1000+ list items, 50+ options)"
+  assess-hardening-needs,li1,No data (empty states)
+  assess-hardening-needs,ol,"**Test error scenarios**:"
+  assess-hardening-needs,li1,"Network failures (offline, slow, timeout)"
+  assess-hardening-needs,li1,"API errors (400, 401, 403, 404, 500)"
+  assess-hardening-needs,li1,Validation errors
+  assess-hardening-needs,li1,Permission errors
+  assess-hardening-needs,li1,Rate limiting
+  assess-hardening-needs,li1,Concurrent operations
+  assess-hardening-needs,ol,"**Test internationalization**:"
+  assess-hardening-needs,li1,Long translations (German is often 30% longer than English)
+  assess-hardening-needs,li1,"RTL languages (Arabic, Hebrew)"
+  assess-hardening-needs,li1,"Character sets (Chinese, Japanese, Korean, emoji)"
+  assess-hardening-needs,li1,Date/time formats
+  assess-hardening-needs,li1,"Number formats (1,000 vs 1.000)"
+  assess-hardening-needs,li1,Currency symbols
+  assess-hardening-needs,p,Designs that only work with perfect data aren't production-ready.
+  hardening-dimensions,p,"Systematically improve resilience:"
+  text-overflow-wrapping,p,"**Long text handling**:"
+  text-overflow-wrapping,"code:css","/* Single line with ellipsis */\n.truncate {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n/* Multi-line with clamp */\n.line-clamp {\n  display: -webkit-box;\n  -webkit-line-clamp: 3;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n\n/* Allow wrapping */\n.wrap {\n  word-wrap: break-word;\n  overflow-wrap: break-word;\n  hyphens: auto;\n}"
+  text-overflow-wrapping,p,"**Flex/Grid overflow**:"
+  text-overflow-wrapping,"code:css","/* Prevent flex items from overflowing */\n.flex-item {\n  min-width: 0; /* Allow shrinking below content size */\n  overflow: hidden;\n}\n\n/* Prevent grid items from overflowing */\n.grid-item {\n  min-width: 0;\n  min-height: 0;\n}"
+  text-overflow-wrapping,p,"**Responsive text sizing**:"
+  text-overflow-wrapping,li,Use `clamp()` for fluid typography
+  text-overflow-wrapping,li,"Set minimum readable sizes (16px body on mobile, the same floor the typography guidance sets; 14px only for genuinely secondary text. iOS Safari force-zooms focused inputs under 16px, which breaks form layouts)"
+  text-overflow-wrapping,li,Test text scaling (zoom to 200%)
+  text-overflow-wrapping,li,Ensure containers expand with text
+  internationalization-i18n,p,"**Text expansion**:"
+  internationalization-i18n,li,Add 30-40% space budget for translations
+  internationalization-i18n,li,Use flexbox/grid that adapts to content
+  internationalization-i18n,li,Test with longest language (usually German)
+  internationalization-i18n,li,Avoid fixed widths on text containers
+  internationalization-i18n,"code:jsx","// ❌ Bad: Assumes short English text\n<button className=\"w-24\">Submit</button>\n\n// ✅ Good: Adapts to content\n<button className=\"px-4 py-2\">Submit</button>"
+  internationalization-i18n,p,"**RTL (Right-to-Left) support**:"
+  internationalization-i18n,"code:css","/* Use logical properties */\nmargin-inline-start: 1rem; /* Not margin-left */\npadding-inline: 1rem; /* Not padding-left/right */\nborder-inline-end: 1px solid; /* Not border-right */\n\n/* Or use dir attribute */\n[dir=\"rtl\"] .arrow { transform: scaleX(-1); }"
+  internationalization-i18n,p,"**Arabic-script specifics** (Arabic, Persian, Urdu, Pashto, Kurdish):"
+  internationalization-i18n,li,Preserve Zero-Width Non-Joiner (U+200C). Persian and Kurdish use ZWNJ between compound-word parts to break cursive joining while keeping the word together. A filter or sanitizer that strips it changes meaning. Never normalize it away.
+  internationalization-i18n,li,"Handle Yeh and Kaf variants. Persian uses ی (U+06CC) and ک (U+06A9), while Arabic uses ي (U+064A) and ك (U+0643). Preserve the original form in storage. For search and validation, treat the corresponding letters as equivalent so that Arabic-keyboard input matches Persian text. Rejecting one variant locks out users whose keyboard sends the other."
+  internationalization-i18n,li,Support locale-aware digits. Persian (`fa-IR`) and Arabic locales use Eastern Arabic-Indic numerals (۰-۹ and ٠-٩). Use `Intl.NumberFormat` with the correct locale rather than hardcoding Western digits.
+  internationalization-i18n,"code:javascript","// ✅ Locale-aware digit formatting\nnew Intl.NumberFormat('fa-IR').format(1234); // ۱٬۲۳۴\nnew Intl.NumberFormat('ar-SA').format(1234); // ١٬٢٣٤"
+  internationalization-i18n,li,Respect calendar systems. Persian users expect the Solar Hijri (Jalali) calendar; many Arabic-speaking users expect the Hijri (Islamic) calendar. Use `Intl.DateTimeFormat` with the appropriate locale or calendar parameter.
+  internationalization-i18n,"code:javascript","// ✅ Locale-appropriate calendar\nnew Intl.DateTimeFormat('fa-IR').format(new Date());\nnew Intl.DateTimeFormat('ar-SA-u-ca-islamic').format(new Date());"
+  internationalization-i18n,p,"**Character set support**:"
+  internationalization-i18n,li,Use UTF-8 encoding everywhere
+  internationalization-i18n,li,Test with Chinese/Japanese/Korean (CJK) characters
+  internationalization-i18n,li,Test with emoji (they can be 2-4 bytes)
+  internationalization-i18n,li,"Handle different scripts (Latin, Cyrillic, Arabic, etc.)"
+  internationalization-i18n,p,"**Date/Time formatting**:"
+  internationalization-i18n,"code:javascript","// ✅ Use Intl API for proper formatting\nnew Intl.DateTimeFormat('en-US').format(date); // 1/15/2024\nnew Intl.DateTimeFormat('de-DE').format(date); // 15.1.2024\n\nnew Intl.NumberFormat('en-US', { \n  style: 'currency', \n  currency: 'USD' \n}).format(1234.56); // $1,234.56"
+  internationalization-i18n,p,"**Pluralization**:"
+  internationalization-i18n,"code:javascript","// ❌ Bad: Assumes English pluralization\n`${count} item${count !== 1 ? 's' : ''}`\n\n// ✅ Good: Use proper i18n library\nt('items', { count }) // Handles complex plural rules"
+  error-handling,p,"**Network errors**:"
+  error-handling,li,Show clear error messages
+  error-handling,li,Provide retry button
+  error-handling,li,Explain what happened
+  error-handling,li,Offer offline mode (if applicable)
+  error-handling,li,Handle timeout scenarios
+  error-handling,"code:jsx","// Error states with recovery\n{error && (\n  <ErrorMessage>\n    <p>Failed to load data. {error.message}</p>\n    <button onClick={retry}>Try again</button>\n  </ErrorMessage>\n)}"
+  error-handling,p,"**Form validation errors**:"
+  error-handling,li,Inline errors near fields
+  error-handling,li,"Clear, specific messages"
+  error-handling,li,Suggest corrections
+  error-handling,li,Don't block submission unnecessarily
+  error-handling,li,Preserve user input on error
+  error-handling,p,"**API errors**:"
+  error-handling,li,Handle each status code appropriately
+  error-handling,li1,"400: Show validation errors"
+  error-handling,li1,"401: Redirect to login"
+  error-handling,li1,"403: Show permission error"
+  error-handling,li1,"404: Show not found state"
+  error-handling,li1,"429: Show rate limit message"
+  error-handling,li1,"500: Show generic error, offer support"
+  error-handling,p,"**Graceful degradation**:"
+  error-handling,li,Core functionality works without JavaScript
+  error-handling,li,Images have alt text
+  error-handling,li,Progressive enhancement
+  error-handling,li,Fallbacks for unsupported features
+  edge-cases-boundary-conditions,p,"**Empty states**:"
+  edge-cases-boundary-conditions,li,No items in list
+  edge-cases-boundary-conditions,li,No search results
+  edge-cases-boundary-conditions,li,No notifications
+  edge-cases-boundary-conditions,li,No data to display
+  edge-cases-boundary-conditions,li,Provide clear next action
+  edge-cases-boundary-conditions,p,"**Loading states**:"
+  edge-cases-boundary-conditions,li,Initial load
+  edge-cases-boundary-conditions,li,Pagination load
+  edge-cases-boundary-conditions,li,Refresh
+  edge-cases-boundary-conditions,li,"Show what's loading (\"Loading your projects...\")"
+  edge-cases-boundary-conditions,li,Time estimates for long operations
+  edge-cases-boundary-conditions,p,"**Large datasets**:"
+  edge-cases-boundary-conditions,li,Pagination or virtual scrolling
+  edge-cases-boundary-conditions,li,Search/filter capabilities
+  edge-cases-boundary-conditions,li,Performance optimization
+  edge-cases-boundary-conditions,li,"Don't load all 10,000 items at once"
+  edge-cases-boundary-conditions,p,"**Concurrent operations**:"
+  edge-cases-boundary-conditions,li,Prevent double-submission (disable button while loading)
+  edge-cases-boundary-conditions,li,Handle race conditions
+  edge-cases-boundary-conditions,li,Optimistic updates with rollback
+  edge-cases-boundary-conditions,li,Conflict resolution
+  edge-cases-boundary-conditions,p,"**Interrupted gestures** (custom sliders, drag surfaces, scrollable control strips):"
+  edge-cases-boundary-conditions,li,"A second finger or pointer lands mid-drag: the first drag keeps its pointer or ends cleanly, never jumps to the new one"
+  edge-cases-boundary-conditions,li,"The browser cancels the gesture to scroll (`pointercancel`), capture is lost (`lostpointercapture`), the pointer is released outside the control, or the window loses focus (`blur`) mid-drag: clear the dragging state and release capture"
+  edge-cases-boundary-conditions,li,"After each of these, the next tap or drag works without a reload"
+  edge-cases-boundary-conditions,p,"**Permission states**:"
+  edge-cases-boundary-conditions,li,No permission to view
+  edge-cases-boundary-conditions,li,No permission to edit
+  edge-cases-boundary-conditions,li,Read-only mode
+  edge-cases-boundary-conditions,li,Clear explanation of why
+  edge-cases-boundary-conditions,p,"**Browser compatibility**:"
+  edge-cases-boundary-conditions,li,Polyfills for modern features
+  edge-cases-boundary-conditions,li,Fallbacks for unsupported CSS
+  edge-cases-boundary-conditions,li,Feature detection (not browser detection)
+  edge-cases-boundary-conditions,li,Test in target browsers
+  input-validation-sanitization,p,"**Client-side validation**:"
+  input-validation-sanitization,li,Required fields
+  input-validation-sanitization,li,"Format validation (email, phone, URL)"
+  input-validation-sanitization,li,Length limits
+  input-validation-sanitization,li,Pattern matching
+  input-validation-sanitization,li,Custom validation rules
+  input-validation-sanitization,p,"**Server-side validation** (always):"
+  input-validation-sanitization,li,Never trust client-side only
+  input-validation-sanitization,li,Validate and sanitize all inputs
+  input-validation-sanitization,li,Protect against injection attacks
+  input-validation-sanitization,li,Rate limiting
+  input-validation-sanitization,p,"**Constraint handling**:"
+  input-validation-sanitization,"code:html","<!-- Set clear constraints -->\n<input \n  type=\"text\"\n  maxlength=\"100\"\n  pattern=\"[A-Za-z0-9]+\"\n  required\n  aria-describedby=\"username-hint\"\n/>\n<small id=\"username-hint\">\n  Letters and numbers only, up to 100 characters\n</small>"
+  accessibility-resilience,p,"**Keyboard navigation**:"
+  accessibility-resilience,li,All functionality accessible via keyboard
+  accessibility-resilience,li,Logical tab order
+  accessibility-resilience,li,Focus management in modals
+  accessibility-resilience,li,Skip links for long content
+  accessibility-resilience,p,"**Screen reader support**:"
+  accessibility-resilience,li,Proper ARIA labels
+  accessibility-resilience,li,Announce dynamic changes (live regions)
+  accessibility-resilience,li,Descriptive alt text
+  accessibility-resilience,li,Semantic HTML
+  accessibility-resilience,p,"**High contrast mode**:"
+  accessibility-resilience,li,Test in Windows high contrast mode
+  accessibility-resilience,li,Don't rely only on color
+  accessibility-resilience,li,Provide alternative visual cues
+  performance-resilience,p,"**Slow connections**:"
+  performance-resilience,li,Progressive image loading
+  performance-resilience,li,Skeleton screens
+  performance-resilience,li,Optimistic UI updates
+  performance-resilience,li,Offline support (service workers)
+  performance-resilience,p,"**Memory leaks**:"
+  performance-resilience,li,Clean up event listeners
+  performance-resilience,li,Cancel subscriptions
+  performance-resilience,li,Clear timers/intervals
+  performance-resilience,li,Abort pending requests on unmount
+  performance-resilience,p,"**Throttling & Debouncing**:"
+  performance-resilience,"code:javascript","// Debounce search input\nconst debouncedSearch = debounce(handleSearch, 300);\n\n// Throttle scroll handler\nconst throttledScroll = throttle(handleScroll, 100);"
+  testing-strategies,p,"**Manual testing**:"
+  testing-strategies,li,"Test with extreme data (very long, very short, empty)"
+  testing-strategies,li,Test in different languages
+  testing-strategies,li,Test offline
+  testing-strategies,li,Test slow connection (throttle to 3G)
+  testing-strategies,li,Test with screen reader
+  testing-strategies,li,Test keyboard-only navigation
+  testing-strategies,li,Test on old browsers
+  testing-strategies,p,"**Automated testing**:"
+  testing-strategies,li,Unit tests for edge cases
+  testing-strategies,li,Integration tests for error scenarios
+  testing-strategies,li,E2E tests for critical paths
+  testing-strategies,li,"A behavioral regression for each confirmed gesture fix, when the project's test runner can drive input"
+  testing-strategies,li,Visual regression tests
+  testing-strategies,li,"Accessibility tests (axe, WAVE)"
+  testing-strategies,p,"**Avoid**:"
+  testing-strategies,li,Assume perfect input (validate everything)
+  testing-strategies,li,Ignore internationalization (design for global)
+  testing-strategies,li,"Leave error messages generic (\"Error occurred\")"
+  testing-strategies,li,Forget offline scenarios
+  testing-strategies,li,Trust client-side validation alone
+  testing-strategies,li,Use fixed widths for text
+  testing-strategies,li,Assume English-length text
+  testing-strategies,li,Block entire interface when one component errors
+  verify-hardening,p,"Test thoroughly with edge cases:"
+  verify-hardening,li,"**Long text**: Try names with 100+ characters"
+  verify-hardening,li,"**Emoji**: Use emoji in all text fields"
+  verify-hardening,li,"**RTL**: Test with Arabic or Hebrew"
+  verify-hardening,li,"**CJK**: Test with Chinese/Japanese/Korean"
+  verify-hardening,li,"**Network issues**: Disable internet, throttle connection"
+  verify-hardening,li,"**Large datasets**: Test with 1000+ items"
+  verify-hardening,li,"**Concurrent actions**: Click submit 10 times rapidly"
+  verify-hardening,li,"**Interrupted gestures**: Add a second finger mid-drag, scroll across the control, release outside it, switch windows mid-drag; then drag again"
+  verify-hardening,li,"**Errors**: Force API errors, test all error states"
+  verify-hardening,li,"**Empty**: Remove all data, test empty states"
+  verify-hardening,p,"For gestures, say what produced the evidence (emulated viewport, synthesized touch, which engine, physical device) and name what stayed untested."
+  verify-hardening,p,"When edge cases are covered, hand off to `/ui-optimization polish` for the final pass."
+  onboard,note,"**Additional context needed**: the \"aha moment\" you want users to reach, and users' experience level."
+  onboard,p,Get users to first value as fast as possible. Onboarding's job is not to teach the product. Its job is to get people to the moment that proves the product is worth their time.
+  assess-onboarding-needs,p,"Understand what users need to learn and why:"
+  assess-onboarding-needs,ol,"**Identify the challenge**:"
+  assess-onboarding-needs,li1,What are users trying to accomplish?
+  assess-onboarding-needs,li1,What's confusing or unclear about current experience?
+  assess-onboarding-needs,li1,Where do users get stuck or drop off?
+  assess-onboarding-needs,li1,"What's the \"aha moment\" we want users to reach?"
+  assess-onboarding-needs,ol,"**Understand the users**:"
+  assess-onboarding-needs,li1,"What's their experience level? (Beginners, power users, mixed?)"
+  assess-onboarding-needs,li1,What's their motivation? (Excited and exploring? Required by work?)
+  assess-onboarding-needs,li1,What's their time commitment? (5 minutes? 30 minutes?)
+  assess-onboarding-needs,li1,What alternatives do they know? (Coming from competitor? New to category?)
+  assess-onboarding-needs,ol,"**Define success**:"
+  assess-onboarding-needs,li1,What's the minimum users need to learn to be successful?
+  assess-onboarding-needs,li1,What's the key action we want them to take? (First project? First invite?)
+  assess-onboarding-needs,li1,How do we know onboarding worked? (Completion rate? Time to value?)
+  assess-onboarding-needs,p,"Onboarding should get users to value as quickly as possible, not teach everything possible."
+  onboarding-principles,p,"Follow these core principles:"
+  show-dont-tell,li,"Demonstrate with working examples, not just descriptions"
+  show-dont-tell,li,"Provide real functionality in onboarding, not separate tutorial mode"
+  show-dont-tell,li,"Use progressive disclosure, teach one thing at a time"
+  make-it-optional-when-possible,li,Let experienced users skip onboarding
+  make-it-optional-when-possible,li,Don't block access to product
+  make-it-optional-when-possible,li,"Provide \"Skip\" or \"I'll explore on my own\" options"
+  time-to-value,li,"Get users to their \"aha moment\" ASAP"
+  time-to-value,li,Front-load most important concepts
+  time-to-value,li,Teach 20% that delivers 80% of value
+  time-to-value,li,Save advanced features for contextual discovery
+  context-over-ceremony,li,"Teach features when users need them, not upfront"
+  context-over-ceremony,li,Empty states are onboarding opportunities
+  context-over-ceremony,li,Tooltips and hints at point of use
+  respect-user-intelligence,li,Don't patronize or over-explain
+  respect-user-intelligence,li,Be concise and clear
+  respect-user-intelligence,li,Assume users can figure out standard patterns
+  design-onboarding-experiences,p,"Create appropriate onboarding for the context:"
+  initial-product-onboarding,p,"**Welcome Screen**:"
+  initial-product-onboarding,li,Clear value proposition (what is this product?)
+  initial-product-onboarding,li,What users will learn/accomplish
+  initial-product-onboarding,li,Time estimate (honest about commitment)
+  initial-product-onboarding,li,Option to skip (for experienced users)
+  initial-product-onboarding,p,"**Account Setup**:"
+  initial-product-onboarding,li,Minimal required information (collect more later)
+  initial-product-onboarding,li,Explain why you're asking for each piece of information
+  initial-product-onboarding,li,Smart defaults where possible
+  initial-product-onboarding,li,Social login when appropriate
+  initial-product-onboarding,p,"**Core Concept Introduction**:"
+  initial-product-onboarding,li,Introduce 1-3 core concepts (not everything)
+  initial-product-onboarding,li,Use simple language and examples
+  initial-product-onboarding,li,"Interactive when possible (do, don't just read)"
+  initial-product-onboarding,li,Progress indication (step 1 of 3)
+  initial-product-onboarding,p,"**First Success**:"
+  initial-product-onboarding,li,Guide users to accomplish something real
+  initial-product-onboarding,li,Pre-populated examples or templates
+  initial-product-onboarding,li,Celebrate completion (but don't overdo it)
+  initial-product-onboarding,li,Clear next steps
+  feature-discovery-adoption,p,"**Empty States**: Instead of blank space, show:"
+  feature-discovery-adoption,li,What will appear here (description + screenshot/illustration)
+  feature-discovery-adoption,li,Why it's valuable
+  feature-discovery-adoption,li,Clear CTA to create first item
+  feature-discovery-adoption,li,Example or template option
+  feature-discovery-adoption,p,"Example:"
+  feature-discovery-adoption,code,"No projects yet\nProjects help you organize your work and collaborate with your team.\n[Create your first project] or [Start from template]"
+  feature-discovery-adoption,p,"**Contextual Tooltips**:"
+  feature-discovery-adoption,li,Appear at relevant moment (first time user sees feature)
+  feature-discovery-adoption,li,Point directly at relevant UI element
+  feature-discovery-adoption,li,Brief explanation + benefit
+  feature-discovery-adoption,li,"Dismissable (with \"Don't show again\" option)"
+  feature-discovery-adoption,li,"Optional \"Learn more\" link"
+  feature-discovery-adoption,p,"**Feature Announcements**:"
+  feature-discovery-adoption,li,Highlight new features when they're released
+  feature-discovery-adoption,li,Show what's new and why it matters
+  feature-discovery-adoption,li,Let users try immediately
+  feature-discovery-adoption,li,Dismissable
+  feature-discovery-adoption,p,"**Progressive Onboarding**:"
+  feature-discovery-adoption,li,Teach features when users encounter them
+  feature-discovery-adoption,li,Badges or indicators on new/unused features
+  feature-discovery-adoption,li,Unlock complexity gradually (don't show all options immediately)
+  guided-tours-walkthroughs,p,"**When to use**:"
+  guided-tours-walkthroughs,li,Complex interfaces with many features
+  guided-tours-walkthroughs,li,Significant changes to existing product
+  guided-tours-walkthroughs,li,Industry-specific tools needing domain knowledge
+  guided-tours-walkthroughs,p,"**How to design**:"
+  guided-tours-walkthroughs,li,Spotlight specific UI elements (dim rest of page)
+  guided-tours-walkthroughs,li,Keep steps short (3-7 steps max per tour)
+  guided-tours-walkthroughs,li,Allow users to click through tour freely
+  guided-tours-walkthroughs,li,"Include \"Skip tour\" option"
+  guided-tours-walkthroughs,li,Make replayable (help menu)
+  guided-tours-walkthroughs,p,"**Best practices**:"
+  guided-tours-walkthroughs,li,Interactive over passive (let users click real buttons)
+  guided-tours-walkthroughs,li,"Focus on workflow, not features (\"Create a project\" not \"This is the project button\")"
+  guided-tours-walkthroughs,li,Provide sample data so actions work
+  interactive-tutorials,p,"**When to use**:"
+  interactive-tutorials,li,Users need hands-on practice
+  interactive-tutorials,li,Concepts are complex or unfamiliar
+  interactive-tutorials,li,High stakes (better to practice in safe environment)
+  interactive-tutorials,p,"**How to design**:"
+  interactive-tutorials,li,Sandbox environment with sample data
+  interactive-tutorials,li,"Clear objectives (\"Create a chart showing sales by region\")"
+  interactive-tutorials,li,Step-by-step guidance
+  interactive-tutorials,li,Validation (confirm they did it right)
+  interactive-tutorials,li,Graduation moment (you're ready!)
+  documentation-help,p,"**In-product help**:"
+  documentation-help,li,Contextual help links throughout interface
+  documentation-help,li,Keyboard shortcut reference
+  documentation-help,li,Search-able help center
+  documentation-help,li,Video tutorials for complex workflows
+  documentation-help,p,"**Help patterns**:"
+  documentation-help,li,`?` icon near complex features
+  documentation-help,li,"\"Learn more\" links in tooltips"
+  documentation-help,li,Keyboard shortcut hints (`⌘K` shown on search box)
+  empty-state-design,p,"A first-use empty state carries all five parts below. The other types listed after them need fewer: a user-cleared state stays light, and a no-results state mostly needs a way out."
+  what-will-be-here,p,"\"Your recent projects will appear here\""
+  why-it-matters,p,"\"Projects help you organize your work and collaborate with your team\""
+  how-to-get-started,p,"[Create project] or [Import from template]"
+  visual-interest,p,Illustration or icon (not just text on blank page)
+  contextual-help,p,"\"Need help getting started? [Watch 2-min tutorial]\""
+  contextual-help,p,"**Empty state types**:"
+  contextual-help,li,"**First use**: Never used this feature (emphasize value, provide template)"
+  contextual-help,li,"**User cleared**: Intentionally deleted everything (light touch, easy to recreate)"
+  contextual-help,li,"**No results**: Search or filter returned nothing (suggest different query, clear filters)"
+  contextual-help,li,"**No permissions**: Can't access (explain why, how to get access)"
+  contextual-help,li,"**Error state**: Failed to load (explain what happened, retry option)"
+  technical-approaches,p,"**Tooltip libraries**: Floating UI, Tippy.js **Tour libraries**: Driver.js, React Joyride (both MIT) **Modal patterns**: Focus trap, backdrop, ESC to close **Progress tracking**: LocalStorage for \"seen\" states **Analytics**: Track completion, drop-off points"
+  technical-approaches,p,"**Storage patterns**:"
+  technical-approaches,"code:javascript","// Namespace keys by account id + onboarding version, so a shared browser\n// doesn't let one account's progress hide onboarding for another.\nlocalStorage.setItem('onboarding-completed:v1:' + userId, 'true');\nlocalStorage.setItem('feature-tooltip-seen-reports:v1:' + userId, 'true');"
+  technical-approaches,p,"Show onboarding once: track completion and respect dismissals."
+  technical-approaches,p,"**Avoid**:"
+  technical-approaches,li,Force users through long onboarding before they can use product
+  technical-approaches,li,Patronize users with obvious explanations
+  technical-approaches,li,Show same tooltip repeatedly (respect dismissals)
+  technical-approaches,li,Block all UI during tour (let users explore)
+  technical-approaches,li,Create separate tutorial mode disconnected from real product
+  technical-approaches,li,Overwhelm with information upfront (progressive disclosure!)
+  technical-approaches,li,"Hide \"Skip\" or make it hard to find"
+  technical-approaches,li,Forget about returning users (don't show initial onboarding again)
+  verify-onboarding-quality,p,"Test with real users:"
+  verify-onboarding-quality,li,"**Time to completion**: Can users complete onboarding quickly?"
+  verify-onboarding-quality,li,"**Comprehension**: Do users understand after completing?"
+  verify-onboarding-quality,li,"**Action**: Do users take desired next step?"
+  verify-onboarding-quality,li,"**Skip rate**: Are too many users skipping? (Maybe it's too long or not valuable)"
+  verify-onboarding-quality,li,"**Completion rate**: Are users completing? (If low, simplify)"
+  verify-onboarding-quality,li,"**Time to value**: How long until users get first value?"
+  verify-onboarding-quality,p,"When users hit the aha moment fast and don't drop off, hand off to `/ui-optimization polish` for the final pass."
+  clarify,note,"**Additional context needed**: audience knowledge and emotional state."
+  clarify,p,"Rewrite unclear interface text so users understand what happened, what matters, and what to do next. Preserve factual meaning, product terminology, and brand voice."
+  audit-the-language,p,"Read the entire interaction path, not isolated strings. Identify:"
+  audit-the-language,li,"ambiguous nouns, verbs, and actions;"
+  audit-the-language,li,internal jargon or assumed knowledge;
+  audit-the-language,li,"vague labels, outcomes, and system states;"
+  audit-the-language,li,"missing consequences, recovery, or timing;"
+  audit-the-language,li,inconsistent terminology and capitalization;
+  audit-the-language,li,"redundant headings, intros, helper text, and confirmations;"
+  audit-the-language,li,text that breaks at realistic widths or in translation;
+  audit-the-language,li,"tone that ignores stress, risk, success, or urgency."
+  audit-the-language,p,"Infer audience and task from product context and surrounding UI. Ask before changing factual claims, legal meaning, or a term that may be domain-specific."
+  set-the-message-hierarchy,p,"For each state, decide:"
+  set-the-message-hierarchy,ol,the one fact the user needs now;
+  set-the-message-hierarchy,ol,the action available next;
+  set-the-message-hierarchy,ol,supporting context that changes the decision;
+  set-the-message-hierarchy,ol,the appropriate tone for this moment.
+  set-the-message-hierarchy,p,"Say each idea once. If the heading already explains the state, the introduction should add new information or disappear."
+  actions-and-navigation,p,"Use a specific verb and object when the outcome is not already obvious. Labels should describe what will happen, not the gesture used to trigger it. Keep the same noun and verb for the same concept throughout the product."
+  actions-and-navigation,p,"For destructive actions, name the object and consequence. Prefer undo over confirmation when recovery is safe. When confirmation is necessary, name the action on both the message and button instead of using `Yes`, `No`, `OK`, or `Submit`."
+  forms,p,"Use persistent labels; placeholders are examples, not labels. Put format and eligibility requirements before submission. Explain why information is requested only when it is not obvious. Required and optional treatment should be consistent."
+  forms,p,Validation says what needs attention and how to correct it without blaming the user. Keep related instructions near the field and announce errors accessibly.
+  errors-and-permissions,p,"An actionable error answers:"
+  errors-and-permissions,ol,what failed;
+  errors-and-permissions,ol,"why, when known and useful;"
+  errors-and-permissions,ol,how to recover or what alternative remains.
+  errors-and-permissions,p,"Do not expose internal codes as the primary message. Do not promise a cause or resolution the system cannot know. Treat privacy, payment, deletion, access loss, and blocked work seriously; warmth is welcome, jokes are not."
+  loading-empty-and-success-states,p,Loading text names the real operation and sets an honest expectation when the wait is meaningful. Show determinate progress when available; never invent progress.
+  loading-empty-and-success-states,p,"An empty state distinguishes first use, no results, filters, permissions, and failure. Explain the state and provide the next useful action."
+  loading-empty-and-success-states,p,Success confirms the completed outcome and mentions the next consequence only when it changes what the user should do. Routine success should be brief.
+  help-and-instructional-text,p,Helper text answers an implicit question instead of restating the control. Use progressive disclosure for uncommon detail. Link text must make sense out of context; icon-only controls need accessible names.
+  voice-accessibility-and-localization,p,Voice stays consistent; tone adapts to the moment. Use plain language without flattening terminology the audience genuinely knows.
+  voice-accessibility-and-localization,li,Write complete translatable messages rather than concatenated fragments.
+  voice-accessibility-and-localization,li,Keep variables and numbers structured so translators can reorder them.
+  voice-accessibility-and-localization,li,Allow expansion instead of abbreviating prematurely.
+  voice-accessibility-and-localization,li,Make alt text convey the image's information; use empty alt for decoration.
+  voice-accessibility-and-localization,li,Keep screen-reader names aligned with visible labels and outcomes.
+  voice-accessibility-and-localization,li,"Do not rely on punctuation, color, or iconography to carry the message alone."
+  voice-accessibility-and-localization,p,Maintain a short terminology glossary when inconsistency spans the product. Do not vary words for literary effect in an interface.
+  verify,p,"Read the flow in context and test:"
+  verify,li,comprehension without hidden product knowledge;
+  verify,li,"actionability at errors, empty states, and decision points;"
+  verify,li,factual accuracy and consistent terminology;
+  verify,li,scanability at target widths and 200% zoom;
+  verify,li,"long names, localization expansion, pluralization, and dynamic values;"
+  verify,li,accessible names and announced state changes;
+  verify,li,tone appropriate to consequence and emotional context.
+  verify,p,The final copy is as short as it can be without removing meaning or recovery.
+  verify,p,"When the language reads cleanly, hand off to `/ui-optimization polish` for the final pass."
+  adapt,note,"**Additional context needed**: target platforms/devices and usage contexts."
+  adapt,p,"Adapt an existing design to a different context: another screen size, device, platform, or use case. The trap is treating adaptation as scaling. The job is rethinking the experience for the new context."
+  adapt,p,"**Web only** (mobile web included). Native platforms (`ios` / `android` / `adaptive`) route to [accessibility-and-states.toon#adapt-native](accessibility-and-states.toon#adapt-native) instead; if the project is native, switch to it now."
+  assess-adaptation-challenge,p,"Understand what needs adaptation and why:"
+  assess-adaptation-challenge,ol,"**Identify the source context**:"
+  assess-adaptation-challenge,li1,What was it designed for originally? (Desktop web? Mobile app?)
+  assess-adaptation-challenge,li1,What assumptions were made? (Large screen? Mouse input? Fast connection?)
+  assess-adaptation-challenge,li1,What works well in current context?
+  assess-adaptation-challenge,ol,"**Understand target context**:"
+  assess-adaptation-challenge,li1,"**Device**: Mobile, tablet, desktop, TV, watch, print?"
+  assess-adaptation-challenge,li1,"**Input method**: Touch, mouse, keyboard, voice, gamepad?"
+  assess-adaptation-challenge,li1,"**Screen constraints**: Size, resolution, orientation?"
+  assess-adaptation-challenge,li1,"**Connection**: Fast wifi, slow 3G, offline?"
+  assess-adaptation-challenge,li1,"**Usage context**: On-the-go vs desk, quick glance vs focused reading?"
+  assess-adaptation-challenge,li1,"**User expectations**: What do users expect on this platform?"
+  assess-adaptation-challenge,ol,"**Identify adaptation challenges**:"
+  assess-adaptation-challenge,li1,"What won't fit? (Content, navigation, features)"
+  assess-adaptation-challenge,li1,"What won't work? (Hover states on touch, tiny touch targets)"
+  assess-adaptation-challenge,li1,"What's inappropriate? (Desktop patterns on mobile, mobile patterns on desktop)"
+  assess-adaptation-challenge,p,"Adaptation is rethinking the experience for the new context, not scaling pixels."
+  plan-adaptation-strategy,p,"Create context-appropriate strategy:"
+  mobile-adaptation-desktop-mobile,p,"**Layout Strategy**:"
+  mobile-adaptation-desktop-mobile,li,Single column instead of multi-column
+  mobile-adaptation-desktop-mobile,li,Vertical stacking instead of side-by-side
+  mobile-adaptation-desktop-mobile,li,Full-width components instead of fixed widths
+  mobile-adaptation-desktop-mobile,li,Bottom navigation instead of top/side navigation
+  mobile-adaptation-desktop-mobile,p,"**Interaction Strategy**:"
+  mobile-adaptation-desktop-mobile,li,Touch targets 44x44px minimum (not hover-dependent)
+  mobile-adaptation-desktop-mobile,li,"Swipe gestures where appropriate (lists, carousels)"
+  mobile-adaptation-desktop-mobile,li,Bottom sheets instead of dropdowns
+  mobile-adaptation-desktop-mobile,li,Thumbs-first design (controls within thumb reach)
+  mobile-adaptation-desktop-mobile,li,Larger tap areas with more spacing
+  mobile-adaptation-desktop-mobile,p,"**Content Strategy**:"
+  mobile-adaptation-desktop-mobile,li,Progressive disclosure (don't show everything at once)
+  mobile-adaptation-desktop-mobile,li,Prioritize primary content (secondary content in tabs/accordions)
+  mobile-adaptation-desktop-mobile,li,Shorter text (more concise)
+  mobile-adaptation-desktop-mobile,li,Larger text (16px minimum)
+  mobile-adaptation-desktop-mobile,p,"**Navigation Strategy**:"
+  mobile-adaptation-desktop-mobile,li,Hamburger menu or bottom navigation
+  mobile-adaptation-desktop-mobile,li,Reduce navigation complexity
+  mobile-adaptation-desktop-mobile,li,Sticky headers for context
+  mobile-adaptation-desktop-mobile,li,Back button in navigation flow
+  tablet-adaptation-hybrid-approach,p,"**Layout Strategy**:"
+  tablet-adaptation-hybrid-approach,li,Two-column layouts (not single or three-column)
+  tablet-adaptation-hybrid-approach,li,Side panels for secondary content
+  tablet-adaptation-hybrid-approach,li,Master-detail views (list + detail)
+  tablet-adaptation-hybrid-approach,li,Adaptive based on orientation (portrait vs landscape)
+  tablet-adaptation-hybrid-approach,p,"**Interaction Strategy**:"
+  tablet-adaptation-hybrid-approach,li,Support both touch and pointer
+  tablet-adaptation-hybrid-approach,li,Touch targets 44x44px but allow denser layouts than phone
+  tablet-adaptation-hybrid-approach,li,Side navigation drawers
+  tablet-adaptation-hybrid-approach,li,Multi-column forms where appropriate
+  desktop-adaptation-mobile-desktop,p,"**Layout Strategy**:"
+  desktop-adaptation-mobile-desktop,li,Multi-column layouts (use horizontal space)
+  desktop-adaptation-mobile-desktop,li,Side navigation always visible
+  desktop-adaptation-mobile-desktop,li,Multiple information panels simultaneously
+  desktop-adaptation-mobile-desktop,li,Fixed widths with max-width constraints (don't stretch to 4K)
+  desktop-adaptation-mobile-desktop,p,"**Interaction Strategy**:"
+  desktop-adaptation-mobile-desktop,li,Hover states for additional information
+  desktop-adaptation-mobile-desktop,li,Keyboard shortcuts
+  desktop-adaptation-mobile-desktop,li,Right-click context menus
+  desktop-adaptation-mobile-desktop,li,Drag and drop where helpful
+  desktop-adaptation-mobile-desktop,li,Multi-select with Shift/Cmd
+  desktop-adaptation-mobile-desktop,p,"**Content Strategy**:"
+  desktop-adaptation-mobile-desktop,li,Show more information upfront (less progressive disclosure)
+  desktop-adaptation-mobile-desktop,li,Data tables with many columns
+  desktop-adaptation-mobile-desktop,li,Richer visualizations
+  desktop-adaptation-mobile-desktop,li,More detailed descriptions
+  print-adaptation-screen-print,p,"**Layout Strategy**:"
+  print-adaptation-screen-print,li,Page breaks at logical points
+  print-adaptation-screen-print,li,"Remove navigation, footer, interactive elements"
+  print-adaptation-screen-print,li,Black and white (or limited color)
+  print-adaptation-screen-print,li,Proper margins for binding
+  print-adaptation-screen-print,p,"**Content Strategy**:"
+  print-adaptation-screen-print,li,"Expand shortened content (show full URLs, hidden sections)"
+  print-adaptation-screen-print,li,"Add page numbers, headers, footers"
+  print-adaptation-screen-print,li,"Include metadata (print date, page title)"
+  print-adaptation-screen-print,li,Convert charts to print-friendly versions
+  email-adaptation-web-email,p,"**Layout Strategy**:"
+  email-adaptation-web-email,li,Narrow width (600px max)
+  email-adaptation-web-email,li,Single column only
+  email-adaptation-web-email,li,Inline CSS (no external stylesheets)
+  email-adaptation-web-email,li,Table-based layouts (for email client compatibility)
+  email-adaptation-web-email,p,"**Interaction Strategy**:"
+  email-adaptation-web-email,li,"Large, obvious CTAs (buttons not text links)"
+  email-adaptation-web-email,li,No hover states (not reliable)
+  email-adaptation-web-email,li,Deep links to web app for complex interactions
+  implement-adaptations,p,"Apply changes systematically:"
+  responsive-breakpoints,p,"Choose appropriate breakpoints:"
+  responsive-breakpoints,li,"Mobile: 320px-767px"
+  responsive-breakpoints,li,"Tablet: 768px-1023px"
+  responsive-breakpoints,li,"Desktop: 1024px+"
+  responsive-breakpoints,li,Or content-driven breakpoints (where design breaks)
+  layout-adaptation-techniques,li,"**CSS Grid/Flexbox**: Reflow layouts automatically"
+  layout-adaptation-techniques,li,"**Container Queries**: Adapt based on container, not viewport"
+  layout-adaptation-techniques,li,"**`clamp()`**: Fluid sizing between min and max"
+  layout-adaptation-techniques,li,"**Media queries**: Different styles for different contexts"
+  layout-adaptation-techniques,li,"**Display properties**: Show/hide elements per context"
+  touch-adaptation,li,Increase touch target sizes (44x44px minimum)
+  touch-adaptation,li,Add more spacing between interactive elements
+  touch-adaptation,li,Remove hover-dependent interactions
+  touch-adaptation,li,"Add touch feedback (ripples, highlights)"
+  touch-adaptation,li,Consider thumb zones (easier to reach bottom than top)
+  content-adaptation,li,"Use `display: none` sparingly (still downloads)"
+  content-adaptation,li,"Progressive enhancement (core content first, enhancements on larger screens)"
+  content-adaptation,li,Lazy loading for off-screen content
+  content-adaptation,li,"Responsive images (`srcset`, `picture` element)"
+  navigation-adaptation,li,Transform complex nav to hamburger/drawer on mobile
+  navigation-adaptation,li,Bottom nav bar for mobile web
+  navigation-adaptation,li,Persistent side navigation on desktop
+  navigation-adaptation,li,Breadcrumbs on smaller screens for context
+  navigation-adaptation,p,"Test on real devices. DevTools emulation is a useful first pass but misses real touch, performance, and browser chrome."
+  navigation-adaptation,p,"**Avoid**:"
+  navigation-adaptation,li,"Hide core functionality on mobile (if it matters, make it work)"
+  navigation-adaptation,li,"Assume desktop = powerful device (consider accessibility, older machines)"
+  navigation-adaptation,li,Use different information architecture across contexts (confusing)
+  navigation-adaptation,li,Break user expectations for platform (mobile users expect mobile patterns)
+  navigation-adaptation,li,Forget landscape orientation on mobile/tablet
+  navigation-adaptation,li,Use generic breakpoints blindly (use content-driven breakpoints)
+  navigation-adaptation,li,Ignore touch on desktop (many desktop devices have touch)
+  verify-adaptations,p,"Test thoroughly across contexts:"
+  verify-adaptations,li,"**Real devices**: Test on actual phones, tablets, desktops"
+  verify-adaptations,li,"**Different orientations**: Portrait and landscape"
+  verify-adaptations,li,"**Different browsers**: Safari, Chrome, Firefox, Edge"
+  verify-adaptations,li,"**Different OS**: iOS, Android, Windows, macOS"
+  verify-adaptations,li,"**Different input methods**: Touch, mouse, keyboard"
+  verify-adaptations,li,"**Edge cases**: Very small screens (320px), very large screens (4K)"
+  verify-adaptations,li,"**Slow connections**: Test on throttled network"
+  verify-adaptations,p,"**Custom controls** (sliders, drag surfaces, scrollable control strips): a before/after slider can pass every width check above and still refuse to drag on iOS, so exercise each one in scope in the same batched round as the checks above:"
+  verify-adaptations,li,"**Primary gesture**: Tap it and confirm it responds as designed, then drag it with the target input method; the drag must complete, not just start"
+  verify-adaptations,li,"**Scroll across it**: A swipe along the page's scroll axis across the control scrolls the page or container without activating it; a drag that starts on the control along its axis moves the control, not the page. Neither failure throws an error, so try both"
+  verify-adaptations,li,"**Evidence**: Say what produced the evidence: an emulated viewport, synthesized touch input through a browser tool, which engine ran it (Chromium is not Safari), or a physical device. Screenshots and resized viewports verify layout, never a gesture. Name what stayed untested and move on; unreachable hardware is a reported gap, not a blocker"
+  verify-adaptations,p,"When the adaptation feels native to each context, hand off to `/ui-optimization polish` for the final pass."
+  reference-material,p,The sections below were previously `responsive-design.md` and live inline now so the adapt flow has its deep responsive reference in one place.
+  mobile-first-write-it-right,p,"Start with base styles for mobile, use `min-width` queries to layer complexity. Desktop-first (`max-width`) means mobile loads unnecessary styles first."
+  breakpoints-content-driven,p,"Don't chase device sizes; let content tell you where to break. Start narrow, stretch until design breaks, add breakpoint there. Three breakpoints usually suffice (640, 768, 1024px). Use `clamp()` for fluid values without breakpoints."
+  detect-input-method-not-just,p,"**Screen size doesn't tell you input method.** A laptop with touchscreen, a tablet with keyboard. Use pointer and hover queries:"
+  detect-input-method-not-just,"code:css","/* Fine pointer (mouse, trackpad) */\n@media (pointer: fine) {\n  .button { padding: 8px 16px; }\n}\n\n/* Coarse pointer (touch, stylus) */\n@media (pointer: coarse) {\n  .button { padding: 12px 20px; }  /* Larger touch target */\n}\n\n/* Device supports hover */\n@media (hover: hover) {\n  .card:hover .card-surface { transform: translateY(-2px); }  /* Lift a child; the card stays the hit area */\n}\n\n/* Device doesn't support hover (touch) */\n@media (hover: none) {\n  .card { /* No hover state - use active instead */ }\n}"
+  detect-input-method-not-just,p,"**Critical**: Don't rely on hover for functionality. Touch users can't hover."
+  safe-areas-handle-the-notch,p,"Modern phones have notches, rounded corners, and home indicators. Use `env()`:"
+  safe-areas-handle-the-notch,"code:css","body {\n  padding-top: env(safe-area-inset-top);\n  padding-bottom: env(safe-area-inset-bottom);\n  padding-left: env(safe-area-inset-left);\n  padding-right: env(safe-area-inset-right);\n}\n\n/* With fallback */\n.footer {\n  padding-bottom: max(1rem, env(safe-area-inset-bottom));\n}"
+  safe-areas-handle-the-notch,p,"**Enable viewport-fit** in your meta tag:"
+  safe-areas-handle-the-notch,"code:html","<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">"
+  srcset-with-width-descriptors,"code:html","<img\n  src=\"hero-800.jpg\"\n  srcset=\"\n    hero-400.jpg 400w,\n    hero-800.jpg 800w,\n    hero-1200.jpg 1200w\n  \"\n  sizes=\"(max-width: 768px) 100vw, 50vw\"\n  alt=\"Hero image\"\n>"
+  srcset-with-width-descriptors,p,"**How it works**:"
+  srcset-with-width-descriptors,li,`srcset` lists available images with their actual widths (`w` descriptors)
+  srcset-with-width-descriptors,li,`sizes` tells the browser how wide the image will display
+  srcset-with-width-descriptors,li,Browser picks the best file based on viewport width AND device pixel ratio
+  picture-element-for-art-direction,p,"When you need different crops/compositions (not just resolutions):"
+  picture-element-for-art-direction,"code:html","<picture>\n  <source media=\"(min-width: 768px)\" srcset=\"wide.jpg\">\n  <source media=\"(max-width: 767px)\" srcset=\"tall.jpg\">\n  <img src=\"fallback.jpg\" alt=\"...\">\n</picture>"
+  layout-adaptation-patterns,p,"**Navigation**: Three stages: hamburger + drawer on mobile, horizontal compact on tablet, full with labels on desktop. **Tables**: Transform to cards on mobile using `display: block` and `data-label` attributes. **Progressive disclosure**: Use `<details>/<summary>` for content that can collapse on mobile."
+  testing-dont-trust-devtools-alone,p,"DevTools device emulation is useful for layout but misses:"
+  testing-dont-trust-devtools-alone,li,Actual touch interactions
+  testing-dont-trust-devtools-alone,li,Real CPU/memory constraints
+  testing-dont-trust-devtools-alone,li,Network latency patterns
+  testing-dont-trust-devtools-alone,li,Font rendering differences
+  testing-dont-trust-devtools-alone,li,Browser chrome/keyboard appearances
+  testing-dont-trust-devtools-alone,p,"**Test on at least**: One real iPhone, one real Android, a tablet if relevant. Cheap Android phones reveal performance issues you'll never see on simulators."
+  testing-dont-trust-devtools-alone,p,"**Avoid**: Desktop-first design. Device detection instead of feature detection. Separate mobile/desktop codebases. Ignoring tablet and landscape. Assuming all mobile devices are powerful."
+  adapt-native,note,"**Additional context needed**: target platforms/devices and usage contexts."
+  adapt-native,p,"Adapt an existing **native** design (`ios` / `android` / `adaptive`) to a different context: another device class, orientation, platform, or origin. The trap is treating adaptation as scaling. The job is rethinking the experience for the new context, inside the platform conventions of [design-foundations.toon#ios](design-foundations.toon#ios) / [design-foundations.toon#android](design-foundations.toon#android); read the target platform's reference before planning if Setup hasn't already."
+  assess-adaptation-challenge-2,ol,"**Source context**: what was it designed for, and what assumptions did it make? (Phone-only? Portrait-only? One platform's idioms? A website?)"
+  assess-adaptation-challenge-2,ol,"**Target context**: which device class (phone, tablet, foldable), orientation, platform, and usage posture (one-handed on the go vs two-handed at rest)?"
+  assess-adaptation-challenge-2,ol,"**What breaks**: navigation that doesn't fit the target, layouts that stretch instead of restructure, gestures or controls that don't exist there?"
+  phone-tablet-ipad-large-screens,li,"**Restructure, don't stretch.** A scaled-up phone UI on a tablet is the failure mode. Use size classes (iOS) / window size classes (Android) to switch structure."
+  phone-tablet-ipad-large-screens,li,"**Navigation changes shape**: tab bar stays or becomes a sidebar on iPad; Android navigation bar becomes a rail or drawer on expanded width."
+  phone-tablet-ipad-large-screens,li,"**Use the width**: split view / master-detail (list + detail side by side), multi-column grids, popovers where phones used sheets."
+  phone-tablet-ipad-large-screens,li,"**Multitasking is a size, not an edge case**: iPad Split View and Android multi-window can hand you a phone-width window on a tablet; size-class-driven layout handles both for free."
+  orientation-foldables,li,"Landscape restructures (side-by-side panes, repositioned controls); never clip or letterbox. Lock orientation only when the task truly demands it."
+  orientation-foldables,li,"Foldables (Android): react to posture and hinge via window size classes; test folded, unfolded, and tabletop."
+  platform-platform-ios-android,p,"Translate idioms; never transplant them:"
+  platform-platform-ios-android,table-head,iOS | Android
+  platform-platform-ios-android,row,Tab bar | Navigation bar / rail / drawer
+  platform-platform-ios-android,row,"Edge-swipe back, back chevron | Predictive Back gesture / button"
+  platform-platform-ios-android,row,"Switch, segmented control, system pickers | Material switch, chips, Material pickers"
+  platform-platform-ios-android,row,Action sheet | Bottom sheet / Material dialog
+  platform-platform-ios-android,row,"SF Symbols, SF Pro, Dynamic Type | Material Symbols, Roboto, sp scaling"
+  platform-platform-ios-android,row,"Semantic system colors, materials | Material color roles, tonal elevation"
+  platform-platform-ios-android,row,"System push/sheet transitions | Container transform, shared-axis, fade-through"
+  platform-platform-ios-android,p,"Rebuild navigation and controls in the target's vocabulary; carry over the brand's expressive layer (palette intent, type accent, motion personality) through the target's theming system."
+  web-native-porting-a-website,p,"Reconform, don't reflow. Replace web navigation with the platform's model, HTML-shaped controls with platform controls, hover affordances with touch-first ones, and px-based type with Dynamic Type / sp. Then treat the result to the full platform reference; the slop test there is the acceptance bar."
+  implement-verify,li,"Drive structure from **size classes / window size classes**, never from device-model checks."
+  implement-verify,li,"Respect safe areas and window insets in every new configuration (notch, hinge, status bar, keyboard)."
+  implement-verify,li,"Test on simulators for breadth, then real hardware for truth: at least one phone and one tablet per shipped platform, both orientations, split-screen where supported."
+  implement-verify,p,"When the adaptation feels native to each context, hand off to `/ui-optimization polish` for the final pass."
+  implement-verify,p,"**Avoid**:"
+  implement-verify,li,Ship a stretched phone layout on a tablet
+  implement-verify,li,Port one platform's controls or navigation onto the other
+  implement-verify,li,"Hide core functionality on smaller devices (if it matters, make it work)"
+  implement-verify,li,Lock orientation to dodge a layout bug
+  implement-verify,li,"Trust simulators alone (posture, gestures, and performance need hardware)"

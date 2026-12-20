@@ -1,0 +1,24 @@
+purpose: "One filled incident across all five records, to copy the level of detail."
+incident: 261204_search-timeouts
+summary: "Search API returned 504 for 8 minutes after a connection-pool change."
+impact:
+  service: search-api
+  affected_users: all site visitors using search
+  duration: 8 min
+  severity: sev2
+timeline[4]{utc,event,evidence}:
+  "09:00",first 504 alerts,endpoint_check.py output
+  "09:02",pool wait time at limit in redacted app log,app.log.redacted line 214
+  "09:05",previous pool size restored after approval,recovery-plan step 1
+  "09:08",search returns 200 again,endpoint_check.py re-run
+hypotheses[3]{cause,check,result}:
+  connection pool exhausted,pool wait metric in app log,confirmed
+  database down,DB health endpoint,ruled out (200)
+  proxy timeout lowered,proxy config diff,ruled out (unchanged)
+recovery:
+  steps[1]: restore pool size 20 in service config
+  rollback[1]: re-apply the new config file kept as config.new
+  validation[1]: search endpoint returns 200 within 500 ms
+postmortem:
+  cause: pool size cut from 20 to 5 in a config cleanup
+  prevention[2]: alert on pool wait time,review pool settings in config changes

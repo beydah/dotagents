@@ -36,7 +36,7 @@ Decides alone:
 ## Skills and flows
 
 - Skills: artifact-gen, diagram-gen, image-gen, ui-optimization, video-gen, welcome, goodbye, sup
-- Flows: release-artifact, architecture-diagram, ui-polish-pass
+- Flows: publish-artifact, draw-architecture-diagram, polish-ui
 
 ## Tools and scripts
 

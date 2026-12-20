@@ -1,0 +1,11 @@
+site: "https://www.example.com/"
+audited_at: 2026-01-01
+scope: full
+pages[1]{url,title,meta_description,canonical,h1_count,schema_types}:
+  "https://www.example.com/",Example Co | Widgets for Teams,Short description under 160 characters.,"https://www.example.com/",1,Organization WebSite
+findings[1]{id,area,severity,page,issue,evidence,recommendation,effort}:
+  seo-001,seo,high,"https://www.example.com/pricing",Missing meta description,"No <meta name=\"description\"> found",Add a 120-160 character description with the primary keyword,low
+scores:
+  seo: 0
+  geo: 0
+  aeo: 0

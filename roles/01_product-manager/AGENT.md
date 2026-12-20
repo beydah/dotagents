@@ -21,7 +21,7 @@ or `.agents/README.md` if the docs guide is absent. Then read this folder: `AGEN
 ## Skills and flows
 
 - Skills: welcome, sup, goodbye, plan-loop, artifact-gen
-- Flows: new-project-onboarding, daily-cycle, plan-and-delegate, release-artifact
+- Flows: onboard-new-project, run-daily-cycle, plan-and-delegate-work, publish-artifact
 
 ## Working agreement
 

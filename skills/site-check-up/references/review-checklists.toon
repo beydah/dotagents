@@ -1,0 +1,19 @@
+purpose: "What visual reviewer and browser verification sub-agents check, with worked example records."
+load_when: workflow steps 4-5 (review and verification waves); include the relevant rows in each reviewer brief
+visual_checks[5]{id,viewport,check}:
+  V1,mobile,"Horizontal overflow, content cut at the right edge, sticky header or cookie bar covering content."
+  V2,mobile,"Menu, buttons and tap targets reachable and not overlapping; carousels show the intended number of slides."
+  V3,desktop,"Unstyled page, missing fonts or icons, broken or placeholder images, empty sections."
+  V4,both,"Text readable: contrast, size, no overlapping text, no lorem ipsum or template placeholders."
+  V5,both,"Spelling candidates: mark each error, proper-noun or correct; suggest the fix for errors."
+verification_checks[5]{id,check}:
+  B1,"Open at most browser_pages_per_site suspicious pages, one sub-agent at a time; confirm or drop each finding and list the page in browser_checked."
+  B2,"Keyboard: Tab through the main controls, Enter activates, Escape closes overlays and focus returns to the trigger."
+  B3,"Links: note redirects (status and destination) and broken internal links with the fix."
+  B4,"Mobile layout at 390 px: compare what is visible with what the design expects."
+  B5,"No forms, logins or payments (safety S4)."
+examples[3]{kind,record}:
+  keyboard,"route: /apps\nkeys[3]: Tab,Enter,Escape\nresult: Focus returns to filter trigger"
+  link,"path: /help\nstatus: 301\ndestination: /docs\naction: Update internal link"
+  mobile,"width: 390\nroute: /apps\nexpected: 1.25\nvisible_slides: 1.25"
+output_rule: "Reviewers write RUN/review-<n>.toon following templates/review-schema.toon and return only the file path, never prose or screenshots."

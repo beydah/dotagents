@@ -6,6 +6,20 @@ All notable changes to dotagents are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed (breaking)
+- New skill folder contract: `references/` (5 files, one extension, `.toon`), `templates/`
+  (5 files, one extension), `scripts/` (5 `.py`), new `tests/` (5 `test_<script>.py`, static),
+  `outputs/`. `state/` is retired; its data moves to `outputs/`. `skill_lint.py`,
+  `agents_layout_audit.py`, `tools_audit.py` and `skill_parity_check.py` enforce it;
+  `skill_sync.py` copies `tests/` and `--prune` removes empty leftover `state/` folders.
+- `SKILL.md` is harness-neutral; `skill_lint.py` warns on harness names and harness tool names.
+- `pytest.ini` collects `tests/` and `skills/` (`--import-mode=importlib`).
+- Roles drop `PLAN.toon` / `PLAN-archive.toon`; plans live in `skills/plan-loop/outputs/`.
+- Flows renamed to English verb-noun: `run-daily-cycle`, `onboard-new-project`,
+  `plan-and-delegate-work`, `publish-artifact`, `draw-architecture-diagram`, `create-content`,
+  `check-site-health`, `polish-ui`, `produce-short-video`, `deliver-video`.
+- Output format priority: `.toon` > `.md` > `.html` > `.pdf` > `.docx` > skill-specific.
+
 ### Changed
 - `video-edit` merged into `video-gen` as `-edit` mode: one `scripts/edit_footage.py` replaces
   `video_edit.py`, `subtitles.py`, `transcribe.py`, `frames.py` and `timeline_length.py`;
@@ -14,7 +28,7 @@ All notable changes to dotagents are recorded here. The format follows
   changelog, rollback), merged from four project skills.
 - `artifact-gen`: paged (slide-style) artifact shell `templates/paged-artifact.html` with `build_artifact.py --paged-build/--paged-check`;
   `build-record.toon` merges the verify checklist and changelog entry (templates stay at 5).
-- Project data lives in the skill's own `state/` / `outputs/`; the short-lived `.agents/data/`
+- Project data lives in the skill's own `outputs/`; the short-lived `.agents/data/`
   folder is gone.
 - `agents_layout_audit.py --consumer` checks a project's size contract: exactly 5 flows and 5
   roles, skills/tools/tests in multiples of 5 with at most 25 files in tools/ and tests/,

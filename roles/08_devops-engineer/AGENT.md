@@ -36,7 +36,7 @@ Decides alone:
 ## Skills and flows
 
 - Skills: ops-triage, plan-loop, diagram-gen, site-check-up, welcome, goodbye, sup
-- Flows: new-project-onboarding, site-health-check, architecture-diagram, release-artifact, daily-cycle
+- Flows: onboard-new-project, check-site-health, draw-architecture-diagram, publish-artifact, run-daily-cycle
 
 ## Tools and scripts
 

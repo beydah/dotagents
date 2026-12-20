@@ -1,0 +1,63 @@
+title: Schema Markup (JSON-LD)
+purpose: "Structured data: schema types per page, minimal examples, rich-result reality check, audit checks, validators, common errors"
+load_when: "workflow step 3: any JSON-LD / schema finding"
+format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
+sections[7]{id,level,heading}:
+  intro,1,Overview
+  types-by-page,2,Types by page
+  minimal-examples,2,Minimal examples
+  rich-result-reality-check-verify,2,Rich result reality check (verify against current Google documentation)
+  audit-checks,2,Audit checks
+  validation-tools-name-them-you,2,Validation tools (name them; you cannot run them via HTML fetch)
+  common-errors,2,Common errors
+items[50]{section,kind,text}:
+  intro,p,"Reference for the \"Structured Data\" signals. Prefer JSON-LD in `<head>` or `<body>`; Google recommends it. Markup must describe content that is visible on the page; never mark up hidden or false data."
+  types-by-page,table-head,Page | Types | Key properties
+  types-by-page,row,"Whole site (home) | `Organization` or `LocalBusiness`, `WebSite` | name, url, logo (min 112x112 px), `sameAs`, contactPoint; `WebSite` with `name` and `url`. Google has no required Organization properties. The sitelinks search box (SearchAction) was discontinued in 2024; `potentialAction` is optional and has no Google effect"
+  types-by-page,row,"About / team | `Organization`, `Person` | founder, employee, jobTitle, `sameAs`"
+  types-by-page,row,"Article / blog | `Article` or `BlogPosting`, `Person` author | Google lists no required properties; recommended: headline, author (name and url or `sameAs`), datePublished, dateModified, image"
+  types-by-page,row,"Product | `Product`, `Offer`, `AggregateRating`, `Review` | Required: name plus at least one of `review`, `aggregateRating`, `offers` (offers need `price`; `priceCurrency` required for merchant listings). Recommended: image, brand, sku, availability"
+  types-by-page,row,"Local business | `LocalBusiness` (specific subtype) | Required: name, address. Recommended: geo, telephone, url, openingHoursSpecification, priceRange"
+  types-by-page,row,"Service | `Service` | provider, areaServed, serviceType"
+  types-by-page,row,"FAQ | `FAQPage` | mainEntity: Question with acceptedAnswer (no Google rich result since 2026-05-07; optional, low priority)"
+  types-by-page,row,How-to | `HowTo` | step list (optional; no Google rich result)
+  types-by-page,row,"Navigation | `BreadcrumbList` | Required: itemListElement (at least two ListItems) with position, name, item (item optional on last)"
+  types-by-page,row,"Video | `VideoObject` | Required: name, thumbnailUrl, uploadDate. Recommended: description, contentUrl or embedUrl, duration"
+  types-by-page,row,"Event | `Event` | Required: name, startDate, location (Place with name and address). Recommended: offers, eventStatus"
+  types-by-page,row,Course | `Course` | Course list rich result needs name and description on at least three courses plus an ItemList; provider recommended. The older Course info rich result was phased out in 2025
+  types-by-page,row,"Job | `JobPosting` | Required: title, description, datePosted, hiringOrganization, jobLocation (or applicantLocationRequirements for remote)"
+  types-by-page,p,"Entity linking: give important nodes an `@id` (for example `https://example.com/#organization`) and reference them from other nodes (`publisher: {\"@id\": ...}`) to build one connected graph with `@graph`."
+  minimal-examples,"code:json","{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"Organization\",\n      \"@id\": \"https://example.com/#organization\",\n      \"name\": \"Example Co\",\n      \"url\": \"https://example.com/\",\n      \"logo\": \"https://example.com/logo.png\",\n      \"sameAs\": [\"https://www.linkedin.com/company/example\"]\n    },\n    {\n      \"@type\": \"Article\",\n      \"headline\": \"How long does X take?\",\n      \"datePublished\": \"2026-01-10\",\n      \"dateModified\": \"2026-03-02\",\n      \"author\": {\"@type\": \"Person\", \"name\": \"Jane Doe\", \"url\": \"https://example.com/team/jane\"},\n      \"publisher\": {\"@id\": \"https://example.com/#organization\"}\n    }\n  ]\n}"
+  rich-result-reality-check-verify,li,"FAQ rich results: limited to well-known government and health sites in 2023; no longer shown in Google Search at all from 2026-05-07, with Search Console reporting and Rich Results Test support removed in 2026."
+  rich-result-reality-check-verify,li,"HowTo rich results: no longer shown (2023)."
+  rich-result-reality-check-verify,li,"Removed or phased out 2024-2026: sitelinks search box (Nov 2024), Special Announcement, Course info, Claim Review, Estimated Salary, Learning Video, Vehicle Listing (2025), Practice problems (documentation removed Jan 2026). Google states these removals do not affect ranking; markup remains valid schema.org and may be used outside Google."
+  rich-result-reality-check-verify,li,"Review snippets: need genuine, visible reviews; self-serving reviews of the organization on its own site are not eligible for some types."
+  rich-result-reality-check-verify,li,"Still documented in Google's gallery (check the gallery for the current list): Article, BreadcrumbList, Organization, LocalBusiness, Product, Review snippet, VideoObject, JobPosting, Event, Course list, Recipe, Q&A (QAPage), Discussion forum, Profile page, Software app, Image metadata, Speakable (limited). Dataset is being narrowed to Dataset Search."
+  rich-result-reality-check-verify,li,Google says no special markup is needed for AI Overviews or AI Mode.
+  rich-result-reality-check-verify,li,"Even where no rich result exists, valid markup helps machines understand entities, and non-Google engines use it."
+  audit-checks,ol,"Presence: which types are on which pages (detect `application/ld+json`, `itemscope` microdata, RDFa)."
+  audit-checks,ol,"Validity: parses as JSON, correct `@context`, required and recommended properties filled, correct types (dates ISO 8601, absolute URLs, numbers as numbers)."
+  audit-checks,ol,"Match with visible content: price, rating, author, dates agree with the page."
+  audit-checks,ol,No duplicates from several plugins emitting conflicting graphs.
+  audit-checks,ol,"Consistent entity: same name, logo, `sameAs` everywhere."
+  audit-checks,ol,"Coverage gaps: articles without author/dates, products without offers, missing BreadcrumbList on deep pages, local business without address."
+  validation-tools-name-them-you,li,Google Rich Results Test (eligibility for rich results).
+  validation-tools-name-them-you,li,Schema Markup Validator at validator.schema.org (generic validity).
+  validation-tools-name-them-you,li,Search Console Enhancements reports (live errors and coverage).
+  common-errors,p,Trailing commas or smart quotes breaking JSON; relative URLs; wrong `@type` casing; missing `dateModified`; price with currency symbol inside the number; marking up content not on the page; multiple `Organization` nodes with different names.
+  common-errors,p,"Last verified: 2026-12-06"
+  common-errors,p,"Sources:"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/search-gallery"
+  common-errors,li,"https://developers.google.com/search/updates"
+  common-errors,li,"https://developers.google.com/search/blog/2025/06/simplifying-search-results"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/faqpage"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/article"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/product-snippet"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/organization"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/local-business"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/video"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/event"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/job-posting"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/structured-data/course"
+  common-errors,li,"https://developers.google.com/search/docs/appearance/ai-features"

@@ -1,0 +1,34 @@
+title: "Backups, changelog and rollback"
+purpose: "Before-copy per channel, changelog line, rollback per channel, report, evidence discipline"
+load_when: "workflow steps 3, 6, 7"
+format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
+sections[6]{id,level,heading}:
+  intro,1,Overview
+  before-copy-per-channel,2,Before-copy per channel
+  changelog-line,2,Changelog line
+  rollback,2,Rollback
+  final-report,2,Final report
+  evidence-discipline,2,Evidence discipline
+items[22]{section,kind,text}:
+  intro,p,Read before the first write and when closing a run.
+  before-copy-per-channel,table-head,Channel | What to save | How
+  before-copy-per-channel,row,"REST resource | `GET ...?context=edit` JSON of the record | `change_record.py backup --url ... --auth-env USER_VAR:PASS_VAR --label <x> --write`"
+  before-copy-per-channel,row,"WPCode snippet | live editor content (not the repo copy - they drift) | copy from the editor, `change_record.py backup --from-file`"
+  before-copy-per-channel,row,Elementor document | `_elementor_data` JSON or the revision id the save creates | REST GET or `get_document_config` result
+  before-copy-per-channel,row,Plugin/theme setting | old value as text or a screenshot | in `change-plan.toon` `before`
+  before-copy-per-channel,row,"One-shot snippet | `$result['before']` in its JSON output | save the response"
+  before-copy-per-channel,row,Server file (rung 4) | the current file downloaded by the user | ask before the upload
+  before-copy-per-channel,p,"Backups go to the skill's `outputs/backups/<date>/` (git-ignored) or the project's backup folder named in LOCAL.md. They may contain personal data: never commit them, never quote them in full. Never delete or overwrite an existing backup."
+  changelog-line,p,"Every live write gets one line in the project's changelog or delivery log (path in LOCAL.md), newest first: `change_record.py log --target ... --channel ... --change ... --before <sha> --after <sha> --evidence ... --rollback ... --file <log> --write`. A role memory line, if the project keeps one, points at it."
+  rollback,p,"Rollback is putting the before-copy back through the same channel, then the same read-back:"
+  rollback,li,"Runtime filter snippet: deactivate the snippet."
+  rollback,li,"REST field: POST the saved value, re-read."
+  rollback,li,"WPCode: paste the saved live content, hash check, purge."
+  rollback,li,"Elementor: restore the revision or POST the saved `_elementor_data`, clear the element cache."
+  rollback,li,"Setting: set the old value, full navigation away and back, anonymous check."
+  rollback,li,"mu-plugin/server file: the user deletes or restores the file."
+  rollback,p,"Roll back at once when read-back does not show the expected value, a critical flow (menu, form, search, checkout, slider) breaks, or broken assets appear. Do not try the same write a second time; find the cause first. Partially working optimizations are harder to diagnose than none."
+  final-report,p,"Four separate parts: what changed (target, channel, transport and reason), evidence (before/after hashes, read-back output, breakpoints, cache steps), open items (anything not run or not verified, stated plainly), rollback (one exact line). Fill `templates/verification-report.toon` for reusable records."
+  evidence-discipline,li,A reason written in a code comment is a hypothesis until measured.
+  evidence-discipline,li,"\"It does not show\" has at least three causes (not written, cached, not rendered); design the check to tell them apart (cache headers, signature in raw HTML, REST value)."
+  evidence-discipline,li,Source verified and live verified are different claims; report them separately.

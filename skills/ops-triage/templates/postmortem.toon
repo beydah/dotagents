@@ -1,5 +1,8 @@
 incident: ""
-impact: ""
-cause: ""
+summary: ""
+root_cause: ""
+fix: ""
 evidence: []
-actions: []
+prevention: []
+runbook_entry: ""
+memory_line: ""

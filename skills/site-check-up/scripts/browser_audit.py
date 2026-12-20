@@ -14,7 +14,7 @@ challenge page stops the WHOLE run, no retries). Trackers/analytics requests are
 Output: <out-dir>/browser.jsonl. Status: ok | partial | blocked | skipped (Playwright missing) | error.
 
 Usage:
-  python browser_audit.py --selection selection.json --out-dir outputs/YYMMDD [--delay 3] [--resume] --json
+  python browser_audit.py --selection selection.toon --out-dir outputs/YYMMDD [--delay 3] [--resume] --json
   python browser_audit.py --selftest --json
 Setup (optional): pip install playwright pillow && python -m playwright install chromium
 """
@@ -30,6 +30,38 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from http_probe import BLOCK_MARKERS, BLOCK_STATUSES, NOT_FOUND_MARKERS, UA, slugify  # noqa: E402
+
+
+def toon_codec():
+    """TOON codec shared through the sibling welcome skill (same audited implementation)."""
+    folder = Path(__file__).resolve().parents[2] / "welcome" / "scripts"
+    if not (folder / "_toon.py").is_file():
+        raise ValueError("Sync the welcome skill alongside this skill for TOON support.")
+    sys.path.insert(0, str(folder))
+    try:
+        import _toon
+        return _toon
+    finally:
+        sys.path.pop(0)
+
+
+def read_data(p: Path):
+    """Read a .toon or .json file (chosen by extension)."""
+    text = Path(p).read_text(encoding="utf-8")
+    return toon_codec().loads(text) if str(p).endswith(".toon") else json.loads(text)
+
+
+def read_selection(p: Path) -> dict:
+    sel = read_data(p)
+    sites = sel.get("sites") if isinstance(sel, dict) else None
+    if not isinstance(sites, dict) or not all(isinstance(v, dict) for v in sites.values()):
+        raise ValueError("selection must have sites.<name>.{base,pages} (see templates/selection.toon)")
+    return sel
+
+
+def write_data(p: Path, data) -> None:
+    text = toon_codec().dumps(data) + "\n" if str(p).endswith(".toon") else json.dumps(data, ensure_ascii=False, indent=2)
+    Path(p).write_text(text, encoding="utf-8")
 
 TRACKERS = ("google-analytics", "googletagmanager", "doubleclick", "facebook.net", "hotjar", "clarity.ms",
             "tiktok", "linkedin.com/px", "yandex", "criteo")
@@ -240,7 +272,7 @@ def main(argv=None) -> int:
         res = {"status": "error", "error": "--selection and --out-dir are required"}
     else:
         try:
-            res = run(json.loads(a.selection.read_text(encoding="utf-8")), a.out_dir, a.delay, a.resume)
+            res = run(read_selection(a.selection), a.out_dir, a.delay, a.resume)
         except (OSError, ValueError) as e:
             res = {"status": "error", "error": str(e)}
     print(json.dumps(res, ensure_ascii=False, indent=2) if a.json else res["status"])

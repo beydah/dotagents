@@ -13,13 +13,13 @@ A `LOCAL.md` (see below) overrides the canonical kit files for that project.
 .agents/
   AGENTS.md  LICENSE
   docs/                       README (with FAQ), INSTALL, CONTRIBUTING, CHANGELOG, ARCHITECTURE (max 5)
-  skills/<name>/SKILL.md      canonical skills
+  skills/<name>/              SKILL.md + references/ templates/ scripts/ tests/ outputs/
   tools/<name>.py             argparse tools, JSON output (tools/_<name>.py = internal helper)
   tests/test_<name>.py        pytest contract tests
   flows/<name>.toon           machine-readable recipes chaining skills and tools (TOON)
   roles/NN_kebab-name/        AGENT.md + RULES, KNOWLEDGE, MEMORY, TASKS (.toon)
   pytest.ini                  defines the static and live markers
-  LOCAL.md                    optional, project-specific overrides
+  LOCAL.md                    consumer projects only: project-specific overrides
 ```
 
 ## TOON data files
@@ -40,32 +40,49 @@ read, validate and run it, while it stays compact and readable for models and pe
 
 - A skill is `skills/<name>/SKILL.md` with YAML frontmatter containing `name` (equal to the
   folder name) and `description` (what it does and when to trigger it).
-- Each skill folder has exactly five subfolders; their contents vary per skill:
-  - `references/` read-only background the skill loads on demand (Markdown, data);
-  - `scripts/` Python helpers (stdlib, `--json` with `status`, `--selftest`, read-only unless
-    `--write`); a vendored non-Python engine may live in a sub-folder when documented;
-  - `templates/` files copied or filled in (any format the skill produces);
-  - `outputs/` generated results, git-ignored (always plural, never `output/`);
-  - `state/` resumable progress and caches, git-ignored.
-- Generated results never go next to the canonical `SKILL.md`; no other files at skill root
-  except an optional `LOCAL.md`.
-- The `description` is what harnesses match against, so it must carry the trigger phrases.
-- `references/`, `scripts/` and `templates/` hold exactly five entries each (a vendored engine
-  folder marked with a `.vendored` file counts as one). Merge before adding a sixth.
+- `SKILL.md` is harness-neutral: it describes the procedure in plain terms ("ask the user",
+  "delegate to a sub-agent") and never names a specific harness, its tool names or a
+  per-harness compatibility table. Harness specifics (install folders, packaging) live only in
+  `tools/skill_sync.py`. Write for a mid-level model: short router, numbered steps, each step
+  naming the file or script it uses; long procedure goes to `references/`.
+- Each skill folder has exactly five subfolders, and four of them hold exactly five items:
+  - `references/` 5 read-only background files the skill loads on demand, all one extension,
+    `.toon` wherever the content is structured (procedures as step tables, rubrics, lists);
+  - `templates/` 5 files copied or filled in, all one extension (`.toon` when possible,
+    otherwise the format the skill produces);
+  - `scripts/` 5 Python helpers (stdlib, `--json` with `status`, `--selftest`, read-only unless
+    `--write`); a vendored non-Python engine sub-folder marked `.vendored` counts as one item;
+  - `tests/` 5 pytest files `test_<script>.py`, one per script, marked `static` (or `live`);
+    the kit's `pytest.ini` collects them (`testpaths = tests skills`);
+  - `outputs/` `.gitkeep` plus runtime data: results, resumable progress, caches, project
+    inputs; git-ignored, always plural, never `output/`.
+- There is no `state/` folder any more: what used to live there goes to `outputs/`.
+  `skill_lint.py` fails on a `state/` folder; `skill_sync.py --prune` removes an empty one
+  from installed copies and reports one that still holds data.
+- Output format priority, wherever the skill has a choice: `.toon` > `.md` > `.html` > `.pdf`
+  > `.docx` > a skill-specific format (video, image, audio, zip). Use a lower format only when
+  the deliverable requires it.
+- Generated results never go next to the canonical `SKILL.md`; no other files at skill root.
+  `LOCAL.md` exists only in consumer projects, never in the kit.
+- The `description` is what harnesses match against: say what the skill does, when to use it
+  (trigger phrases) and which sibling skill to use instead.
 - Generator skills are named `<medium>-gen` (`artifact-gen`, `diagram-gen`, `image-gen`,
   `video-gen`, `audio-gen`). They start with an intake of exactly five questions, each with a
   recommended default; with no user channel they take the defaults and list them as assumptions.
   Where a medium can be made either way, the skill offers `-code` (rendered from code) and
   `-generative` (prompt packs for generative models) modes.
-- Project data a skill reads or writes (keyword lists, site configs, rubrics, outputs) stays
-  inside the skill: `state/` for inputs and memory, `outputs/` for results. `skill_sync` never
-  copies or prunes those two folders, so the data survives every sync. No `.agents/data/`.
+- Project data a skill reads or writes (keyword lists, site configs, rubrics, results) stays
+  inside the skill's `outputs/`. `skill_sync` never copies or prunes `outputs/`, so the data
+  survives every sync. No `.agents/data/`.
 - A consumer project's `.agents/` keeps exactly 5 flows and 5 roles, and its skills, tools and
   tests each a multiple of 5 (tests in Python only); `tools/` and `tests/` hold at most 25 files
   each, helpers and `conftest.py` included. Check with
   `python tools/agents_layout_audit.py --root <project> --consumer`.
-- `python tools/skill_lint.py` checks all of the above; `--project` checks a project's copies
-  (outputs allowed, `LOCAL.md` required).
+- `python tools/skill_lint.py` checks all of the above (`fail`: frontmatter, layout, `state/`,
+  the five-item counts, one extension per folder, `.py` scripts, test names and markers,
+  intake; `warn`: non-`.toon` references, harness mentions in `SKILL.md`, missing file-map
+  paths, local files in `outputs/`). `--project` checks a project's copies (outputs allowed,
+  `LOCAL.md` required).
 
 ## Tools
 
@@ -82,11 +99,14 @@ read, validate and run it, while it stays compact and readable for models and pe
 - A test is `tests/test_<name>.py`, written for pytest.
 - Mark every test `@pytest.mark.static` (no network, no external state) or
   `@pytest.mark.live` (hits real servers). The markers are declared in `pytest.ini`.
-- Run `python -m pytest .agents/tests -m static` before every commit that touches the kit.
+- Skill tests live in `skills/<name>/tests/test_<script>.py` and follow the same rules.
+- Run `python -m pytest -m static` from the kit root (it collects `tests/` and `skills/`)
+  before every commit that touches the kit.
 
 ## Flows
 
-- A flow is `flows/<name>.toon`, a recipe that chains skills and tools. Keys: `name` (= file
+- A flow is `flows/<name>.toon`, a recipe that chains skills and tools, written in English and
+  named verb-noun in kebab-case (`run-daily-cycle`, `deliver-video`, `check-site-health`). Keys: `name` (= file
   stem), `version`, `description`, `est_time`, `skills[N]`, `tools[N]`, `roles[N]`, `note`,
   `purpose`, `use_when`, `avoid_when`, `inputs`, `steps`, `failure`, `outputs`, `done`,
   `related{flow,why}`.
@@ -102,7 +122,8 @@ read, validate and run it, while it stays compact and readable for models and pe
 ## Roles
 
 - A role is `roles/NN_kebab-name/` with `AGENT.md` (Markdown: mission, scope, authority) and
-  four TOON files; optionally `PLAN.toon` (finished sections move to `PLAN-archive.toon`):
+  exactly four TOON files. There is no `PLAN.toon` / `PLAN-archive.toon`: plans live in
+  `skills/plan-loop/outputs/` (`role_contract_audit.py` fails on a leftover plan file):
   - `RULES.toon`: `rules[N]{id,added,rule}`. When the user states a new rule during work, append a
     row with the date and follow it from that turn on.
   - `KNOWLEDGE.toon`: `to_fill[N]` and `facts[N]{topic,fact,updated}`.
@@ -141,12 +162,10 @@ Never:
 - Commit `.env`, `.env.*` (except `.env.example`) or anything holding secrets.
 - Write secrets, tokens or passwords into reports, mails, logs or commits.
 
-## Harness notes
+## Distribution
 
-- Claude Code: skills load from `~/.claude/skills/` (global) or are read directly from
-  `.agents/skills/`. Do not create a project-local `.claude/skills/`.
-- Codex: skills load from `~/.codex/skills/`; `AGENTS.md` is read natively.
-- Antigravity/Gemini: skills load from `~/.gemini/antigravity/skills/`.
-- Cross-harness fallback: `~/.agents/skills/`.
-- `python .agents/tools/skill_sync.py --install-global` copies the skills to every location
-  above that exists. See [docs/INSTALL.md](docs/INSTALL.md).
+Skills are copied to each harness's global skill folder by `python tools/skill_sync.py`
+(dry run by default; `--install-global` writes, `--prune` removes files the kit no longer
+ships). The list of harness targets and any packaging (zip exports) is kept in that tool's
+docstring and nowhere else, so skills, roles and flows stay harness-neutral. Never create a
+project-local harness skill folder. See [docs/INSTALL.md](docs/INSTALL.md).

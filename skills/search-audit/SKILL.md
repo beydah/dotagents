@@ -9,7 +9,7 @@ description: >
   crawler access or answer-engine readiness. Not for page errors, broken layouts, console
   errors or speed across many sites (use site-check-up), and not for writing or revising the
   content itself (use content-loop). A project LOCAL.md overrides this file.
-version: 3
+version: 4
 ---
 
 # Search Audit (SEO / GEO / AEO)
@@ -17,19 +17,12 @@ version: 3
 Fetch a site, analyse it as a search and AI-visibility analyst, give a brief verdict in chat
 and deliver a polished downloadable report.
 
-## Local override and harness
+## Local override
 
-- Read `LOCAL.md` next to this file (or `.agents/skills/search-audit/LOCAL.md`) first; it wins
-  on conflict (site list, output folder, report language, brand colours). Keep repo facts out
-  of this canonical file.
-- Harnesses: Claude Code (`~/.claude/skills/` or repo `.agents/skills/`), Codex
-  (`~/.codex/skills/`), Antigravity/Gemini (`~/.gemini/antigravity/skills/`). Cursor and
-  MiniMax Code read `~/.claude/skills`, `~/.codex/skills` and `~/.agents/skills`; OpenBot
-  imports zipped skills. Use whatever web-fetch tool the harness offers.
-- Sub-agent tiers if you delegate fetching: small = haiku / sol / flash_lite, medium =
-  sonnet / terra / flash, large = opus / luna / pro (Claude / Codex / Gemini).
-- Global install: `python .agents/tools/skill_sync.py --install-global` when present, else copy
-  the folder without `outputs/`.
+Read `LOCAL.md` next to this file (or `.agents/skills/search-audit/LOCAL.md`) first; it wins on
+conflict (site list, output folder, report language, brand colours). Keep repo facts out of this
+canonical file. Use whatever web-fetch tool the environment offers; if you delegate page fetching
+to a sub-agent, pick the cheapest capable model.
 
 ## Inputs
 
@@ -42,15 +35,15 @@ and deliver a polished downloadable report.
 
 1. Confirm scope (above), then wait for the answer.
 2. Crawl: homepage, `robots.txt`, `sitemap.xml`, then key pages in parallel. Crawl order,
-   skip list and what to do when pages fail: `references/seo-checklist.md` (Crawl procedure).
+   skip list and what to do when pages fail: `references/seo-checklist.toon` (section `crawl-procedure`).
 3. Analyse every signal as Good / Needs Attention / Missing from pages actually fetched, using
    the checklists:
-   - SEO: `references/seo-checklist.md`
-   - GEO: `references/geo-checklist.md`
-   - AEO: `references/aeo-checklist.md`
-   - Structured data: `references/schema-markup.md`
+   - SEO: `references/seo-checklist.toon`
+   - GEO: `references/geo-checklist.toon`
+   - AEO: `references/aeo-checklist.toon`
+   - Structured data: `references/schema-markup.toon`
 4. Score each dimension 1-10 (1-3 critical, 4-5 below average, 6-7 decent, 8-9 strong, 10
-   exemplary) and build the priority matrix: `references/scoring-and-report.md`.
+   exemplary) and build the priority matrix: `references/scoring-and-report.toon`.
 5. Post the short chat summary (format below), then generate the report without asking.
 6. Offer next steps: go deeper on one area, audit more pages, compare with a competitor, or
    re-run after fixes.
@@ -67,13 +60,16 @@ Top 3 priorities: one specific sentence each.
 Biggest strength: one sentence.
 ```
 
-Report: `search-audit-<domain-with-hyphens>-<YYYY-MM-DD>.docx` plus the same-named `.pdf`.
-Write to the session scratch/output directory if one is given, else `./outputs/`. If the
-report is also published as an artifact, save the full HTML to
-`.agents/skills/search-audit/outputs/<domain>-<YYYY-MM-DD>.html` in the same step. Design
-system, section order, the `docx` setup, validation, PDF conversion and delivery:
-`references/scoring-and-report.md` (DOCX/PDF report build). If PDF conversion is unavailable,
-deliver the DOCX and say so.
+Files, written to the session output directory if one is given, else this skill's `outputs/`:
+
+- `search-audit-<domain>-<YYYY-MM-DD>.findings.toon` - machine-readable findings and scores
+  (from `templates/findings.toon`, scored by `scripts/score_report.py --write`). Always written.
+- `search-audit-<domain>-<YYYY-MM-DD>.toon` - run record from `templates/audit-report.toon`.
+- `search-audit-<domain>-<YYYY-MM-DD>.docx` plus the same-named `.pdf` - the client-facing
+  report. These stay DOCX/PDF (not TOON or Markdown) because the deliverable is a branded
+  document the client reads, prints and forwards. Build steps: `references/scoring-and-report.toon`
+  (section `docx-pdf-build`). If PDF conversion is unavailable, deliver the DOCX and say so.
+- If the report is also published as an artifact, save its full HTML next to them in the same step.
 
 ## Principles
 
@@ -87,22 +83,41 @@ deliver the DOCX and say so.
 - Explain GEO and AEO in a sentence or two if the reader seems unfamiliar.
 - The report should read like a paid agency deliverable, not a printout of the chat.
 
-## Templates and scripts
+## References
 
-Templates (copy and fill, never edit in place): `templates/audit-report.toon` (report
-skeleton), `templates/findings.json` (machine-readable findings, input for `score_report.py`),
-`templates/schema-snippets.jsonld`, `templates/robots-ai-bots.txt`, `templates/llms.txt`.
+All `.toon`; each has a `sections` index and an `items` table. Load only what the step needs.
 
-Scripts (stdlib, `--json` with `status` ok/warn/fail, `--selftest`, read-only unless `--write`):
+| File | Load when |
+|---|---|
+| `references/seo-checklist.toon` | crawling (section `crawl-procedure`) and SEO analysis |
+| `references/geo-checklist.toon` | GEO analysis, AI crawler access, llms.txt |
+| `references/aeo-checklist.toon` | AEO analysis: questions, answers, FAQ, voice |
+| `references/schema-markup.toon` | any structured-data finding |
+| `references/scoring-and-report.toon` | scoring, priority matrix, chat recap, DOCX/PDF build |
+
+## Templates
+
+Copy and fill; never edit in place. All `.toon`.
+
+| File | Use when |
+|---|---|
+| `templates/findings.toon` | always: one row per finding, input for `score_report.py` |
+| `templates/audit-report.toon` | always: the run record (scope, pages, scores, priorities, report files) |
+| `templates/schema-snippets.toon` | recommending JSON-LD: copy a `jsonld` field, replace example values with verified facts |
+| `templates/robots-ai-bots.toon` | recommending a robots.txt AI-crawler policy: its `body` is the proposed file |
+| `templates/llms-txt.toon` | the client wants an llms.txt (low priority): its `body` is the proposed file |
+
+## Scripts
+
+Stdlib Python, `--json` with `status` ok/warn/fail, `--selftest`, read-only unless `--write`.
+Tests: `python -m pytest skills/search-audit/tests -q` (from the kit root).
 
 | Script | Use |
 |---|---|
-| `scripts/fetch_head.py` | Title, meta, canonical, hreflang, Open Graph, H1 |
-| `scripts/robots_check.py` | robots.txt groups, sitemaps, AI bot allow/block |
-| `scripts/sitemap_check.py` | Sitemap validity, duplicates, lastmod, `--probe N` |
-| `scripts/jsonld_extract.py` | Extract and sanity-check JSON-LD |
-| `scripts/score_report.py` | Scores from findings.json (`--write` stores them) |
+| `scripts/fetch_head.py --source URL-or-file` | title, meta, canonical, hreflang, Open Graph, H1 |
+| `scripts/robots_check.py --source URL-or-file` | robots.txt groups, sitemaps, AI bot allow/block |
+| `scripts/sitemap_check.py --source URL-or-file [--probe N]` | sitemap validity, duplicates, lastmod |
+| `scripts/jsonld_extract.py --source URL-or-file` | extract and sanity-check JSON-LD |
+| `scripts/score_report.py --findings F.toon [--write]` | scores from a findings file (`.toon`, `.json` accepted) |
 
-Reusable records and reports are TOON (fill the matching template with verified values);
-web pages, configs and public copy keep their native formats. Older Markdown reports may be
-read when resuming.
+TOON support comes from the sibling `welcome` skill (`welcome/scripts/_toon.py`); keep it synced.

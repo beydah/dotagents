@@ -16,7 +16,7 @@ A real example from a chat UI fix. The API returned HTTP 200, yet the reply neve
 | Resume | [welcome](../skills/welcome/SKILL.md) reads the open task and Git changes. | Ask the next agent to handle the event the server actually sends. |
 | Verify | A browser fixture replays a `delta` event. | Confirm the answer is visible, then record the result with [goodbye](../skills/goodbye/SKILL.md). |
 
-You choose what to record. Keep private session history local. See the [daily cycle](../flows/daily-cycle.toon) and [project conventions](../AGENTS.md).
+You choose what to record. Keep private session history local. See the [daily cycle](../flows/run-daily-cycle.toon) and [project conventions](../AGENTS.md).
 
 ## Quick start
 
@@ -35,9 +35,9 @@ python .agents/tools/skill_sync.py --install-global
 
 Point the agent at `.agents/AGENTS.md` using the notes below. Open the project and invoke `welcome`. It can set up the role files on a first visit and brief you from them on a later visit.
 
-The sync updates differing canonical files in the target skill folders. It skips `LOCAL.md`, generated `outputs/`, and run `state/`.
+The sync updates differing canonical files in the target skill folders. It copies `SKILL.md`, `references/`, `scripts/`, `templates/` and `tests/`, and skips `LOCAL.md` and `outputs/`.
 
-Run the offline kit checks with `python -m pytest .agents/tests -m static` after installing `pytest`.
+Run the offline kit checks with `python -m pytest -m static` from `.agents/` after installing `pytest`; it collects the kit tests and every skill's own `tests/`.
 
 
 ### Global skill locations
@@ -47,7 +47,7 @@ Run the offline kit checks with `python -m pytest .agents/tests -m static` after
 - **Gemini CLI and Antigravity** are included when `~/.gemini` exists or you pass `--all-harnesses`. The targets are `~/.gemini/skills/` and `~/.gemini/antigravity/skills/`. Point the project rules at `.agents/AGENTS.md` as needed. Discovery and invocation depend on the harness version and configuration.
 - **Cross-harness fallback** copies to `~/.agents/skills/`. Discovery depends on the harness.
 
-Add `--prune` to remove files a skill no longer ships (never `LOCAL.md`, `outputs/` or `state/`). See the [install guide](INSTALL.md) for manual setup and troubleshooting. See the [onboarding flow](../flows/new-project-onboarding.toon) for syncing and checking parity after a shared skill changes.
+Add `--prune` to remove files a skill no longer ships (never `LOCAL.md` or `outputs/`; a leftover empty `state/` from older versions is removed, one with data is reported). See the [install guide](INSTALL.md) for manual setup and troubleshooting. See the [onboarding flow](../flows/onboard-new-project.toon) for syncing and checking parity after a shared skill changes.
 
 Put project-wide facts such as test commands in `.agents/LOCAL.md` and skill-specific settings in `.agents/skills/<name>/LOCAL.md`.
 
@@ -117,15 +117,15 @@ The kit ships fifteen [skills](../skills/), ten [roles](../roles/), ten [flows](
 | [`artifact-gen`](../skills/artifact-gen/SKILL.md), [`diagram-gen`](../skills/diagram-gen/SKILL.md), [`image-gen`](../skills/image-gen/SKILL.md), [`video-gen`](../skills/video-gen/SKILL.md), [`audio-gen`](../skills/audio-gen/SKILL.md) | Generate HTML artifacts, diagrams, images, videos and audio, each from code (`-code`) or as prompt packs for generative models (`-generative`). Every generator starts with five intake questions. |
 | [`wp-live-change`](../skills/wp-live-change/SKILL.md), [`ui-optimization`](../skills/ui-optimization/SKILL.md), [`ops-triage`](../skills/ops-triage/SKILL.md) | Change live WordPress sites with backup, read-back and rollback, polish interfaces, and triage server incidents read-only first. |
 
-- **Roles** use a five-file contract: `AGENT.md` for instructions, plus rules, knowledge, append-only memory and tasks as [TOON](https://toonformat.dev) tables that tools can read and audit. The [daily-cycle flow](../flows/daily-cycle.toon) shows how a handoff updates those files.
-- **Flows** are TOON recipes with inputs, typed steps (tool, script, skill, approval), outputs and done criteria; `flow_lint.py` validates them and `flow_run.py` walks them and runs the safe steps. See [plan and delegate](../flows/plan-and-delegate.toon) for an example.
+- **Roles** use a five-file contract: `AGENT.md` for instructions, plus rules, knowledge, append-only memory and tasks as [TOON](https://toonformat.dev) tables that tools can read and audit. The [run-daily-cycle flow](../flows/run-daily-cycle.toon) shows how a handoff updates those files.
+- **Flows** are TOON recipes with inputs, typed steps (tool, script, skill, approval), outputs and done criteria; `flow_lint.py` validates them and `flow_run.py` walks them and runs the safe steps. See [plan and delegate](../flows/plan-and-delegate-work.toon) for an example.
 - **Tools and tests** give you read-only audits by default, JSON with a `status` field, and static checks for kit contracts. [CI](../.github/workflows/ci.yml) runs on Linux and Windows.
 
 ## How the pieces fit
 
 - [AGENTS.md](https://agents.md/) gives your agent project instructions. [Agent Skills](https://agentskills.io/specification) defines how a skill is packaged. dotagents uses both conventions and adds project roles and repeatable flows.
 - [Vercel Skills](https://github.com/vercel-labs/skills) and [Skillshare](https://github.com/runkids/skillshare) handle skill distribution. dotagents pairs a previewable sync with a starter kit you can inspect, including LOCAL.md overrides, role files and offline contract checks.
-- [Superpowers](https://github.com/obra/superpowers) and [Spec Kit](https://github.com/github/spec-kit) provide structured development workflows. The [dotagents daily cycle](../flows/daily-cycle.toon) covers opening and closing a project session, with decisions and unfinished work stored in role files.
+- [Superpowers](https://github.com/obra/superpowers) and [Spec Kit](https://github.com/github/spec-kit) provide structured development workflows. The [dotagents daily cycle](../flows/run-daily-cycle.toon) covers opening and closing a project session, with decisions and unfinished work stored in role files.
 
 ## FAQ
 
@@ -158,11 +158,11 @@ static tests. Your `LOCAL.md` files and your outputs are untouched.
 
 ### Will skill_sync overwrite or delete my files?
 It is a dry run unless you pass `--apply` or `--install-global`. It deletes nothing unless you add
-`--prune`, which removes only files the source no longer ships. It never copies `LOCAL.md`, `outputs/`, `state/` or caches, and reports the planned file changes. Applying replaces differing canonical files in targets.
+`--prune`, which removes only files the source no longer ships. It never copies `LOCAL.md`, `outputs/` or caches, and reports the planned file changes. Applying replaces differing canonical files in targets.
 
 ### Where do generated results go?
-In the skill's own `outputs/` folder (plural) and resumable progress in `state/`. Both are
-gitignored. Keep a local copy of anything you publish elsewhere.
+In the skill's own `outputs/` folder (plural), together with resumable progress and caches. It is
+gitignored. Where the skill has a choice the format priority is `.toon` > `.md` > `.html` > `.pdf` > `.docx` > a skill-specific format. Keep a local copy of anything you publish elsewhere.
 
 ### Can I use it with only one harness?
 Yes. `skill_sync` copies to every harness folder it finds; copy by hand to just one if you

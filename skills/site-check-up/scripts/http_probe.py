@@ -14,7 +14,7 @@ Output: <out-dir>/probe.jsonl (one row per page) and a JSON summary on stdout.
 Status: ok | partial (some pages failed) | blocked | error.
 
 Usage:
-  python http_probe.py --selection selection.json --out-dir outputs/YYMMDD --json
+  python http_probe.py --selection selection.toon --out-dir outputs/YYMMDD --json
   python http_probe.py --selftest --json
 """
 from __future__ import annotations
@@ -30,6 +30,38 @@ import urllib.request
 from html import unescape
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
+
+
+def toon_codec():
+    """TOON codec shared through the sibling welcome skill (same audited implementation)."""
+    folder = Path(__file__).resolve().parents[2] / "welcome" / "scripts"
+    if not (folder / "_toon.py").is_file():
+        raise ValueError("Sync the welcome skill alongside this skill for TOON support.")
+    sys.path.insert(0, str(folder))
+    try:
+        import _toon
+        return _toon
+    finally:
+        sys.path.pop(0)
+
+
+def read_data(p: Path):
+    """Read a .toon or .json file (chosen by extension)."""
+    text = Path(p).read_text(encoding="utf-8")
+    return toon_codec().loads(text) if str(p).endswith(".toon") else json.loads(text)
+
+
+def read_selection(p: Path) -> dict:
+    sel = read_data(p)
+    sites = sel.get("sites") if isinstance(sel, dict) else None
+    if not isinstance(sites, dict) or not all(isinstance(v, dict) for v in sites.values()):
+        raise ValueError("selection must have sites.<name>.{base,pages} (see templates/selection.toon)")
+    return sel
+
+
+def write_data(p: Path, data) -> None:
+    text = toon_codec().dumps(data) + "\n" if str(p).endswith(".toon") else json.dumps(data, ensure_ascii=False, indent=2)
+    Path(p).write_text(text, encoding="utf-8")
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
@@ -182,7 +214,7 @@ def selftest() -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--selection", type=Path, help="selection JSON")
+    ap.add_argument("--selection", type=Path, help="selection file (.toon or .json)")
     ap.add_argument("--out-dir", type=Path, help="run folder")
     ap.add_argument("--delay", type=float, default=3.0, help="seconds between requests (min 1.5)")
     ap.add_argument("--selftest", action="store_true")
@@ -194,7 +226,7 @@ def main(argv=None) -> int:
         res = {"status": "error", "error": "--selection and --out-dir are required"}
     else:
         try:
-            res = run(json.loads(a.selection.read_text(encoding="utf-8")), a.out_dir, a.delay)
+            res = run(read_selection(a.selection), a.out_dir, a.delay)
         except (OSError, ValueError) as e:
             res = {"status": "error", "error": str(e)}
     print(json.dumps(res, ensure_ascii=False, indent=2) if a.json else f"{res['status']}: {res.get('pages', '')} pages")

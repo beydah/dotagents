@@ -1,7 +1,15 @@
 target: ""
 date: ""
-crawl: []
-findings: []
-evidence: []
-priorities: []
+scope: quick|full
+pages_reviewed: []
+scores:
+  seo: 0
+  geo: 0
+  aeo: 0
+  overall: 0
+findings_file: outputs/search-audit-<domain>-<YYYY-MM-DD>.findings.toon
+top_priorities: []
+biggest_strength: ""
+not_assessed: []
+report_files: []
 retest: []

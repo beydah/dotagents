@@ -36,7 +36,7 @@ Decides alone:
 ## Skills and flows
 
 - Skills: video-gen (code, generative and edit modes), audio-gen, image-gen, content-loop, welcome, goodbye, sup
-- Flows: short-video-production, video-delivery, release-artifact, daily-cycle
+- Flows: produce-short-video, deliver-video, publish-artifact, run-daily-cycle
 
 ## Tools and scripts
 

@@ -21,7 +21,7 @@ Verify:
 
 ```bash
 python .agents/tools/skill_sync.py --json
-python -m pytest .agents/tests -m static
+cd .agents && python -m pytest -m static
 ```
 
 ## 2. Install the skills for your harness
@@ -87,15 +87,15 @@ build commands, URLs, brand tokens, output paths. It is never overwritten by upd
 ```bash
 git -C .agents pull
 python .agents/tools/skill_sync.py --install-global
-python -m pytest .agents/tests -m static
+cd .agents && python -m pytest -m static
 ```
 
 ## Uninstalling
 
 Delete the `.agents/` folder and remove the copied skill folders from the global locations
-listed above (only the ten names from this kit: `plan-loop`, `welcome`, `goodbye`, `sup`,
-`content-loop`, `video-gen`, `audio-gen`, `search-audit`, `diagram-gen`, `artifact-gen`,
-`ui-optimization`).
+listed above (only the fifteen names from this kit: `plan-loop`, `welcome`, `goodbye`, `sup`,
+`content-loop`, `search-audit`, `site-check-up`, `ui-optimization`, `artifact-gen`,
+`diagram-gen`, `image-gen`, `video-gen`, `audio-gen`, `ops-triage`, `wp-live-change`).
 
 ## Troubleshooting
 

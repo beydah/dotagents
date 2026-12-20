@@ -18,18 +18,18 @@ contributing is mostly writing clear files and keeping the contracts green.
 
 | Area | Where | Requirements |
 |---|---|---|
-| Skill | `skills/<name>/SKILL.md` | YAML frontmatter with `name` and `description`; subfolders `references/`, `scripts/`, `templates/`, `outputs/`, `state/` |
+| Skill | `skills/<name>/SKILL.md` | YAML frontmatter with `name` and `description`; harness-neutral; `references/` (5, one extension, `.toon`), `templates/` (5, one extension), `scripts/` (5 `.py`), `tests/` (5 `test_<script>.py`), `outputs/` |
 | Tool | `tools/<name>.py` | `argparse`, `--json`, mandatory `status` field, read-only by default |
 | Test | `tests/test_<name>.py` | pytest, marked `static` or `live` |
-| Flow | `flows/<name>.toon` | Purpose, Trigger, Inputs, Steps, Outputs, Done criteria |
-| Role | `roles/NN_kebab-name/` | `AGENT.md`, `RULES.toon`, `KNOWLEDGE.toon`, `MEMORY.toon`, `TASKS.toon` |
+| Flow | `flows/<name>.toon` | English, verb-noun kebab-case name; purpose, trigger, inputs, steps, outputs, done criteria |
+| Role | `roles/NN_kebab-name/` | `AGENT.md`, `RULES.toon`, `KNOWLEDGE.toon`, `MEMORY.toon`, `TASKS.toon` (no plan file; plans go to `skills/plan-loop/outputs/`) |
 
 ## Workflow
 
 1. Fork the repository and create a branch (`feat/<topic>`, `fix/<topic>`, `docs/<topic>`).
 2. Make the change. Add or update a test when you touch a tool or a contract.
 3. Run the static suite: `python -m pytest .agents/tests -m static` (from the project that
-   hosts the clone) or `python -m pytest tests -m static` (from the repository root).
+   hosts the clone) or `python -m pytest -m static` (from the repository root; collects `tests/` and `skills/*/tests/`).
 4. Commit by file name. Never use `git add -A`, `--no-verify`, `git reset --hard` or a force push.
 5. Open a pull request describing what changed and why. Link the issue if there is one.
 
@@ -42,7 +42,10 @@ Short imperative subject with a conventional prefix: `feat:`, `fix:`, `docs:`, `
 
 - The `description` states when to trigger the skill, including natural-language triggers.
 - Steps are numbered and each one names the tool or file it uses.
-- Outputs go to the skill's own `outputs/` folder (plural), state to `state/`.
+- Outputs, progress and caches go to the skill's own `outputs/` folder (plural); there is no `state/`.
+- Output format priority where there is a choice: `.toon` > `.md` > `.html` > `.pdf` > `.docx` > skill-specific.
+- `SKILL.md` names no harness, harness tool or compatibility table; harness details live in `tools/skill_sync.py`.
+- Each script has a `tests/test_<script>.py`; `python tools/skill_lint.py` passes.
 - Project-specific behavior lives in a `LOCAL.md` in the host project, never in the canonical file.
 - No network call happens in a `static` test.
 

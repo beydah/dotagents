@@ -1,0 +1,14 @@
+purpose: How to retest after fixes and record the result.
+load_when: the user reports fixes or asks for a retest
+steps[5]{step,text}:
+  1,"Reuse the earlier run's selection, limited to pages with open findings; get approval as usual."
+  2,"Rerun only the checks behind those findings (probe, browser audit or spelling) into a new RUN folder."
+  3,"Merge, then compare findings by site and type with the earlier findings.toon."
+  4,"Fill templates/retest-report.toon: target, date, findings checked, resolved, remaining; save it as RUN/retest.toon."
+  5,In chat list resolved and remaining items; a remaining critical or high item keeps its owner and action.
+example:
+  target: /search
+  date: 2026-12-13
+  findings[1]: Missing label
+  resolved[1]: Search input now named
+  remaining: []

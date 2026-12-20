@@ -1,0 +1,9 @@
+purpose: "How evidence is handled so no secret leaks into notes, chat or commits."
+rules[6]{id,rule}:
+  S1,"Run log_redact.py on any log before reading it into the conversation; quote only the .redacted copy."
+  S2,"Never print .env values, tokens, passwords, SSH keys or connection strings; name the key instead."
+  S3,"Never ask the user for a token or password; they run the command that needs it."
+  S4,"Keep raw logs in a local-only, gitignored folder named in LOCAL.md."
+  S5,"Use --keep-ip only when the IP itself is the evidence, and redact before sharing outside the team."
+  S6,"Check the incident record for leaked values before closing it."
+masked_by_log_redact[7]: private-key blocks,Bearer/Basic tokens,key=value secrets,URL credentials,JWTs,e-mail addresses,IPv4 addresses

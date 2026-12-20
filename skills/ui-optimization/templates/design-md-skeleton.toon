@@ -1,0 +1,11 @@
+template: design-md-skeleton
+use: "Outline for the project DESIGN.md (the file itself stays Markdown because the engine reads it). Write one `## heading` per section in this order, filled with what `guide` asks for; derive values from shipped code (references/design-foundations.toon#document)."
+output: DESIGN.md
+sections[7]{id,heading,guide}:
+  overview,Overview,"One paragraph: product, audience, the feeling the interface should give."
+  colors,Colors,"Table Token | Value | Use; at least bg (page background), surface (cards, sheets), ink (body text), accent (primary action, one per view)."
+  typography,Typography,"Families, scale, line heights, where the mono face is used."
+  spacing-and-layout,Spacing and layout,"Base unit, grid, max content width, breakpoints."
+  components,Components,"Buttons, inputs, cards, dialogs: states (default, hover, focus, disabled, error, loading) and sizes."
+  motion,Motion,"Durations, easing, what may animate, reduced-motion behavior."
+  do-and-dont,Do and don't,"Bullets starting Do: / Don't:."

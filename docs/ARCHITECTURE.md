@@ -29,7 +29,8 @@ flowchart TD
     F -->|calls| T[Tools: tools/*.py]
     S -->|runs| SC[skill scripts/]
     S -->|reads| REF[references/ and templates/]
-    S -->|writes| O[outputs/ and state/]
+    S -->|writes| O[outputs/]
+    STE[skill tests/] -.->|verify| SC
     L[LOCAL.md overrides] -.->|wins on conflict| S
     T --> J[JSON with status]
     TE[tests/ contract tests] -.->|verify| S
@@ -47,18 +48,20 @@ Every skill folder has the same shape, so tools and tests can check it mechanica
 ```
 skills/<name>/
   SKILL.md        frontmatter (name, description) + the procedure
-  references/     5 files: read-only background, loaded only when SKILL.md says "read when"
-  templates/      5 entries: files the skill copies or fills in
+  references/     5 files, one extension (.toon): background loaded only when SKILL.md says "read when"
+  templates/      5 files, one extension: files the skill copies or fills in
   scripts/        5 helpers: stdlib Python (argparse, --json, --selftest)
-  outputs/        generated results; always plural, never output/; gitignored
-  state/          resumable progress and caches; gitignored
+  tests/          5 pytest files, test_<script>.py, marked static
+  outputs/        results, progress and caches; always plural, never output/; gitignored
 ```
 
 - `name` equals the folder name. `description` carries the trigger phrases because harnesses
   match against it, and it must stay within the 1024-character frontmatter limit.
 - `SKILL.md` stays short and links each reference with a "read when" hint (progressive
   disclosure), so the agent loads detail only when it needs it.
-- Generated results never sit next to the canonical `SKILL.md`.
+- `SKILL.md` is harness-neutral; only `tools/skill_sync.py` knows harness folders.
+- Output format priority where there is a choice: `.toon` > `.md` > `.html` > `.pdf` > `.docx` > skill-specific.
+- Generated results never sit next to the canonical `SKILL.md`. There is no `state/` folder.
 
 ## LOCAL.md overrides
 
@@ -80,8 +83,8 @@ copies the canonical skills there:
 | Antigravity/Gemini | `~/.gemini/antigravity/skills/` (when `~/.gemini` exists) |
 | Cross-harness fallback | `~/.agents/skills/` |
 
-The default is a dry run. Either `--install-global` or `--apply` writes. It never deletes, never
-copies `LOCAL.md`, `outputs/`, `state/` or caches, and reports planned changes with an overall status. Applying replaces differing canonical files. Configure project instructions to reference `.agents/AGENTS.md` as described in [INSTALL.md](INSTALL.md).
+The default is a dry run. Either `--install-global` or `--apply` writes. It deletes only with `--prune`, never
+copies `LOCAL.md`, `outputs/` or caches, and reports planned changes with an overall status. Applying replaces differing canonical files. Configure project instructions to reference `.agents/AGENTS.md` as described in [INSTALL.md](INSTALL.md).
 
 ## Contracts and audits
 

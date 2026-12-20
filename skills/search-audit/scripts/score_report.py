@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute SEO / GEO / AEO scores from a findings.json file.
+"""Compute SEO / GEO / AEO scores from a findings file (.toon default, .json accepted).
 
 Each area starts at 100 and loses points per finding by severity (critical 25,
 high 15, medium 7, low 3, floor 0). The overall score is the mean of the three
@@ -8,8 +8,8 @@ any is below 50. Read-only unless --write is given, which stores the computed
 scores back into the file's "scores" object.
 
 Usage:
-  python score_report.py --findings findings.json --json
-  python score_report.py --findings findings.json --write --json
+  python score_report.py --findings findings.toon --json
+  python score_report.py --findings findings.toon --write --json
   python score_report.py --selftest --json
 """
 import argparse
@@ -17,6 +17,33 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+
+def toon_codec():
+    """TOON codec shared through the sibling welcome skill (same audited implementation)."""
+    here = Path(__file__).resolve().parent
+    for folder in (here, here.parents[1] / "welcome" / "scripts", *(p / "tools" for p in here.parents)):
+        if (folder / "_toon.py").is_file():
+            sys.path.insert(0, str(folder))
+            try:
+                import _toon
+                return _toon
+            finally:
+                sys.path.pop(0)
+    raise RuntimeError("TOON codec not found: install the welcome skill next to this one.")
+
+
+def read_findings(path):
+    text = Path(path).read_text(encoding="utf-8")
+    return toon_codec().loads(text) if str(path).endswith(".toon") else json.loads(text)
+
+
+def write_findings(path, data):
+    if str(path).endswith(".toon"):
+        text = toon_codec().dumps(data) + "\n"
+    else:
+        text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    Path(path).write_text(text, encoding="utf-8")
+
 
 PENALTY = {"critical": 25, "high": 15, "medium": 7, "low": 3}
 AREAS = ("seo", "geo", "aeo")
@@ -52,18 +79,19 @@ def selftest():
     assert res["scores"]["seo"] == 82 and res["scores"]["geo"] == 75 and res["scores"]["aeo"] == 100, res
     assert res["status"] == "warn" and res["unrecognized_findings"] == ["d"]
     with tempfile.TemporaryDirectory() as tmp:
-        f = Path(tmp) / "findings.json"
-        f.write_text(json.dumps(data), encoding="utf-8")
-        loaded = json.loads(f.read_text(encoding="utf-8"))
-        loaded["scores"] = score(loaded)["scores"]
-        f.write_text(json.dumps(loaded), encoding="utf-8")
-        assert json.loads(f.read_text(encoding="utf-8"))["scores"]["overall"] == 86
+        for name in ("findings.json", "findings.toon"):
+            f = Path(tmp) / name
+            write_findings(f, data)
+            loaded = read_findings(f)
+            loaded["scores"] = score(loaded)["scores"]
+            write_findings(f, loaded)
+            assert read_findings(f)["scores"]["overall"] == 86
     return {"status": "ok", "selftest": "score_report"}
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--findings", help="path to findings.json")
+    p.add_argument("--findings", help="path to findings.toon (or .json)")
     p.add_argument("--write", action="store_true", help="store computed scores in the file")
     p.add_argument("--json", action="store_true")
     p.add_argument("--selftest", action="store_true")
@@ -75,14 +103,14 @@ def main(argv=None):
     else:
         try:
             path = Path(a.findings)
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = read_findings(path)
             result = score(data)
             if a.write:
                 data["scores"] = result["scores"]
-                path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                write_findings(path, data)
                 result["written"] = str(path)
-        except ValueError as e:
-            result = {"status": "fail", "error": f"invalid JSON: {e}"}
+        except (ValueError, RuntimeError) as e:
+            result = {"status": "fail", "error": f"unreadable findings: {e}"}
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 1 if result["status"] == "fail" else 0
 

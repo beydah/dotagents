@@ -1,0 +1,19 @@
+purpose: "First five minutes of any incident: read-only questions that narrow the search before any hypothesis."
+first_five_minutes[5]{step,question,how}:
+  1,Is it down for everyone?,"endpoint_check.py from here; ask the user for one outside view"
+  2,What changed?,"last deploy, config edit, certificate renewal, DNS change, plan or billing change"
+  3,Are resources exhausted?,"disk, inodes, memory/OOM, CPU steal, file descriptors"
+  4,Is the service itself healthy?,"process/container up, restart loop, last 200 redacted log lines"
+  5,Are dependencies healthy?,"database, cache, queue, DNS, upstream API, TLS certificate"
+symptoms[8]{symptom,first_checks}:
+  502/504 from proxy,"upstream container or process up, upstream port, proxy error log, timeouts"
+  500,"application error log, recent deploy, DB connectivity, disk full"
+  TLS/SSL error,"endpoint_check.py days_left and issuer, chain sent by server, clock skew"
+  Slow,"load, swap, DB slow log, external API latency, cache hit rate"
+  Deploy failed,"build log, image pull/auth, disk space, health check path"
+  Disk full,"df -h, du -xh / --max-depth=2, logs, docker images/volumes, backups"
+  Job or workflow not running,"scheduler/queue worker up, expired credentials, last successful run"
+  Unexpected open port,"port_exposure_check.py, ss -lntup, firewall vs container port publishing"
+hypotheses:
+  limit: 3
+  rule: "Each hypothesis carries one check whose result would tell it apart from the others; run the checks before proposing a fix."

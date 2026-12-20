@@ -69,3 +69,22 @@ def test_require_all_and_cli_json(tmp_path):
     data = json.loads(out)
     assert code == 1 and data["status"] == "fail" and len(data["skills"]) == len(mod.CANONICAL_SKILLS) if (mod := load()) else False
     assert "ui-optimization" in {s["skill"] for s in data["skills"]}
+
+
+def test_synced_folders_drift_and_state_rules(tmp_path):
+    mod = load()
+    d = write_skill(tmp_path / "skills", "sup")
+    (d / "tests").mkdir()
+    (d / "tests" / "test_a.py").write_text("x", encoding="utf-8")
+    inst = tmp_path / "home" / ".codex" / "skills" / "sup"
+    inst.mkdir(parents=True)
+    (inst / "SKILL.md").write_bytes((d / "SKILL.md").read_bytes())
+    res = mod.check(tmp_path / "skills", tmp_path / "home", ("sup",))
+    assert res["status"] == "fail" and res["skills"][0]["installed"]["codex"] == "drift"
+    (inst / "tests").mkdir()
+    (inst / "tests" / "test_a.py").write_text("x", encoding="utf-8")
+    (inst / "state").mkdir()
+    res = mod.check(tmp_path / "skills", tmp_path / "home", ("sup",))
+    assert res["status"] == "warn" and any("leftover state/" in w for w in res["warnings"])
+    (d / "state").mkdir()
+    assert any("retired state/" in i for i in mod.check(tmp_path / "skills", tmp_path / "home", ("sup",))["issues"])

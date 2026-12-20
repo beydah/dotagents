@@ -1,0 +1,53 @@
+name: publish-artifact
+version: 3
+description: "Rebuild, verify and republish a single-file HTML artifact (dashboard, weekly report, slide page) from repository data through a build script, never by hand."
+trigger: "The user says \"rebuild the artifact\", \"regenerate the dashboard\", \"republish the report\" or asks for a new report page."
+est_time: 15-30 min
+skills[2]: artifact-gen,diagram-gen
+tools[2]: privacy_guard_audit.py,page_head_check.py
+roles[3]: 03_frontend-engineer,09_designer,01_product-manager
+note: Run commands from the kit root (flow_run.py uses it as the working directory); in a consumer project prefix skill and tool paths with `.agents/`.
+purpose: "Keep generated HTML pages reproducible: built by a script from real data, verified against the source of truth, and published only with permission."
+use_when[1]: "Data changed and a published page must be refreshed, or a new report page is needed."
+avoid_when[3]:
+  - "To hand-edit generated HTML: change the source or build script and rebuild."
+  - "For diagrams drawn from scratch: use `draw-architecture-diagram`."
+  - "For content pages in a CMS: use `create-content`."
+inputs[3]:
+  - Build command and output path from `LOCAL.md`; otherwise `templates/build-config.json` of skill `artifact-gen`.
+  - "Source data: SQLite database, CSV or JSON files, file inventory, git history."
+  - Publishing target and permission to publish (separate from permission to build).
+steps[11]{id,kind,auto,text,run}:
+  s1,approval,false,"Ask the five intake questions of skill `artifact-gen` in one message (purpose and audience, format and size, content and source, style and brand, delivery and constraints) and wait for answers or accepted defaults.",""
+  s2,manual,false,"Read `LOCAL.md` for the build command and output paths; if missing, ask once and record the answer there.",""
+  s3,script,true,"Snapshot row counts from the source of truth before building (`--csv`, `--json-file` or `--table` for other sources).",python skills/artifact-gen/scripts/data_snapshot.py --sqlite <db> --json
+  s4,script,false,"Invoke skill `artifact-gen`, run the repository's build script and inline local assets into one self-contained HTML file.",python skills/artifact-gen/scripts/build_artifact.py --entry <src/index.html> --out skills/artifact-gen/outputs/<name>.html --write
+  s5a,script,true,Check the size budget and confirm the page makes no external requests.,python skills/artifact-gen/scripts/html_size_budget.py --file <html> --max-bytes <n> --max-external 0 --json
+  s5b,script,true,Check internal anchors and ids (add `--probe-external` only when network use is allowed).,python skills/artifact-gen/scripts/link_check.py --file <html> --json
+  s5c,tool,true,"Scan the output folder for tokens, private paths and other leaks.",python tools/privacy_guard_audit.py --root <output-folder> --json
+  s6,script,true,Compare the new build with the previous one and explain any large change.,python skills/artifact-gen/scripts/artifact_diff.py --old <previous.html> --new <new.html> --max-size-change <percent> --json
+  s7,manual,false,"Open the file from `file://` and compare every displayed count and date with the step s3 snapshot.",""
+  s8,approval,false,"Ask for explicit permission to publish; after a yes, save the full HTML locally in the same step and record version and link in `skills/artifact-gen/outputs/`.",""
+  s9,manual,false,Commit the build inputs and the saved HTML by file name only when the user asks.,""
+failure[5]:
+  - "Build script errors: fix the script or data source; never patch the output HTML."
+  - "Counts differ from the snapshot: the template or query is wrong; stop and fix before any publish."
+  - "`html_size_budget.py` or `link_check.py` fails: fix in source (inline or drop assets, repair anchors) and rebuild."
+  - "Privacy audit finds a secret: remove it from the source, rebuild, and tell the user to rotate it if it was ever published."
+  - "Publish fails or version conflict: re-read the live version, rebuild on top of it, retry once; otherwise keep the local copy and report."
+outputs[2]:
+  - `skills/artifact-gen/outputs/<name>.html` (full local copy).
+  - "`skills/artifact-gen/outputs/` record: version, link, date, source snapshot."
+done[4]:
+  - Page numbers match the source snapshot.
+  - "Size budget, link check and privacy audit pass; HTML is self-contained and secret-free."
+  - Local copy and published version are identical.
+  - Publishing happened only after permission.
+limits[3]:
+  - Building is local; publishing to any external system needs its own explicit yes.
+  - "Write steps (`--write`, publish, commit) never run automatically."
+  - Never print secrets found by the privacy audit.
+related[3]{flow,why}:
+  draw-architecture-diagram,when the page is a diagram.
+  check-site-health,its report can be republished with this flow.
+  run-daily-cycle,weekly pages are often refreshed on a fixed day.

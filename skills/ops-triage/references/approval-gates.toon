@@ -1,0 +1,21 @@
+purpose: "What may run without asking and what waits for an explicit yes."
+read_only_ok[5]: HTTP and TLS checks,port checks against hosts the user owns,generated read-only command packs,log redaction into a new file,reading inventory and runbook files
+needs_yes[7]{action,why}:
+  restart,"interrupts users; may hide the evidence"
+  deploy or rollback,changes running code
+  delete,may be irreversible
+  DNS change,"propagation delay; hard to undo quickly"
+  firewall change,can lock out access
+  config or secret rotation,can break every dependent service
+  backup restore,overwrites current data
+proposal_fields[5]{field,content}:
+  command,exact command or UI action
+  target,host / service / resource it touches
+  expected_effect,what should change and how it will be verified
+  rollback,backup taken or the way back
+  risk,what can go wrong and who is affected
+rules[4]{id,rule}:
+  G1,"Write-capable tools run dry first; --apply/--run/--write only after the user says yes."
+  G2,"One approval covers one action; ask again for the next one."
+  G3,"Never delete or overwrite backups; restore only on approval."
+  G4,"Port checks only against hosts the user owns."

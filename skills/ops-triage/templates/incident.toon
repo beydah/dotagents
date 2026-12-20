@@ -2,8 +2,12 @@ title: "{{title}}"
 date: "{{date}}"
 system: "{{system}}"
 status: "{{status}}"
+symptom: ""
 impact: ""
+hypotheses: []
 timeline: []
 evidence: []
 recovery: []
+verification: ""
+root_cause: ""
 owner: ""

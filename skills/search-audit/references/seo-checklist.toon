@@ -1,0 +1,89 @@
+title: SEO Checklist (Traditional Search)
+purpose: "SEO signals to check (crawl, on-page, content, performance, technical), 1-10 scoring hints and the crawl procedure"
+load_when: "workflow steps 2-3: crawling and SEO analysis"
+format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
+sections[11]{id,level,heading}:
+  intro,1,Overview
+  crawl-and-index,2,Crawl and index
+  on-page,2,On-page
+  content-quality-helpful-content-standard,2,Content quality (helpful-content standard)
+  performance-and-experience-state-which,2,Performance and experience (state which tool is needed)
+  technical-extras,2,Technical extras
+  scoring-hints-1-10,2,Scoring hints (1-10)
+  crawl-procedure,2,Crawl procedure
+  phase-2a-homepage-fetch-and,3,"Phase 2a: Homepage fetch and site discovery"
+  phase-2b-crawl-key-pages,3,"Phase 2b: Crawl key pages"
+  phase-2c-handling-inaccessible-sites,3,"Phase 2c: Handling inaccessible sites"
+items[72]{section,kind,text}:
+  intro,p,"Signals for `search-audit` Step 3. Check each against fetched pages; never flag something as missing until the crawl confirms it. Status values: Good / Needs Attention / Missing."
+  crawl-and-index,li,"`robots.txt` present, no accidental `Disallow: /`, sitemap URL declared."
+  crawl-and-index,li,"`sitemap.xml` lists canonical, indexable, 200-status URLs only; lastmod honest."
+  crawl-and-index,li,No accidental `noindex` (meta robots or `X-Robots-Tag`) on pages meant to rank.
+  crawl-and-index,li,"One canonical per page; self-referencing unless deliberately consolidating; canonical points to a 200 page, not to a redirect or noindex page."
+  crawl-and-index,li,HTTPS everywhere; HTTP redirects to HTTPS in one hop; one host version (www or non-www) chosen.
+  crawl-and-index,li,Redirect chains under 2 hops; no soft 404s; real 404 status for missing pages.
+  crawl-and-index,li,Pagination and faceted URLs do not create crawl traps.
+  crawl-and-index,li,"Hreflang (multilingual sites): reciprocal, correct language-region codes, self-reference, `x-default`."
+  on-page,table-head,Signal | Target
+  on-page,row,"Title | Unique, about 50-60 characters (pixel width matters more), primary topic early, written for clicks"
+  on-page,row,"Meta description | Unique, about 150-160 characters, benefit and call to action; Google may rewrite it"
+  on-page,row,"H1 | One per page, matches intent, consistent with the title"
+  on-page,row,"H2/H3 | Logical outline, descriptive, no keyword stuffing"
+  on-page,row,"URL | Short, readable, lowercase, hyphens, no session parameters"
+  on-page,row,"Images | Descriptive alt text, modern formats (WebP/AVIF), width/height set, lazy-load below the fold"
+  on-page,row,"Internal links | Descriptive anchor text, no orphan pages, key pages within 3 clicks"
+  on-page,row,"Open Graph / Twitter | `og:title`, `og:description`, `og:image` (about 1200x630) present"
+  on-page,row,"Viewport | `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`"
+  content-quality-helpful-content-standard,li,"Page satisfies the search intent (informational, commercial, transactional, navigational)."
+  content-quality-helpful-content-standard,li,"Original value: first-hand experience, data, examples; not thin or templated."
+  content-quality-helpful-content-standard,li,"Word count is a symptom, not a target; compare with top results for depth."
+  content-quality-helpful-content-standard,li,Visible dates (published / updated) and honest freshness.
+  content-quality-helpful-content-standard,li,No duplicate or near-duplicate pages competing for one query (cannibalisation).
+  content-quality-helpful-content-standard,li,"Readable: short paragraphs, subheadings, lists, tables where useful."
+  content-quality-helpful-content-standard,li,"Clear authorship and a way to contact the site (E-E-A-T, see GEO checklist)."
+  performance-and-experience-state-which,p,"HTML fetch cannot measure these; name the tool instead of guessing:"
+  performance-and-experience-state-which,li,"Core Web Vitals (field data, 75th percentile, mobile and desktop separately): LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less. INP replaced FID in March 2024; do not report FID. Use PageSpeed Insights or the Chrome UX Report."
+  performance-and-experience-state-which,li,"Mobile rendering and usability, JavaScript-rendered content: URL Inspection in Search Console or a headless browser."
+  performance-and-experience-state-which,li,"Backlink profile and domain authority: a backlink tool; out of fetch scope."
+  performance-and-experience-state-which,li,"Indexing coverage and queries: Search Console."
+  technical-extras,li,"Structured data valid (see `schema-markup.toon`); several Google rich results (FAQ, HowTo, sitelinks search box and others) no longer exist, so do not recommend markup for them as a ranking or CTR fix."
+  technical-extras,li,"IndexNow (Bing and other participating engines, not Google) is optional for fast change notification; Bing Webmaster Tools is the Bing-side counterpart of Search Console."
+  technical-extras,li,Security headers and no mixed content.
+  technical-extras,li,Server-side or prerendered HTML contains the main content and links (not only client-rendered).
+  technical-extras,li,Compression and caching headers; image sizes proportional to display size.
+  technical-extras,li,Custom 404 page with navigation; no indexable internal search result pages.
+  scoring-hints-1-10,p,"1-3: blocked from indexing or most pages lack titles/H1/canonicals. 4-5: indexable but many duplicate or weak titles, thin pages. 6-7: sound foundation, specific gaps. 8-9: clean technicals, strong content, minor refinements. 10: model implementation. Details: `scoring-and-report.toon`."
+  scoring-hints-1-10,p,"Last verified: 2026-12-06"
+  scoring-hints-1-10,p,"Sources:"
+  scoring-hints-1-10,li,"https://web.dev/articles/vitals"
+  scoring-hints-1-10,li,"https://developers.google.com/search/updates"
+  scoring-hints-1-10,li,"https://developers.google.com/search/docs/appearance/ai-features"
+  scoring-hints-1-10,li,"https://www.indexnow.org/documentation"
+  phase-2a-homepage-fetch-and,p,"Fetch the provided URL first. Prompt: \"Return the complete raw HTML of this page including all meta tags, schema markup, heading structure, link elements, navigation menus, and body content.\""
+  phase-2a-homepage-fetch-and,p,"From this response, extract the full site structure:"
+  phase-2a-homepage-fetch-and,li,"**Navigation links**: Parse all links in `<nav>`, header, and footer elements"
+  phase-2a-homepage-fetch-and,li,"**Internal links**: Any links pointing to the same domain"
+  phase-2a-homepage-fetch-and,li,"Build a map of what pages exist: About, Team, Services, Case Studies/Portfolio, Blog, FAQ, Contact, etc."
+  phase-2a-homepage-fetch-and,p,"Also fetch in parallel:"
+  phase-2a-homepage-fetch-and,li,"`{domain}/robots.txt` — crawl directives and sitemap pointer"
+  phase-2a-homepage-fetch-and,li,"`{domain}/sitemap.xml` — confirms pages that exist even if not in nav"
+  phase-2b-crawl-key-pages,p,"Based on what you discovered in Phase 2a, fetch the key pages in parallel. Prioritize pages most relevant to the audit dimensions:"
+  phase-2b-crawl-key-pages,li,"**About / Team page** (E-E-A-T, author signals, credentials)"
+  phase-2b-crawl-key-pages,li,"**Services / Work page** (content depth, keyword coverage)"
+  phase-2b-crawl-key-pages,li,"**Case Studies / Portfolio page** (social proof, trust signals, content richness)"
+  phase-2b-crawl-key-pages,li,"**Blog / Resources page** (content strategy, AEO potential)"
+  phase-2b-crawl-key-pages,li,"**Contact page** (NAP data, local signals)"
+  phase-2b-crawl-key-pages,li,**Any FAQ page** (AEO signals)
+  phase-2b-crawl-key-pages,p,"**Quick Audit**: Fetch the homepage plus up to 6 high-signal pages."
+  phase-2b-crawl-key-pages,p,"**Full Audit**: Crawl as many pages as the site has, with no arbitrary cap. Work through this priority order, but keep going until you've fetched every meaningful page:"
+  phase-2b-crawl-key-pages,ol,About / Team / Our Story
+  phase-2b-crawl-key-pages,ol,Services / What We Do / Solutions
+  phase-2b-crawl-key-pages,ol,Case Studies / Portfolio / Work
+  phase-2b-crawl-key-pages,ol,"Blog / Resources / Insights (index page + recent posts — fetch individual posts, not just the index)"
+  phase-2b-crawl-key-pages,ol,Contact / Location
+  phase-2b-crawl-key-pages,ol,FAQ / Help
+  phase-2b-crawl-key-pages,ol,Individual service or product pages
+  phase-2b-crawl-key-pages,ol,All remaining pages discovered in the sitemap or via internal links that appear content-rich
+  phase-2b-crawl-key-pages,p,"For Full Audits, skip only pages that genuinely add no signal: Privacy Policy, Terms of Service, login/account pages, thank-you/confirmation pages, and paginated archive pages beyond page 2. Everything else is fair game — the more pages you crawl, the more accurate and specific your findings will be."
+  phase-2c-handling-inaccessible-sites,p,"If the primary URL fails to load: tell the user, ask them to confirm the URL is publicly accessible, and offer to proceed with a framework audit if they'd like general recommendations while they fix the access issue."
+  phase-2c-handling-inaccessible-sites,p,"If secondary pages fail to load individually, note this in the findings but continue the audit with what you have."

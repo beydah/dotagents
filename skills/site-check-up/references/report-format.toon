@@ -1,0 +1,15 @@
+purpose: "Shape of the merged findings, the HTML report and the chat summary."
+load_when: "workflow step 6 (merge, report, deliver)"
+merge: "python $S/findings_merge.py --dir RUN --json reads probe.jsonl, browser.jsonl, spell.toon|json and review-*.toon|json and writes RUN/findings.toon."
+findings_fields[5]{field,meaning}:
+  generated,ISO timestamp
+  sites.<name>.metrics,"pages, lcp_p75_ms, ttfb_p75_ms, weight_p75_kb, spell_candidates"
+  "sites.<name>.findings[]","sev, type, category, title, owner, action, pages, messages, detail, evidence"
+  "sites.<name>.actions[]","one line per finding: [sev] action (n page(s), owner)"
+  totals,finding count per severity
+report: "python $S/report_html.py --findings RUN/findings.toon --out RUN/report.html --title \"<title> <YYMMDD>\" --json. The report stays a self-contained HTML file because it embeds evidence screenshots and is opened or published for people who do not read TOON; images are dropped automatically above --max-mb (default 14)."
+chat_summary[3]:
+  - "Per site: critical and high counts and the top 3 actions."
+  - "The report path, or the published link when LOCAL.md names a publish target (save the HTML locally in the same step)."
+  - Say which checks were skipped (for example Playwright missing).
+output_priority: "Records are .toon (selection, spell, reviews, findings, retest); streams are .jsonl; only the human report is .html."

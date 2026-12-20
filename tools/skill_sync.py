@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Distribute canonical skills to the global skill directories of every supported harness.
 
-Source of truth: `<repo>/skills/<name>/SKILL.md` (plus any references/ or scripts/ beside it).
+Source of truth: `<repo>/skills/<name>/` - SKILL.md plus references/, scripts/, templates/ and tests/.
+This file is the one place that knows about individual harnesses; SKILL.md files stay harness-neutral.
 Targets (global, per user):
   ~/.claude/skills            Claude Code
   ~/.codex/skills             Codex
@@ -15,11 +16,14 @@ Optional project targets: `--project DIR` adds `DIR/.agents/skills` when that fo
 Rules:
   * Default is a dry run. `--apply` or `--install-global` writes.
   * Nothing is deleted unless `--prune` is given: then files inside a synced skill folder that no
-    longer exist in the source are removed (never `LOCAL.md`, `outputs/` or `state/`). Only the
-    skills being synced are touched; other skills in a target folder are left alone.
+    longer exist in the source are removed (never `LOCAL.md` or `outputs/`). Only the skills being
+    synced are touched; other skills in a target folder are left alone.
+  * `state/` is retired (runtime data now lives in outputs/). With `--prune`, a target's leftover
+    `state/` folder is removed only when it is empty or holds just `.gitkeep`; a `state/` with real
+    data is never touched and is listed under `state_kept` so it can be moved into outputs/ by hand.
   * `LOCAL.md` inside a skill folder is a project/user override: it is never copied and never
     overwritten, so local differences survive every sync.
-  * `outputs/`, `state/` and caches are never copied.
+  * `outputs/` and caches are never copied; `tests/` is copied like any other skill folder.
 
 Usage: python tools/skill_sync.py [--skills welcome,sup] [--install-global] [--json]
 Output: JSON with a mandatory `status` (pass = already in sync, changes = pending dry run,
@@ -38,7 +42,8 @@ from pathlib import Path
 CANONICAL_SKILLS = ("plan-loop", "welcome", "goodbye", "sup", "content-loop", "search-audit",
                     "site-check-up", "ui-optimization", "artifact-gen", "diagram-gen", "image-gen",
                     "video-gen", "audio-gen", "ops-triage", "wp-live-change")
-SKIP_PARTS = {"outputs", "state", "__pycache__", ".pytest_cache", "node_modules"}
+SKIP_PARTS = {"outputs", "__pycache__", ".pytest_cache", "node_modules"}
+RETIRED = "state"  # legacy runtime-data folder; never copied, pruned only when empty
 REPO = Path(__file__).resolve().parents[1]
 
 
@@ -56,7 +61,7 @@ def skill_files(src: Path) -> list[Path]:
         rel = p.relative_to(src)
         if not p.is_file() or rel.name == "LOCAL.md" or p.suffix == ".pyc":
             continue
-        if set(rel.parts[:-1]) & SKIP_PARTS:
+        if set(rel.parts[:-1]) & SKIP_PARTS or rel.parts[0] == RETIRED:
             continue
         out.append(rel)
     return out
@@ -118,11 +123,32 @@ def stale(source: Path, skills: list[str], targets: list[Path]) -> list[dict]:
                 rel = p.relative_to(dst_dir)
                 if not p.is_file() or p.is_symlink() or rel.name == "LOCAL.md":
                     continue
-                if set(rel.parts[:-1]) & SKIP_PARTS:
+                if set(rel.parts[:-1]) & SKIP_PARTS or rel.parts[0] == RETIRED:
                     continue
                 if rel.as_posix() not in keep:
                     out.append({"skill": skill, "dst": str(p)})
     return out
+
+
+def retired_state(skills: list[str], targets: list[Path], source: Path) -> tuple[list[str], list[str]]:
+    """Leftover `state/` folders in targets: (removable = empty or only .gitkeep, kept = real data)."""
+    removable, kept = [], []
+    for skill in skills:
+        for root in targets:
+            d = root / skill / RETIRED
+            try:
+                if root.resolve() == source.resolve() or not d.is_dir() or d.is_symlink():
+                    continue
+            except OSError:
+                continue
+            files = [p for p in d.rglob("*") if p.is_file()]
+            (removable if all(p.name == ".gitkeep" for p in files) else kept).append(str(d))
+    return removable, kept
+
+
+def remove_dirs(dirs: list[str]) -> None:
+    for d in dirs:
+        shutil.rmtree(d)
 
 
 def remove(stale_files: list[dict]) -> None:
@@ -156,22 +182,25 @@ def run(source: Path, home: Path, skills: list[str] | None = None, project: Path
             targets.append(proj)
     if not source.is_dir():
         return {"status": "fail", "source": str(source), "applied": False, "count": 0, "changes": [],
+                "pruned": [], "pruned_state": [], "state_kept": [],
                 "errors": [f"source directory missing: {source}"]}
-    changes, errors, pruned = [], [], []
+    changes, errors, pruned, state_dirs, state_kept = [], [], [], [], []
     try:
         changes, errors = plan(source, skills, targets)
         if prune:
             pruned = stale(source, skills, targets)
+            state_dirs, state_kept = retired_state(skills, targets, source)
         if write and not errors:
             apply(changes)
             remove(pruned)
+            remove_dirs(state_dirs)
     except OSError as exc:
         errors.append(f"sync failed: {exc}")
-    pending = changes or pruned
+    pending = changes or pruned or state_dirs
     status = "fail" if errors else ("applied" if write and pending else "pass" if not pending else "changes")
     return {"status": status, "source": str(source), "skills": skills, "targets": [str(t) for t in targets],
             "applied": bool(write and not errors), "count": len(changes), "changes": changes,
-            "pruned": pruned, "errors": errors}
+            "pruned": pruned, "pruned_state": state_dirs, "state_kept": state_kept, "errors": errors}
 
 
 def openbot_dist(source: Path, skills: list[str], out: Path) -> list[str]:
@@ -216,7 +245,10 @@ def main(argv=None) -> int:
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
-        print(f"{res['status']}: {res['count']} file(s) to copy, {len(res['pruned'])} to prune")
+        print(f"{res['status']}: {res['count']} file(s) to copy, {len(res['pruned'])} to prune, "
+              f"{len(res['pruned_state'])} empty state/ to remove")
+        for d in res["state_kept"]:
+            print(f"  state/ with data left in place (move it into outputs/): {d}")
         for e in res["errors"]:
             print(f"  error: {e}")
     return 1 if res["status"] == "fail" else 0

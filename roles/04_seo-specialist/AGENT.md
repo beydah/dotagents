@@ -36,7 +36,7 @@ Decides alone:
 ## Skills and flows
 
 - Skills: search-audit, site-check-up, content-loop, image-gen, artifact-gen, welcome, goodbye, sup
-- Flows: site-health-check, content-creation, release-artifact, daily-cycle
+- Flows: check-site-health, create-content, publish-artifact, run-daily-cycle
 
 ## Tools and scripts
 

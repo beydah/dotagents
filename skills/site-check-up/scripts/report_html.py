@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render findings.json into one self-contained HTML report (one section per site).
+"""Render findings.toon (or .json) into one self-contained HTML report (one section per site).
 
 Per site: metric cards (pages, LCP p75, TTFB p75, weight p75), findings table (severity, what,
 where, evidence) and a numbered action list. Screenshots referenced as evidence are embedded as
@@ -7,7 +7,7 @@ base64 JPEG (Pillow optional, used to shrink them); the file stays under --max-m
 images when needed. Light theme, system fonts; brand tokens can come from LOCAL.md via --css.
 
 Usage:
-  python report_html.py --findings outputs/YYMMDD/findings.json --out outputs/YYMMDD/report.html [--title "Site check-up"] --json
+  python report_html.py --findings outputs/YYMMDD/findings.toon --out outputs/YYMMDD/report.html [--title "Site check-up"] --json
   python report_html.py --selftest --json
 """
 from __future__ import annotations
@@ -20,6 +20,30 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+
+
+def toon_codec():
+    """TOON codec shared through the sibling welcome skill (same audited implementation)."""
+    folder = Path(__file__).resolve().parents[2] / "welcome" / "scripts"
+    if not (folder / "_toon.py").is_file():
+        raise ValueError("Sync the welcome skill alongside this skill for TOON support.")
+    sys.path.insert(0, str(folder))
+    try:
+        import _toon
+        return _toon
+    finally:
+        sys.path.pop(0)
+
+
+def read_data(p: Path):
+    """Read a .toon or .json file (chosen by extension)."""
+    text = Path(p).read_text(encoding="utf-8")
+    return toon_codec().loads(text) if str(p).endswith(".toon") else json.loads(text)
+
+
+def write_data(p: Path, data) -> None:
+    text = toon_codec().dumps(data) + "\n" if str(p).endswith(".toon") else json.dumps(data, ensure_ascii=False, indent=2)
+    Path(p).write_text(text, encoding="utf-8")
 
 CSS = """:root{--bg:#f9fafb;--card:#fff;--line:#e5e7eb;--ink:#111827;--mute:#6b7280;--ro:#be123c;--am:#b45309;--bl:#1d4ed8;--em:#047857}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -81,7 +105,7 @@ def render(data: dict, title: str, base: Path, images: bool = True, css: str = "
 
 
 def build(findings: Path, out: Path, title: str, max_mb: float = 14, css: str = "") -> dict:
-    data = json.loads(findings.read_text(encoding="utf-8"))
+    data = read_data(findings)
     doc = render(data, title, findings.parent, True, css)
     dropped = False
     if len(doc.encode()) > max_mb * 1024 * 1024:

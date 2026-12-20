@@ -1,0 +1,66 @@
+name: onboard-new-project
+version: 3
+description: "First-time setup of the kit in a repository - bootstrap .agents/, adopt a role, record a git baseline, audit agent configuration and privacy."
+trigger: "First `/welcome` in a repository without role memory, or \"set this project up for agents\"."
+est_time: 20-30 min
+skills[2]: welcome,plan-loop
+tools[6]:
+  - skill_sync.py
+  - skill_parity_check.py
+  - agents_layout_audit.py
+  - role_contract_audit.py
+  - privacy_guard_audit.py
+  - tools_audit.py
+roles[3]: 01_product-manager,08_devops-engineer,10_personal-assistant
+note: "Run commands from the kit root (flow_run.py uses it as the working directory); `<project>` is the absolute path of the repository being onboarded, whose kit copy lives in `<project>/.agents/`."
+purpose: "Turn a bare repository into one an agent can work in safely: roles adopted, rules written down, git baseline recorded, agent configuration and privacy audited."
+use_when[1]:
+  - "First `/welcome` in a repository (the skill detects no role memory), or an explicit \"set this project up for agents\"."
+avoid_when[2]:
+  - "The repository already has role memory and skill outputs: run `/welcome` in returning mode (it writes the \"where were we\" brief) or start `run-daily-cycle`."
+  - "Read-only exploration of someone else's repository: onboarding writes files."
+inputs[3]:
+  - A repository with git initialized (or permission to run `git init`).
+  - The role to adopt (default `01_product-manager`; see `roles/`).
+  - "Optional: build/test commands and site URLs for `LOCAL.md`."
+steps[15]{id,kind,auto,text,run}:
+  s1,tool,true,Check the kit layout before copying anything from it.,python tools/agents_layout_audit.py --root . --json
+  s2,tool,true,Dry-run the skill sync and read which harness copies are missing or stale.,python tools/skill_sync.py --json
+  s3,approval,false,Ask before installing the skills globally; after a yes run `python tools/skill_sync.py --install-global --json`.,""
+  s4,tool,true,Prove every installed skill copy matches the canonical one.,python tools/skill_parity_check.py --require-all --json
+  s5,script,true,"Detect first-time versus returning mode; if returning, stop and follow the returning path of skill `welcome`.",python skills/welcome/scripts/first_time_detect.py --root <project> --json
+  s6,command,false,Record the git baseline and ask whether to commit or stash first if the tree is dirty.,git -C <project> status --porcelain
+  s7,script,true,Dry-run the `.agents/` bootstrap including the role skeleton and review what it would create.,python skills/welcome/scripts/agents_bootstrap.py --root <project> --role <NN_role-name> --json
+  s8,script,false,"Create the missing folders, files and role skeleton after the review.",python skills/welcome/scripts/agents_bootstrap.py --root <project> --role <NN_role-name> --write
+  s9,skill,false,"Invoke skill `welcome` in first-time mode to adopt the role, fill `KNOWLEDGE.toon` from the repository and write the baseline as the first `MEMORY.toon` entry.",""
+  s10a,script,true,Audit the agent configuration files of the project.,python skills/welcome/scripts/ai_config_audit.py --root <project> --json
+  s10b,tool,true,Audit privacy (add `--deny-term <word>` for each private name that must never appear).,python tools/privacy_guard_audit.py --root <project> --json
+  s10c,tool,true,Check the new role folders against the role contract.,python tools/role_contract_audit.py --root <project>/.agents --json
+  s11,manual,false,"Create `<project>/.agents/LOCAL.md` with the commands, URLs and paths found in step s9.",""
+  s12,command,false,"Run the kit's static contract tests, then the project's own tests if known.",python -m pytest tests -m static
+  s13,approval,false,"Propose three first tasks, write the accepted ones to `roles/<role>/TASKS.toon`, and hand larger goals to `plan-and-delegate-work`.",""
+failure[5]:
+  - "`agents_bootstrap.py` would overwrite an existing file: never force; show the diff and ask."
+  - "Not a git repo: ask before `git init`; without consent, onboard with a \"no baseline\" note."
+  - "`privacy_guard_audit.py` returns `fail` (secret, private path, tracked `.env`): untrack with `git rm --cached <file>`, add to `.gitignore`, and tell the user to rotate any credential that was ever committed. Do not print the secret value in chat or logs."
+  - "`role_contract_audit.py` fails (missing role file, case duplicate): re-run `agents_bootstrap.py --role <NN_role-name> --write` or rename; re-run before continuing."
+  - "Tests fail: report which, do not hide them; onboarding is not done with red tests."
+outputs[4]:
+  - "`roles/<role>/KNOWLEDGE.toon`, `MEMORY.toon`, `TASKS.toon` with real project facts."
+  - `LOCAL.md` and the `.agents/` surface.
+  - "Onboarding brief in chat: stack, risks, audit status, first tasks."
+  - `skills/welcome/outputs/context.toon` (written by the skill).
+done[5]:
+  - "Role files contain project facts, not template text."
+  - `MEMORY.toon` has a dated baseline entry.
+  - `ai_config_audit` and `privacy_guard_audit` have no `fail`; no secret is tracked.
+  - Static tests pass.
+  - The user saw the three proposed tasks; nothing was pushed to a remote.
+limits[3]:
+  - "Every write (bootstrap `--write`, global install, `LOCAL.md`, task files) is a manual or approval step."
+  - "No `git init`, commit or push without the user's yes."
+  - Never print a secret found by the privacy audit.
+related[3]{flow,why}:
+  draw-architecture-diagram,a first architecture diagram is a good onboarding output.
+  run-daily-cycle,the normal rhythm after onboarding.
+  plan-and-delegate-work,for the first large task.

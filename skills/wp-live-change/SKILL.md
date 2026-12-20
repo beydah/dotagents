@@ -43,13 +43,13 @@ role memory to update, and site-specific traps.
    rollback. One setting, snippet or widget per run, so a regression has one cause. Get the user's
    approval for this write; an earlier approval does not cover the next one.
 3. **Before-copy.** `python scripts/change_record.py backup ... --write` (or the editor copy). No
-   before-copy, no write. Read `references/rollback-and-records.md`.
+   before-copy, no write. Read `references/rollback-and-records.toon`.
 4. **Reach the target** through the transport ladder, highest working rung first, recording
-   `transport` and `transport_reason`. Read `references/transport-ladder.md`. Snippets, one-shot PHP and
-   mu-plugins: `references/wpcode-and-php.md`. Elementor data: `references/elementor-data.md`.
+   `transport` and `transport_reason`. Read `references/transport-ladder.toon`. Snippets, one-shot PHP and
+   mu-plugins: `references/wpcode-and-php.toon`. Elementor data: `references/elementor-data.toon`.
 5. **Purge and read back.** Purge in order (optimizer CSS/JS -> UCSS/CCSS -> page cache), warm, then
    verify anonymously: `python scripts/readback_check.py --url <page> --expect '<signature>' --assets
-   --mobile --json`. Visual changes: mobile, tablet, desktop. Read `references/cache-and-verification.md`.
+   --mobile --json`. Visual changes: mobile, tablet, desktop. Read `references/cache-and-verification.toon`.
 6. **Decide.** Read-back passes -> record. Read-back fails or a critical flow breaks -> roll back at
    once with the before-copy, verify the rollback, report. Do not retry the same write blindly.
 7. **Record.** One changelog line (`change_record.py log ... --write`), plus the role memory line if
@@ -76,35 +76,44 @@ The final message has four separate parts:
 - One-shot PHP snippets are deleted right after their single run and their absence is verified.
 - Stop on WAF responses (403/406/429): no retry loops, tell the user.
 
-## Harness notes
+## Environment
 
-| Harness | Skill location | Browser channel for rungs 1c/2 | Sub-agent tiers (small / medium / large) |
-|---|---|---|---|
-| Claude Code | `.agents/skills/wp-live-change/` or `~/.claude/skills/wp-live-change/` | built-in browser pane or Chrome DevTools MCP, in the user's logged-in tab | haiku / sonnet / opus |
-| Codex | repo `.agents/skills/` or `~/.codex/skills/wp-live-change/` | browser tool if configured, else hand rungs 1c/2 to the user | small / medium / large tier |
-| Gemini / Antigravity | repo `.agents/skills/` or `~/.gemini/antigravity/skills/wp-live-change/` | built-in browser agent | flash-lite / flash / pro |
-
-Keep writes in the main agent; sub-agents may read pages, screenshots and diffs.
+- Browser rungs (1c, 2) use whatever browser control the environment offers, in the user's
+  logged-in tab; with none, hand those rungs to the user.
+- Sub-agents, if the environment offers them, may read pages, screenshots and diffs (cheapest
+  capable model). Writes stay in the main agent.
 
 ## Files
 
 | File | Job |
 |---|---|
-| `references/transport-ladder.md` | Rungs, rules, discovery, cookie+nonce procedure, panel/FTP handoff |
-| `references/wpcode-and-php.md` | Lever choice, snippet review order, WPCode delivery with line patch, one-shot snippet, mu-plugins |
-| `references/elementor-data.md` | Signature identity, anchored patch vs gated replacement, editor and AJAX paths, element cache |
-| `references/cache-and-verification.md` | Purge order, warming, anonymous read-back, optimizer traps, done criteria |
-| `references/rollback-and-records.md` | Before-copy per channel, changelog line, rollback per channel, report, evidence discipline |
+| `references/transport-ladder.toon` | Rungs, rules, discovery, cookie+nonce procedure, panel/FTP handoff |
+| `references/wpcode-and-php.toon` | Lever choice, snippet review order, WPCode delivery with line patch, one-shot snippet, mu-plugins |
+| `references/elementor-data.toon` | Signature identity, anchored patch vs gated replacement, editor and AJAX paths, element cache |
+| `references/cache-and-verification.toon` | Purge order, warming, anonymous read-back, optimizer traps, done criteria |
+| `references/rollback-and-records.toon` | Before-copy per channel, changelog line, rollback per channel, report, evidence discipline |
 | `scripts/wp_surface.py` | Anonymous discovery: REST namespaces, cache headers, optimizer fingerprints, GraphQL probe |
-| `scripts/change_record.py` | `backup` (REST or editor copy -> `state/backups/`), `log` (changelog line) |
+| `scripts/change_record.py` | `backup` (REST or editor copy -> `outputs/backups/`), `log` (changelog line) |
 | `scripts/readback_check.py` | Anonymous cache-busted read-back: expected/absent marks, broken assets, mobile copy |
 | `scripts/snippet_tool.py` | `hash` (sha256/sha1/hash32), `patch`/`apply` line patches, `clashes` across PHP snippets |
-| `scripts/guarded_snippet.py` | `generate` and `lint` the one-shot guarded PHP snippet |
+| `scripts/guarded_snippet.py` | `generate` and `lint` the one-shot guarded PHP snippet; `render` the WPCode and mu-plugin templates |
 | `templates/change-plan.toon` | Plan for one change: target, channel, before-copy, approval, rollback |
 | `templates/verification-report.toon` | Evidence record: read-back, breakpoints, cache, changelog line, rollback |
-| `templates/wpcode-snippet.php` | Prefixed, guarded WPCode snippet skeleton with a read-back signature |
-| `templates/guarded-snippet.php` | One-shot snippet body wrapper (token, expiry, capability, run-once) |
-| `templates/mu-plugin.php` | mu-plugin skeleton for the owner to upload |
+| `templates/wpcode-snippet.toon` | New WPCode snippet: prefixed, guarded skeleton with a read-back signature (`render wpcode-snippet`) |
+| `templates/guarded-snippet.toon` | Rung 3 only: one-shot wrapper (token, expiry, capability, run-once), filled by `generate` |
+| `templates/mu-plugin.toon` | Rung 4 only: mu-plugin skeleton the owner uploads (`render mu-plugin`) |
 
-Selftests (offline, stdlib): each script with `--selftest --json` prints `{"status": "ok"}`. Scripts
-read only; they write local files only with `--write` and never write to the site.
+All templates are TOON. The three PHP skeletons keep their code in a `php` field next to the
+placeholders, delivery channel and rollback, so one record says how the file is used and undone;
+`guarded_snippet.py` writes the filled `.php` into `outputs/`.
+
+Selftests (offline, stdlib): each script with `--selftest --json` prints `{"status": "ok"}`; `tests/`
+holds one pytest file per script. Scripts read only; they write local files only with `--write`
+(to `outputs/`) and never write to the site. TOON templates are read through the sibling `welcome`
+skill's codec; install both together.
+
+## Outputs
+
+`outputs/` holds TOON records first (filled change plan and verification report), before-copies in
+`outputs/backups/` (git-ignored; may hold personal data) and generated `.php` files, which must stay
+PHP because WordPress runs them.

@@ -1,5 +1,7 @@
 incident: ""
 service: ""
 affected_users: ""
+start_utc: ""
 duration: ""
 severity: ""
+customer_visible: ""

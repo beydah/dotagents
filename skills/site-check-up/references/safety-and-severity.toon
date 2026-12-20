@@ -1,0 +1,23 @@
+purpose: "Live-server stop rules, severity scale, performance budgets and evidence rules. Applies to every run because the crawl hits production servers."
+load_when: before the first request of every run
+safety[6]{id,rule}:
+  S1,"One request at a time; at least delay_s between pages (default 3 s, minimum 1.5 s)."
+  S2,"Browser-like User-Agent, no cookies, no cache-busting query strings, no retries."
+  S3,"A 403/406/429, a WAF or CAPTCHA page, or 3 timeouts in a row stop the whole run (status blocked). Report site, URL and reason; do not change UA, rotate IPs, probe the firewall or retry."
+  S4,"Never fill forms, log in, add to cart, pay or solve CAPTCHAs. Browser verification only opens pages and reads them."
+  S5,Tracker and analytics requests are blocked in the browser audit so the run does not pollute statistics.
+  S6,The crawl list is approved by the user before any request (see crawl-and-selection.toon).
+severity[4]{level,meaning,examples}:
+  critical,page unusable or wrong for every visitor,"4xx/5xx, soft 404, empty page, unstyled page"
+  high,clearly broken for many visitors,"horizontal scroll, broken images, LCP > 4 s, CLS > 0.25"
+  medium,noticeable quality problem,"console/JS errors, missing JS or font, LCP 2.5-4 s, TTFB > 1.8 s, page > 5 MB, confirmed spelling error"
+  low,polish,minor visual notes
+budgets[4]{metric,limit,reported_as}:
+  LCP,<= 2.5 s,p75 per site
+  CLS,<= 0.1,p75 per site
+  TTFB,<= 1.8 s,p75 per site
+  transferred weight,<= 5 MB,p75 per site
+evidence[3]:
+  - "Every finding lists the affected pages and, where available, a screenshot path relative to the run folder."
+  - A spelling candidate becomes a finding only after a reviewer marked it error.
+  - Spot-check 3 findings against their screenshots before delivering.

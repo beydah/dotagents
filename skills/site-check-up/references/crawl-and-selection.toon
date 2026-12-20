@@ -1,0 +1,29 @@
+purpose: "How a run is configured, which pages are chosen and how the measuring scripts are run."
+load_when: "workflow steps 1-3 (config, selection, measure)"
+config_fields[8]{field,meaning,default}:
+  sites,name -> base URL,from LOCAL.md
+  pages_per_site,pages selected from each sitemap,"25"
+  delay_s,seconds between requests (min 1.5),"3"
+  dictionaries,word list files for spell_check --dict,none
+  report_title,report heading,Site check-up
+  checks,spelling design page console performance (subset allowed),all
+  review_groups,"site names per visual reviewer, at most 5 groups",one group per site
+  browser_pages_per_site,pages a verification sub-agent may open per site,"5"
+intake: "On first use copy templates/config.toon to outputs/config.toon and ask one round of at most 5 questions: sites, pages per site, spelling languages/word lists, report title, which checks. Durable project answers go to LOCAL.md."
+selection[3]{step,text}:
+  1,"Per site run the page selector if the project has it: python .agents/tools/site_page_select.py https://<site>/sitemap.xml --limit 25 --json. Without it, read the sitemap and pick the home page plus pages spread across sections (one or two per section, shallow depth first)."
+  2,"Put each selected list under sites.<name>.pages in RUN/selection.toon (shape: templates/selection.toon); every page row has url, section, reason."
+  3,Show a site x section table and wait for approval before crawling.
+measure[3]{script,run,writes,needs}:
+  http_probe.py,python $S/http_probe.py --selection RUN/selection.toon --out-dir RUN --delay 3 --json,RUN/probe.jsonl + page text files,stdlib
+  browser_audit.py,python $S/browser_audit.py --selection RUN/selection.toon --out-dir RUN --delay 3 --json,"RUN/browser.jsonl, shots/, sheets/",Playwright (optional; returns skipped without it)
+  spell_check.py,"python $S/spell_check.py --probe RUN/probe.jsonl --out RUN/spell.toon [--dict words.txt] --json",RUN/spell.toon,stdlib
+statuses[5]{status,action}:
+  ok,continue
+  partial,continue; some pages carry issues
+  blocked,"stop everything and report site, URL and reason (safety S3)"
+  skipped,"Playwright missing: continue on probe data and say so in the report"
+  error,"fix the input (paths, selection file) and rerun"
+notes[2]:
+  - "probe.jsonl and browser.jsonl stay JSON Lines: they are append-only streams written page by page, which makes --resume possible."
+  - For head/SEO signals on a few pages use python .agents/tools/page_head_check.py <url> --json when present; a full SEO audit is search-audit.

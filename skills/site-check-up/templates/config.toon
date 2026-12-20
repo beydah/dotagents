@@ -1,0 +1,10 @@
+sites[2]{name,base}:
+  main,"https://www.example.com"
+  shop,"https://shop.example.com"
+pages_per_site: 25
+delay_s: 3
+dictionaries: []
+report_title: Site check-up
+checks[5]: spelling,design,page,console,performance
+review_groups[2]: main,shop
+browser_pages_per_site: 5

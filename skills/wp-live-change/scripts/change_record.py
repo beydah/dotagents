@@ -9,7 +9,7 @@ Subcommands (read-only unless --write):
           and, with --write, append it to a Markdown changelog under a heading.
 
 Secrets: only env var names are passed; values are never printed or written. Backups go to the
-skill's state/ (git-ignored) unless --out points elsewhere; never commit them if they hold PII.
+skill's outputs/backups/ (git-ignored) unless --out points elsewhere; never commit them if they hold PII.
 
   python change_record.py backup --url "https://example.com/wp-json/wp/v2/pages/12?context=edit" \
       --auth-env WP_USERNAME:WP_APPLICATION_PASSWORD --label page-12 --write --json
@@ -34,7 +34,7 @@ import urllib.request
 from pathlib import Path
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
-DEFAULT_OUT = Path(__file__).resolve().parent.parent / "state" / "backups"
+DEFAULT_OUT = Path(__file__).resolve().parent.parent / "outputs" / "backups"
 
 
 def safe_label(s: str) -> str:

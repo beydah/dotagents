@@ -1,0 +1,16 @@
+purpose: "Which record is written at which stage, from symptom to closed incident."
+stages[8]{id,stage,record,template,done_when}:
+  1,Symptom,incident,incident.toon,"one sentence: what is broken, since when, what changed, who is affected"
+  2,Open record,incident,incident.toon,incident_new.py --write created the file
+  3,Evidence,timeline,timeline.toon,"UTC events with evidence refs; gaps listed"
+  4,Impact,impact-summary,impact-summary.toon,"service, users, duration, severity filled"
+  5,Hypotheses,incident,incident.toon,"1-3 hypotheses, each with a distinguishing check result"
+  6,Fix,recovery-plan,recovery-plan.toon,"steps, rollback, validation and approval recorded"
+  7,Verify,incident,incident.toon,the check that showed the symptom now passes; result pasted
+  8,Close,postmortem,postmortem.toon,"root cause, fix, prevention; status resolved; one MEMORY line; runbook entry if it can recur"
+severity[4]{level,meaning}:
+  sev1,full outage of a customer-facing service
+  sev2,partial outage or data at risk
+  sev3,degraded performance with a workaround
+  sev4,cosmetic or internal only
+status_values[4]: open,mitigated,resolved,monitoring

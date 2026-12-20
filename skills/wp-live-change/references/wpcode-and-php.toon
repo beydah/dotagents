@@ -1,0 +1,37 @@
+title: "WPCode snippets, one-shot PHP and mu-plugins"
+purpose: "Lever choice, snippet review order, WPCode delivery with line patch, one-shot snippet, mu-plugins"
+load_when: "any snippet, one-shot PHP or mu-plugin work"
+format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
+sections[6]{id,level,heading}:
+  intro,1,Overview
+  choosing-the-lever-for-a,2,Choosing the lever for a setting
+  review-order-for-global-snippets,2,Review order for global snippets
+  delivery-to-wpcode,2,Delivery to WPCode
+  one-shot-guarded-snippet-rung-3,2,One-shot guarded snippet (rung 3)
+  mu-plugins-rung-4,2,mu-plugins (rung 4)
+items[25]{section,kind,text}:
+  intro,p,"Read when the change is PHP, JS or CSS that runs on every request: WPCode snippets, a one-shot guarded snippet (ladder rung 3) or an mu-plugin handed to the user (rung 4)."
+  choosing-the-lever-for-a,ol,"Runtime filter in a snippet (`option_*`, `pre_option_*`, `theme_mod_*`): no database write; disabling the snippet is the full rollback. Preferred for settings."
+  choosing-the-lever-for-a,ol,"The plugin's own setting or documented filter, when it exists (cache exclusions, `data-no-lazy`)."
+  choosing-the-lever-for-a,ol,WP-CLI or REST when the value is registered and the user grants access.
+  choosing-the-lever-for-a,ol,"Admin UI, with a screenshot or copy of the old value first."
+  review-order-for-global-snippets,p,"Snippets run on every public request, so correctness beats speed."
+  review-order-for-global-snippets,ol,"Duplicate output: a filter hooked to several hooks may print the same `<style>`/`<script>` N times; use a static flag or enqueue once."
+  review-order-for-global-snippets,ol,"Network calls while rendering: none without a transient cache."
+  review-order-for-global-snippets,ol,"Hard-coded hosts: use `home_url()` and attachment helpers."
+  review-order-for-global-snippets,ol,"Early return: every filter returns at once when it has nothing to do (`is_admin()`, `wp_doing_ajax()`, `wp_doing_cron()`, `REST_REQUEST`, page conditions). Existing admin/AJAX/REST/feed guards on output buffers are never loosened: without them REST responses enter the buffer and automation breaks."
+  review-order-for-global-snippets,ol,"Micro-optimizations (merging regex passes) last: smallest gain, biggest regression risk."
+  review-order-for-global-snippets,p,"Code rules: one project prefix for every global name, guarded with `function_exists`; never define the same function in two snippets (WPCode evaluates snippets in one namespace - a clash is a fatal error and WPCode deactivates the snippet); sanitize input (`sanitize_text_field`, `absint`) and escape output (`esc_html`, `esc_attr`, `esc_url`). Start from `templates/wpcode-snippet.php`."
+  delivery-to-wpcode,p,"WPCode has no REST route. Delivery is the admin editor (rung 2):"
+  delivery-to-wpcode,ol,"Local gate: project tests for the snippet contract, `php -l` if PHP CLI exists (say so if it does not), `python scripts/snippet_tool.py clashes src/wpcode/*.php --json` passes."
+  delivery-to-wpcode,ol,"Open the snippet editor, read the live content and back it up (`scripts/change_record.py backup --from-file`). Compare hashes: `snippet_tool.py hash --file live.php --strip-php-open` vs the repo file. If live drifted from the repo's last deployed version, resolve the drift before patching."
+  delivery-to-wpcode,ol,"Small change: build a line patch (`snippet_tool.py patch --base live.php --new repo.php`) and apply it in the editor through CodeMirror (`document.querySelector('.CodeMirror').CodeMirror`: `getValue()`, apply ops, `setValue()`, `save()`), then press Update. Large change: ask the user before pasting whole files. Never smuggle code through media uploads or chunked transfers."
+  delivery-to-wpcode,ol,"Read back: reload the editor page, hash the textarea (`getValue()`), compare with `expected`. Confirm the snippet is still active - WPCode switches a snippet off after a PHP error."
+  delivery-to-wpcode,ol,"Purge caches in the right order, then verify the effect anonymously (`references/cache-and-verification.toon`)."
+  delivery-to-wpcode,p,"A commit is not a deployment: repo and live are separate evidence layers and are verified separately."
+  one-shot-guarded-snippet-rung-3,p,For a change no REST route or screen reaches.
+  one-shot-guarded-snippet-rung-3,ol,"Write the body: read the before-state into `$result['before']`, change, read into `$result['after']`."
+  one-shot-guarded-snippet-rung-3,ol,"`python scripts/guarded_snippet.py generate --prefix <p> --body body.php --write --json`, then `lint` it; `risky_calls` need an explicit reason in the plan."
+  one-shot-guarded-snippet-rung-3,ol,"With approval, add it as a WPCode PHP snippet (or a temporary mu-plugin via the user), open the trigger URL once in the logged-in tab, save the JSON result as evidence."
+  one-shot-guarded-snippet-rung-3,ol,"Delete the snippet immediately, then prove it is gone: the trigger URL returns the normal page and `readback_check.py --absent <token>` passes. Record both in the changelog line."
+  mu-plugins-rung-4,p,"Fill `templates/mu-plugin.toon (php field)`, one concern per file. The user uploads it to `wp-content/mu-plugins/` through the panel or FTP after downloading any existing file with the same name. Rollback is deleting or renaming the file; mu-plugins cannot be deactivated in wp-admin."

@@ -15,77 +15,69 @@ description: >
 
 # site-check-up
 
-Python measures, cheap sub-agents judge screenshots, the calling model orchestrates and
-verifies. Screenshots never enter the manager's context; reviewers return JSON files, not prose.
+Python measures, cheap sub-agents judge screenshots, the calling model orchestrates and verifies.
+Screenshots never enter the orchestrator's context; reviewers return TOON files, not prose.
 
 ## Before the first request
 
-- Read `LOCAL.md` (sites, pages per site, dictionaries, report title, publish target).
-- Read `references/safety-and-severity.md`: its stop rules apply to every run, because the
+- Read `LOCAL.md` (sites, pages per site, dictionaries, report title, publish target); it wins on
+  conflict.
+- Read `references/safety-and-severity.toon`. Its stop rules apply to every run, because the
   crawl hits production servers.
-- Harnesses: Claude Code, Codex and Antigravity/Gemini run this from `.agents/skills/` or their
-  global folder (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/antigravity/skills`). Cursor
-  and MiniMax Code read `~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`; OpenBot
-  imports zipped skills. Reviewer tier: smallest model (haiku / sol / flash_lite).
+- Reviewers and verifiers are sub-agents if the environment offers them (cheapest capable
+  model); otherwise do those waves yourself, one site at a time.
 
 Paths: `RUN = .agents/skills/site-check-up/outputs/<YYMMDD>/` (one folder per run),
 `S = .agents/skills/site-check-up/scripts`.
 
 ## Workflow
 
-1. Config. On first use copy `templates/config.example.json` to `state/config.json` and ask one
-   round of at most 5 questions: sites, pages per site, spelling languages/word lists, report
-   title, which checks. Project answers go to `LOCAL.md`.
-2. Select pages and get approval. Per site:
-   `python .agents/tools/site_page_select.py https://<site>/sitemap.xml --limit 25 --json`.
-   Put each `selected` array under `sites.<name>.pages` in `RUN/selection.json`
-   (shape: `templates/selection.example.json`). Show a site x section table and wait for
-   approval before crawling.
-3. Measure (serial, background-friendly):
-   ```bash
-   python $S/http_probe.py    --selection RUN/selection.json --out-dir RUN --delay 3 --json   # stdlib
-   python $S/browser_audit.py --selection RUN/selection.json --out-dir RUN --delay 3 --json   # Playwright, optional
-   python $S/spell_check.py   --probe RUN/probe.jsonl --out RUN/spell.json [--dict words.txt] --json
-   ```
-   `status: blocked` from either crawler means stop everything and report site, URL and reason.
-   Without Playwright `browser_audit.py` returns `skipped`; continue on probe data and say so.
-   For head/SEO signals on a few pages: `python .agents/tools/page_head_check.py <url> --json`.
-4. Visual review wave (parallel, no network, at most 5 sub-agents, smallest tier). One
-   sub-agent per `review_groups` entry, briefed with `templates/reviewer-prompt.toon`; each reads
-   its contact sheets (`RUN/sheets/`) and spelling candidates and writes `RUN/review-<n>.json`
-   per `templates/review.schema.json`.
-5. Browser verification wave (sequential, optional). One sub-agent at a time opens at most
-   `browser_pages_per_site` suspicious pages, confirms or drops each finding and lists them in
-   `browser_checked`. No forms, logins or payments.
-6. Merge, report, deliver:
-   ```bash
-   python $S/findings_merge.py --dir RUN --json
-   python $S/report_html.py --findings RUN/findings.json --out RUN/report.html --title "<title> <YYMMDD>" --json
-   ```
-   Spot-check 3 findings against their screenshots before delivering.
+1. Config: copy `templates/config.toon` to `outputs/config.toon` on first use and ask the
+   intake round in `references/crawl-and-selection.toon` (`intake`).
+2. Select pages into `RUN/selection.toon` (shape `templates/selection.toon`) and get approval:
+   `references/crawl-and-selection.toon` (`selection`).
+3. Measure serially with `http_probe.py`, `browser_audit.py` (optional, Playwright) and
+   `spell_check.py`; commands and status handling: `references/crawl-and-selection.toon`
+   (`measure`, `statuses`). `status: blocked` stops the whole run.
+4. Visual review wave: at most 5 parallel reviewers, one per `review_groups` entry, briefed
+   with `templates/reviewer-prompt.toon` and checks V1-V5 of
+   `references/review-checklists.toon`; each writes `RUN/review-<n>.toon` per
+   `templates/review-schema.toon`.
+5. Browser verification wave (optional, sequential): checks B1-B5 of
+   `references/review-checklists.toon`. No forms, logins or payments.
+6. Merge, report, deliver: `findings_merge.py` -> `RUN/findings.toon`, `report_html.py` ->
+   `RUN/report.html`; spot-check 3 findings against their screenshots. Details and the chat
+   summary: `references/report-format.toon`.
+7. Retest after fixes: `references/retest.toon`, recorded with `templates/retest-report.toon`.
 
-## Output contract
+## Outputs
 
-In chat: per site the critical/high counts and the top 3 actions, plus the report path (or the
-published link if `LOCAL.md` names a publish target; save the HTML locally in the same step).
-Retests use `templates/retest-report.toon`; worked review examples are the `references/example-*.toon`
-files. Reusable records are TOON; the report stays HTML.
+Records are TOON (`config`, `selection`, `spell`, `review-*`, `findings`, `retest`); the
+crawlers' page streams stay JSON Lines (`probe.jsonl`, `browser.jsonl`) so runs can resume.
+The deliverable report stays HTML because it embeds evidence screenshots and is opened or
+published for people; save it locally even when publishing.
 
-## File map
+## Files
 
-| Path | Purpose |
+| Path | Use |
 |---|---|
+| `references/safety-and-severity.toon` | stop rules, severity scale, budgets, evidence rules (every run) |
+| `references/crawl-and-selection.toon` | config fields, intake, page selection, measure commands, statuses |
+| `references/review-checklists.toon` | reviewer and verifier checks, example records |
+| `references/report-format.toon` | findings fields, report build, chat summary |
+| `references/retest.toon` | retest procedure and example |
+| `templates/config.toon` | run config (step 1) |
+| `templates/selection.toon` | approved page list (step 2) |
+| `templates/reviewer-prompt.toon` | brief for each visual reviewer (step 4) |
+| `templates/review-schema.toon` | shape of each reviewer's output (step 4) |
+| `templates/retest-report.toon` | retest record (step 7) |
 | `scripts/http_probe.py` | stdlib crawl: status, soft 404, empty page, slow HTML, missing home assets, page text |
 | `scripts/browser_audit.py` | Playwright: console/JS errors, overflow, broken images, LCP/CLS/TTFB, screenshots, contact sheets |
-| `scripts/spell_check.py` | Mojibake, repeated words, placeholders, unknown words vs. word lists |
-| `scripts/findings_merge.py` | Group issues per site, add actions/owners/evidence -> `findings.json` |
-| `scripts/report_html.py` | Self-contained HTML report |
-| `references/safety-and-severity.md` | Stop rules, severity scale, performance budgets |
-| `references/example-*.toon` | Keyboard, link, mobile review and retest report examples |
-| `templates/config.example.json` | Run config (sites, limits, review groups) |
-| `templates/selection.example.json` | Shape of `selection.json` |
-| `templates/review.schema.json` | Reviewer output contract |
-| `templates/reviewer-prompt.toon` | Brief for the visual reviewer sub-agents |
-| `templates/retest-report.toon` | Retest record after fixes |
+| `scripts/spell_check.py` | mojibake, repeated words, placeholders, unknown words vs. word lists |
+| `scripts/findings_merge.py` | group issues per site, add actions/owners/evidence -> `findings.toon` |
+| `scripts/report_html.py` | self-contained HTML report from `findings.toon` (or `.json`) |
 
-Every script supports `--json` (with `status`) and an offline `--selftest --json`.
+Every script supports `--json` (with `status`) and an offline `--selftest`; selection,
+review, spelling and findings files may be `.toon` or `.json` (by extension). TOON support
+comes from the sibling `welcome` skill (`welcome/scripts/_toon.py`). Tests:
+`python -m pytest skills/site-check-up/tests -q` from the kit root.

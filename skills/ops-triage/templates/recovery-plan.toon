@@ -1,5 +1,7 @@
 incident: ""
 owner: ""
+approved_by: ""
 steps: []
 rollback: []
 validation: []
+risk: ""

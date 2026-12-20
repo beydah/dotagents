@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Merge probe, browser, spell and reviewer files of one run into findings.json (read-only except --out).
+"""Merge probe, browser, spell and reviewer files of one run into findings.toon (writes only the --out file).
 
 Inputs in --dir (all optional except at least one of probe/browser):
   probe.jsonl      http_probe.py rows          browser.jsonl   browser_audit.py rows
-  spell.json       spell_check.py candidates   review-*.json   sub-agent verdicts (templates/review.schema.json)
+  spell.toon|json  spell_check.py candidates   review-*.toon|json  sub-agent verdicts (templates/review-schema.toon)
 Same issue type on several pages of a site becomes ONE finding listing the pages; spell candidates
 count only when a reviewer marked them "error". Every finding gets an action item, an owner role
 (developer / designer / content) and evidence (screenshot paths, detail lines).
 
-Output: findings.json = {generated, sites:{name:{metrics, findings[], actions[]}}, totals}.
+Output: findings.toon (default; .json if --out says so) = {generated, sites:{name:{metrics, findings[], actions[]}}, totals}.
 Usage:
-  python findings_merge.py --dir outputs/YYMMDD [--out outputs/YYMMDD/findings.json] --json
+  python findings_merge.py --dir outputs/YYMMDD [--out outputs/YYMMDD/findings.toon] --json
   python findings_merge.py --selftest --json
 """
 from __future__ import annotations
@@ -22,6 +22,30 @@ import sys
 import tempfile
 from collections import defaultdict
 from pathlib import Path
+
+
+def toon_codec():
+    """TOON codec shared through the sibling welcome skill (same audited implementation)."""
+    folder = Path(__file__).resolve().parents[2] / "welcome" / "scripts"
+    if not (folder / "_toon.py").is_file():
+        raise ValueError("Sync the welcome skill alongside this skill for TOON support.")
+    sys.path.insert(0, str(folder))
+    try:
+        import _toon
+        return _toon
+    finally:
+        sys.path.pop(0)
+
+
+def read_data(p: Path):
+    """Read a .toon or .json file (chosen by extension)."""
+    text = Path(p).read_text(encoding="utf-8")
+    return toon_codec().loads(text) if str(p).endswith(".toon") else json.loads(text)
+
+
+def write_data(p: Path, data) -> None:
+    text = toon_codec().dumps(data) + "\n" if str(p).endswith(".toon") else json.dumps(data, ensure_ascii=False, indent=2)
+    Path(p).write_text(text, encoding="utf-8")
 
 SEV_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 # type -> (category, title, action, owner)
@@ -53,7 +77,7 @@ def read_jsonl(p: Path) -> list[dict]:
 
 def read_json(p: Path, default=None):
     try:
-        return json.loads(p.read_text(encoding="utf-8"))
+        return read_data(p)
     except (OSError, ValueError):
         return default
 
@@ -65,8 +89,9 @@ def pct(vals, p):
 
 def merge(d: Path) -> dict:
     rows = read_jsonl(d / "probe.jsonl") + read_jsonl(d / "browser.jsonl")
-    spell = (read_json(d / "spell.json", {}) or {}).get("sites", {})
-    reviews = [read_json(p, {}) for p in sorted(d.glob("review-*.json"))]
+    spell_file = d / "spell.toon" if (d / "spell.toon").is_file() else d / "spell.json"
+    spell = (read_json(spell_file, {}) or {}).get("sites", {})
+    reviews = [read_json(p, {}) for p in sorted([*d.glob("review-*.toon"), *d.glob("review-*.json")])]
     groups: dict = defaultdict(lambda: defaultdict(lambda: {"pages": [], "detail": [], "evidence": [], "sev": "low", "msgs": []}))
     metrics = defaultdict(lambda: {"pages": set(), "lcp": [], "ttfb": [], "weight": []})
     shots_by_url = {}
@@ -153,8 +178,8 @@ def main(argv=None) -> int:
         res = {"status": "error", "error": "--dir must be an existing run folder"}
     else:
         data = merge(a.dir)
-        out = a.out or a.dir / "findings.json"
-        out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        out = a.out or a.dir / "findings.toon"
+        write_data(out, data)
         res = {"status": "ok" if data["sites"] else "warn", "sites": len(data["sites"]), "totals": data["totals"], "output": str(out)}
     print(json.dumps(res, ensure_ascii=False, indent=2) if a.json else res["status"])
     return 1 if res["status"] in ("error", "fail") else 0

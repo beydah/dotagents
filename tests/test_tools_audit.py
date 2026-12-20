@@ -155,12 +155,34 @@ def load_codec():
     return module
 
 
-@pytest.mark.parametrize("folder", ["references", "scripts", "templates"])
+def test_skill_tests_markers_are_audited(tmp_path):
+    mod = load()
+    t, tests = layout(tmp_path, {"good": VALID})
+    sk = tmp_path / "skills" / "demo" / "tests"
+    sk.mkdir(parents=True)
+    (sk / "test_a.py").write_text(TEST, encoding="utf-8")
+    (sk / "test_b.py").write_text("def test_x():\n    pass\n", encoding="utf-8")
+    res = mod.audit(t, tests, skills_dir=tmp_path / "skills")
+    assert res["skill_test_count"] == 2 and res["issues"] == ["demo/tests/test_b.py: no pytest.mark.static / pytest.mark.live marker"]
+
+
+_IGNORED = {"__pycache__", ".gitkeep", ".pytest_cache"}
+
+
+@pytest.mark.parametrize("folder", ["references", "scripts", "templates", "tests"])
 def test_skill_inventory(folder):
     for root in SKILLS.glob("*/SKILL.md"):
-        entries = [p for p in (root.parent / folder).iterdir()
-                   if p.name not in {"__pycache__", ".gitkeep", ".pytest_cache"}]
-        assert len(entries) == 5, (root, entries)
+        entries = [p for p in (root.parent / folder).iterdir() if p.name not in _IGNORED] \
+            if (root.parent / folder).is_dir() else []
+        assert len(entries) == 5, (root.parent.name, folder, [p.name for p in entries])
+        if folder in ("references", "templates"):
+            assert len({p.suffix for p in entries}) == 1, (root.parent.name, folder, [p.name for p in entries])
+        if folder == "tests":
+            assert all(p.name.startswith("test_") and p.suffix == ".py" for p in entries), root.parent.name
+
+
+def test_skill_state_folder_is_retired():
+    assert not [p.parent.name for p in SKILLS.glob("*/state")]
 
 
 @pytest.mark.parametrize("folder", ["references", "templates"])
@@ -193,3 +215,11 @@ def test_role_template_contract():
         if row["name"].endswith(".toon"):
             body = row["body"].replace("{{ROLE}}", "01_demo").replace("{{DATE}}", "2026-12-13")
             assert _toon.loads(body)["role"] == "01_demo"
+
+
+def test_pytest_ini_collects_skill_tests():
+    import configparser
+    ini = configparser.ConfigParser()
+    ini.read(TOOL.parents[1] / "pytest.ini", encoding="utf-8")
+    assert ini["pytest"]["testpaths"].split() == ["tests", "skills"]
+    assert "importlib" in ini["pytest"]["addopts"]

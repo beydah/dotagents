@@ -1,0 +1,51 @@
+title: AEO Checklist (Answer Engine Optimization)
+purpose: "AEO signals: question coverage, answer formatting, FAQ, voice, entity support, per-page checks, measurement, scoring hints"
+load_when: "workflow step 3: AEO analysis"
+format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
+sections[9]{id,level,heading}:
+  intro,1,Overview
+  1-question-coverage,2,1. Question coverage
+  2-answer-formatting,2,2. Answer formatting
+  3-faq-sections,2,3. FAQ sections
+  4-voice-search-readiness,2,4. Voice search readiness
+  5-entity-and-trust-support,2,5. Entity and trust support
+  6-checks-per-page,2,6. Checks per page
+  7-measurement,2,7. Measurement
+  scoring-hints,2,Scoring hints
+items[36]{section,kind,text}:
+  intro,p,"AEO targets direct-answer surfaces: featured snippets, People Also Ask, AI answer boxes and voice assistants. Content must be extractable: a question, a short complete answer, supporting detail."
+  1-question-coverage,li,"Identify target questions from People Also Ask, autocomplete, support tickets, sales calls, Search Console queries. Cover who/what/when/where/why/how and comparison (\"X vs Y\") questions."
+  1-question-coverage,li,"One question per heading (H2/H3) phrased naturally (\"How long does X take?\")."
+  1-question-coverage,li,"Long-tail, conversational phrasing for voice."
+  2-answer-formatting,table-head,Surface | Pattern
+  2-answer-formatting,row,"Paragraph snippet | Direct answer of about 40-60 words directly under the question heading, then elaboration"
+  2-answer-formatting,row,"Definition | \"X is ...\" in the first sentence"
+  2-answer-formatting,row,List snippet | Ordered list for steps; bulleted list for options; 5-8 items; parallel phrasing
+  2-answer-formatting,row,"Table snippet | Clean HTML `<table>` with header row for comparisons, specs, prices"
+  2-answer-formatting,row,"Video | Chapters/key moments, transcript on page"
+  2-answer-formatting,p,"Rules: answer first, context after; one idea per paragraph; avoid pronouns that need earlier context; include units, dates and names."
+  3-faq-sections,li,"Real FAQs on the page, visible to users, answers 1-3 sentences with a link to depth. Do not hide answers or stuff keyword questions."
+  3-faq-sections,li,"FAQPage markup, if used, matches visible text. Google restricted FAQ rich results to well-known government and health sites in 2023 and stopped showing FAQ rich results entirely on 2026-05-07 (documentation and Search Console / Rich Results Test support removed in 2026). The FAQPage type itself is not invalid and other engines may still parse it, but never report FAQ markup as a Google rich-result win; mark it low priority. The visible FAQ content still matters for users and answer extraction."
+  3-faq-sections,li,"HowTo rich results were removed from Google Search in 2023; keep step content as visible ordered lists, and treat HowTo markup as optional."
+  4-voice-search-readiness,li,"Conversational, concise answers readable aloud in under about 30 seconds."
+  4-voice-search-readiness,li,"Local intent: Google Business Profile complete, NAP consistent, `LocalBusiness` schema, opening hours, \"near me\" phrasing in content where genuine."
+  4-voice-search-readiness,li,Speakable markup (`SpeakableSpecification`) is documented by Google for news publishers (limited availability); mention only if relevant and check the current documentation.
+  4-voice-search-readiness,li,"Mobile-friendly, fast pages (voice is mostly mobile)."
+  5-entity-and-trust-support,li,Author and organization signals (see `geo-checklist.toon`).
+  5-entity-and-trust-support,li,Sources cited next to claims; dates visible.
+  6-checks-per-page,li,"[ ] Question heading present, answer immediately below."
+  6-checks-per-page,li,"[ ] Answer length in the snippet-friendly range."
+  6-checks-per-page,li,"[ ] Lists/tables are real HTML elements, not images."
+  6-checks-per-page,li,"[ ] Page type fits the query (guide, comparison, definition, local)."
+  6-checks-per-page,li,"[ ] No answer hidden in tabs, accordions that load on click, or images."
+  6-checks-per-page,li,"[ ] Internal links from related pages with question-like anchors."
+  7-measurement,li,"Search Console: queries phrased as questions, impressions on snippet-eligible pages."
+  7-measurement,li,"Manual SERP checks for target queries: who owns the snippet and its format."
+  7-measurement,li,Rich Results Test for any markup used (note it no longer tests FAQ).
+  scoring-hints,p,"1-3: no question-shaped content, walls of text. 4-5: some definitions, no structure. 6-7: question headings and some lists. 8-9: consistent answer-first format, FAQs, tables, voice-friendly. 10: owns snippets for target queries."
+  scoring-hints,p,"Last verified: 2026-12-06"
+  scoring-hints,p,"Sources:"
+  scoring-hints,li,"https://developers.google.com/search/docs/appearance/structured-data/faqpage"
+  scoring-hints,li,"https://developers.google.com/search/updates"
+  scoring-hints,li,"https://developers.google.com/search/docs/appearance/structured-data/search-gallery"
+  scoring-hints,li,"https://developers.google.com/search/docs/appearance/ai-features"

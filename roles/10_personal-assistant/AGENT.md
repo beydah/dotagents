@@ -36,7 +36,7 @@ Decides alone:
 ## Skills and flows
 
 - Skills: welcome, goodbye, sup, plan-loop, artifact-gen, content-loop
-- Flows: daily-cycle, new-project-onboarding
+- Flows: run-daily-cycle, onboard-new-project
 
 ## Tools and scripts
 

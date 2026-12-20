@@ -1,0 +1,6 @@
+sites:
+  main:
+    base: "https://www.example.com"
+    pages[2]{url,section,reason}:
+      "https://www.example.com/","",home page
+      "https://www.example.com/about/",about,section 'about' depth 1

@@ -1,0 +1,50 @@
+name: deliver-video
+version: 2
+description: "Edit real recorded footage into a delivery-ready social clip with skill `video-gen` in edit mode: analysis, transcript, approved cut list, vertical reframe, burned-in captions, loudness and a QA gate."
+trigger: "The user hands over raw footage and says \"edit this video\", \"cut a reel from this\", \"add captions\" or \"make it vertical\"."
+est_time: 45-120 min per clip
+skills[2]: video-gen,audio-gen
+tools: []
+roles[2]: 05_video-producer,02_content-editor
+note: Run commands from the kit root (flow_run.py uses it as the working directory); in a consumer project prefix paths with `.agents/`. `<work>` is `skills/video-gen/outputs/<YYYY-MM-DD>_<slug>/`; the raw footage is never modified.
+purpose: "Turn raw interviews, talks or event footage into short captioned clips that meet platform size, caption and loudness rules."
+use_when[1]: "Real recorded footage must be cut, reframed, captioned or loudness-fixed for delivery."
+avoid_when[2]:
+  - "Animated or typographic videos built from scratch: use `produce-short-video`."
+  - "Uploading: this flow never posts to a platform."
+inputs[3]:
+  - Raw video file(s) and speaker names or official spellings.
+  - "Platform, aspect ratio, target length per clip, caption language."
+  - "Brand caption style, fonts folder and optional music bed from `LOCAL.md`."
+steps[13]{id,kind,auto,text,run}:
+  s1,approval,false,"Ask the five intake questions of skill `video-gen` (edit mode) in one message (platform/format/length, purpose and message, source material, style and brand, delivery and constraints) and wait for answers or accepted defaults.",""
+  s2,script,true,"Probe the raw file for duration, size, fps, codecs and audio.",python skills/video-gen/scripts/edit_footage.py probe --input <raw.mp4> --json
+  s3,script,true,List scene-change times to find natural cut points.,python skills/video-gen/scripts/edit_footage.py scenes --input <raw.mp4> --json
+  s4,script,false,"Transcribe the footage to a word-timed JSON and SRT, asking before the first model download.",python skills/video-gen/scripts/edit_footage.py transcribe <raw.mp4> --out <work>/raw --language <lang> --json
+  s5,approval,false,Write the cut list `edl.json` from the transcript and show it to the user; do not cut before a clear yes.,""
+  s6,script,false,Cut one file per approved EDL row.,python skills/video-gen/scripts/edit_footage.py cut --input <raw.mp4> --segments <work>/edl.json --output <work>/cuts --json
+  s7,script,false,Join and reframe the cuts to the target size with a center crop.,python skills/video-gen/scripts/edit_footage.py concat --inputs <work>/cuts/01.mp4 --output <work>/clip.mp4 --size 1080x1920 --fit crop --json
+  s8,script,false,Build karaoke captions from the filled `templates/karaoke-spec.json`.,python skills/video-gen/scripts/edit_footage.py karaoke <work>/karaoke.json --out <work>/clip.ass --json
+  s9,script,true,Check that every spoken word has a caption cue.,python skills/video-gen/scripts/edit_footage.py coverage --transcript <work>/raw.json --subs <work>/clip.ass --offset <offset> --json
+  s10,script,false,Burn the captions into the picture.,python skills/video-gen/scripts/edit_footage.py burn --input <work>/clip.mp4 --subs <work>/clip.ass --output <work>/clip_subbed.mp4 --json
+  s11,script,false,Normalize loudness to -14 LUFS and -1 dBTP (first `duck` a music bed from skill `audio-gen` under the speech if one is used).,python skills/video-gen/scripts/edit_footage.py loudnorm --input <work>/clip_subbed.mp4 --output <work>/final.mp4 --target -14 --tp -1 --json
+  s12,script,true,"Run the QA gate on size, fps, pixel format, audio, loudness and true peak.",python skills/video-gen/scripts/edit_footage.py qa --input <work>/final.mp4 --size 1080x1920 --lufs -14 --json
+  s13,script,true,Extract eight evenly spaced frames as a contact sheet and review captions and framing by eye.,python skills/video-gen/scripts/edit_footage.py frames <work>/final.mp4 --out <work>/qa --count 8 --json
+failure[4]:
+  - "Transcription model missing: ask before downloading it; without consent, caption from a user-supplied script."
+  - "Coverage check fails: fix the karaoke spec or offset and rebuild the captions before burning."
+  - "QA gate fails on loudness or size: re-run `loudnorm` or `concat` with the right target; never ship a failing file."
+  - "A face or subject leaves the crop: switch to `--fit pad` for that clip or adjust the cut range."
+outputs[1]: "In `<work>`: `final.mp4`, `clip.ass`, `edl.json`, transcript JSON/SRT and the `qa/` contact sheet."
+done[4]:
+  - The user approved the EDL before any cut.
+  - `edit_footage.py coverage` and `edit_footage.py qa` pass.
+  - Speaker names and spellings match the intake.
+  - The raw footage is untouched and nothing was uploaded.
+limits[3]:
+  - "Every step that writes a video, caption or transcript file is manual (`auto: false`)."
+  - No model or asset downloads without a yes; no platform uploads.
+  - Keep raw footage read-only; work only inside `<work>`.
+related[2]{flow,why}:
+  produce-short-video,for animated videos without real footage.
+  create-content,captions and post copy for the clip.

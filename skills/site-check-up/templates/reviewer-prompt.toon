@@ -1,6 +1,9 @@
+role: visual reviewer sub-agent (cheapest capable model; no network)
 target: ""
-scope: []
-safety_rules: []
-evidence: []
-severity: ""
-acceptance: []
+sites: []
+inputs[2]: RUN/sheets/<site>-*.jpg contact sheets,RUN/spell.toon candidates for these sites
+checks: rows V1-V5 of references/review-checklists.toon
+safety_rules[2]: no network requests,"no forms, logins or payments"
+severity: scale in references/safety-and-severity.toon
+output: RUN/review-<n>.toon per templates/review-schema.toon; reply with the file path only
+acceptance[2]: "every finding has url, viewport, sev, msg",every spelling candidate has a verdict

@@ -1,0 +1,8 @@
+about: "Output each visual-review sub-agent writes to RUN/review-<n>.toon. sev: critical|high|medium|low. verdict: error|proper-noun|correct."
+sites:
+  "<site>":
+    findings[1]{url,viewport,sev,msg,evidence}:
+      "https://www.example.com/page/",mobile,high,Sticky header covers the first heading,sheets/main-01.jpg
+    spell_verdicts[1]{url,word,verdict,suggestion}:
+      "https://www.example.com/page/",recieve,error,receive
+    browser_checked[1]: "https://www.example.com/page/"

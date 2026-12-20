@@ -4,9 +4,12 @@
 For every skill (default: the canonical skills) it verifies:
   * `<skills-dir>/<name>/SKILL.md` exists with YAML frontmatter containing `name` (equal to the
     folder name) and a non-empty `description`;
-  * no singular `output/` folder (the convention is `outputs/`);
-  * the SKILL.md md5 matches every installed copy under the global harness directories
-    (~/.claude/skills, ~/.codex/skills, ~/.agents/skills, ~/.gemini/antigravity/skills).
+  * no singular `output/` folder (the convention is `outputs/`) and no retired `state/` folder;
+  * every synced file (SKILL.md and references/, scripts/, templates/, tests/) matches each
+    installed copy under the global harness directories (~/.claude/skills, ~/.codex/skills,
+    ~/.agents/skills, ~/.gemini/antigravity/skills); a copy missing a file counts as drift;
+  * a leftover `state/` in an installed copy is a warning (`skill_sync.py --prune` removes it
+    when empty).
 Skills that are not canonical are reported as extras (warning only). Read-only.
 
 Status: pass | warn (missing installs or extras) | fail (malformed skill, missing canonical
@@ -25,6 +28,8 @@ CANONICAL_SKILLS = ("plan-loop", "welcome", "goodbye", "sup", "content-loop", "s
                     "site-check-up", "ui-optimization", "artifact-gen", "diagram-gen", "image-gen",
                     "video-gen", "audio-gen", "ops-triage", "wp-live-change")
 REPO = Path(__file__).resolve().parents[1]
+SYNCED = ("references", "scripts", "templates", "tests")
+IGNORED = {"__pycache__", ".pytest_cache", "node_modules"}
 _FM = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.S)
 
 
@@ -53,6 +58,16 @@ def md5(path: Path) -> str | None:
         return None
 
 
+def synced_files(skill: Path) -> list[str]:
+    out = ["SKILL.md"]
+    for sub in SYNCED:
+        d = skill / sub
+        if d.is_dir():
+            out += sorted(p.relative_to(skill).as_posix() for p in d.rglob("*")
+                          if p.is_file() and not set(p.parts) & IGNORED and p.suffix != ".pyc")
+    return out
+
+
 def installed_roots(home: Path) -> list[tuple[str, Path]]:
     return [("claude", home / ".claude" / "skills"), ("codex", home / ".codex" / "skills"),
             ("agents", home / ".agents" / "skills"),
@@ -79,12 +94,16 @@ def check(skills_dir: Path, home: Path, skills=CANONICAL_SKILLS, require_all: bo
             entry["problems"].append("frontmatter description missing or empty")
         if (skills_dir / name / "output").is_dir():
             entry["problems"].append("singular output/ folder; use outputs/")
-        digest = md5(sk)
+        if (skills_dir / name / "state").exists():
+            entry["problems"].append("retired state/ folder; move its data into outputs/")
+        rels = synced_files(skills_dir / name)
+        digests = {rel: md5(skills_dir / name / rel) for rel in rels}
         for label, root in installed_roots(home):
-            copy = root / name / "SKILL.md"
-            if not copy.is_file():
+            if not (root / name / "SKILL.md").is_file():
                 continue
-            same = md5(copy) == digest
+            if (root / name / "state").is_dir():
+                warnings.append(f"{name}: leftover state/ in {label} copy (run skill_sync.py --prune)")
+            same = all(md5(root / name / rel) == d for rel, d in digests.items())
             entry["installed"][label] = "same" if same else "drift"
             if not same:
                 entry["problems"].append(f"installed copy differs: {label}")

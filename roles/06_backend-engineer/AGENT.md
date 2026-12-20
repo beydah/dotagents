@@ -36,7 +36,7 @@ Decides alone:
 ## Skills and flows
 
 - Skills: plan-loop, diagram-gen, artifact-gen, welcome, goodbye, sup
-- Flows: architecture-diagram, plan-and-delegate, release-artifact, daily-cycle
+- Flows: draw-architecture-diagram, plan-and-delegate-work, publish-artifact, run-daily-cycle
 
 ## Tools and scripts
 

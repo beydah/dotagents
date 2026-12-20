@@ -36,7 +36,7 @@ Decides alone:
 ## Skills and flows
 
 - Skills: plan-loop, site-check-up, ui-optimization, artifact-gen, welcome, goodbye, sup
-- Flows: release-artifact, ui-polish-pass, site-health-check, daily-cycle
+- Flows: publish-artifact, polish-ui, check-site-health, run-daily-cycle
 
 ## Tools and scripts
 

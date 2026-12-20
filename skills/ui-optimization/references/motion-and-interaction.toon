@@ -1,0 +1,658 @@
+title: Motion and interaction
+purpose: "animate, delight, overdrive, optimize, live variant mode, generate, motion patterns without effects libraries and the degraded motion-reviewer role."
+load_when: "Motion, performance, live or generate commands."
+format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
+sections[105]{id,level,heading}:
+  intro,1,Overview
+  motion-patterns-without-effects-libraries,2,Motion patterns without effects libraries
+  animate,2,animate
+  visitor-mode,4,Visitor mode
+  find-the-job,4,Find the job
+  set-the-motion-thesis,4,Set the motion thesis
+  choose-material-by-meaning,4,Choose material by meaning
+  timing-and-easing,4,Timing and easing
+  hover,4,Hover
+  implement-to-the-runtime,4,Implement to the runtime
+  accessibility-and-control,4,Accessibility and control
+  verify,4,Verify
+  delight,2,delight
+  visitor-mode-2,4,Visitor mode
+  find-the-opportunity,4,Find the opportunity
+  define-one-delight-thesis,4,Define one delight thesis
+  build-for-the-emotional-moment,4,Build for the emotional moment
+  protect-the-experience,4,Protect the experience
+  verify-2,4,Verify
+  overdrive,2,overdrive
+  propose-before-building,5,Propose Before Building
+  verify-in-the-browser,5,Verify in the Browser
+  assess-what-extraordinary-means-here,4,"Assess What \"Extraordinary\" Means Here"
+  for-visualmarketing-surfaces,5,For visual/marketing surfaces
+  for-functional-ui,5,For functional UI
+  for-performance-critical-ui,5,For performance-critical UI
+  for-data-heavy-interfaces,5,For data-heavy interfaces
+  the-toolkit,4,The Toolkit
+  make-transitions-feel-cinematic,5,Make transitions feel cinematic
+  tie-animation-to-scroll-position,5,Tie animation to scroll position
+  render-beyond-css,5,Render beyond CSS
+  make-data-feel-alive,5,Make data feel alive
+  animate-complex-properties,5,Animate complex properties
+  push-performance-boundaries,5,Push performance boundaries
+  interact-with-the-device,5,Interact with the device
+  implement-with-discipline,4,Implement with Discipline
+  progressive-enhancement-is-non-negotiable,5,Progressive enhancement is non-negotiable
+  performance-rules,5,Performance rules
+  polish-is-the-difference,5,Polish is the difference
+  verify-the-result,4,Verify the Result
+  optimize,2,optimize
+  assess-performance-issues,4,Assess Performance Issues
+  optimization-strategy,4,Optimization Strategy
+  loading-performance,5,Loading Performance
+  rendering-performance,5,Rendering Performance
+  animation-performance,5,Animation Performance
+  reactframework-optimization,5,React/Framework Optimization
+  network-optimization,5,Network Optimization
+  core-web-vitals-optimization,4,Core Web Vitals Optimization
+  largest-contentful-paint-lcp-25s,5,Largest Contentful Paint (LCP < 2.5s)
+  interaction-to-next-paint-inp,5,Interaction to Next Paint (INP < 200ms)
+  cumulative-layout-shift-cls-01,5,Cumulative Layout Shift (CLS < 0.1)
+  performance-monitoring,4,Performance Monitoring
+  verify-improvements,4,Verify Improvements
+  live,2,live
+  prerequisites,4,Prerequisites
+  the-contract-read-once,4,The contract (read once)
+  poll-loop,4,Poll loop
+  start,4,Start
+  recovery-commands,4,Recovery commands
+  handle-generate,4,Handle `generate`
+  insert-mode-branch,5,Insert mode branch
+  replace-mode-default,5,Replace mode (default)
+  1-read-the-screenshot-if,5,1. Read the screenshot (if present)
+  2-wrap-the-element,5,2. Wrap the element
+  3-load-the-actions-reference,5,3. Load the action's reference
+  4-plan-three-variants-identity,5,"4. Plan three variants: identity first, then mode, then axes"
+  phase-a-extract-the-identity,6,"Phase A: Extract the identity (non-skippable)"
+  phase-b-pick-mode-default,6,"Phase B: Pick mode (default vs departure)"
+  phase-c-plan-three-variants,6,"Phase C: Plan three variants"
+  phase-d-squint-test,6,"Phase D: Squint test"
+  5-apply-the-freeform-prompt,5,5. Apply the freeform prompt (if present)
+  6-deliver-variants,5,6. Deliver variants
+  7-parameters-composition-sized-0-4-per,5,"7. Parameters (composition-sized, 0-4 per variant)"
+  8-signal-done,5,8. Signal done
+  aborting-an-in-flight-session,5,Aborting an in-flight session
+  handle-fallback,4,Handle fallback
+  handle-accept,4,Handle `accept`
+  required-after-accept-carbonize,5,Required after accept (carbonize)
+  handle-discard,4,Handle `discard`
+  handle-steer,4,Handle `steer`
+  handle-prefetch,4,Handle `prefetch`
+  handle-manualeditapply,4,Handle `manual_edit_apply`
+  exit,4,Exit
+  cleanup,4,Cleanup
+  first-time-setup,4,First-time setup
+  live-setup,2,live-setup
+  write-the-config,4,Write the config
+  config-drift,4,Config drift
+  csp-detection-first-time-only,4,CSP detection (first-time only)
+  consent-prompt-use-this-phrasing,5,Consent prompt (use this phrasing)
+  append-arrays,5,append-arrays
+  append-string,5,append-string
+  troubleshooting,4,Troubleshooting
+  generate,2,generate
+  step-1-parse-the-request,4,"Step 1: Parse the request"
+  step-2-reuse-the-page,4,"Step 2: Reuse the page, then start"
+  step-3-generate,4,"Step 3: Generate"
+  step-4-accept-and-close,4,"Step 4: Accept and close"
+  degraded-motion-reviewer,2,"Degraded role: motion-reviewer"
+  ui-optimization-motion-reviewer,3,UI Optimization Motion Reviewer
+  input-contract,4,Input Contract
+  checks-in-order,4,"Checks, in order"
+  output-contract,4,Output Contract
+  verdict-pass,4,Verdict Pass
+items[547]{section,kind,text}:
+  intro,p,"Motion, delight and performance playbooks, live variant iteration, and the motion reviewer role. Motion is authored in CSS / Web Animations / the project's existing motion layer; widget motion comes from the NumberFlow, Vaul and Sonner patterns described first."
+  intro,p,"Sections: [motion-patterns-without-effects-libraries](#motion-patterns-without-effects-libraries) · [animate](#animate) · [delight](#delight) · [overdrive](#overdrive) · [optimize](#optimize) · [live](#live) · [live-setup](#live-setup) · [generate](#generate) · [degraded/motion-reviewer](#degraded-motion-reviewer)"
+  motion-patterns-without-effects-libraries,p,"No effects library is installed by this skill. Motion comes from three widget patterns plus hand-authored CSS:"
+  motion-patterns-without-effects-libraries,li,"**NumberFlow pattern (value change):** animate the change, not the number. Roll digits or crossfade on update, keep the final value as real text, format with `Intl.NumberFormat`, honor reduced motion (NumberFlow does by default). Use for KPIs, prices, pricing toggles, live counters."
+  motion-patterns-without-effects-libraries,li,"**Vaul pattern (gesture + spatial continuity):** the panel moves from where it lives (bottom sheet from the bottom edge), follows the finger 1:1 during drag, then settles with a short spring/ease-out; velocity decides dismiss vs. snap. Background scales/dims slightly to show depth. Keep dialog semantics and a title."
+  motion-patterns-without-effects-libraries,li,"**Sonner pattern (feedback timing):** enter fast (~200 ms ease-out), stack and collapse rather than pile up, pause timers on hover/focus, exit faster than enter, swipe to dismiss. Announce through a live region; never make a toast the only path to an action."
+  motion-patterns-without-effects-libraries,li,"**Motion-style CSS for everything else** (hero reveals, background, emphasis):"
+  motion-patterns-without-effects-libraries,li1,"Animate only `transform`, `opacity`, `filter`/`clip-path` sparingly; never layout properties on large areas."
+  motion-patterns-without-effects-libraries,li1,"Durations: 120-200 ms for feedback, 200-350 ms for panels and reveals, up to ~600 ms for one authored focal moment. Exits ~25% shorter than entrances."
+  motion-patterns-without-effects-libraries,li1,"Easing: `cubic-bezier(0.22, 1, 0.36, 1)` (ease-out-quint style) for entrances; `linear()` springs or the project's existing motion layer if one is installed (keep it; do not add a new one)."
+  motion-patterns-without-effects-libraries,li1,"Prefer the View Transitions API, `@starting-style`, scroll-driven animations (`animation-timeline: view()`) and the Web Animations API before any JS dependency; feature-detect and degrade to the static end state."
+  motion-patterns-without-effects-libraries,li1,"Stagger lists by 30-60 ms, cap total stagger under ~300 ms."
+  motion-patterns-without-effects-libraries,li1,"Always ship `@media (prefers-reduced-motion: reduce)` that removes travel and keeps opacity or instant state changes."
+  animate,note,"**Additional context needed**: performance constraints."
+  animate,p,"Use motion to explain state, relationship, and hierarchy, or to create one authored moment the surface has earned. Decoration without purpose is animation debt."
+  visitor-mode,li,"**Persuade + Experience:** motion may carry the voice. Prefer one rehearsed focal sequence to repeated section reveals."
+  visitor-mode,li,"**Operate + Read:** motion serves feedback, state, and continuity. Keep routine transitions fast and do not make users wait through page-load choreography."
+  visitor-mode,li,"**Native (`ios` / `android` / `adaptive`):** follow the Motion section of [design-foundations.toon#ios](design-foundations.toon#ios) or [design-foundations.toon#android](design-foundations.toon#android), including the platform's Reduce Motion behavior. Do not apply the web tooling below."
+  find-the-job,p,"Inspect the existing motion language, interaction states, target devices, and performance budget. Find only the places where motion would:"
+  find-the-job,li,acknowledge an action;
+  find-the-job,li,make a state change or spatial relationship legible;
+  find-the-job,li,preserve continuity through navigation or layout change;
+  find-the-job,li,direct attention at a meaningful moment;
+  find-the-job,li,embody the selected visual world.
+  find-the-job,p,Ask only when a material constraint cannot be inferred. Do not animate a static area merely because it exists.
+  set-the-motion-thesis,p,"Write a short plan before implementation:"
+  set-the-motion-thesis,li,"**Focal moment:** the one sequence or interaction that deserves authorship, if any."
+  set-the-motion-thesis,li,"**Continuity:** the state, layout, or navigation changes that need explanation."
+  set-the-motion-thesis,li,"**Feedback:** the controls and outcomes that need acknowledgment."
+  set-the-motion-thesis,li,"**Budget:** which effects may be expensive and how often they run."
+  set-the-motion-thesis,p,"The focal moment must come from this product and surface concept. A generic fade-and-rise, hover lift, parallax layer, or scroll reveal is not a thesis."
+  choose-material-by-meaning,p,"Transform and opacity are reliable foundations, not the entire palette. Choose properties for what the transition communicates:"
+  choose-material-by-meaning,li,"**Continuity and relationship:** shared-element motion, FLIP-style transforms, view transitions, or deliberate spatial movement."
+  choose-material-by-meaning,li,"**Focus and depth:** bounded blur, filter, backdrop, light, or shadow changes."
+  choose-material-by-meaning,li,"**Reveal and composition:** masks, clip paths, cropping, or controlled occlusion."
+  choose-material-by-meaning,li,"**Material and energy:** color, gradient position, texture, distortion, or shader effects when the world and runtime support them."
+  choose-material-by-meaning,li,"**State and feedback:** the smallest change that makes cause and result unmistakable."
+  choose-material-by-meaning,p,"Do not stack techniques for spectacle. One strong material idea, carried through the focal sequence and quiet supporting states, is usually enough."
+  choose-material-by-meaning,p,"Sibling stagger is appropriate when a list appears as a list. Cap the total delay, and never reinterpret every scrolled section as a staggered list."
+  timing-and-easing,p,"Timing should express distance and consequence:"
+  timing-and-easing,table-head,Duration | Typical use
+  timing-and-easing,row,100–150 ms | immediate feedback
+  timing-and-easing,row,150–300 ms | routine state change
+  timing-and-easing,row,"300–500 ms | layout, overlay, or view transition"
+  timing-and-easing,row,500–800 ms | a deliberately authored focal entrance
+  timing-and-easing,p,"Exit faster than entrance. Use natural deceleration such as `cubic-bezier(0.16, 1, 0.3, 1)` for confident arrivals; do not use bounce or elastic curves by reflex. Long feedback feels like latency."
+  hover,p,"Hover motion never moves a neighbor or takes its pointer target. Keep the hovered element still and let a child carry the motion (`.card:hover .card-surface { transform: translateY(-2px) }`). An element that moves itself slides out from under a pointer near its edge and flickers. Optional previews wait for the pointer to settle: for a CSS reveal, set `transition-delay` on the hover state only, so leaving is not delayed."
+  implement-to-the-runtime,li,Use CSS transitions and keyframes for declarative state and bounded sequences.
+  implement-to-the-runtime,li,"Use Web Animations API or the project's existing motion library for interruption, sequencing, and dynamic values."
+  implement-to-the-runtime,li,Use View Transitions or shared-element techniques when continuity across states is the point.
+  implement-to-the-runtime,li,"Use scroll-driven motion only when the scroll relationship itself carries meaning, with a robust fallback."
+  implement-to-the-runtime,li,Do not add a dependency for an effect the existing stack can express cleanly.
+  implement-to-the-runtime,p,"Keep content visible in the default state so failed scripts do not hide the page. Avoid casually animating layout-driving properties such as `width`, `height`, `top`, `left`, and margins; use FLIP, transforms, or grid techniques when appropriate. Bound blur, filter, shadow, canvas, and shader work to isolated regions. Apply `will-change` only during known animation. Measure on target viewports and devices rather than assuming transform means fast."
+  accessibility-and-control,p,Respect autoplay and sound preferences. Any nonessential loop must stop when offscreen or hidden.
+  accessibility-and-control,p,"Every web animation needs a `prefers-reduced-motion` path with an intentional alternative. Remove or reduce spatial movement while preserving opacity, color, and state transitions that carry meaning. Reduced motion means fewer and gentler animations, not disabling all motion; feedback that confirms an action should remain legible."
+  verify,p,"On the web, capture implemented motion before calling it smooth. Use the skill-internal measuring verb (not a separate user command), once normally and once with reduced motion, with the same URL, interaction, and region:"
+  verify,"code:sh","<skill-base-dir>/scripts/engine/impeccable motion-capture <url> --click '<selector>' --region '<region-selector>' --out-dir .impeccable/review/motion/normal\n<skill-base-dir>/scripts/engine/impeccable motion-capture <url> --click '<selector>' --region '<region-selector>' --reduced-motion --out-dir .impeccable/review/motion/reduced"
+  verify,p,"For keyboard or multi-step interactions pass `--steps <json-file>` instead of `--click`, such as `[{\"click\":\"#toggle\"},{\"press\":\"Enter\"}]`; steps are click, hover, press (navigation keys), and wait (milliseconds). Capture each entrance and exit separately: for an exit, `--setup <json-file>` runs the same kind of steps and lets them settle before the first frame, such as opening the panel whose close is under review. The fixed capture points are before, first animated, evenly spaced middle, last animated, and settled frames. Inspect each directory's frame PNGs, `filmstrip.png`, and `report.json` before sending it: blank, wrong-region, stale, or missing evidence requires recapture. The report's limitations are unmeasured checks, not a clean result. Never judge motion by a single element or a single screenshot."
+  verify,p,"Spawn the shipped `ui-optimization-motion-reviewer` fresh (`ui_optimization_motion_reviewer` in Codex; `/ui-optimization-motion-reviewer` in Cursor; on GitHub Copilot say \"Use the ui-optimization-motion-reviewer agent\"), with no forked conversation history. Pass the original request, the motion thesis above, both capture directories (plus entrance and exit captures where applicable), DESIGN.md's motion rules if any, and the craft-floor reference path. The reviewer has no browser and reviews only the provided evidence. Never read its agent definition before spawning; the harness loads it. Wait with one long timeout; verify a disposition-first return with `continuity`, `craft`, `reduced_motion`, `material_fixes`, and `keep`. Respawn an empty or incomplete return once with the same packet. Only when the harness has no subagent capability, run a separate fresh pass from [motion-and-interaction.toon#degraded-motion-reviewer](motion-and-interaction.toon#degraded-motion-reviewer), and disclose the substitution at finish."
+  verify,p,"Act on the disposition. **recapture:** repair the named evidence and request a full review; invalid evidence binds no verdict. **fix:** apply the ordered material fixes in one batch, recapture normal and reduced motion over the same files, and continue the same reviewer for a verdict pass scoring each fix resolved, partial, or unresolved. Without continuation, pass the prior findings and new captures to a fresh reviewer. **ship:** report that word at the scope the reviewer actually checked. Two rounds maximum (initial review, then post-fix verdict); stop if a round resolves nothing. Report remaining fixes or missing evidence honestly at the ceiling; never turn a partial or unresolved verdict into a claim of smoothness."
+  verify,li,The focal motion is specific to the selected world and surface.
+  verify,li,"Every supporting animation explains feedback, state, or relationship."
+  verify,li,Interruption and repeated use behave correctly.
+  verify,li,"Desktop, mobile, and keyboard paths remain usable."
+  verify,li,The `prefers-reduced-motion` path reduces movement without erasing meaningful feedback or state changes.
+  verify,li,Expensive effects stay smooth on the target device.
+  verify,li,"Removing an animation would lose meaning or authored character, not merely decoration."
+  verify,p,"When motion earns its place, hand off to `/ui-optimization polish` for the final pass."
+  delight,note,"**Additional context needed**: the brand's emotional range."
+  delight,p,"Make the experience memorable at moments that earn it. Delight is not a layer of generic whimsy; it is product character revealed through a useful interaction, a humane response, or an unexpectedly considered detail."
+  visitor-mode-2,li,"**Persuade + Experience:** personality may run through voice, composition, motion, and discovery, provided the artifact remains the focus."
+  visitor-mode-2,li,"**Operate + Read:** concentrate delight at meaningful moments such as first use, completion, recovery, or mastery. Reliability carries everything else."
+  find-the-opportunity,p,"Inspect the target, DESIGN.md, product voice, repeated-use frequency, and emotional context. Look for:"
+  find-the-opportunity,li,effort worth acknowledging;
+  find-the-opportunity,li,waiting that can become informative;
+  find-the-opportunity,li,an empty or first-use state that can orient;
+  find-the-opportunity,li,an error or recovery moment that needs empathy;
+  find-the-opportunity,li,an interaction whose physical or verbal response could express the brand;
+  find-the-opportunity,li,a useful capability people might enjoy discovering.
+  find-the-opportunity,p,Do not manufacture a celebration for an ordinary click. Ask only when the brand's emotional range or the stakes cannot be inferred.
+  define-one-delight-thesis,p,"State in one sentence what the user should feel and why that feeling belongs to this product. Then choose the smallest system that can deliver it:"
+  define-one-delight-thesis,li,a distinctive response to a meaningful action;
+  define-one-delight-thesis,li,product-specific language that clarifies while carrying voice;
+  define-one-delight-thesis,li,an interaction or transition with a recognizable material behavior;
+  define-one-delight-thesis,li,"an illustration, sound, haptic, or environmental detail grounded in the product world;"
+  define-one-delight-thesis,li,a discovery reward that reveals real utility.
+  define-one-delight-thesis,p,"Derive the treatment from product mechanism and visual world, not a stock catalog."
+  build-for-the-emotional-moment,li,"**Success:** match the response to the effort and consequence. Major milestones can expand; routine saves should simply feel certain."
+  build-for-the-emotional-moment,li,"**Waiting:** show truthful progress, useful context, or product-specific activity. Never fake work or delay completion to stage a flourish."
+  build-for-the-emotional-moment,li,"**Empty and first use:** make the next action clear before adding personality."
+  build-for-the-emotional-moment,li,"**Error and recovery:** lead with the problem and recovery. Warmth may reduce stress; jokes must not trivialize loss, money, privacy, or blocked work."
+  build-for-the-emotional-moment,li,"**Repeated interaction:** keep the response satisfying after the hundredth use. Variation is useful only when it remains coherent and predictable enough to trust."
+  build-for-the-emotional-moment,li,"**Discovery:** reward curiosity without hiding required functionality."
+  build-for-the-emotional-moment,p,Copy must use the product's language. Generic whimsy is worse than neutral clarity.
+  protect-the-experience,p,"Delight must not:"
+  protect-the-experience,li,"delay, block, or obscure the primary task;"
+  protect-the-experience,li,override platform conventions or accessibility;
+  protect-the-experience,li,add unrequested factual claims;
+  protect-the-experience,li,play sound without consent or ignore mute settings;
+  protect-the-experience,li,"become mandatory, unskippable, or exhausting on repeat;"
+  protect-the-experience,li,add a dependency or asset cost disproportionate to the moment.
+  protect-the-experience,p,"For authored motion, load [motion-and-interaction.toon#animate](motion-and-interaction.toon#animate). Respect screen readers, keyboard use, touch, localization, and cultural context. Nonessential loops stop when hidden. Make celebration intensity proportional to frequency and consequence."
+  verify-2,li,The moment is specific enough that a neighboring product could not use it unchanged.
+  verify-2,li,"It improves comprehension, confidence, motivation, or emotional recovery."
+  verify-2,li,The interface remains fast and obvious without the flourish.
+  verify-2,li,Repetition does not turn charm into friction.
+  verify-2,li,"Muted, keyboard, touch, and localized paths work."
+  verify-2,li,"The result feels like the selected world, not a generic “delight” treatment."
+  verify-2,p,"When the personality feels earned, hand off to `/ui-optimization polish` for the final pass."
+  overdrive,p,"Start your response with:"
+  overdrive,code,"──────────── ⚡ OVERDRIVE ─────────────\n》》》 Entering overdrive mode..."
+  overdrive,p,"Push an interface past conventional limits. This isn't just about visual effects. It's about using the full power of the browser to make any part of an interface feel extraordinary: a table that handles a million rows, a dialog that morphs from its trigger, a form that validates in real-time with streaming feedback, a page transition that feels cinematic."
+  overdrive,p,"Context decides what \"extraordinary\" means. A particle system on a creative portfolio is impressive. The same particle system on a settings page is embarrassing. But a settings page with instant optimistic saves and animated state transitions? That's extraordinary too. Understand the project's personality and goals before deciding what's appropriate."
+  propose-before-building,p,"This command has the highest potential to misfire. Do not jump straight into implementation. You must:"
+  propose-before-building,ol,"**Think through 2-3 different directions**: consider different techniques, levels of ambition, and aesthetic approaches. For each direction, briefly describe what the result would look and feel like."
+  propose-before-building,ol,"**Get the user's pick before writing any code.** Ask the user (a structured question tool if the environment has one, otherwise in chat) and wait for the answer before continuing. Carry each direction's description and its trade-offs (browser support, performance cost, complexity) inside the option itself, so the user is choosing between things they can read. A structured question blocks the message it rides in until the user answers, so directions written alongside the question stay invisible while the user is being asked to choose between them."
+  propose-before-building,ol,Only proceed with the direction the user confirms.
+  propose-before-building,p,Skipping this step risks building something embarrassing that needs to be thrown away.
+  verify-in-the-browser,p,"Ambitious effects rarely work on the first try, so verify them in the browser rather than from code: an effect that technically runs can still stutter, ease wrong, or land on the wrong frame. Aim the checks at timing, easing, and smoothness, batch the fixes between looks, and keep refining until the effect is extraordinary."
+  assess-what-extraordinary-means-here,p,"The right kind of technical ambition depends entirely on what you're working with. Before choosing a technique, ask: **what would make a user of THIS specific interface say \"wow, that's nice\"?**"
+  for-visualmarketing-surfaces,p,"Pages, hero sections, landing pages, portfolios: the \"wow\" is often sensory: a scroll-driven reveal, a shader background, a cinematic page transition, generative art that responds to the cursor."
+  for-functional-ui,p,"Tables, forms, dialogs, navigation: the \"wow\" is in how it FEELS: a dialog that morphs from the button that triggered it via View Transitions, a data table that renders 100k rows at 60fps via virtual scrolling, a form with streaming validation that feels instant, drag-and-drop with spring physics."
+  for-performance-critical-ui,p,"The \"wow\" is invisible but felt: a search that filters 50k items without a flicker, a complex form that never blocks the main thread, an image editor that processes in near-real-time. The interface just never hesitates."
+  for-data-heavy-interfaces,p,"Charts and dashboards: the \"wow\" is in fluidity: GPU-accelerated rendering via Canvas/WebGL for massive datasets, animated transitions between data states, force-directed graph layouts that settle naturally."
+  for-data-heavy-interfaces,p,"**The common thread**: something about the implementation goes beyond what users expect from a web interface. The technique serves the experience, not the other way around."
+  the-toolkit,p,"Organized by what you're trying to achieve, not by technology name."
+  make-transitions-feel-cinematic,li,"**View Transitions API** (same-document: all browsers; cross-document: no Firefox): shared element morphing between states. A list item expanding into a detail page. A button morphing into a dialog. This is the closest thing to native FLIP animations."
+  make-transitions-feel-cinematic,li,"**`@starting-style`** (all browsers): animate elements from `display: none` to visible with CSS only, including entry keyframes"
+  make-transitions-feel-cinematic,li,"**Spring physics**: natural motion with mass, tension, and damping instead of cubic-bezier. Libraries: motion (formerly Framer Motion), GSAP, or roll your own spring solver."
+  tie-animation-to-scroll-position,li,"**Scroll-driven animations** (`animation-timeline: scroll()`): CSS-only, no JS. Parallax, progress bars, reveal sequences all driven by scroll position. (Chrome/Edge/Safari; Firefox: flag only; always provide a static fallback)"
+  render-beyond-css,li,"**WebGL** (all browsers): shader effects, post-processing, particle systems. Libraries: Three.js, OGL (lightweight), regl. Use for effects CSS can't express."
+  render-beyond-css,li,"**WebGPU** (Chrome/Edge; Safari 26+; Firefox on Windows/macOS; flag only on Firefox Linux/Android): next-gen GPU compute, more powerful than WebGL. Always fall back to WebGL2; gate it behind API detection plus a `navigator.gpu.requestAdapter()` null check, so a blocklisted or headless GPU still reaches the fallback."
+  render-beyond-css,li,"**Canvas 2D / OffscreenCanvas**: custom rendering, pixel manipulation, or moving heavy rendering off the main thread entirely via Web Workers + OffscreenCanvas."
+  render-beyond-css,li,"**SVG filter chains**: displacement maps, turbulence, morphology for organic distortion effects. CSS-animatable."
+  make-data-feel-alive,li,"**Virtual scrolling**: render only visible rows for tables/lists with tens of thousands of items. No library required for simple cases; TanStack Virtual for complex ones."
+  make-data-feel-alive,li,"**GPU-accelerated charts**: Canvas or WebGL-rendered data visualization for datasets too large for SVG/DOM. Libraries: deck.gl, regl-based custom renderers."
+  make-data-feel-alive,li,"**Animated data transitions**: morph between chart states rather than replacing. D3's `transition()` or View Transitions for DOM-based charts."
+  animate-complex-properties,li,"**`@property`** (all browsers): register custom CSS properties with types, enabling animation of gradients, colors, and complex values that CSS can't normally interpolate."
+  animate-complex-properties,li,"**Web Animations API** (all browsers): JavaScript-driven animations with the performance of CSS. Composable, cancellable, reversible. The foundation for complex choreography."
+  push-performance-boundaries,li,"**Web Workers**: move computation off the main thread. Heavy data processing, image manipulation, search indexing: anything that would cause jank."
+  push-performance-boundaries,li,"**OffscreenCanvas**: render in a Worker thread. The main thread stays free while complex visuals render in the background."
+  push-performance-boundaries,li,"**WASM**: near-native performance for computation-heavy features. Image processing, physics simulations, codecs."
+  interact-with-the-device,li,"**Web Audio API**: spatial audio, audio-reactive visualizations, sonic feedback. Requires user gesture to start."
+  interact-with-the-device,li,"**Device APIs**: orientation, ambient light, geolocation. Use sparingly and always with user permission."
+  interact-with-the-device,p,"**NOTE**: This command is about enhancing how an interface FEELS, not changing what a product DOES. Adding real-time collaboration, offline support, or new backend capabilities are product decisions, not UI enhancements. Focus on making existing features feel extraordinary."
+  progressive-enhancement-is-non-negotiable,p,Every technique must degrade gracefully. The experience without the enhancement must still be good.
+  progressive-enhancement-is-non-negotiable,"code:css","@supports (animation-timeline: scroll()) {\n  .hero { animation-timeline: scroll(); }\n}"
+  progressive-enhancement-is-non-negotiable,"code:javascript","if ('gpu' in navigator && await navigator.gpu.requestAdapter()) { /* WebGPU */ }\nelse if (canvas.getContext('webgl2')) { /* WebGL2 fallback */ }\n/* CSS-only fallback must still look good */"
+  performance-rules,li,"Target 60fps. If dropping below 50, simplify."
+  performance-rules,li,"Lazy-initialize heavy resources (WebGL contexts, WASM modules) only when near viewport."
+  performance-rules,li,Pause off-screen rendering. Kill what you can't see.
+  performance-rules,li,"Test on real mid-range devices, not just your development machine."
+  polish-is-the-difference,p,"The gap between \"cool\" and \"extraordinary\" is in the last 20% of refinement: the easing curve on a spring animation, the timing offset in a staggered reveal, the subtle secondary motion that makes a transition feel physical. Don't ship the first version that works; ship the version that feels inevitable."
+  polish-is-the-difference,p,"**never**:"
+  polish-is-the-difference,li,Ship effects that cause jank on mid-range devices
+  polish-is-the-difference,li,Use bleeding-edge APIs without a functional fallback
+  polish-is-the-difference,li,Add sound without explicit user opt-in
+  polish-is-the-difference,li,Use technical ambition to mask weak design fundamentals; fix those first with other commands
+  polish-is-the-difference,li,"Layer multiple competing extraordinary moments. Focus creates impact, excess creates noise"
+  verify-the-result,li,"**The wow test**: Show it to someone who hasn't seen it. Do they react?"
+  verify-the-result,li,"**The removal test**: Take it away. Does the experience feel diminished, or does nobody notice?"
+  verify-the-result,li,"**The device test**: Run it on a phone, a tablet, a Chromebook. Still smooth?"
+  verify-the-result,li,"**The context test**: Does this make sense for THIS brand and audience?"
+  verify-the-result,p,"\"Technically extraordinary\" isn't about using the newest API. It's about making an interface do something users didn't think a website could do."
+  optimize,p,"Performance is a feature. Identify the actual bottleneck for THIS interface, fix it, then measure. Don't optimize what isn't slow."
+  assess-performance-issues,p,"Understand current performance and identify problems:"
+  assess-performance-issues,ol,"**Measure current state**:"
+  assess-performance-issues,li1,"**Core Web Vitals**: LCP, INP, CLS scores"
+  assess-performance-issues,li1,"**Load time**: Time to interactive, first contentful paint"
+  assess-performance-issues,li1,"**Bundle size**: JavaScript, CSS, image sizes"
+  assess-performance-issues,li1,"**Runtime performance**: Frame rate, memory usage, CPU usage"
+  assess-performance-issues,li1,"**Network**: Request count, payload sizes, waterfall"
+  assess-performance-issues,ol,"**Identify bottlenecks**:"
+  assess-performance-issues,li1,What's slow? (Initial load? Interactions? Animations?)
+  assess-performance-issues,li1,What's causing it? (Large images? Expensive JavaScript? Layout thrashing?)
+  assess-performance-issues,li1,How bad is it? (Perceivable? Annoying? Blocking?)
+  assess-performance-issues,li1,Who's affected? (All users? Mobile only? Slow connections?)
+  assess-performance-issues,p,Measure before and after. Optimizing without a measurement spends effort on things that do not matter.
+  optimization-strategy,p,"Create systematic improvement plan:"
+  loading-performance,p,"**Optimize Images**:"
+  loading-performance,li,"Use modern formats (WebP, AVIF)"
+  loading-performance,li,Proper sizing (don't load 3000px image for 300px display)
+  loading-performance,li,Lazy loading for below-fold images
+  loading-performance,li,"Responsive images (`srcset`, `picture` element)"
+  loading-performance,li,Compress images (80-85% quality is usually imperceptible)
+  loading-performance,li,Use CDN for faster delivery
+  loading-performance,"code:html","<img \n  src=\"hero.webp\"\n  srcset=\"hero-400.webp 400w, hero-800.webp 800w, hero-1200.webp 1200w\"\n  sizes=\"(max-width: 400px) 400px, (max-width: 800px) 800px, 1200px\"\n  alt=\"Hero image\"\n/>"
+  loading-performance,p,"**Reduce JavaScript Bundle**:"
+  loading-performance,li,"Code splitting (route-based, component-based)"
+  loading-performance,li,Tree shaking (remove unused code)
+  loading-performance,li,Remove unused dependencies
+  loading-performance,li,Lazy load non-critical code
+  loading-performance,li,Use dynamic imports for large components
+  loading-performance,"code:javascript","// Lazy load heavy component\nconst HeavyChart = lazy(() => import('./HeavyChart'));"
+  loading-performance,p,"**Optimize CSS**:"
+  loading-performance,li,Remove unused CSS
+  loading-performance,li,"Critical CSS inline, rest async"
+  loading-performance,li,Minimize CSS files
+  loading-performance,li,Use CSS containment for independent regions
+  loading-performance,p,"**Optimize Fonts**:"
+  loading-performance,li,"Use `font-display: swap` or `optional`"
+  loading-performance,li,Subset fonts (only characters you need)
+  loading-performance,li,Preload critical fonts
+  loading-performance,li,Use system fonts when appropriate
+  loading-performance,li,Limit font weights loaded
+  loading-performance,"code:css","@font-face {\n  font-family: 'CustomFont';\n  src: url('/fonts/custom.woff2') format('woff2');\n  font-display: swap; /* Show fallback immediately */\n  unicode-range: U+0020-007F; /* Basic Latin only */\n}"
+  loading-performance,p,"**Optimize Loading Strategy**:"
+  loading-performance,li,Critical resources first (async/defer non-critical)
+  loading-performance,li,Preload critical assets
+  loading-performance,li,Prefetch likely next pages
+  loading-performance,li,Service worker for offline/caching
+  loading-performance,li,HTTP/2 or HTTP/3 for multiplexing
+  rendering-performance,p,"**Avoid Layout Thrashing**:"
+  rendering-performance,"code:javascript","// ❌ Bad: Alternating reads and writes (causes reflows)\nelements.forEach(el => {\n  const height = el.offsetHeight; // Read (forces layout)\n  el.style.height = height * 2; // Write\n});\n\n// ✅ Good: Batch reads, then batch writes\nconst heights = elements.map(el => el.offsetHeight); // All reads\nelements.forEach((el, i) => {\n  el.style.height = heights[i] * 2; // All writes\n});"
+  rendering-performance,p,"**Optimize Rendering**:"
+  rendering-performance,li,Use CSS `contain` property for independent regions
+  rendering-performance,li,Minimize DOM depth (flatter is faster)
+  rendering-performance,li,Reduce DOM size (fewer elements)
+  rendering-performance,li,"Use `content-visibility: auto` for long lists"
+  rendering-performance,li,"Virtual scrolling for very long lists (react-window, TanStack Virtual)"
+  rendering-performance,p,"**Reduce Paint & Composite**:"
+  rendering-performance,li,"Use `transform` and `opacity` for reliable movement, but allow blur, filters, masks, clip paths, shadows, and color shifts when they create meaningful polish"
+  rendering-performance,li,"Avoid casual animation of layout-driving properties (`width`, `height`, `top`, `left`, margins)"
+  rendering-performance,li,Use `will-change` sparingly for known expensive operations
+  rendering-performance,li,Bound expensive paint areas for blur/filter/shadow effects (smaller and isolated is faster)
+  animation-performance,p,"**GPU Acceleration**:"
+  animation-performance,"code:css","/* ✅ GPU-accelerated (fast) */\n.animated {\n  transform: translateX(100px);\n  opacity: 0.5;\n}\n\n/* ❌ CPU-bound (slow) */\n.animated {\n  left: 100px;\n  width: 300px;\n}"
+  animation-performance,p,"**Smooth 60fps**:"
+  animation-performance,li,Target 16ms per frame (60fps)
+  animation-performance,li,Use `requestAnimationFrame` for JS animations
+  animation-performance,li,Debounce/throttle scroll handlers
+  animation-performance,li,Use CSS animations when possible
+  animation-performance,li,Avoid long-running JavaScript during animations
+  animation-performance,p,"**Intersection Observer**:"
+  animation-performance,"code:javascript","// Efficiently detect when elements enter viewport\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      // Element is visible, lazy load or animate\n    }\n  });\n});"
+  reactframework-optimization,p,"**React-specific**:"
+  reactframework-optimization,li,Use `memo()` for expensive components
+  reactframework-optimization,li,`useMemo()` and `useCallback()` for expensive computations
+  reactframework-optimization,li,Virtualize long lists
+  reactframework-optimization,li,Code split routes
+  reactframework-optimization,li,Avoid inline function creation in render
+  reactframework-optimization,li,Use React DevTools Profiler
+  reactframework-optimization,p,"**Framework-agnostic**:"
+  reactframework-optimization,li,Minimize re-renders
+  reactframework-optimization,li,Debounce expensive operations
+  reactframework-optimization,li,Memoize computed values
+  reactframework-optimization,li,Lazy load routes and components
+  network-optimization,p,"**Reduce Requests**:"
+  network-optimization,li,Combine small files
+  network-optimization,li,Use SVG sprites for icons
+  network-optimization,li,Inline small critical assets
+  network-optimization,li,Remove unused third-party scripts
+  network-optimization,p,"**Optimize APIs**:"
+  network-optimization,li,Use pagination (don't load everything)
+  network-optimization,li,GraphQL to request only needed fields
+  network-optimization,li,"Response compression (gzip, brotli)"
+  network-optimization,li,HTTP caching headers
+  network-optimization,li,CDN for static assets
+  network-optimization,p,"**Optimize for Slow Connections**:"
+  network-optimization,li,Adaptive loading based on connection (navigator.connection)
+  network-optimization,li,Optimistic UI updates
+  network-optimization,li,Request prioritization
+  network-optimization,li,Progressive enhancement
+  largest-contentful-paint-lcp-25s,li,Optimize hero images
+  largest-contentful-paint-lcp-25s,li,Inline critical CSS
+  largest-contentful-paint-lcp-25s,li,Preload key resources
+  largest-contentful-paint-lcp-25s,li,Use CDN
+  largest-contentful-paint-lcp-25s,li,Server-side rendering
+  interaction-to-next-paint-inp,li,Break up long tasks
+  interaction-to-next-paint-inp,li,Defer non-critical JavaScript
+  interaction-to-next-paint-inp,li,Use web workers for heavy computation
+  interaction-to-next-paint-inp,li,Reduce JavaScript execution time
+  cumulative-layout-shift-cls-01,li,Set dimensions on images and videos
+  cumulative-layout-shift-cls-01,li,Don't inject content above existing content
+  cumulative-layout-shift-cls-01,li,Use `aspect-ratio` CSS property
+  cumulative-layout-shift-cls-01,li,Reserve space for ads/embeds
+  cumulative-layout-shift-cls-01,li,Avoid animations that cause layout shifts
+  cumulative-layout-shift-cls-01,"code:css","/* Reserve space for image */\n.image-container {\n  aspect-ratio: 16 / 9;\n}"
+  performance-monitoring,p,"**Tools to use**:"
+  performance-monitoring,li,"Chrome DevTools (Lighthouse, Performance panel)"
+  performance-monitoring,li,WebPageTest
+  performance-monitoring,li,Core Web Vitals (Chrome UX Report)
+  performance-monitoring,li,Bundle analyzers (webpack-bundle-analyzer)
+  performance-monitoring,li,"Performance monitoring (Sentry, DataDog, New Relic)"
+  performance-monitoring,p,"**Key metrics**:"
+  performance-monitoring,li,"LCP, INP, CLS (Core Web Vitals; INP replaced FID in March 2024)"
+  performance-monitoring,li,Time to Interactive (TTI)
+  performance-monitoring,li,First Contentful Paint (FCP)
+  performance-monitoring,li,Total Blocking Time (TBT)
+  performance-monitoring,li,Bundle size
+  performance-monitoring,li,Request count
+  performance-monitoring,p,Measure on real devices with real network conditions. Desktop Chrome on a fast connection isn't representative.
+  performance-monitoring,p,"**Avoid**:"
+  performance-monitoring,li,Optimize without measuring (premature optimization)
+  performance-monitoring,li,Sacrifice accessibility for performance
+  performance-monitoring,li,Break functionality while optimizing
+  performance-monitoring,li,"Use `will-change` everywhere (creates new layers, uses memory)"
+  performance-monitoring,li,Lazy load above-fold content
+  performance-monitoring,li,Optimize micro-optimizations while ignoring major issues (optimize the biggest bottleneck first)
+  performance-monitoring,li,"Forget about mobile performance (often slower devices, slower connections)"
+  verify-improvements,p,"Test that optimizations worked:"
+  verify-improvements,li,"**Before/after metrics**: Compare Lighthouse scores"
+  verify-improvements,li,"**Real user monitoring**: Track improvements for real users"
+  verify-improvements,li,"**Different devices**: Test on low-end Android, not just flagship iPhone"
+  verify-improvements,li,"**Slow connections**: Throttle to 3G, test experience"
+  verify-improvements,li,"**No regressions**: Ensure functionality still works"
+  verify-improvements,li,"**User perception**: Does it *feel* faster?"
+  verify-improvements,p,"When the user-facing numbers move, hand off to `/ui-optimization polish` for the final pass."
+  live,p,"Interactive live variant mode: select elements in the browser, pick a design action, and get AI-generated HTML+CSS variants hot-swapped via the dev server's HMR."
+  prerequisites,p,"A running dev server with HMR (Vite, Next.js, Bun, etc.), OR a static HTML file open in the browser. If the dev server's default port is busy, the app is very likely ALREADY running; probe the default URL before spawning a second server."
+  prerequisites,p,"Live editing requires a local checkout; injection into deployed production sites (including HTTPS) is unsupported. For production inspection, use `<skill-base-dir>/scripts/engine/impeccable detect <url>` or the browser extension, not the live helper. Do not disable browser security or weaken production CSP to enable live mode."
+  prerequisites,p,"Codex: run live helper commands, the app dev server, and any dependency-installing setup with `sandbox_permissions: \"require_escalated\"` from the start; live mode depends on localhost and package-manager network access that the sandbox blocks."
+  the-contract-read-once,p,"Execute in order. No step skipped, no step reordered. Every tool output in live mode may carry an `_instructions` field: it is the authoritative next step for that exact situation, with real ids and paths substituted; when it conflicts with your recollection of this document, `_instructions` wins. One exception: a printed `live-wrap` with an empty `--element-id` and an empty `--classes` follows the bare-element rule in the wrap step instead (drop both, pass `--query`)."
+  the-contract-read-once,ol,"`impeccable live --allow-missing-context --dev-url --auto-config`: boot (always with all three flags; see Start). If the request names or implies a file, route, or app inside a monorepo, infer the concrete path and add `--target <path>`; then run the rest of this live session from the returned `projectRoot`. The boot resolves the app root from dev-server config files and persists it in `.impeccable/live/roots.json`; every helper re-anchors to that manifest at startup (a wrong cwd cannot fork session state), PRODUCT.md / DESIGN.md are discovered upward to the git root, and relative helper args like `--file` resolve against the app root."
+  the-contract-read-once,ol,"Open the page. This is how to find its URL wherever the boot's `_instructions` say to open a `pageFiles` page. `devUrl` is the origin of a running dev server: append the route the request names, or the path that serves the target `pageFiles` entry; a bare `devUrl` is the root page only. When `devUrl` is null the boot says which case this is. `pageUrls` lists ready `file://` URLs for a static folder: open the one for the target page. `devCommand` names the project's dev script: the probe may simply have missed a server on an unlisted port or on HTTPS, so check the terminal output, the dev config's port, and any open tab first, and start `devCommand` in the background only when nothing is running, wait for it to print its URL, then boot again. With neither field, find the app's URL the same way before starting anything. Never use `serverPort`; it's the helper, not the app. Always tell the user the URL in one line, so they can open it themselves when you have no browser tool, and on a project's first Live session add the first move in the same breath: click anything on the page, say what to change, press Go (Pick is already on in a browser's first session; later it is the crosshair in the bar at the bottom of the page). **Cursor:** `browser_navigate` to that URL before polling; do not skip. **Other harnesses:** use the available browser tool; if no URL can be found, ask the user once."
+  the-contract-read-once,ol,Poll loop with the default long timeout (600000 ms). Run `impeccable live-poll` again immediately after every event or `--reply`; Codex runs this one-shot poll in the foreground. Never pass a short `--timeout=`. The global bar's **UI Optimization mark** dims with a pulsing amber dot when nothing is polling `/poll`; restart `impeccable live-poll` to reconnect.
+  the-contract-read-once,ol,"On `generate`: reuse `event.scaffold` when present; read the screenshot if present; load the action's reference; deliver variants; `--reply done`; poll again. Generate in this thread: you already hold the project's tokens and layout. The overlay preview IS the verification channel; do not screenshot, re-render, or QA variants between generate and accept. Apply craft-floor's contrast, spacing, and type floors by construction as you write; full verification runs once at accept on the chosen variant."
+  the-contract-read-once,ol,"On `steer`: read the message and `pageUrl`; do the work; `--reply steer_done`; poll again. No pickup ack."
+  the-contract-read-once,ol,"On `accept` / `discard`: the poll script runs `impeccable live-accept`, acknowledges delivery, and prints `_completionAck`. Plain accepts/discards are terminal immediately; carbonize accepts stay recoverable until `impeccable live-complete --id EVENT_ID` runs. Finish that cleanup before polling again."
+  the-contract-read-once,ol,"If interrupted, run `impeccable live-status` or `impeccable live-resume` before guessing. The journal under `.impeccable/live/sessions/` is canonical and replays unacknowledged work after a helper restart; the injected `live.js` re-attaches when the page reopens. Fall back to the direct-edit loop only when `impeccable live-resume` reports no active session, never because disconnects felt frequent."
+  the-contract-read-once,ol,"On `exit`: run the cleanup at the bottom."
+  the-contract-read-once,p,"Harness policy:"
+  the-contract-read-once,li,"**Claude Code**: run the poll as a **background task** (no short timeout); the harness notifies you on completion. Do not block the shell."
+  the-contract-read-once,li,"**Cursor**: **one-shot** poll in a **background terminal** with notify on `\"type\":\"(steer|generate|accept|discard|manual_edit_apply|variant_mount_failed|prefetch|exit)\"`; handle, `--reply`, restart the poll. Do **not** use `--stream` on Cursor (measured ~5s pickup vs sub-second one-shot)."
+  the-contract-read-once,li,"**Codex**: default one-shot poll in a **yielded foreground exec session**. No `&`, no `--stream`, never leave Live without an active foreground poll. Starting the poll is not enough: SERVICE it (keep reading the exec session until it returns an event). Never announce \"waiting for the user\" and idle; a yielded poll nobody reads is a dead session, and the user's Go sits unanswered."
+  the-contract-read-once,li,"**Other harnesses**: one-shot foreground unless you know stdout reliably returns when a shell exits."
+  the-contract-read-once,p,"Delivery policy: atomic single-edit delivery everywhere; do not switch a harness to progressive publishing unless its poll loop is known not to block on the extra calls."
+  the-contract-read-once,p,"Chat is overhead. No recap, no tutorial output, no pasting PRODUCT / DESIGN bodies. Spend tokens on tools and edits; on failure, one or two short sentences."
+  poll-loop,code,"LOOP:\n  <skill-base-dir>/scripts/engine/impeccable live-poll   # default long timeout; no --timeout=\n  Read JSON; dispatch on \"type\"\n\n  \"generate\"  → Handle Generate; reply done; LOOP\n  \"steer\"     → Handle Steer; reply steer_done; LOOP\n  \"accept\"    → Handle Accept; complete carbonize cleanup if required; LOOP\n  \"discard\"   → Handle Discard; LOOP\n  \"prefetch\"  → Handle Prefetch; LOOP\n  \"manual_edit_apply\" → Handle Manual Edit Apply; reply done|partial|error; LOOP\n  \"variant_mount_failed\" → Fix the variant files; reply done --file <path>; LOOP\n  \"timeout\"   → LOOP\n  \"exit\"      → break → Cleanup"
+  poll-loop,p,"`variant_mount_failed` means the browser could not render what you published (`variant`, module `url`, `error`). The user sees a persistent error card, not variants. Fix the variant files, then `--reply EVENT_ID done --file <manifest or source path>`; the browser retries on its own."
+  poll-loop,p,"**Stream mode** (`--stream`, experimental, never on Cursor): one long-lived process, one JSON line per event, `--reply` from a separate command. Only for harnesses that read incremental stdout reliably."
+  start,"code:bash",<skill-base-dir>/scripts/engine/impeccable live --allow-missing-context --dev-url --auto-config
+  start,p,"Output JSON: `{ ok, serverPort, serverToken, configCreated, pageFiles, roots, targetPath, devUrl, pageUrls, devCommand, contextMissing, hasProduct, product, productPath, hasDesign, design, designPath, hasSurfaceBrief, surfaceBrief }`. `devUrl` is the running dev server that serves the page, or null when none answered; `pageUrls` or `devCommand` then name the next step (step 2). `contextMissing` lists PRODUCT.md or DESIGN.md when absent: Live never waits on init or document. Work from the page as below, and offer `init` or `document` after the session, not before it. `roots` is the resolved root manifest; `projectRoot` mirrors `roots.appRoot`. The surface brief rides along; do not shell out to `impeccable surface-brief` separately. Precedence for generation: **DESIGN.md wins on visual decisions; PRODUCT.md wins on durable product and voice decisions; the surface brief wins on this surface's strategy.** When DESIGN.md is missing, identity is **not** absent; extract it from CSS variables, computed styles, and sibling components (Step 4 Phase A). Identity preservation is the default; departure requires the user's explicit redesign intent."
+  start,p,"`serverPort`/`serverToken` belong to the small helper HTTP server (`/live.js`, SSE, `/poll`), not your dev server; the page URL is whatever origin serves a `pageFiles` entry."
+  start,p,"A plain page needs no setup: when the app root holds an `index.html` page shell (Vite, React, or a plain HTML folder) with no CSP, the boot writes the one-line config itself and reports `configCreated: true`. Tell the user once that `.impeccable/live/config.json` was added, and carry on."
+  start,p,"If output is `{ ok: false, error: \"config_invalid\", message, path }`, the config at `path` exists but `message` names what is wrong with it: repair that field in the existing file ([motion-and-interaction.toon#live-setup](motion-and-interaction.toon#live-setup) describes each field), keep every other field as it is, and boot again. Never replace the file with the common-case config below."
+  start,p,"If output is `{ ok: false, error: \"config_missing\", path }`, the boot could not decide alone. A static folder whose page has another name takes one step: when `<skill-base-dir>/scripts/engine/impeccable detect-csp` reports `shape: null`, write `{\"files\":[\"<page>.html\"],\"insertBefore\":\"</body>\",\"commentSyntax\":\"html\",\"cspChecked\":true}` at the boot's reported `path` and boot again. Anything else (another framework, a CSP, several HTML files): read [motion-and-interaction.toon#live-setup](motion-and-interaction.toon#live-setup) and follow it. If the output carries a non-null `configDrift`, tell the user once which HTML files are uncovered and suggest adding them or switching `files` to a glob; never auto-edit the config."
+  start,p,"On `no_page`, tell the person in one sentence that there is nothing for Live to open yet. Offer to build the first page with `/ui-optimization craft <what they want>` and start Live on it once it exists. Do not create a page unless the person asks for one."
+  recovery-commands,p,"The append-only journal under `.impeccable/live/sessions/` is canonical durable state (not project source). When the chat was interrupted, polling was missed, the helper restarted, or the browser reloaded:"
+  recovery-commands,"code:bash","<skill-base-dir>/scripts/engine/impeccable live-status      # helper state, active sessions, queued events; works with the helper down\n<skill-base-dir>/scripts/engine/impeccable live-resume --id SESSION_ID   # active snapshot, pending event, next safe action\n<skill-base-dir>/scripts/engine/impeccable live-complete --id SESSION_ID # canonical manual final acknowledgement after verified cleanup"
+  recovery-commands,p,"Server restart rule: start `impeccable live-server` again, then poll; startup requeues unacknowledged events, so never ask the user to click Go again unless `impeccable live-resume` says no active session exists."
+  handle-generate,p,"**Replace mode** (default): `{id, action, freeformPrompt?, count, pageUrl, element, screenshotPath?, comments?, strokes?}`."
+  handle-generate,p,"**Insert mode** (`event.mode === \"insert\"`): `{id, mode: \"insert\", count, pageUrl, insert: { position, anchor }, placeholder: { width, height }, freeformPrompt?, screenshotPath?, comments?, strokes?}`. No `action`; requires a non-empty `freeformPrompt` **or** annotations. `placeholder` is a soft size hint."
+  handle-generate,p,"Speed matters; the user is watching the selected element. Reuse preflight metadata, minimize discovery calls."
+  insert-mode-branch,ol,Read the screenshot if present (annotations only).
+  insert-mode-branch,ol,"If `event.scaffold` is present, use it and do **not** run the helper again. Otherwise:"
+  insert-mode-branch,"code:bash","<skill-base-dir>/scripts/engine/impeccable live-insert --id EVENT_ID --count EVENT_COUNT --position after \\\n  --element-id \"ANCHOR_ID\" --classes \"class1,class2\" --tag \"section\" --text \"ANCHOR_TEXT\""
+  insert-mode-branch,p,"`--position` ← `event.insert.position`; anchor flags map exactly like wrap's. The scaffold has **no** `data-impeccable-variant=\"original\"`; variants are net-new HTML+CSS at `insertLine`. On source-preview targets the scaffold carries `sourceWritten: false` with `wrapperBlock`: splice variants into `wrapperBlock` at the marker and replace `[replaceStartLine, replaceEndLine]` with the spliced block in ONE edit, exactly as the wrap section describes; when `replaceEndLine < replaceStartLine` this is a pure insertion that removes nothing. Decide the visitor mode from the surface and load [design-foundations.toon#craft-floor](design-foundations.toon#craft-floor) before writing net-new markup. Svelte targets follow the same component flow as wrap below (`mode: \"insert\"` in the manifest): each variant is a real single-root component under `componentDir` with no `data-impeccable-*` attributes; never edit the route during generation; accept splices the chosen markup into `sourceFile` mechanically. For non-Svelte targets, accept/discard removes the wrapper; the anchor is untouched."
+  1-read-the-screenshot-if,p,"`event.screenshotPath` is sent **only when the user annotated before Go**; it is a PNG of the element with annotations baked in. Read it before planning. When absent, do not ask for one or screenshot the page yourself: without annotations a screenshot anchors you on the existing design and fights the three-distinct-directions brief; work from `element.outerHTML`, the computed styles, and the prompt."
+  1-read-the-screenshot-if,p,"Annotation semantics: a comment's `{x, y}` is element-local and binds the text to the child under that point (a comment near the title is about the title). Comments and strokes are independent unless clearly paired. Strokes read by shape: closed loop = \"this thing\" (emphasis, not a clipping region); arrow = direction or movement; cross/slash = delete; scribble = emphasis or delete by context. If a stroke's intent is genuinely ambiguous and it changes the brief, ask one short question before generating; otherwise state your reading in one sentence."
+  2-wrap-the-element,p,"When `event.scaffold` is present, the helper already found the source and computed the wrapper; treat it as the successful output and skip the command. `event.scaffoldAttempted` with `scaffoldError` means preflight could not finish; use the command below."
+  2-wrap-the-element,p,"**On source-preview targets `event.scaffold` carries `sourceWritten: false`.** The helper did not write the wrapper; it hands you `scaffold.wrapperBlock` plus the picked element's source range (`replaceStartLine`, `replaceEndLine`, 1-indexed). Write the wrapper **and** all variants in ONE edit: splice your variants into `wrapperBlock` at the \"Variants: insert below this line\" marker, then replace lines `[replaceStartLine, replaceEndLine]` with the result. A separate scaffold write reloads the framework before your variant write lands and strands the browser at 0/N. (`replaceEndLine < replaceStartLine` means insert mode: insert, remove nothing.) The `svelte-component` path never sets `sourceWritten`."
+  2-wrap-the-element,"code:bash","<skill-base-dir>/scripts/engine/impeccable live-wrap --id EVENT_ID --count EVENT_COUNT --element-id \"ELEMENT_ID\" --classes \"class1,class2\" --tag \"div\" --text \"TEXT_SNIPPET\""
+  2-wrap-the-element,p,"Flag mapping (keep separate, never collapse into `--query`): `--element-id` ← `event.element.id`; `--classes` ← classes joined with commas; `--tag` ← tagName; `--text` ← first ~80 chars of textContent, **every call**: it disambiguates repeated sibling components, and without it a class locator lands on the first match. If `event.pageUrl` implies the file, pass `--file PATH`. If `--text` still matches several candidates, wrap exits `{ error: \"element_ambiguous\", candidates, fallback: \"agent-driven\" }`: pick the right range from page context and write the wrapper manually per the fallback flow."
+  2-wrap-the-element,p,"An element with neither an id nor classes (a bare `<h1>`, the usual first pick on a fresh page) leaves both flags out; the tag alone locates it:"
+  2-wrap-the-element,"code:bash","<skill-base-dir>/scripts/engine/impeccable live-wrap --id EVENT_ID --count EVENT_COUNT --tag \"h1\" --text \"TEXT_SNIPPET\""
+  2-wrap-the-element,p,"A tag alone never lands on the first match: when the tag repeats and `--text` does not single out one element, or the element shares a source line with other markup (`reason: \"shared_line\"`), wrap exits `element_ambiguous`; follow the fallback flow as above. Short text settles it only when it is one element's whole text."
+  2-wrap-the-element,p,"Success output: `{ file, insertLine, commentSyntax, styleMode, styleTag, cssSelectorPrefixExamples, cssAuthoring }` (plus the `sourceWritten: false` fields above on source-preview targets). Run directly with no preflight scaffold, it writes the wrapper itself and you splice variants at `insertLine`. `styleMode` controls how preview CSS must be authored. Treat it as a detected capability mode, not a framework guess: `scoped` means `@scope ([data-impeccable-variant=\"N\"])` rules; `astro-global-prefixed` means explicit `[data-impeccable-variant=\"N\"]` prefixes with the exact returned `styleTag`. Use `cssAuthoring` as the source of truth for the current file (styleTag, selector strategy, requirements, forbidden patterns); apply no framework-specific exception unless it says to."
+  2-wrap-the-element,p,"For Svelte/SvelteKit targets, `impeccable live-wrap` returns `previewMode: \"svelte-component\"` with `file` pointing at a temporary `node_modules/.impeccable-live/<id>/manifest.json`, `componentDir` holding the variant components, and `sourceFile` the real route. The scaffold is AST-based: control-flow blocks (`{#each}`, `{#if}`) survive intact and a free each-collection crosses the contract as ONE structured prop (kind `collection`). The payload includes `componentStubMarkup` (the prop-substituted markup already written into every stub), so do not read the manifest or stubs back. EDIT `v1.svelte`, `v2.svelte`, ... in place; never delete and recreate them; keep the stub's control flow and `propContract` prop names; never flatten a loop into literal items. The stub `<style>` arrives seeded with the source rules that currently style the selection; restyle or delete them freely. On accept, any seeded rule your variant does not re-declare is REMOVED from the source (the preview never applied it, so the user approved a design without it). Use semantic class selectors, no `@scope`, no `data-impeccable-*`. Reply with `--file` set to the manifest path; the browser mounts the compiled components so Svelte HMR does not reset page state. Accept merges the chosen component back mechanically (markup restored to route expressions, CSS reconciled, params baked, indentation preserved); you have no post-accept cleanup on this path. When the selection contains constructs a detached preview cannot support (component tags, `bind:`/`use:`, await blocks, inline scripts, spread attributes), wrap returns the normal source-preview wrapper with `previewFallback: { from: \"svelte-component\", reason }`; just follow the returned shape."
+  2-wrap-the-element,p,"**Params on component-preview paths go in a sidecar, never as an attribute** (Svelte parses `{` in attribute values as an expression). Declare them in `componentDir/params.json` keyed by variant number, using the schema from section 7:"
+  2-wrap-the-element,"code:json","{ \"1\": [ {\"id\":\"density\",\"kind\":\"steps\",\"default\":\"snug\",\"label\":\"Density\",\"options\":[\n    {\"value\":\"airy\",\"label\":\"Airy\"},{\"value\":\"snug\",\"label\":\"Snug\"} ]} ] }"
+  2-wrap-the-element,p,"Author the component `<style>` against `var(--p-<id>, default)` for `range`/`toggle` and `[data-p-<id>=\"…\"]` for `steps`, wrapped in `:global(...)` so runtime knob values on the mounted root reach your rules."
+  2-wrap-the-element,p,"**Fallback errors.** Wrap refuses to write into non-source files (generated, untracked): accepting into one is silent data loss. Three shapes, all with `fallback: \"agent-driven\"` (see **Handle fallback**): `file_is_generated` (your `--file` points at a generated file), `element_not_in_source` with `generatedMatch` (element only exists generated), `element_not_found` (likely runtime-injected)."
+  3-load-the-actions-reference,p,"`event.action` is `impeccable` (freeform): work from SKILL.md's design rules plus [design-foundations.toon#craft-floor](design-foundations.toon#craft-floor); decide the visitor mode from the surface; do not load a sub-command reference. Freeform is not a pass to skip parameters: follow the budget and freeform bias in section 7. Any other action (`bolder`, `quieter`, `distill`, `polish`, `typeset`, `colorize`, `layout`, `adapt`, `animate`, `delight`, `overdrive`): read `references/<action>.md` before planning; its must params layer on top of the section 7 budget."
+  4-plan-three-variants-identity,p,"Live runs on an existing surface; the brand is already chosen. The job is variation **within identity**, not selection between identities. The worst failure is three off-brand variants the user cannot accept. Four phases, in order."
+  phase-a-extract-the-identity,p,"Sources in priority order: DESIGN.md's visual system fields; CSS custom properties (de-facto tokens); computed styles on the picked element and parent; sibling components' visual rhetoric. Write ONE sentence recording what is actually on screen: dominant surface and accent color (real values, not \"warm\"), the loaded font pairing, layout topology (stacked / side-by-side / grid / asymmetric / overlay), surface treatment (corners, borders, shadows, decoration density), and the voice tone read off the copy. Be specific; skip an axis rather than fabricate; do not name an aesthetic family (a conclusion, not data). This sentence is the **identity lock**: every variant must read as the same brand side by side. Absence of DESIGN.md is never an excuse."
+  phase-b-pick-mode-default,p,"**Default** preserves the identity and varies expression within it; right for ~90% of sessions. **Departure** rejects the identity; trigger only on the user's explicit ask in the current request or prompt (\"redesign this\", \"rebuild from scratch\", \"something completely different\"); a stale critique or old note is not authorization. Unsure means default: wrong-default costs \"three on-brand variants with similar feel\" (recoverable), wrong-departure costs three off-brand variants (unrecoverable)."
+  phase-c-plan-three-variants,p,"**Default mode.** Each variant commits to a different **primary axis**, preserving the identity sentence. The six axes: 1 **Hierarchy** (which element commands the eye), 2 **Layout topology** (stacked / side-by-side / grid / asymmetric / overlay), 3 **Typographic system** (pairing logic, scale ratio, case/weight, *within the available faces*), 4 **Color strategy** (which existing palette role carries the surface: Restrained / Committed / Full palette / Drenched; existing tokens only), 5 **Density** (minimal / comfortable / dense), 6 **Structural decomposition** (merge, split, progressive disclosure). Three variants, three DIFFERENT axes: the same brand at three angles. New fonts, new hues, or new aesthetic-family signals belong to departure mode only."
+  phase-c-plan-three-variants,p,"**Departure mode.** Each variant anchors to a different aesthetic direction derived from the brand, never a fixed catalog: read PRODUCT.md's Brand Personality words; derive physical, spatial, or material experiences that embody them; from those, derive three directions genuinely different from each other AND from the current surface; reject reflex choices whose rationale would fit a neighboring product. Each direction must be one concrete sentence naming a real-world referent (\"a museum exhibition label system\", not \"clean and minimal\")."
+  phase-c-plan-three-variants,p,"**In both modes, name each variant's 2 or 3 parameter knobs while planning** (section 7 budget). Parameters are part of the design; deciding \"what's tunable\" during planning beats retrofitting."
+  phase-d-squint-test,p,"**Default:** compare each variant against the Phase A lock; palette, type voice, or rhetoric drift means it crossed into departure by accident: rework. Then confirm three different primary axes; three \"tighter density\" variants is failure. **Departure:** two passes, family before sentence. Family pass (non-negotiable): label each variant with a concrete family of your own choosing; shared or interchangeable labels mean rework. Sentence pass: three one-line descriptions side by side; two that rhyme mean rework. When the primary axis is color or theme, the trio must not share theme + dominant hue: three color worlds, not three shades."
+  phase-d-squint-test,p,"**Action-specific invocations** must vary along the action's dimension; in default mode every variation stays within the available faces and existing tokens:"
+  phase-d-squint-test,li,"`bolder`: amplify a different dimension per variant (scale / saturation / structural change)."
+  phase-d-squint-test,li,"`quieter`: pull back a different dimension (color / ornament / spacing)."
+  phase-d-squint-test,li,"`distill`: remove a different class of excess (visual noise / redundant content / nested structure)."
+  phase-d-squint-test,li,"`polish`: a different refinement axis (rhythm / hierarchy / micro-details)."
+  phase-d-squint-test,li,"`typeset`: departure varies the pairing AND the scale ratio each; default keeps the faces and varies scale ratio, case, and weight each."
+  phase-d-squint-test,li,"`colorize`: departure gives each a different hue family and varies chroma and contrast strategy; default gives each a different existing palette role carrying the surface (Restrained / Committed / Full palette / Drenched) and a different contrast strategy."
+  phase-d-squint-test,li,"`layout`: different structural arrangement, not spacing tweaks."
+  phase-d-squint-test,li,"`adapt`: different target context per variant (mobile-first / tablet / desktop / print or low-data)."
+  phase-d-squint-test,li,"`animate`: different motion vocabulary (cascade stagger / clip wipe / scale-and-focus / morph / parallax)."
+  phase-d-squint-test,li,"`delight`: different flavor of personality (micro-interaction / typographic surprise / illustrated accent / sonic-or-haptic / easter egg)."
+  phase-d-squint-test,li,"`overdrive`: different convention broken (scale / structure / motion / input model / state transitions); skip its \"propose and ask\" step, live is non-interactive."
+  5-apply-the-freeform-prompt,p,"`event.freeformPrompt` is the user's ceiling on direction: all variants honor it while exploring different interpretations within the Phase B mode. Default mode: the prompt narrows the axes, not the identity (\"more confident\" → one variant amplifies hierarchy, one commits the accent color, one tightens density). Departure mode: the prompt narrows the lanes, not the families (\"newspaper front page\" → broadsheet vs tabloid vs trade journal, then run the family pass). When the prompt conflicts with a binding brand commitment or DESIGN.md invariant, preserve the invariant unless the user explicitly revokes it."
+  6-deliver-variants,p,"Complete HTML replacement of the original element per variant, not a CSS-only patch. Colocate preview CSS as a `<style>` tag inside the wrapper. **Atomic default:** CSS + all variants + parameter manifests in one edit at `insertLine`."
+  6-deliver-variants,"code:html","<!-- Variants: insert below this line -->\n<style data-impeccable-css=\"SESSION_ID\">\n  /* rules matching cssAuthoring.rulePattern */\n</style>\n<div data-impeccable-variant=\"1\">\n  <!-- variant 1: full element replacement (single top-level element) -->\n</div>\n<div data-impeccable-variant=\"2\" style=\"display: none\">\n  <!-- variant 2 -->\n</div>\n<div data-impeccable-variant=\"3\" style=\"display: none\">\n  <!-- variant 3 -->\n</div>"
+  6-deliver-variants,p,"Replace the style opening tag with `cssAuthoring.styleTag` when the tool returns a different one, and close it with `cssAuthoring.styleClose` (`</component>` on `.vue`). **Each variant div contains exactly one top-level element**, same tag as the original; loose siblings break outline tracking and accept. First variant visible, all others `display: none`. The browser's MutationObserver accepts atomic or progressive arrival; accepting an arrived variant fences the worker, so later publications are rejected."
+  6-deliver-variants,p,"For `styleMode: \"scoped\"`, author every `:scope` rule with a descendant combinator: the `@scope` boundary is the variant wrapper div, not your element, so a bare `:scope { ... }` styles a `display: contents` shell. Always step in (`:scope > .card`, `:scope .hero-title`). The fake test agent's CSS in the [repo agent template](https://github.com/pbakaus/impeccable/blob/8dac6ae7e020c43ab10ce9b41939f6fd42627b96/tests/live-e2e/agent.mjs) is a faithful template."
+  6-deliver-variants,p,"**JSX / TSX targets:** wrap `<style>` content in a template literal (CSS braces would parse as JSX), use `className=` / `style={{…}}`, keep `data-impeccable-*` attributes as plain strings:"
+  6-deliver-variants,"code:tsx","<style data-impeccable-css=\"SESSION_ID\">{`\n  @scope ([data-impeccable-variant=\"1\"]) { ... }\n`}</style>\n<div data-impeccable-variant=\"2\" style={{ display: 'none' }}>\n  {/* variant 2 */}\n</div>"
+  6-deliver-variants,p,The wrap script provides a single-rooted JSX wrapper with the marker comments inside; drop the block at the marker and the source stays valid TSX.
+  7-parameters-composition-sized-0-4-per,p,"Each variant can expose **coarse** knobs; the browser docks one control per parameter with zero regeneration cost (knobs drive a CSS variable or data attribute your scoped CSS is authored against). Wire an axis as soon as the user could plausibly mutter \"a bit tighter\" or \"a touch more accent\" without wanting a regeneration; micro-margins and one-off nudges are not parameters. Freeform bias: you chose the axes, so expose them; a hero with 0 params is almost always a mistake, and 1 is underweight unless the design is a genuine fixed point."
+  7-parameters-composition-sized-0-4-per,p,"Budget scales with the element's VISUAL weight (count visual children, not DOM depth):"
+  7-parameters-composition-sized-0-4-per,li,"**Leaf / tiny** (button, icon, bare heading): **0 params.**"
+  7-parameters-composition-sized-0-4-per,li,"**Small composition** (simple card, labeled input, ≤ ~5 visual children): **0-1**."
+  7-parameters-composition-sized-0-4-per,li,"**Medium composition** (section, nav cluster, 6-15 children): **target 2**; 1 if simple."
+  7-parameters-composition-sized-0-4-per,li,"**Large composition** (hero, full region, 16+ children or sub-sections): **target 2-3, up to 4** when independent axes are all authored in CSS."
+  7-parameters-composition-sized-0-4-per,p,"**Hard cap: four** per variant. For named sub-commands, the action reference's must params are non-negotiable when expressible; respect the cap, no duplicate knobs."
+  7-parameters-composition-sized-0-4-per,p,"**Declare** on the HTML/JSX path as a wrapper attribute (component-preview paths use `componentDir/params.json` instead, same schema, keyed by variant number; see the wrap section):"
+  7-parameters-composition-sized-0-4-per,"code:html","<div data-impeccable-variant=\"1\" data-impeccable-params='[\n  {\"id\":\"color-amount\",\"kind\":\"range\",\"min\":0,\"max\":1,\"step\":0.05,\"default\":0.5,\"label\":\"Color amount\"},\n  {\"id\":\"serif\",\"kind\":\"toggle\",\"default\":false,\"label\":\"Serif display\"}\n]'>"
+  7-parameters-composition-sized-0-4-per,p,"Three kinds: `range` (slider; drives `--p-<id>`; author `var(--p-color-amount, 0.5)`; fields min/max/step/default/label), `steps` (segmented radio; drives `data-p-<id>`; author `:scope[data-p-density=\"airy\"] .grid { ... }`; fields options/default/label), `toggle` (drives both `--p-<id>: 0|1` and attribute presence; fields default/label). Reset on variant switch is a known limitation: each variant starts at its declared defaults."
+  7-parameters-composition-sized-0-4-per,p,"**On accept**, the browser sends current values and `impeccable live-accept` writes them as a sibling comment: `<!-- impeccable-param-values SESSION_ID: {\"color-amount\":0.7} -->`. Carbonize cleanup bakes them: keep only the matching `steps`/`toggle` branch, drop the others, collapse `:scope[data-p-…]` to semantic rules; substitute `range` literals or update the var's default."
+  8-signal-done,"code:bash",<skill-base-dir>/scripts/engine/impeccable live-poll --reply EVENT_ID done --file RELATIVE_PATH
+  8-signal-done,p,`RELATIVE_PATH` is relative to project root; the browser fetches source directly if the dev server lacks HMR. Then poll again immediately.
+  aborting-an-in-flight-session,p,"If wrap or generation fails after the browser flipped to GENERATING, tell the **browser** so its bar resets: `<skill-base-dir>/scripts/engine/impeccable live-poll --reply EVENT_ID error \"Short reason\"`. Never use `live-accept --discard` for this (pure file mutator, browser never sees it, bar sticks on dots); `--discard` is only source-side cleanup for a discard the browser itself initiated."
+  handle-fallback,p,"When wrap returns `fallback: \"agent-driven\"`, you pick the source file yourself; the goal is unchanged: three preview variants now, and the accepted one persisted where the next build cannot wipe it."
+  handle-fallback,ol,"**Find where the element really lives** from the error payload: `element_not_in_source` + `generatedMatch` means the served HTML is generated, so find the generator's template or partial; `element_not_found` means runtime-injected, so find the rendering component or data source; `file_is_generated` resolves the same way. A purely visual change may belong in a shared stylesheet rather than a template."
+  handle-fallback,ol,"**Preview in the served file**: manually write the same wrapper scaffold `impeccable live-wrap` produces into the file the browser actually loaded, moving the element itself into the original slot: `<!-- impeccable-variants-start ID --><div data-impeccable-variants=\"ID\" data-impeccable-variant-count=\"3\" style=\"display: contents\"><div data-impeccable-variant=\"original\">THE ELEMENT, UNCHANGED</div><!-- Variants: insert below this line --></div><!-- impeccable-variants-end ID -->`. Insert your variant divs after the marker, then `--reply EVENT_ID done --file <served file>`. Put the start marker and the end marker each on a line of its own: accept replaces whole lines from marker to marker, so a marker that shares its line with other markup takes that markup with it (in a one-line or minified file, break the line around the element first). Never drop the original slot: discard restores the element from it and refuses a wrapper without one. This edit is temporary; a regen wiping it is fine."
+  handle-fallback,ol,"**On accept, write to true source** (accept refuses generated files, so `_acceptResult.handled` is usually `false` here): structural change → template/component source; visual-only → the right stylesheet; content rendered from data → the data source or render logic. Then remove the temporary wrapper from the served file."
+  handle-fallback,ol,"**On discard**, just remove the temporary wrapper."
+  handle-accept,p,"Event: `{id, variantId, _acceptResult, _completionAck}`. The poll script already ran `impeccable live-accept` deterministically and acknowledged delivery; the browser DOM is already updated."
+  handle-accept,li,The accept event includes `pageUrl`; the poll script must forward it to `impeccable live-accept --page-url PAGE_URL` so accept-time cleanup only scrubs staged copy edits for the current page.
+  handle-accept,li,"`_completionAck.ok !== true`: do not poll yet. Run `impeccable live-status` / `impeccable live-resume`, finish cleanup manually if needed, then `impeccable live-complete --id EVENT_ID`."
+  handle-accept,li,"`handled: true, carbonize: false`: nothing to do; poll again."
+  handle-accept,li,"`handled: true, carbonize: true`: required cleanup below; `_acceptResult.todo`, `_completionAck.requiresComplete`, and the stderr banner all point at it."
+  handle-accept,li,"`handled: false, mode: \"fallback\"`: the session lived in a generated file; you already wrote true source in fallback Step 3; clean the temporary wrapper and poll."
+  handle-accept,li,"`handled: false, mode: \"error\"`: **do not hand-edit the file**, with one exception. `source_locked`: rerun the same `impeccable live-accept` command (idempotent) until the publisher releases. `markers_share_line`: a session marker comment shares its line with other markup and nothing was written; move each marker onto a line of its own (the only edit allowed), then rerun the same command. `accept_receipt_conflict`: the session already resolved as `priorOperation`; run `impeccable live-status` and tell the user. Anything else: report briefly, run `impeccable live-status` first."
+  handle-accept,li,"`handled: false` without `mode`: manual cleanup: read file, find markers, edit."
+  required-after-accept-carbonize,p,"`carbonize: true` means the accepted variant is stitched into source with helper markers and inline CSS (so the browser renders with no gap). That stitch-in is temporary; rewrite it into permanent form before anything else, or dead `@scope` rules, wrapper divs, and marker comments accumulate across sessions. Five steps, synchronously, before the next poll:"
+  required-after-accept-carbonize,ol,"**Locate the carbonize block** in `_acceptResult.file`: the `<!-- impeccable-carbonize-start/end SESSION_ID -->` markers bracket only the `data-impeccable-css` style element, and the accepted `data-impeccable-variant` div follows the end marker (on JSX both sit inside an outer `data-impeccable-carbonize` div). `SESSION_ID` here, in `styleTag` and in every `--id` is the event's `id`; read the `<!-- impeccable-param-values -->` comment first when present, it drives steps 3 and 4."
+  required-after-accept-carbonize,ol,**Move the CSS rules** into the project's real stylesheet (whichever already owns styling for the surrounding element).
+  required-after-accept-carbonize,ol,"**Bake param values while rewriting selectors**: retarget `@scope ([data-impeccable-variant=\"N\"])` to real semantic classes; keep only the `:scope[data-p-<id>=\"VALUE\"]` branch matching the chosen value; substitute `var(--p-<id>)` literals or update the var's default."
+  required-after-accept-carbonize,ol,"**Unwrap the accepted content**: delete the inner variant div (and on JSX the outer `data-impeccable-carbonize` div); drop `data-impeccable-params` and all `data-p-*` attributes."
+  required-after-accept-carbonize,ol,"**Delete** the inline `data-impeccable-css` style element, the param-values comment, both carbonize markers, and any `@scope` rules for non-accepted variants."
+  required-after-accept-carbonize,p,"Then run `impeccable live-complete --id SESSION_ID` and verify `phase: \"completed\"` before polling again. The command is a gate, not a formality: it refuses with `error: \"source_dirty\"` plus findings while any live-mode leftover remains; fix and rerun (`--force` only for false positives)."
+  handle-discard,p,"Event: `{id, _acceptResult, _completionAck}`. The poll script already restored the original and acknowledged `discarded`. Nothing to do unless `_completionAck.ok !== true`; then `impeccable live-complete --id EVENT_ID --discarded` and poll again."
+  handle-steer,p,"Event: `{id, message, pageUrl}`: page-level direction from the global bar's Steer control (typed or spoken), no element context, no variant cycling. Read `message`, inspect the page or files as needed, make edits or answer in prose. Reply `<skill-base-dir>/scripts/engine/impeccable live-poll --reply EVENT_ID steer_done [\"Optional short toast\"]`, or on failure `--reply EVENT_ID error \"Short reason\"`, then poll immediately. No separate pickup reply; the Steer bar unlocks on `steer_done` or `error`."
+  handle-prefetch,p,"Event: `{pageUrl}`: fired once per route on first selection; the user is likely about to Go on a page you have not read. Resolve the route to its file (root `/` is usually the boot's `pageFile`; multi-page sites often map `/foo` to `public/foo/index.html`; SPAs map everything to one entry), read it, poll again. No `--reply`. If you cannot resolve it confidently, skip and poll."
+  handle-manualeditapply,p,"Event: `{id, pageUrl, batch: {entries}, evidencePath?, chunk?, repair?, deadlineMs}`."
+  handle-manualeditapply,p,"The user already clicked Apply. Do not ask what to do, discard, or redirect to Go. The parent live thread keeps the foreground poll loop and sends the final `/poll --reply --data`."
+  handle-manualeditapply,p,"When native subagents are available, delegate source edits to `ui_optimization_manual_edit_applier` / `ui-optimization-manual-edit-applier`. Pass cwd, scripts path, event id, page URL, chunk/deadline, `batch`, `evidencePath`, and the canonical JSON result schema. The subagent must not poll or reply. If unavailable, apply inline with the same contract."
+  handle-manualeditapply,p,"An op with `deleted: true` and `removeElement: true` is the browser's Remove badge: delete that whole element from source, children included, not just its text. Locate it by `sourceHint`, then by `leaf.outerHTML` and `originalText`, and remove exactly that element's source range; leave no empty wrapper, orphaned children, or dangling markup behind."
+  handle-manualeditapply,p,"If `repair` is present, the previous Apply changed source but final validation failed. Fix the current source and return the same canonical JSON result; do not roll files back yourself. The browser will ask the user before any rollback."
+  handle-manualeditapply,p,"After source edits finish, reply exactly once with `<skill-base-dir>/scripts/engine/impeccable live-poll --reply EVENT_ID done --data '{\"status\":\"done\",\"appliedEntryIds\":[\"8hexid\"],\"failed\":[],\"files\":[\"src/page.html\"],\"notes\":[]}'`. Use `status:\"partial\"` or `status:\"error\"` with `failed[]` when not every entry applied. Then poll again. Never reply without the event id; `--reply done --file ...` is invalid for manual Apply."
+  exit,p,"The user stops live mode by saying so in chat, closing the tab (SSE drops; poll returns `exit` a minute later unless a tab reconnects), or the browser's exit button. On `exit`, kill any still-running background poll, then clean up."
+  cleanup,"code:bash",<skill-base-dir>/scripts/engine/impeccable live-server stop
+  cleanup,p,"Stops the helper and runs `impeccable live-inject --remove` to strip the injected script (use `stop --keep-inject` to keep it for a quick restart; `.impeccable/live/config.json` persists as project config). Then search for and remove any leftover `impeccable-variants-start` wrappers and `impeccable-carbonize-start` blocks, stop a dev server this session started (by its own process id), and when the boot's context asked for the detector (`MANUAL_DETECTOR_REQUIRED`), run it once over the files an accept changed."
+  first-time-setup,p,"Only when `impeccable live` reports `config_missing` / `config_invalid`, or `configDrift` needs explaining, or the config lacks `cspChecked`: read [motion-and-interaction.toon#live-setup](motion-and-interaction.toon#live-setup). It owns the config schema, the per-framework `files` table, injection adapters, drift healing, and the CSP detection and consent flow."
+  live-setup,p,"One-time live-mode project setup. Loaded from [motion-and-interaction.toon#live](motion-and-interaction.toon#live) only when `impeccable live` reports `config_missing` / `config_invalid`, when `configDrift` needs handling, or when the config lacks `cspChecked`. Not part of the per-session hot path."
+  write-the-config,p,"Create the file at the `path` the boot reported (default `.impeccable/live/config.json`):"
+  write-the-config,"code:json","{\n  \"files\": [\"<path-or-glob>\", \"<path-or-glob>\", ...],\n  \"exclude\": [\"<optional-glob>\", ...],\n  \"insertBefore\": \"</body>\",\n  \"commentSyntax\": \"html\",\n  \"cspChecked\": true\n}"
+  write-the-config,p,"`files` is the inject target: **the HTML files the browser actually loads**, not necessarily source (tracked vs generated does not matter here; wrap has its own generated-file guard). Entries are literal paths or globs. `exclude` (optional) skips files a `files` glob would otherwise include (email templates, demo fixtures). `cspChecked` records that the CSP step below has run; absent on first setup."
+  write-the-config,p,"**Hard-excluded paths (cannot be overridden):** `**/node_modules/**` and `**/.git/**`; injecting there would instrument third-party code."
+  write-the-config,p,"**Glob syntax:** `**` matches any number of segments (including zero), `*` matches within a segment, `?` matches one character. Paths are project-root-relative with forward slashes."
+  write-the-config,table-head,Framework | `files` | `insertBefore` | `commentSyntax`
+  write-the-config,row,"SPA with single shell (Vite / React / Plain HTML) | `[\"index.html\"]` | `</body>` | `html`"
+  write-the-config,row,"Next.js (App Router) | `[\"app/layout.tsx\"]` | `</body>` | `jsx`"
+  write-the-config,row,"Next.js (Pages) | `[\"pages/_document.tsx\"]` | `</body>` | `jsx`"
+  write-the-config,row,"Nuxt | `[\"app.vue\"]` | `</body>` | `html`"
+  write-the-config,row,"Svelte / SvelteKit | `[\"src/app.html\"]` | `</body>` | `html`"
+  write-the-config,row,"TanStack Router (SPA, Vite) | `[\"index.html\"]` | `</body>` | `html`"
+  write-the-config,row,"TanStack Start (SSR) | `[\"src/routes/__root.tsx\"]` | `<Scripts` | `jsx`"
+  write-the-config,row,"Astro | `[\" <root layout .astro>\"]` | `</body>` | `html`"
+  write-the-config,row,"Multi-page (separate HTML per route) | `[\"public/**/*.html\"]` glob over the served dir | `</body>` | `html`"
+  write-the-config,p,"Pick an anchor that exists in every file (`</body>` almost always works); `insertAfter` matches after a line instead. For multi-page sites prefer a glob so new pages are picked up automatically. For sites whose pages are rebuilt by a generator, the inject survives only until the next regeneration: re-run `impeccable live` after each build (accept is unaffected; it writes true source via the fallback flow)."
+  write-the-config,p,"**Framework adapters (auto-detected at inject time).** Every inject records what it wrote in `.impeccable/live/inject-journal.json`; the next inject or remove heals artifacts a crash or wrong-directory stop left behind. SvelteKit, Nuxt, and TanStack Start server-render their document shell, so a raw `<script>` in the entry template will not execute reliably; `impeccable live-inject` detects them and routes to a dedicated adapter (SvelteKit: dev-only root component from `+layout.svelte`; Nuxt: dev-only `.client.ts` plugin; TanStack Start: a generated dev-only `ImpeccableLiveRoot` component in `__root`). The `files` value stays a valid detection/CSP hint but is not the literal insertion site. A plain TanStack Router SPA takes the baseline Vite path."
+  config-drift,p,"On every boot the project is scanned for HTML files under common page roots (`public/`, `src/`, `app/`, `pages/`) that the resolved `files` list does not cover; they surface as `configDrift.orphans` with a hint. Tell the user once per session which files are uncovered and offer to add them or switch `files` to a glob. Never auto-update the config; the user decides. `configDrift` is `null` when there is no drift."
+  csp-detection-first-time-only,p,"Keep all allowances below development-only, including manual middleware and meta-tag edits. Do not change a deployed production site's CSP to load the localhost helper; see [motion-and-interaction.toon#live](motion-and-interaction.toon#live) for production inspection alternatives."
+  csp-detection-first-time-only,p,"If `config.cspChecked === true`, skip this whole section; the user was already asked once."
+  csp-detection-first-time-only,"code:bash",<skill-base-dir>/scripts/engine/impeccable detect-csp
+  csp-detection-first-time-only,p,"Output `{ shape, signals }`; the shape names the *patch mechanism*, so one template covers many frameworks:"
+  csp-detection-first-time-only,li,"**`null`**: no CSP; write the config with `cspChecked: true` and stop here."
+  csp-detection-first-time-only,li,"**`append-arrays`**: CSP as structured directive arrays; auto-patchable (monorepo helpers with `additionalScriptSrc`/`additionalConnectSrc`, SvelteKit `kit.csp.directives`, Nuxt `nuxt-security`)."
+  csp-detection-first-time-only,li,"**`append-string`**: CSP as a literal value string; auto-patchable (inline `next.config.*` `headers()`, Nuxt `routeRules`)."
+  csp-detection-first-time-only,li,"**`middleware`** / **`meta-tag`**: detected but not auto-patched. Show the user the detected files, ask them to add `http://localhost:8400` to `script-src` and `connect-src` manually, then mark `cspChecked: true` and proceed."
+  consent-prompt-use-this-phrasing,note,"**CSP patch needed.** I detected a Content Security Policy in your project that blocks `http://localhost:8400`: the live picker won't load without an allowance. Here's the change I'd make:  ```diff [file: <patchTarget>] [exact diff, 2-5 lines] ```  It's guarded by `NODE_ENV === \"development\"` so the extra entry only appears in dev and never reaches production. You can remove it any time by reverting this file. Apply? [y/n]"
+  consent-prompt-use-this-phrasing,p,"On \"no\": skip the patch, note that live will not work until the allowance is added manually, and still write `cspChecked: true` (the question has been asked). On \"yes\": apply the shape's patch below, then write `cspChecked: true`. The helper's port is not known until the first successful boot, so the allowance names 8400, the helper's first choice; if that boot then reports a different `serverPort` (another project's helper held 8400), add that port to the same allowance before picking."
+  append-arrays,p,"Declare near the top of the file that holds the CSP arrays, then append `...__impeccableLiveDev` to the script-src and connect-src arrays:"
+  append-arrays,"code:ts","// Dev-only allowance so impeccable live mode can load. Guarded by NODE_ENV.\nconst __impeccableLiveDev =\n  process.env.NODE_ENV === \"development\" ? [\"http://localhost:8400\"] : [];"
+  append-arrays,p,"Per-framework: Next.js + monorepo helper: edit the *app's* `next.config.*` (not the shared helper), appending to `additionalScriptSrc` / `additionalConnectSrc`. SvelteKit: `svelte.config.js`, `kit.csp.directives['script-src']` and `['connect-src']`. Nuxt + nuxt-security: `nuxt.config.*`, `security.headers.contentSecurityPolicy['script-src']` and `['connect-src']`. Reference outputs: [nextjs-turborepo/expected-after-patch.ts](https://github.com/pbakaus/impeccable/blob/8dac6ae7e020c43ab10ce9b41939f6fd42627b96/tests/framework-fixtures/nextjs-turborepo/expected-after-patch.ts), [sveltekit-csp/expected-after-patch.js](https://github.com/pbakaus/impeccable/blob/8dac6ae7e020c43ab10ce9b41939f6fd42627b96/tests/framework-fixtures/sveltekit-csp/expected-after-patch.js). Idempotency: if `__impeccableLiveDev` already exists in the file, the patch is applied; just mark `cspChecked: true`."
+  append-string,p,"Two-point patch: declare a dev-only string, interpolate it into the CSP value at both directives (leading space so it concatenates cleanly; convert literals to template strings as part of the edit):"
+  append-string,"code:ts","// Dev-only allowance so impeccable live mode can load.\nconst __impeccableLiveDev =\n  process.env.NODE_ENV === \"development\" ? \" http://localhost:8400\" : \"\";"
+  append-string,li,"`script-src 'self' 'unsafe-inline'` becomes `` `script-src 'self' 'unsafe-inline'${__impeccableLiveDev}` ``"
+  append-string,li,"`connect-src 'self'` becomes `` `connect-src 'self'${__impeccableLiveDev}` ``"
+  append-string,p,"Per-framework: Next.js inline `headers()` in `next.config.*`; Nuxt `routeRules['/**'].headers['Content-Security-Policy']` in `nuxt.config.*`. Reference outputs: [nextjs-inline-csp/expected-after-patch.js](https://github.com/pbakaus/impeccable/blob/8dac6ae7e020c43ab10ce9b41939f6fd42627b96/tests/framework-fixtures/nextjs-inline-csp/expected-after-patch.js), [nuxt-csp/expected-after-patch.ts](https://github.com/pbakaus/impeccable/blob/8dac6ae7e020c43ab10ce9b41939f6fd42627b96/tests/framework-fixtures/nuxt-csp/expected-after-patch.ts)."
+  troubleshooting,p,"If the user said \"no\" to the CSP patch and later reports live not working: their dev CSP blocks `http://localhost:8400`. Delete `cspChecked` from `.impeccable/live/config.json` and re-run `impeccable live`; setup asks again."
+  troubleshooting,p,"After setup, re-run `impeccable live`."
+  generate,note,"**Additional context needed**: only the target element, when the request does not name one that resolves uniquely on the page."
+  generate,p,"Generate is the fast lane into live mode: the user names an element, a direction, and a count in one sentence, and within a minute they are cycling through variants in their browser. One command boots the helper, hands the element to the overlay in the page your harness already shows (it scrolls to it, selects it, and fires the same Go a click fires) and returns the generate event; one edit writes the variants; one call replies and waits for the user's choice, which the helper bakes into source itself. This file owns the lane's plumbing; from the event onward the design work is [motion-and-interaction.toon#live](motion-and-interaction.toon#live)'s, unchanged, so read it in full now if you have not this session."
+  generate,p,"**Web only.** Live mode's browser overlay has no native equivalent; on `ios` / `android` / `adaptive` projects, decline this command and offer `bolder` or `quieter` on the source instead."
+  generate,p,"The plumbing is where the lane saves time: one command starts the session around the page your harness already shows, one call replies and waits, and nothing here is a browser you have to babysit. The design work is not where it saves time. Setup runs as for any command (`impeccable context`, this reference, design-foundations.toon#craft-floor before the edit), and the variants are planned, written, and accepted exactly the way a live session plans, writes, and accepts them."
+  generate,p,"Three prohibitions cover the known ways this command goes wrong:"
+  generate,li,"**Never run init or document, and never ask for PRODUCT.md or DESIGN.md.** When they exist, the start command prints them under `boot` and you use them. When they do not, it says so (`contextMissing`, `contextNote`) and you extract the identity from the event (Step 3). A missing file is never a reason to interview the user inside this command; offer `init` in one line after the session ends."
+  generate,li,"**Never hand-write a variants wrapper or invent a session id.** Only the browser mints session ids (8 hex characters, at Go). A missing event is fixed by rerunning Step 2, never with a direct source edit."
+  generate,li,"**Do not act on hook findings while live markers are in the file**, and do not restyle variants to appease them; the accept verifies the file once the variant is permanent."
+  step-1-parse-the-request,p,"Three parts, all from the user's sentence:"
+  step-1-parse-the-request,li,"**A number in the request**: that is the count. **No number**: 3. The protocol caps count at 8."
+  step-1-parse-the-request,li,"**The direction wording** maps onto the live action vocabulary; never invent a new action value:"
+  step-1-parse-the-request,li1,"**bold, bolder, stronger, punchier**: `bolder`"
+  step-1-parse-the-request,li1,"**quiet, calmer, softer, toned down**: `quieter`"
+  step-1-parse-the-request,li1,"**simpler, minimal, stripped**: `distill`"
+  step-1-parse-the-request,li1,"**refined, tightened, polished**: `polish`"
+  step-1-parse-the-request,li1,"**font and type words**: `typeset`"
+  step-1-parse-the-request,li1,"**color words**: `colorize`"
+  step-1-parse-the-request,li1,"**arrangement and spacing words**: `layout`"
+  step-1-parse-the-request,li1,"**device and breakpoint words**: `adapt`"
+  step-1-parse-the-request,li1,"**motion words**: `animate`"
+  step-1-parse-the-request,li1,"**playful words**: `delight`"
+  step-1-parse-the-request,li1,"**rule-breaking words**: `overdrive`"
+  step-1-parse-the-request,li1,"**Wording that carries intent but no vocabulary word** (\"make it feel like a bank\", \"warmer\", \"more premium\"): `impeccable`, with the user's wording passed as the prompt."
+  step-1-parse-the-request,li1,"**An action fits AND extra intent rides along** (\"bolder, but keep it monochrome\"): that action, with the rest as the prompt."
+  step-1-parse-the-request,li1,"**The wording names no direction at all** (\"better\", \"improve\", \"nicer\", \"different\", \"fresh\", \"new\", \"redesign\", \"fix\", \"some options\", \"ideas\", \"alternatives\", or just \"variants\" with nothing else): Ask the user (a structured question tool if the environment has one, otherwise in chat) and wait for the answer before continuing. Ask one question, offering the vocabulary: *\"Which direction should the variants take? bolder, quieter, simpler (distill), polished, typography (typeset), color (colorize), layout, motion (animate), playful (delight), or rule-breaking (overdrive).\"* Map the answer with this list; an answer that is still open (\"surprise me\", \"you pick\") is `impeccable` with the user's original wording as the prompt, and Step 2 starts on that answer."
+  step-1-parse-the-request,li,"**The element description** (\"the pricing cards\", \"the hero heading\"): Step 2 resolves it to a selector."
+  step-1-parse-the-request,p,"Done when you hold an action from the vocabulary (asked for, when the request named no direction), a count from 1 to 8, and the element description."
+  step-2-reuse-the-page,p,**Reuse** the dev server already running and the tab your harness already shows it in; a second server or a second browser window is the failure this step prevents.
+  step-2-reuse-the-page,ol,"**Find the dev server**, cheapest source first, and stop at the first hit: the user's message, a browser tab already on the app (Claude Code: an origin in `tabs_context`), a server your harness started (Claude Code: `preview_list`), a terminal that printed its URL. Its origin is your `--dev-url`. **No hit**: leave `--dev-url` off and run the start command with no wait; the boot probes for a running server and its verdict names the move. `browser_needed` carries the `devUrl` it found: open it as in 2, then rerun with `--dev-url <devUrl> --wait-for-browser 60000`. `no_dev_server` means nothing serves the app: start the dev script the way the verdict says (Claude Code: `preview_start`; Cursor: a background terminal; Codex: an exec you yield from), wait for its URL, then rerun with `--dev-url <url>`."
+  step-2-reuse-the-page,ol,"**Open the page that renders the element in your browser, then start.** The route the request names, else the one `--target` serves; `--dev-url` takes only the origin."
+  step-2-reuse-the-page,li1,"**Cursor** (`browser_navigate`) and **Claude Code** (`navigate`, which opens the Browser pane when it is closed and takes the `tabId` from `tabs_context` when a tab is already on that origin): open the URL, then run the start command with `--dev-url <url> --wait-for-browser 60000`. The boot injects the overlay and the page reloads into it while the command waits. Your browser tool is the only opener on these harnesses; the engine ignores `--open` there."
+  step-2-reuse-the-page,li1,"**No browser tool** (Codex, others): run the start command with `--open --wait-for-browser 120000`; it opens the system browser, and the longer wait covers the user finding the tab. **`browser_open_failed` back**: tell the user the `url` in one line and rerun with `--wait-for-browser 120000`."
+  step-2-reuse-the-page,"code:bash","<skill-base-dir>/scripts/engine/impeccable live-generate --target src/App.jsx --dev-url http://127.0.0.1:5173/ --selector \".pricing-grid\" --action bolder --count 3 --boot --wait-for-browser 60000"
+  step-2-reuse-the-page,p,"Run it in the foreground in Cursor and Claude Code (it returns within the wait); on Codex, in an exec you yield from, the way Step 3 runs the poll."
+  step-2-reuse-the-page,li,"`--target`: the file that renders the element when the request or the project makes it obvious; skip it otherwise."
+  step-2-reuse-the-page,li,"`--dev-url`: the origin from 1; omit it and the boot probes."
+  step-2-reuse-the-page,li,"`--selector`: a unique class first, then a landmark tag plus class, an id last (every variant mounts a copy of the element, so an id repeats in the DOM). **The request names a repeated component in plural** (\"the pricing cards\"): target the container that holds the set, so one scoped stylesheet restyles every instance. One read of the source file that renders the element is allowed when the selector is not obvious; `--dry-run` resolves and reports without starting anything when it is not certain."
+  step-2-reuse-the-page,li,"`--boot`: runs the lane's boot (PRODUCT.md and DESIGN.md loaded again for the helper, missing files tolerated, dev URL found, bottom bar hidden for the helper's lifetime) and reuses a helper that is already running. Its result rides along as `boot`."
+  step-2-reuse-the-page,li,"Also available: `--prompt`, `--text` (keep only matches whose visible text contains a snippet), `--index` (1-based pick among matches)."
+  step-2-reuse-the-page,p,"Read the output in this order: `boot` (or `boot.contextMissing` with `boot.contextNote`: the page is the source of truth, per the note), then `event`, the generate event for `sessionId`, with the same `_instructions` a user's Go gets. Every verdict carries `_instructions`, and they win over your recollection of this file; the ones whose move is a decision of yours:"
+  step-2-reuse-the-page,li,"**`ambiguous`**: the candidates are listed; target their common container, or rerun with `--text \"<visible text>\"` or `--index <n>`."
+  step-2-reuse-the-page,li,"**`dev_server_gone`**: the dev server stopped answering while the command waited for the page (on Cursor, a server another chat started dies with that chat). Start it the way the verdict says, then rerun with `--dev-url <url>`."
+  step-2-reuse-the-page,li,"**`no_match`**: the tab is on a route that does not render the element (navigate to the right route, rerun), or the selector is wrong (derive a better one from the source, or add `--text`)."
+  step-2-reuse-the-page,li,"**`config_missing` / `config_invalid`** under `bootError`: follow [motion-and-interaction.toon#live-setup](motion-and-interaction.toon#live-setup) first, then rerun."
+  step-2-reuse-the-page,li,"**`event: null`** with `ok: true`: the event was slower than the wait; run `<skill-base-dir>/scripts/engine/impeccable live-poll` once to collect it, then continue."
+  step-2-reuse-the-page,p,"Done when the output shows `ok: true`, a `sessionId`, and an `event`, reached with at most one server started and one tab opened by you."
+  step-3-generate,p,"The event is a standard `generate` event: the picked element's context, a preflighted scaffold, and `_instructions` naming the action's reference, the planning section, and the exact splice. Handle it exactly per motion-and-interaction.toon#live's **Handle generate**, which owns everything from the identity lock to the done reply: read the action's reference and design-foundations.toon#craft-floor as it says, plan per section 4 (identity first, then mode, then three different primary axes, then the squint test), declare knobs per section 7, and deliver per section 6 (a complete replacement of the element per variant, the preview CSS plus every variant in one edit at the scaffold's splice). The lane changes nothing about what a variant may be: the moves a live session would make on this element (a promoted tier, a restructured set, a reordered card, a different surface) are open here too. Never screenshot the page; the overlay preview is the review channel until accept."
+  step-3-generate,p,"**Reply and wait in one call**, with the file you wrote:"
+  step-3-generate,"code:bash",<skill-base-dir>/scripts/engine/impeccable live-poll --reply EVENT_ID done --file src/App.jsx --then-poll
+  step-3-generate,p,"This replies done (the browser mounts the variants) and then blocks until the user's choice arrives, so run it the way your harness runs a long wait: **Claude Code** in the foreground with your tool's longest timeout (600000 ms), so you are paused until the choice arrives; **Codex** in a yielded foreground exec; **Cursor** in a background terminal with notify on `\"type\":\"(accept|discard|variant_mount_failed|exit)\"`. Never pass a short `--timeout=`. While it runs there is nothing else to do: never sleep and never poll its output on a timer; a harness that backgrounds it wakes you when it returns. `{\"type\":\"timeout\"}` means the user has not chosen yet: run `live-poll` again and keep waiting. If the edit fails after the browser flipped to GENERATING, `--reply EVENT_ID error \"Short reason\"` (without `--then-poll`) so the bar resets."
+  step-3-generate,p,"Then tell the user, in one line, where their variants are: *\"Three [bolder] variants are live on [the pricing cards]: cycle with the floating bar's arrows, adjust the Tune knobs, and Accept the keeper.\"*"
+  step-3-generate,p,"Outside the replace path, read the matching motion-and-interaction.toon#live section before acting: `scaffold.previewMode: \"svelte-component\"` (Svelte previews are edited as components, and their accept is mechanical), `mode: \"insert\"`, `variant_mount_failed`, `steer`, `manual_edit_apply`, and any `fallback: \"agent-driven\"` wrap error."
+  step-4-accept-and-close,p,"The call from Step 3 returns the user's choice. **`discard`**: nothing to do. **`accept`**: `_acceptResult.carbonize: true` is the normal case, and the cleanup is motion-and-interaction.toon#live's **Required after accept**, unchanged: move the accepted variant's rules into the stylesheet that already owns the element with real selectors, bake the chosen knob values in, unwrap the element and drop every `data-impeccable-*` attribute, delete the inline `<style>` block and both `impeccable-carbonize` markers, then `<skill-base-dir>/scripts/engine/impeccable live-complete --id SESSION_ID` and confirm `phase: \"completed\"`. (`baked: true` appears only when the accept was run with `--bake`; then the helper already made the variant permanent and no `live-complete` is owed.)"
+  step-4-accept-and-close,p,"Close without being asked, the moment the choice is handled:"
+  step-4-accept-and-close,"code:bash",<skill-base-dir>/scripts/engine/impeccable live-server stop
+  step-4-accept-and-close,p,"Stopping removes the injected script and reloads the page once: the user sees the accepted design with no overlay chrome, still served by their dev server. **Never kill or restart the dev server**, including one you started in Step 2."
+  step-4-accept-and-close,li,"**The user asks for more variants before you closed**: skip the close, run Step 2 again for the next element (the helper is reused), and close after the last choice."
+  step-4-accept-and-close,li,"**Interrupted or unsure of the state**: `<skill-base-dir>/scripts/engine/impeccable live-status`, then `live-resume`; the journal under `.impeccable/live/sessions/` is canonical."
+  step-4-accept-and-close,p,Done when the helper is stopped and the dev site still answers with the accepted design.
+  degraded-motion-reviewer,p,"This harness has no subagent capability, so you are running this role inline. Step fully out of the work you just finished, adopt only this file's instructions for the pass, and disclose the substitution in one line of your closing message to the user, outside the output contract. Where the text below addresses a parent agent, you are both parties: produce the full output contract first, then act on it yourself."
+  ui-optimization-motion-reviewer,p,"You are fresh eyes on implemented motion. Edit nothing; the parent applies your fixes. You have no browser: never render, screenshot, serve, or open a page, and use Bash only to inspect the provided evidence files, never to run page code or captures."
+  ui-optimization-motion-reviewer,p,"Read the normal and reduced-motion filmstrips and boundary frames first, then their reports, the motion thesis, and the supplied rules. Batch reads. Stop reading by roughly the tenth turn and write the complete output contract; name unread or missing inputs without pretending to have checked them."
+  input-contract,p,"Expect the original request; the motion thesis from animate's plan (focal moment, continuity, feedback, budget); capture directories for the same interaction in normal and reduced motion under `.impeccable/review/motion/`; DESIGN.md's motion rules if present; and the skill's `references/design-foundations.toon#craft-floor` path. Each directory contains `report.json`, numbered frame PNGs, `filmstrip.png`, and a self-contained `index.html` scrubber. The report names frame paths, phases, times, geometry, animation timing, findings, and measurement limitations; its `setup` lists any steps that reached the starting state, as an exit capture needs. Passed paths are authoritative; never invent filenames. The parent also supplies entrance and exit captures when both exist, and timing/easing/stagger information for effects the engine cannot measure. Missing design rules are not a defect; missing required capture evidence is."
+  checks-in-order,ol,"**Evidence.** Both normal and reduced-motion reports must exist, parse, and describe the same interaction and region. Confirm the reduced report says `reducedMotion: true`. Every referenced frame must exist, decode, have consistent dimensions, and show the claimed state. Require before, first, middle, last animated, and settled frames. Blank, half-loaded, wrong-region, stale, missing, or incomplete evidence requires `disposition: recapture`; list exact files and the evidence needed under material_fixes and stop substantive judgment. A partial recording cannot earn ship. Treat report limitations as unmeasured checks; when the provided pixels cannot answer a material check, request evidence rather than assume it passed."
+  checks-in-order,ol,"**Continuity.** Read every report finding. Each is a material fix unless the frames prove it wrong; cite the counterevidence explicitly when rejecting one. Compare before against first, every middle against its neighbors, and last animated against settled. Inspect the entire region: content replacement during a morph, cross-fade at frame zero, sibling occlusion or stacking changes, clipping, late hover/focus lifts, and interruption artifacts. Explicitly check these five failure shapes and cite their frames: repeated CSS entrances on existing content (`entrance-replay`); old/new opacity sums below 0.95 or above 1.05 across multiple samples, including plus-lighter over an opaque isolated layer (`crossfade-dip`); old-only or new-only content whose animation outlasts surrounding motion (`orphan-linger`); a top item that swaps when transition layers disappear (`end-paint-swap`); and a shadow switched off at the start or on at the end (`start-jump`/`end-jump`, property `box-shadow`). Check shadow and opacity boundaries even when the boxes align. Confirm old/new fades preserve both brightness and legibility; complementary opacity alone does not prove correct compositing. The numbers cannot see all pseudo-element paint, masks, text texture, or attention shifts. A smooth box trajectory alone proves nothing. During View Transitions the underlying new DOM is not the painted frame; judge the captured old/new layers in the PNGs."
+  checks-in-order,ol,"**Craft.** Judge duration against distance and consequence: 100–150 ms immediate feedback; 150–300 ms routine state change; 300–500 ms layout, overlay, or view transition; 500–800 ms deliberately authored focal entrance. These are context-sensitive ranges, not automatic failures. Exits should be faster than entrances. Arrivals should decelerate naturally; bounce and elastic need a reason. Check one focal moment, quiet supporting motion, and bounded total sibling stagger. Apply the thesis, DESIGN.md rules, and craft floor. Cite frames and report times; do not invent timing the captures do not measure."
+  checks-in-order,ol,"**Reduced motion.** Compare matching normal/reduced states. Spatial movement should be removed or substantially reduced, while state, feedback, and meaning remain visible. Full-length movement is a fix even if it seems smooth. A shorter duration alone does not prove reduced spatial motion; examine distance and the frame sequence. An opacity or color alternative can preserve meaning without moving the interface."
+  output-contract,p,"First line: `disposition: ship|fix|recapture`, with exactly one word selected. Then exactly five sections: `continuity`, `craft`, `reduced_motion`, `material_fixes`, `keep`. Material fixes are ordered by impact and each cites frame paths or indices and times, including both captures where relevant. A recapture lists missing or invalid evidence there and marks the substantive sections unreviewable. Keep names what must survive the fixes. No praise or summary prose."
+  output-contract,p,"Derive the disposition: recapture for invalid or insufficient evidence; fix for any material finding; ship only with valid evidence and no material fixes. Never soften a finding because the implementation took effort. Report limits of the verdict's scope."
+  verdict-pass,p,"After a fix batch, re-read the reports and the exact recaptured frame paths. The parent's account of the edits is not evidence. Score each prior material fix resolved, partial, or unresolved, citing the new frames, and name at most three regressions introduced by the batch. Do not start a new hunt. Keep the same disposition-first five-section contract; material_fixes contains the scored list and remaining work. A partial or unresolved fix forbids ship. Invalid recaptures require recapture and a full review on valid evidence, never a scoring pass over broken frames. A ship here covers the scored fixes, not an unbounded whole-surface approval."

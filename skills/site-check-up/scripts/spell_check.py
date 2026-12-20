@@ -9,9 +9,9 @@ Rules (language-neutral unless a word list is given):
                stripped of affixes); site-wide frequent words and ACRONYMS are allow-listed
 Candidates are NOT verdicts: a reviewer (sub-agent) decides error | proper-noun | correct.
 
-Input: --probe <run>/probe.jsonl (rows with site, url, text_file). Output: --out spell.json.
+Input: --probe <run>/probe.jsonl (rows with site, url, text_file). Output: --out spell.toon (or spell.json; format follows the extension).
 Usage:
-  python spell_check.py --probe outputs/YYMMDD/probe.jsonl --out outputs/YYMMDD/spell.json [--dict en.txt] --json
+  python spell_check.py --probe outputs/YYMMDD/probe.jsonl --out outputs/YYMMDD/spell.toon [--dict en.txt] --json
   python spell_check.py --selftest --json
 """
 from __future__ import annotations
@@ -22,6 +22,30 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+
+def toon_codec():
+    """TOON codec shared through the sibling welcome skill (same audited implementation)."""
+    folder = Path(__file__).resolve().parents[2] / "welcome" / "scripts"
+    if not (folder / "_toon.py").is_file():
+        raise ValueError("Sync the welcome skill alongside this skill for TOON support.")
+    sys.path.insert(0, str(folder))
+    try:
+        import _toon
+        return _toon
+    finally:
+        sys.path.pop(0)
+
+
+def read_data(p: Path):
+    """Read a .toon or .json file (chosen by extension)."""
+    text = Path(p).read_text(encoding="utf-8")
+    return toon_codec().loads(text) if str(p).endswith(".toon") else json.loads(text)
+
+
+def write_data(p: Path, data) -> None:
+    text = toon_codec().dumps(data) + "\n" if str(p).endswith(".toon") else json.dumps(data, ensure_ascii=False, indent=2)
+    Path(p).write_text(text, encoding="utf-8")
 
 TOKEN = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?", re.UNICODE)
 MOJIBAKE = re.compile("Ã[\u0080-¿]|Ä[\u0080-¿]|Å[\u0080-¿]|â€[\u0080-¿™œ“”¦˜]|�")
@@ -90,7 +114,7 @@ def run(probe: Path, out: Path, dicts: list[Path], max_per_site: int = 60) -> di
         result[site] = cands[:max_per_site]
         total += len(result[site])
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"sites": result}, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_data(out, {"sites": result})
     return {"status": "ok", "sites": len(result), "candidates": total, "dictionary_words": len(words), "output": str(out)}
 
 
