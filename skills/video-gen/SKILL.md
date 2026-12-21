@@ -82,7 +82,7 @@ most 3 rounds; visual review may go to a sub-agent if the environment offers one
 |---|---|---|---|
 | HOOK | 20 | Motion + clear promise in 1 s; first frame filled within 0.3 s | Shot 1 poses a visual question in 0-2 s |
 | READ | 20 | Safe area, body >= 40 px vertical, contrast >= 4.5:1, >= words/3 s on screen | No text asked of the model; VO <= 3 words/s |
-| MOTION | 20 | Functional motion, reading order, consistent easing | Every move has a start, end and cause; lengths fit model limits |
+| MOTION | 20 | Functional motion, reading order, exponential easing, beat every 0.8-2.2 s, no `motion_warnings` stillness (cinetic rules, code-mode §4) | Every move has a start, end and cause; lengths fit model limits |
 | DESIGN | 20 | Style tokens, alignment, <= 50 % empty, one hero per scene | Theme and identity locks consistent; banned words absent |
 | STORY+SOUND | 20 | Message -> proof -> CTA; audio on cuts, not excessive | Hook-build-payoff-CTA arc; sound tied to action |
 
