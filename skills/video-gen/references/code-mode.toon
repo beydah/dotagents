@@ -2,7 +2,7 @@ title: Code mode reference
 purpose: "Code mode: project folder, scene contract, motion and encoding rules, audio plan, formats, safe areas, styles, brand tokens"
 load_when: "Any -code run, before writing spec, scenes and cues"
 format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
-sections[16]{id,level,heading}:
+sections[17]{id,level,heading}:
   intro,1,Overview
   1-roles-and-project-folder,2,1. Roles and project folder
   2-scene-contract-templatesscenehtml,2,2. Scene contract (`templates/scene.toon`)
@@ -19,7 +19,8 @@ sections[16]{id,level,heading}:
   3-brand-tokens---product-specific,3,3. Brand tokens - product-specific
   shotcraft-direction,2,8. Product-Inspection Shotcraft Direction
   9-story-sticker-recipe,2,9. Story-sticker recipe (`story` style)
-items[102]{section,kind,text}:
+  10-remotion-pipeline,2,"10. Remotion pipeline (React, optional @remotion/three)"
+items[111]{section,kind,text}:
   intro,p,"Read when running `/video-gen -code`: project layout, scene contract, WebGL/Three.js determinism, motion rules, audio plan, judge rounds."
   1-roles-and-project-folder,li,"**Director** (you): intake -> storyboard -> scene code -> render."
   1-roles-and-project-folder,li,"**Judge**: `contact.png` + `motion_check.py` output -> rubric in SKILL.md (pass >= 80). Visual review may go to a small-tier sub-agent; ask it for a text report, not the image."
@@ -122,3 +123,12 @@ items[102]{section,kind,text}:
   9-story-sticker-recipe,rule,"Caption: split the spoken line into word chips (max 900 px per row, 2 rows); the current word is green, past words white, future words dim. Caption says the beat in plain words; headline names it."
   9-story-sticker-recipe,rule,"Sound: works without music. Place soft SFX only on card landings, checks, stamps and typing; mix to about -18 LUFS, peak <= -2 dBTP, and leave the music slot free for the platform's own track."
   9-story-sticker-recipe,rule,"Draw illustrations in code (city, schedule, certificate, avatars) on the cards; never copy a reference video's assets, characters or copy - take only the grammar."
+  10-remotion-pipeline,p,"Alternative renderer for -code mode when the film needs a continuous camera through one world, spring physics or React Three Fiber 3D. Output and checks stay the same as the HTML pipeline (motion_check.py, loudness, report.toon)."
+  10-remotion-pipeline,rule,"License first: Remotion is free for individuals and companies of up to 3 people; larger companies need a paid Company License before publishing commercial work. Record the license status in report.toon risks."
+  10-remotion-pipeline,rule,"Project layout: `<job>/generation/remotion/{package.json,tsconfig.json,src/{index.ts,Root.tsx,<Film>.tsx},public/}`; pin `remotion` and `@remotion/*` to the same exact version; node_modules stays untracked. Audio and logo go in `public/` and are read with `staticFile()`."
+  10-remotion-pipeline,rule,"Timing: one constant per beat in frames (e.g. BEAT=120 at 30 fps = 4 s) and every event as `i*BEAT + offset`; use `spring()` for landings (damping 8-13) and `interpolate` with bezier(0.16,1,0.3,1) for travel. Never use CSS transitions or Math.random (use seeded/indexed values)."
+  10-remotion-pipeline,rule,"One-world camera: place each beat's card at a world station, move a camera transform between stations over ~24 frames starting 10 frames before the beat (bezier 0.7,0,0.2,1), add blur/tilt only while moving, parallax the background grid at 0.35x, draw a progress path between stations."
+  10-remotion-pipeline,rule,"No-caption reels: the headline (2 rows, highlight chip) carries the beat; on-card text is limited to labels, numbers and the CTA. Avoid flag emoji on Windows renders (they fall back to letters); use code pills."
+  10-remotion-pipeline,rule,"Sound: compose the bed in code at a tempo where beat changes land on bar lines (120 bpm, 4 s = 2 bars), place SFX with `<Sequence from>` + `<Audio>`, then loudnorm the final mp4 (I=-14, TP=-1.5) because Remotion sums tracks without a limiter."
+  10-remotion-pipeline,rule,"3D with @remotion/three: `<ThreeCanvas>` + toon materials with an inverted-hull black outline keep the sticker look; drive every transform from `useCurrentFrame()`; render with `--gl=angle`. HTML headline stays as a screen-space overlay above the canvas."
+  10-remotion-pipeline,rule,"Commands: `npx remotion still src/index.ts <Comp> out.png --frame=N --scale=0.5` for previews (contact sheet of 6 beats before the full render), `npx remotion render src/index.ts <Comp> out.mp4 --codec h264 --crf 16`. Work reference build: `01_Brain/production/bilimevi/videogen/online-dil-okulu-reels_261221/generation/remotion/`."

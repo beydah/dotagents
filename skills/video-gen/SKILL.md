@@ -47,6 +47,7 @@ Record the answers in the run folder `outputs/<YYYY-MM-DD>_<slug>/` as the `brie
 approval over 30 s or for brand work) -> pick one of 7 style presets (`story` = step-by-step sticker story, code-mode §9) -> import assets -> write
 `spec.toon` and `cues.toon` from `templates/spec.toon` and `templates/cues.toon`, plus `scenes.html`
 (blocks inserted into `templates/scene.toon`) -> preview frames -> render -> check -> judge.
+Remotion (React, optional three.js) is an alternative renderer for one-world camera films: code-mode §10 (license check first).
 Read `references/code-mode.toon` for the scene contract, motion rules, audio plan, formats, safe areas
 and styles; `references/example-reel.toon` is a worked 15 s reel to copy. Legacy `spec.json` /
 `cues.json` project files are still read.
@@ -115,7 +116,7 @@ adjectives, character drift, clipped words at cuts, captions missing spoken word
 
 | File | Job |
 |---|---|
-| `references/code-mode.toon` | Project folder, scene contract, motion and encoding rules, audio plan, formats, safe areas, styles, brand tokens, story-sticker recipe (§9) |
+| `references/code-mode.toon` | Project folder, scene contract, motion and encoding rules, audio plan, formats, safe areas, styles, brand tokens, story-sticker recipe (§9), Remotion pipeline (§10) |
 | `references/generative.toon` | File chain, prompt block format, Veo/Kling/Seedance templates, realism vocabulary, sources |
 | `references/model-limits.toon` | Per-model duration, reference and prompt limits read by `prompt_pack.py` |
 | `references/edit-mode.toon` | Edit pipeline commands, EDL format, cutting rules, edit rubric, ffmpeg traps |
