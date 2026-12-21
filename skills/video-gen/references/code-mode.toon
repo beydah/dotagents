@@ -2,7 +2,7 @@ title: Code mode reference
 purpose: "Code mode: project folder, scene contract, motion and encoding rules, audio plan, formats, safe areas, styles, brand tokens"
 load_when: "Any -code run, before writing spec, scenes and cues"
 format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
-sections[15]{id,level,heading}:
+sections[16]{id,level,heading}:
   intro,1,Overview
   1-roles-and-project-folder,2,1. Roles and project folder
   2-scene-contract-templatesscenehtml,2,2. Scene contract (`templates/scene.toon`)
@@ -18,7 +18,8 @@ sections[15]{id,level,heading}:
   brand-overlay,4,Brand overlay
   3-brand-tokens---product-specific,3,3. Brand tokens - product-specific
   shotcraft-direction,2,8. Product-Inspection Shotcraft Direction
-items[93]{section,kind,text}:
+  9-story-sticker-recipe,2,9. Story-sticker recipe (`story` style)
+items[102]{section,kind,text}:
   intro,p,"Read when running `/video-gen -code`: project layout, scene contract, WebGL/Three.js determinism, motion rules, audio plan, judge rounds."
   1-roles-and-project-folder,li,"**Director** (you): intake -> storyboard -> scene code -> render."
   1-roles-and-project-folder,li,"**Judge**: `contact.png` + `motion_check.py` output -> rubric in SKILL.md (pass >= 80). Visual review may go to a small-tier sub-agent; ask it for a text report, not the image."
@@ -96,6 +97,7 @@ items[93]{section,kind,text}:
   2-styles,row,"04 | `cinematic` | Navy ground + radial light, serif headline, gold secondary accent | Blur-in, slow Ken Burns, long transitions | Brand film, premium, travel/study abroad | Low-contrast text on dark"
   2-styles,row,"05 | `playful` | Warm cream, thick black outline, rounded corners, coral/blue | back/spring easing, pop, bounce | Students, summer school, social content | Loses seriousness for corporate topics"
   2-styles,row,"06 | `studio` | Obsidian #09090b + cyan #06b6d4 glow, glass cards, Inter + JetBrains Mono, tabular-nums | expo easing, 3D tilt-in, reveal-up, beat-synced WebGL | DevTools, SaaS, 3D/CAD, GitHub & LinkedIn launches | Avoid low-contrast gray body text"
+  2-styles,row,"07 | `story` | Near-black ground with a faint 2px grid, white Geist bold 2-line headline with key words on green/purple/yellow highlight chips, cream sticker cards (6px black outline, 30px radius, soft drop shadow, 2-4 deg tilt), word-by-word karaoke caption chips at the bottom | Cards settle in with overshoot and keep a slow bob + sway; headline rows stagger 0.1 s, chip widths grow after the text; one card per beat, 3.5-4.5 s beats | Explainer reels that follow one person step by step (student journey, how it works, before/after), no music needed | Too many cards per beat; caption competing with headline; dark ground needs >= 4.5:1 on chip text"
   topic-specific-custom-style,p,"If the topic calls for another language (blueprint, risograph, VHS, 8-bit, map), define a new `[data-style=\"x\"]` block in the `<style>` at the top of `scenes.html`. Rules: derive the palette from the style's real source, at most 2 font families, one dominant accent color, text contrast >= 4.5:1. Mix styles (2) only as one main style plus one texture layer."
   brand-overlay,p,"When a product brand is requested, overlay the tokens from the brand table below (or `LOCAL.md`) on top of the style (`[data-style=\"brand\"]{--accent:#...}`) and put the logo SVG under `assets/`."
   3-brand-tokens---product-specific,p,Fill this file per project (or put the values in `LOCAL.md`). Write `TODO (verify)` for unknown fields.
@@ -112,3 +114,11 @@ items[93]{section,kind,text}:
   shotcraft-direction,li,Alternate dense UI/3D demonstration beats (2.5-4.0 s) with clean typographic breathers so viewers absorb one claim per cut.
   shotcraft-direction,li,"Validate audio pacing before rendering with `python scripts/motion_check.py --check-cues cues.toon --json` (max 1.5 SFX/s, safe ducking 0.1..0.85)."
   shotcraft-direction,li,"State co-create checkpoints explicitly for videos over 30 s: approve shot list + timing table before rendering full 1080p frames."
+  9-story-sticker-recipe,p,"Use when the brief is a step-by-step story of one person or one process. Reference build: Work `01_Brain/production/bilimevi/videogen/online-dil-okulu-reels_261221/generation/code/film2.py` (skia + cinetic-studio stage.py); the `story` token set in `templates/scene.toon` gives the same look in the HTML pipeline."
+  9-story-sticker-recipe,rule,"Beat grammar: every beat = 2-line headline (top third, ~74 px, key phrase on a highlight chip) + one hero sticker card (center) + optional small tags + a karaoke caption (bottom, ~40 px, y ~1500 of 1920). Five or six beats of 3.5-4.5 s for 20-25 s."
+  9-story-sticker-recipe,rule,"Story arc: who and where (character on a card) -> first step (test/start) -> proof (number, class, schedule) -> outcome (certificate, result) -> CTA beat with a typed comment bubble and the logo. The same character appears in at least 3 beats."
+  9-story-sticker-recipe,rule,"Headline chips: rotate green / purple / blue / yellow across beats; incoming headline rows start 0.16 s after the outgoing one has begun exiting so lines never overlap."
+  9-story-sticker-recipe,rule,"Sticker cards: settle 0.55 s with overshoot, then never freeze: bob 6 px (sin 1.7 Hz), sway 0.6 deg, slow 1.00 -> 1.04 zoom over the beat. Exit with 0.3 s travel up + fade before the next card lands."
+  9-story-sticker-recipe,rule,"Caption: split the spoken line into word chips (max 900 px per row, 2 rows); the current word is green, past words white, future words dim. Caption says the beat in plain words; headline names it."
+  9-story-sticker-recipe,rule,"Sound: works without music. Place soft SFX only on card landings, checks, stamps and typing; mix to about -18 LUFS, peak <= -2 dBTP, and leave the music slot free for the platform's own track."
+  9-story-sticker-recipe,rule,"Draw illustrations in code (city, schedule, certificate, avatars) on the cards; never copy a reference video's assets, characters or copy - take only the grammar."

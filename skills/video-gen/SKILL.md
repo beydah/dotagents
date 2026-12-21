@@ -44,7 +44,7 @@ Record the answers in the run folder `outputs/<YYYY-MM-DD>_<slug>/` as the `brie
 ## Workflow by mode
 
 **Code** - storyboard (hook in the first 1 s, CTA in the last 2-3 s; show the table and ask for
-approval over 30 s or for brand work) -> pick one of 5 style presets -> import assets -> write
+approval over 30 s or for brand work) -> pick one of 7 style presets (`story` = step-by-step sticker story, code-mode §9) -> import assets -> write
 `spec.toon` and `cues.toon` from `templates/spec.toon` and `templates/cues.toon`, plus `scenes.html`
 (blocks inserted into `templates/scene.toon`) -> preview frames -> render -> check -> judge.
 Read `references/code-mode.toon` for the scene contract, motion rules, audio plan, formats, safe areas
@@ -115,14 +115,14 @@ adjectives, character drift, clipped words at cuts, captions missing spoken word
 
 | File | Job |
 |---|---|
-| `references/code-mode.toon` | Project folder, scene contract, motion and encoding rules, audio plan, formats, safe areas, styles, brand tokens |
+| `references/code-mode.toon` | Project folder, scene contract, motion and encoding rules, audio plan, formats, safe areas, styles, brand tokens, story-sticker recipe (§9) |
 | `references/generative.toon` | File chain, prompt block format, Veo/Kling/Seedance templates, realism vocabulary, sources |
 | `references/model-limits.toon` | Per-model duration, reference and prompt limits read by `prompt_pack.py` |
 | `references/edit-mode.toon` | Edit pipeline commands, EDL format, cutting rules, edit rubric, ffmpeg traps |
 | `references/example-reel.toon` | Worked 15 s reel: spec, cues, annotated choices and the scenes HTML |
 | `templates/spec.toon` | Blank code-mode project spec; copy to `<project>/spec.toon` |
 | `templates/cues.toon` | Blank audio plan for `motion_audio.py`; copy to `<project>/cues.toon` |
-| `templates/scene.toon` | Scene runtime HTML shell + 5 style token sets, used by `motion_render.py` (not copied) |
+| `templates/scene.toon` | Scene runtime HTML shell + 7 style token sets, used by `motion_render.py` (not copied) |
 | `templates/karaoke-spec.toon` | Karaoke caption spec (font, box, events with word onsets) for edit mode |
 | `templates/report.toon` | Run report for every mode: brief, assumptions, checks, scores, deliverables, risks |
 | `scripts/motion_render.py` | HTML/WebGL -> frames -> BT.709 MP4, preview frames, GIF/poster, format list |
