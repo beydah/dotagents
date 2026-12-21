@@ -3,7 +3,7 @@ name: search-audit
 description: >
   Audits a website for SEO, GEO (visibility in AI search such as ChatGPT Search, Perplexity,
   Gemini) and AEO (featured snippets, voice answers): crawls the site, scores each dimension
-  1-10 with evidence, gives a short chat summary and a branded DOCX + PDF report. Use when the
+  1-10 with evidence, gives a short chat summary and a .toon report (DOCX, PDF, HTML or Markdown only on request). Use when the
   user gives a URL or domain and asks "audit my site", "check my SEO", "why isn't my site
   ranking", "optimize for AI search", or asks about meta tags, schema markup, llms.txt, AI
   crawler access or answer-engine readiness. Not for page errors, broken layouts, console
@@ -60,16 +60,20 @@ Top 3 priorities: one specific sentence each.
 Biggest strength: one sentence.
 ```
 
-Files, written to the session output directory if one is given, else this skill's `outputs/`:
+Files, written to the session output directory if one is given, else this skill's `outputs/`.
+**Default format is `.toon` for every output** (audits, panel/webmaster checks, analyses, notes),
+unless the user asks for another format. DOCX, PDF, HTML and Markdown are produced only on request.
 
 - `search-audit-<domain>-<YYYY-MM-DD>.findings.toon` - machine-readable findings and scores
   (from `templates/findings.toon`, scored by `scripts/score_report.py --write`). Always written.
 - `search-audit-<domain>-<YYYY-MM-DD>.toon` - run record from `templates/audit-report.toon`.
-- `search-audit-<domain>-<YYYY-MM-DD>.docx` plus the same-named `.pdf` - the client-facing
-  report. These stay DOCX/PDF (not TOON or Markdown) because the deliverable is a branded
-  document the client reads, prints and forwards. Build steps: `references/scoring-and-report.toon`
-  (section `docx-pdf-build`). If PDF conversion is unavailable, deliver the DOCX and say so.
-- If the report is also published as an artifact, save its full HTML next to them in the same step.
+  Ad-hoc checks (GSC/Bing/Yandex panel reads, trend notes) are also `.toon`:
+  `<topic>-<YYYY-MM-DD>.toon`.
+- On request only: `search-audit-<domain>-<YYYY-MM-DD>.docx` plus the same-named `.pdf` - the
+  branded client report. Build steps: `references/scoring-and-report.toon` (section
+  `docx-pdf-build`). If PDF conversion is unavailable, deliver the DOCX and say so.
+- On request only: HTML or Markdown; if published as an artifact, save its full HTML next to
+  the other outputs in the same step.
 
 ## Principles
 
