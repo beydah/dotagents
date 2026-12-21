@@ -31,6 +31,13 @@ keyword_model[7]:
 leak_ban[2]:
   - "Editor notes, instructions, bracket placeholders ([...], ((...)), TODO), judge comments and 'to verify' markers never reach the text (scripts/leak_check.py)"
   - "Template phrases are forbidden: 'our list', 'listed on <site>', 'see the list above', any sentence about how the content was produced"
+writing_clarity[6]:
+  - "Every list or table gets a lead-in heading or sentence that names what it lists (e.g. 'Accommodation by school:'); a bare list right after a paragraph is a defect"
+  - "A 'where is X' opening states the geographic location first (country, region, coast, neighbouring city); landmarks alone do not answer it"
+  - "One heading, one topic: unrelated topics (food and banking, plugs and phone codes) are split or put under an umbrella heading such as 'Practical information about <country>'"
+  - "Grammar: subject and predicate agree; no inverted sentences (verb before subject) in body copy; a quoted phrase the editor marked unclear is rewritten, not reworded by one word"
+  - "Statistics (population, prices, rankings) carry the latest official release; an older figure is updated with a search (accuracy rule) or dropped"
+  - "Every editor note is answered in the revision; a note on one sentence is checked for the same pattern elsewhere in the draft"
 publishing_hygiene[3]:
   - "If the SEO plugin computes a live score, wait until analysis finishes (>= 25 s) before saving and re-read the score after saving"
   - Parse schema JSON to validate it; every FAQ schema question is visible on the page
