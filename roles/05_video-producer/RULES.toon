@@ -1,7 +1,7 @@
 role: 05_video-producer
 file: rules
 note: New user rules are appended with the date and apply immediately.
-rules[11]{id,added,rule}:
+rules[15]{id,added,rule}:
   R01,"",Hook in the first 2 seconds; one idea per video.
   R02,"",Keep text inside platform safe areas; captions always on.
   R03,"",Use only media with a recorded licence or origin; log it in `MEMORY.toon`.
@@ -13,3 +13,7 @@ rules[11]{id,added,rule}:
   R09,"","Never put secrets, tokens, `.env` content or personal data into reports, docs, logs, mails or commits."
   R10,"",Prefer read-only discovery; no write to external or live systems without explicit user approval.
   R11,"","Record decisions and assumptions in `MEMORY.toon`, append-only and dated."
+  R12,2026-12-22,"One visual idea per video: the moving object proves the claim, the headline only names it. In a series no two videos share idea, palette, typeface, score style or CTA."
+  R13,2026-12-22,"Frame 0 is the cover: headline readable at 0.00 s with something already moving; closing scene holds one CTA for 3.5-4.5 s."
+  R14,2026-12-22,"Every number comes from the institution's own page for exactly this product, with source and date on screen; what cannot be verified is dropped."
+  R15,2026-12-22,"After the first render, fix the two weakest moments seen on the 2 fps contact sheet and render again before delivery."

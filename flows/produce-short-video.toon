@@ -1,12 +1,12 @@
 name: produce-short-video
-version: 3
-description: "Produce a 10-30 second vertical or horizontal video from HTML scenes with skill `video-gen` (`-code` mode) and a code-composed soundtrack from `audio-gen`, scored by a director-judge loop (threshold 80)."
+version: 4
+description: "Produce one or a series of 10-30 second videos with skill `video-gen` (`-code` mode): one visual idea per video, HTML + GSAP reel, code-composed score, contact-sheet review and judge loop (threshold 80)."
 trigger: "The user says \"make a video\", \"prepare a reel\", \"short\" or \"animated promo\" and gives a topic and platform."
 est_time: 45-90 min
 skills[2]: video-gen,audio-gen
 tools[1]: privacy_guard_audit.py
 roles[3]: 05_video-producer,02_content-editor,01_product-manager
-note: "Run commands from the kit root (flow_run.py uses it as the working directory); in a consumer project prefix paths with `.agents/`. `<dir>` is `skills/video-gen/outputs/<YYYY-MM-DD>_<slug>/` holding `spec.json`, `scenes.html`, optional `extra.js`, `assets/` and `cues.json`."
+note: "Run commands from the kit root (flow_run.py uses it as the working directory); in a consumer project prefix paths with `.agents/`. `<dir>` is `skills/video-gen/outputs/<YYYY-MM-DD>_<slug>/`. The steps follow the default reel path; for landscape, long or WebGL work use the scene path in the skill's SKILL.md."
 purpose: "Turn a message and some assets into a finished MP4 for Instagram, TikTok or YouTube Shorts."
 use_when[1]: "A short animated, typographic or motion-graphics video is needed."
 avoid_when[3]:
@@ -16,31 +16,31 @@ avoid_when[3]:
 inputs[3]:
   - "Message, call to action, length (default 15-30 s), aspect ratio (9:16 or 16:9)."
   - "Brand tokens and assets (logo, fonts, images, clips) from `LOCAL.md`."
-  - Python with Playwright (Chromium) and numpy; ffmpeg is bundled via imageio-ffmpeg.
-steps[13]{id,kind,auto,text,run}:
+  - Python with Playwright (Chromium) and numpy; ffmpeg; Node 22.19+ for the HyperFrames render.
+steps[12]{id,kind,auto,text,run}:
   s1,approval,false,"Ask the five intake questions of skill `video-gen` in one message (platform/format/length, purpose and message, source material, style and brand, audio and delivery) and wait for answers or accepted defaults.",""
-  s2,script,true,Check the toolchain with the offline contract test plus a one-second render smoke test.,python skills/video-gen/scripts/motion_check.py --selftest --smoke --json
-  s3,script,true,"List the valid formats, then create `<dir>` with a `spec.json` from `skills/video-gen/templates/spec.json` and a scene list.",python skills/video-gen/scripts/motion_render.py --list-formats --json
-  s4,approval,false,Ask the user before downloading or importing any asset that did not come from them.,""
-  s5,script,false,Import each clip as a silent VP9 WebM into the project (`--audio-only` extracts WAV).,python skills/video-gen/scripts/motion_check.py import <src> --project <dir> --name <clip> --start 0 --dur 4 --width 1080 --json
-  s6,skill,false,Invoke skill `video-gen` (`-code`) so the director writes `scenes.html` and optional `extra.js` timed through `window.__seek(t)`.,""
-  s7a,script,false,Compose the music bed and SFX in code with skill `audio-gen` from its JSON spec.,python skills/audio-gen/scripts/audio_compose.py <dir>/music.json --out <dir>/music.wav --json
-  s7b,script,false,"Optionally synthesize a narration track (experimental, Windows only) and list it under `files` in `cues.json`.","python skills/video-gen/scripts/motion_audio.py --tts \"<text>\" --out <dir>/voice.wav --json"
-  s7c,script,false,Mix the cues in `cues.json` into the final `audio.wav`.,python skills/video-gen/scripts/motion_audio.py <dir>/cues.json --out <dir>/audio.wav --json
-  s8,script,false,"Render a half-size six-frame preview, then the full video once the preview looks right.",python skills/video-gen/scripts/motion_render.py <dir> --preview-frames 6 --scale 0.5 --json
-  s9,script,true,"Verify resolution, duration, fps, audio stream and size, and write `contact.png`.",python skills/video-gen/scripts/motion_check.py <dir> --frames 8 --json
-  s10,manual,false,"Score the video out of 100 with `references/judge-rubric.md`; below 80 revise the named weakness, re-render and re-check (at most three rounds).",""
-  s11,tool,true,Scan the project folder for private paths and secrets before handing the video over.,python tools/privacy_guard_audit.py --root <dir> --json
+  s2,script,true,Check the toolchain offline.,python skills/video-gen/scripts/motion_render.py --selftest --json
+  s3,manual,false,"Verify every number and condition on the institution's own page for exactly this product; write source, date and differences next to the script.",""
+  s4,manual,false,"Pick one visual idea per video from `references/code-mode.toon` §11 and write a 4-5 scene storyboard with cuts on beats; a series varies idea, palette, typeface, score and CTA.",""
+  s5,approval,false,"Show the storyboard table for brand work or a series, and ask before downloading GSAP, fonts or any asset.",""
+  s6,script,false,Write the starter composition and shared helpers.,python skills/video-gen/scripts/motion_render.py reel new <dir> --name <reel> --font <font> --install --json
+  s7,skill,false,"Invoke skill `video-gen` (`-code`) to replace idea, copy and cues in `<reel>.html`.",""
+  s8,script,true,"Check clipped text, cover frame, safe area, determinism, beat alignment and closing hold; fix until 0 errors.",python skills/video-gen/scripts/motion_render.py reel check <dir>/<reel>.html --json
+  s9,script,false,Compose the score and effects from the `cues` block.,python skills/video-gen/scripts/motion_audio.py reel <dir>/<reel>.html --out-dir <dir> --json
+  s10,script,false,"Render, normalise to -14 LUFS and write the 2 fps contact sheet.",python skills/video-gen/scripts/motion_render.py reel render <dir>/<reel>.html --audio <dir>/<reel>.wav --out <dir>/<reel>.mp4 --json
+  s11,manual,false,"Review the contact sheet, fix the two weakest moments and render again; then score with the judge table in SKILL.md (at most three rounds).",""
+  s12,tool,true,Scan the project folder for private paths and secrets before handing the video over.,python tools/privacy_guard_audit.py --root <dir> --json
 failure[5]:
+  - "Node or npx missing, or HyperFrames cannot be downloaded: use the scene path (`motion_render.py <project>`)."
   - "Playwright or Chromium missing: install per the skill's setup notes; if the user declines, stop and report."
-  - "Clip will not decode: transcode with `motion_check.py import`; never reference raw MP4 in scenes."
-  - "`motion_check.py` duration or resolution mismatch: fix `spec.json` and re-render, not the scene timing."
-  - "Score stuck below 80 after three rounds: simplify (fewer scenes, bigger type) or ask the user which criterion to relax."
-  - "TTS unavailable (non-Windows): use on-screen text and music only."
+  - "`reel check` reports clipped text: shorten the copy first, then lower the type size (not under 98 px for headlines)."
+  - "Score stuck below 80 after three rounds: change the visual idea, not the details, or ask which criterion to relax."
+  - "A fact cannot be verified for this exact product: drop the sentence, never generalise it."
 outputs[1]:
-  - "In `<dir>`: final MP4, `contact.png`, poster frame, `scenes.html`, `spec.json`, `cues.json`, judge report."
-done[4]:
-  - Score at least 80; `motion_check.py` reports no failure.
+  - "In `<dir>`: final MP4, contact sheet, `<reel>.html`, `shared/`, WAV score, script with sources, judge report."
+done[5]:
+  - Score at least 80; `reel check` reports 0 errors; loudness is -14 +/- 1 LUFS.
+  - Every number on screen has a source and a date.
   - Length and aspect ratio match the intake; text stays inside platform safe areas.
   - Only user-supplied or licensed assets appear; the privacy audit of `<dir>` is clean.
   - Nothing was uploaded to a platform.

@@ -4,6 +4,20 @@ All notable changes to dotagents are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `video-gen` reel pipeline, now the default `-code` path for 10-25 s social video: `motion_render.py reel new`
+  (working starter + helpers), `reel check` (clipped text, cover frame, safe area, determinism, beat-aligned cuts,
+  closing hold), `reel render` (HyperFrames, -14 LUFS, 2 fps contact sheet) and `motion_audio.py reel` (original
+  score in 5 styles + 11 effects from the composition's `cues` block). Recipe: `references/code-mode.toon` §11.
+- Role `05_video-producer`: rules R12-R15.
+
+### Changed
+- Flow `produce-short-video` v4 follows the reel path; removed references to files that no longer exist
+  (`spec.json` template, `judge-rubric.md`).
+- `video-gen` motion rule: "always in motion" applies to the picture, a landed headline stays still.
+
 ## [0.4.0] - 2026-12-20
 
 ### Added

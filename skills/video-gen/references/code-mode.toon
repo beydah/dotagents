@@ -2,7 +2,7 @@ title: Code mode reference
 purpose: "Code mode: project folder, scene contract, motion and encoding rules, audio plan, formats, safe areas, styles, brand tokens"
 load_when: "Any -code run, before writing spec, scenes and cues"
 format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
-sections[17]{id,level,heading}:
+sections[18]{id,level,heading}:
   intro,1,Overview
   1-roles-and-project-folder,2,1. Roles and project folder
   2-scene-contract-templatesscenehtml,2,2. Scene contract (`templates/scene.toon`)
@@ -20,7 +20,8 @@ sections[17]{id,level,heading}:
   shotcraft-direction,2,8. Product-Inspection Shotcraft Direction
   9-story-sticker-recipe,2,9. Story-sticker recipe (`story` style)
   10-remotion-pipeline,2,"10. Remotion pipeline (React, optional @remotion/three)"
-items[111]{section,kind,text}:
+  11-reel-pipeline,2,"11. Reel pipeline (default: HTML + GSAP, HyperFrames render)"
+items[137]{section,kind,text}:
   intro,p,"Read when running `/video-gen -code`: project layout, scene contract, WebGL/Three.js determinism, motion rules, audio plan, judge rounds."
   1-roles-and-project-folder,li,"**Director** (you): intake -> storyboard -> scene code -> render."
   1-roles-and-project-folder,li,"**Judge**: `contact.png` + `motion_check.py` output -> rubric in SKILL.md (pass >= 80). Visual review may go to a small-tier sub-agent; ask it for a text report, not the image."
@@ -56,10 +57,10 @@ items[111]{section,kind,text}:
   4-motion-encoding-rules,li,"**Determinism:** compute everything from `t`. No CSS animation/transition, `Math.random`, `Date.now`, `setInterval`."
   4-motion-encoding-rules,note,"Direction rules below adapted from cinetic-studio v3 (MIT, github.com/Leonxlnx/cinetic); they sharpen, not replace, the token table."
   4-motion-encoding-rules,li,"**Pace:** a new beat every 0.8-2.2 s; one thing first, held long enough to read, then a second, then more. Every action shows before, during and after."
-  4-motion-encoding-rules,li,"**Always in motion:** nothing fully still, nothing stops dead; every hold keeps a slow drift/breath (scale 1.00->1.02, 1-3 px drift). `motion_check.py` warns on a still span over 15 frames or over 15 % still runtime; the final CTA hold may be the one exception."
+  4-motion-encoding-rules,li,"**Always in motion** applies to the picture, not to type: a landed headline stops, the object keeps living (scale 1.00->1.02, 1-3 px drift, ticking, drawing). `motion_check.py` warns on a still span over 15 frames or over 15 % still runtime; the final CTA hold may be the one exception."
   4-motion-encoding-rules,li,"**Curves:** exponential, never linear: entrances arrive fast and settle long (`expo.out`), moves from rest ease in-out, zooms change by a constant ratio (log-scale), two consecutive moves meet without a corner, no overshoot on data."
   4-motion-encoding-rules,li,"**Open in action:** the first 2 s show a visible change specific to the subject (not a logo sting); the point must read on mute."
-  4-motion-encoding-rules,li,"**Type:** new framing copy at 1080 px width = 50-78 px, weight 400-550, one centered line, 10 % side margin; no stacked slogans or oversized numerals unless the brief asks. Native UI keeps its own type."
+  4-motion-encoding-rules,li,"**Type (product films):** new framing copy at 1080 px width = 50-78 px, weight 400-550, one centered line, 10 % side margin; no stacked slogans or oversized numerals unless the brief asks. Native UI keeps its own type. Reels use the larger two-row headline in §11."
   4-motion-encoding-rules,li,"**One world:** one palette, one type voice, one material, one signature motif; ground and accent change only when the story changes place or state, the whole frame at once."
   4-motion-encoding-rules,li,"**Guide the eye:** carry a visible point across every change of scale or place; try a hard cut against the motion join and keep whichever makes the new state clearer."
   5-audio-plan-cuesjson,p,"Synthesizes **48 kHz true stereo** WAV using **SciPy + Spotify Pedalboard** DSP (pure-numpy fallback when absent): pink/brown noise sweeps, modal glass/mechanical UI taps, tape-saturated mono sub-bass, plate reverb, sidechain SFX ducking, Mid/Side low-end tightening, and `-1 dBFS` bus limiter."
@@ -132,3 +133,29 @@ items[111]{section,kind,text}:
   10-remotion-pipeline,rule,"Sound: compose the bed in code at a tempo where beat changes land on bar lines (120 bpm, 4 s = 2 bars), place SFX with `<Sequence from>` + `<Audio>`, then loudnorm the final mp4 (I=-14, TP=-1.5) because Remotion sums tracks without a limiter."
   10-remotion-pipeline,rule,"3D with @remotion/three: `<ThreeCanvas>` + toon materials with an inverted-hull black outline keep the sticker look; drive every transform from `useCurrentFrame()`; render with `--gl=angle`. HTML headline stays as a screen-space overlay above the canvas."
   10-remotion-pipeline,rule,"Commands: `npx remotion still src/index.ts <Comp> out.png --frame=N --scale=0.5` for previews (contact sheet of 6 beats before the full render), `npx remotion render src/index.ts <Comp> out.mp4 --codec h264 --crf 16`. Work reference build: `01_Brain/production/bilimevi/videogen/online-dil-okulu-reels_261221/generation/remotion/`."
+  11-reel-pipeline,p,"Default for a new 10-25 s reel built from an idea, numbers or a promise. Approved by the client on five videos in five styles. One HTML file per video + `shared/` helpers; HyperFrames (Apache-2.0) renders it frame by frame."
+  11-reel-pipeline,code,"python scripts/motion_render.py reel new <job>/code --name <reel> --font sora --install   # or --from <shared of an earlier reel>\npython scripts/motion_render.py reel check <job>/code/<reel>.html --json\npython scripts/motion_audio.py reel <job>/code/<reel>.html --out-dir <job>/audio --json\npython scripts/motion_render.py reel render <job>/code/<reel>.html --audio <job>/audio/<reel>.wav --out <job>/<reel>.mp4 --json"
+  11-reel-pipeline,ol,"**Facts.** Read price, duration, capacity and conditions on the institution's own page, not on a reseller page. Check that the sentence belongs to exactly this programme (a class size stated for the exam course is not a fact about the general course). Put source and date in the closing fine print; log differences for the client."
+  11-reel-pipeline,ol,"**One idea.** Write one line: `<object> does <change>, which proves <claim>`. If the video still makes sense with the headline hidden, the idea is good. If the visual is only decoration beside the text, find another."
+  11-reel-pipeline,ol,"**Storyboard.** Hook 2.5-5 s, problem or first step, proof 2 scenes, close 3.5-4.5 s. 4-5 scenes in 17-21 s, one two-row headline per scene, cuts on beats (`60/bpm`)."
+  11-reel-pipeline,ol,"**Code.** `say` headline, `drive` canvas and SVG, `up`/`pop` elements, `out` exit, `type` typing. Fill the `cues` block in the same file; picture and sound share its times."
+  11-reel-pipeline,ol,"**Check** until 0 errors, then render."
+  11-reel-pipeline,ol,"**Review** the 2 fps contact sheet of the finished MP4. Name the two weakest moments (empty lower half, a promise that is only written, an object crossing a headline), fix them, render again. Judge only after that."
+  11-reel-pipeline,table-head,Idea pattern | The object proves the claim | Fits
+  11-reel-pipeline,row,"Rewind | A route with many stops is drawn, then runs backwards until one stop is left, which opens into the product | Less effort, no travel"
+  11-reel-pipeline,row,"Slice and fill | A whole is cut into equal parts, one part is yours, then every part turns your colour | Private vs shared, value per person"
+  11-reel-pipeline,row,"Accumulate | Blocks land and a counter follows them 3 -> 15 -> 60 | Volume, progress, consistency"
+  11-reel-pipeline,row,"One line | A single unbroken line draws place A, travels, draws place B and ends as the result | From here to there, distance, a path to a degree"
+  11-reel-pipeline,row,"Stop and ask | A blunt imperative and a stamp, then one card per question, then a checklist | Warnings, how to choose, save-worthy lists"
+  11-reel-pipeline,li,"**Hook lines that worked:** a question with a number in the answer, the viewer's own excuse in quotes, a contrast of two short sentences, a stop command completed one beat later. Under 7 words, no brand name, no greeting."
+  11-reel-pipeline,li,"**Series:** each video gets its own palette, typeface, transition, bpm and score style. Swap two videos' headlines: if nothing breaks, they are too similar. Give each its own CTA (comment a word, message, profile link, save) and tie the CTA object to the visual (last shape becomes the button)."
+  11-reel-pipeline,li,"**Look:** flat saturated ground, one accent colour, one variable font. Headline 98-110 px, weight 560-800, left aligned at 84 px, top about 240 px, two rows, accent on one or two words. Hero object 700-900 px wide in the middle. Fine print 28 px, never under 26 px."
+  11-reel-pipeline,li,"**Frame 0 is the cover:** the first headline is readable at 0.00 s and something already moves (`say(tl, id, 0, end)`)."
+  11-reel-pipeline,li,"**Motion:** enter `expo.out` 0.5-0.7 s; exit `power3.in`, about half as long; camera and regrouping `power2/3.inOut`; impact 0.10-0.15 s then a slow settle; `back.out(1.6-2)` only on small objects. A landed headline stays still; life comes from the object, not from drifting text."
+  11-reel-pipeline,li,"**Transitions** are caused by something on screen: a station grows into the next ground, a disc shrinks into the message bubble, blocks fall into the button."
+  11-reel-pipeline,li,"**Show the promise:** when the headline says it is your turn, the viewer's tile grows and speaks. Written-only promises are the usual weak moment."
+  11-reel-pipeline,li,"**Score:** `cues` = `{bpm, style, key, seed, cuts, cues:[[t, effect]]}`. Styles `funk` 115-122 bpm (light, urban), `jazz` 95-105 (wry, adult), `house` 124-128 (build-up), `lofi` 85-92 (warm, night), `trap` 138-142 (urgent). Arrangement grows at each cut and ends on a chord. Same style twice: change `key` (semitones). Effects: `tick key pop block stamp swish whoosh riser rewind draw chime`; effect on the landing frame, `riser` ends on the cut, one `chime` on the CTA."
+  11-reel-pipeline,li,"**GSAP traps:** a negative start shifts the whole timeline; scaling an SVG group that contains a label moves its origin (write `translate() scale()` yourself through `drive`); `stroke-dasharray` restarts at every subpath (use separate paths); `onUpdate` can be suppressed on seek (use a setter, as `drive` does)."
+  11-reel-pipeline,li,"**Honest claims:** no guarantee of admission, visa, recognition or score; conditions appear on screen in readable type, not only in the caption."
+  11-reel-pipeline,li,"`reel check` errors: clipped or off-frame text, unreadable frame 0, JS error, missing or remote file, non-deterministic code, duration mismatch. Warnings: outside safe area, type under 26 px, cut off the beat, close under 3 s, loudness."
+  11-reel-pipeline,li,"HyperFrames renders one composition at a time; about 1 min per 20 s video on a CPU-only machine. Render a series in one background loop and keep working. It leaves a `.hyperframes/` folder next to the composition: ignore it in git."

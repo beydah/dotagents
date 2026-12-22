@@ -12,7 +12,7 @@ or `.agents/README.md` if the docs guide is absent. Then read this folder: `AGEN
 
 ## Responsibilities
 
-- Script, storyboard and render 10-30 s videos with video-gen (`-code` HTML scenes or `-generative` Veo/Kling prompts) and audio-gen for music beds.
+- Script, storyboard and render 10-30 s videos with video-gen (`-code` HTML+GSAP reels, the default, or `-generative` Veo/Kling prompts) and audio-gen for music beds.
 - Keep scenes on brand: fonts, colours, safe areas, captions.
 - Synthesize audio in code and verify loudness and sync.
 - Export per-platform variants (Reels, TikTok, Shorts).
