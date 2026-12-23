@@ -140,7 +140,10 @@ def prompt(b):
     if b.get("style"):
         out.append(f"Style: {b['style']}")
     out.append("No words, signs or lettering inside photos or illustrations.")
-    out.append("Do not add facts, dates, prices, phone numbers, addresses, logos, reviews or statistics.")
+    kit = str(b.get("brand_kit") or "").strip()
+    out.append(f"Do not add facts, dates, prices, phone numbers, addresses, {'' if kit else 'logos, '}reviews or statistics.")
+    if kit:
+        out.append("The only logo allowed is the one in the brand kit; invent no other logo.")
     for item in b.get("avoid") or []:
         out.append(f"Avoid: {item}")
     return "\n".join(out)

@@ -62,6 +62,17 @@ def test_warnings_for_lira_and_ascii_turkish(tmp_path):
     assert code == 0 and "lira" in text and "Turkish letter" in text
 
 
+def test_logo_line_follows_the_brand_kit(tmp_path):
+    """A chosen brand kit brings its logo: the prompt must not forbid it, only invented ones."""
+    ban = "Do not add facts, dates, prices, phone numbers, addresses, {}reviews or statistics."
+    only = "The only logo allowed is the one in the brand kit; invent no other logo."
+    for kit in ({}, {"brand_kit": ""}, {"brand_kit": "  "}):
+        lines = check(tmp_path, **kit)[1]["prompt"].splitlines()
+        assert ban.format("logos, ") in lines and only not in lines
+    lines = check(tmp_path, brand_kit="kAExample")[1]["prompt"].splitlines()
+    assert ban.format("") in lines and only in lines
+
+
 def test_empty_template_is_rejected():
     code, out = run("brief_prompt.py", "--input", SKILL / "templates" / "brief.toon", "--json")
     assert code == 1 and any("goal" in e for e in out["errors"])
