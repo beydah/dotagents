@@ -76,3 +76,17 @@ def test_logo_line_follows_the_brand_kit(tmp_path):
 def test_empty_template_is_rejected():
     code, out = run("brief_prompt.py", "--input", SKILL / "templates" / "brief.toon", "--json")
     assert code == 1 and any("goal" in e for e in out["errors"])
+
+
+def test_look_axes_reach_the_prompt_and_mood_words_are_flagged(tmp_path):
+    look = {"shape": "rounded blocks", "light": "soft window light from the left", "edge": "", "detail": "only on the face"}
+    code, out = check(tmp_path, look=look)
+    assert "Look: shape rounded blocks; light soft window light from the left; detail only on the face." in out["prompt"]
+    code, out = check(tmp_path, style="stunning, cinematic, high quality")
+    assert any("observable" in w for w in out["warnings"])
+
+
+def test_multi_page_prompt_locks_the_series(tmp_path):
+    pages = [{"page": 1, "role": "headline", "text": "Yaz okulu kayıtları başladı"}, {"page": 2, "role": "detail", "text": "Üç şehir"}]
+    assert "same margins" in check(tmp_path, pages=2, exact_text=pages)[1]["prompt"]
+    assert "same margins" not in check(tmp_path)[1]["prompt"]

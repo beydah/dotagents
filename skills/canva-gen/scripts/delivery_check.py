@@ -73,6 +73,8 @@ def check(d, base=Path(".")):
             continue
         if kind in ("own",):
             continue
+        if kind == "ai" and not str(e.get("origin") or "").strip():
+            add("warn", "origin_missing", f"{name}: note the tool and date it was made with; some platforms ask for an AI label")
         if kind == "pro" and "standalone" in use:
             add("fail", "pro_standalone", f"{name}: Pro content may only be used inside a design, not handed over alone")
         if kind == "pro" and "website" in use and e.get("unedited") and int(e.get("pixels") or 0) > WEB_PIXELS:

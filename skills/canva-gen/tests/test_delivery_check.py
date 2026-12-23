@@ -60,3 +60,10 @@ def test_pro_content_rules(tmp_path):
 def test_logo_editorial_and_unknown(tmp_path):
     code, _, rules = deliver(tmp_path, uses=["logo", "ad"], elements=[{"name": "a", "licence": "free"}, {"name": "b", "licence": "editorial"}, {"name": "c"}])
     assert code == 1 and rules == ["trademark", "editorial_only", "trademark", "licence_unknown"]
+
+
+def test_image_origin_is_recorded(tmp_path):
+    photo = {"name": "foto", "licence": "ai"}
+    assert deliver(tmp_path, uses=["social"], elements=[photo])[2] == ["origin_missing"]
+    assert deliver(tmp_path, uses=["social"], elements=[{**photo, "origin": "Canva generate-image, 2026-12-23"}])[2] == []
+    assert deliver(tmp_path, uses=["social"], elements=[{"name": "logo", "licence": "own"}])[2] == []

@@ -13,7 +13,7 @@ DIMENSIONS = ("text_accuracy", "turkish_and_fonts", "hierarchy_and_layout", "con
 FONT = {"missing_glyph", "wrong_font"}  # repairable only where the edit tool can set a font (font_editable: true)
 REGENERATE = {"wrong_format", "lettering_in_image"}
 KNOWN = FONT | REGENERATE | {"wrong_fact", "missing_text", "invented_text", "clipped_text", "overlap", "unreadable_contrast",
-                      "placeholder", "empty_page", "licence"}
+                      "placeholder", "empty_page", "licence", "page_drift"}
 MAX_ROUNDS = 3
 
 
@@ -23,6 +23,8 @@ def decide(r):
     problems += [f"score out of 0-20: {d}" for d in DIMENSIONS if d in scores and not 0 <= float(scores[d]) <= 20]
     hard = [h if isinstance(h, str) else h.get("rule") for h in r.get("hard_fails") or []]
     problems += [f"unknown hard fail: {h}" for h in hard if h not in KNOWN]
+    if "page_drift" in hard and int(r.get("pages") or 1) < 2:
+        problems.append("page_drift needs at least two pages")
     if problems:
         raise ValueError("; ".join(problems))
     total = sum(float(scores[d]) for d in DIMENSIONS)

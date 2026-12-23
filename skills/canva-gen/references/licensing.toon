@@ -5,7 +5,7 @@ getting_images[5]{step,text}:
   2,"Read the licence label on the element in the editor: Free, Pro, or a restricted type. The tools do not show it: write licence unknown and ask."
   3,"Put the image into a real design with text or layout, then export that design. The licence is issued with the export and covers that one design."
   4,Need the bare photo for a website or a hand-over? Use Free content or the user's own photo.
-  5,"Record name, licence and use in templates/delivery.toon and run scripts/delivery_check.py."
+  5,"Record name, licence, use and origin (tool or address, date) in templates/delivery.toon and run scripts/delivery_check.py. \"Free\" or \"made by AI\" is not a licence."
 licences[6]{licence,alone,commercial,watch}:
   free,yes,yes,often no model or property release; careful with people in ads
   pro,no,"yes, inside a design",one design per licence; a resized copy is a new design; unedited online at most 480000 pixels such as 600x800
@@ -21,10 +21,11 @@ never[6]:
   - claimed as the user's own work
   - font files taken out of Canva
 strictest_rule: A design with several elements follows the strictest licence among them.
-skill_sources[5]{name,licence,used_for,url}:
+skill_sources[6]{name,licence,used_for,url}:
   canva-sdks/canva-skills,Apache-2.0,"fact sheet, exact text list, safe edit order, verify and repair","https://github.com/canva-sdks/canva-skills"
   calderlaugnc/canva-poster-design,MIT,tested limits of the connector,"https://github.com/calderlaugnc/canva-poster-design"
   mavericraven/canva-design-director,MIT,"deciding grid, type and colour before generating","https://github.com/mavericraven/canva-design-director"
   anthropics/skills canvas-design,see its LICENSE.txt,one visual idea per piece,"https://github.com/anthropics/skills"
   Ashutos1997/claude-design-auditor-skill,"none stated, ideas only",scored audit,"https://github.com/Ashutos1997/claude-design-auditor-skill"
+  gamedev-skills/awesome-gamedev-agent-skills,Apache-2.0,"look axes, drift signals, origin record","https://github.com/gamedev-skills/awesome-gamedev-agent-skills"
 skill_sources_note: "Ideas were rewritten in our own words; no text or code was copied. The Turkish font table, the text comparison and the checks are new here."

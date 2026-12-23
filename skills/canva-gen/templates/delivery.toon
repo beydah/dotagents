@@ -6,8 +6,8 @@ uses[1]: social
 designs_using_it: 1
 files[1]{path,page}:
   "",1
-elements[1]{name,licence,unedited,pixels,shows_person}:
-  "","",false,0,false
+elements[1]{name,licence,unedited,pixels,shows_person,origin}:
+  "","",false,0,false,""
 score: 0
 open_findings: []
 manual_steps: []

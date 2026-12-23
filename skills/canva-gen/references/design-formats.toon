@@ -7,7 +7,8 @@ formats[7]{type,format,size,words,min_text,margin,note}:
   poster,Poster A3 or A4,A4 is 794x1123 at 96 ppi,60,14 pt on A4,10 mm,title readable from 3 metres
   flyer,Flyer A5 or A4,A5 is 559x794 at 96 ppi,120,9 pt,8 mm,one call to action; address and phone in one block
   document,Document or quote A4,794x1123 at 96 ppi,350,10 pt,18 mm,tables for prices; same header on every page
-carousel[3]:
+carousel[4]:
+  - "In the brief: design_type social, pages = count, format and size of the post. `headline` is the hook of page 1; the title of every page gets role `headline` in exact_text."
   - Ask for a presentation or multi-page design in 1080x1350 with the exact page count.
   - "Page 1 is the hook, middle pages carry one point each, the last page has the only call to action."
   - "Same margin, same headline position and same two fonts on every page."
@@ -29,6 +30,12 @@ template_look[7]:
   - stock handshake or pointing at a laptop
   - "shadow, outline and gradient on the same text"
 template_look_note: "Two or more of these make a page look like a stock template: list them under avoid in the brief."
+look[4]{axis,write,not}:
+  shape,"round blocks, thin rules, one big circle",modern
+  light,"soft window light from the left, same on every page",cinematic
+  edge,cut-out photo with a hard edge; or flat vector,high quality
+  detail,"detail only on the face and hands, plain ground behind the text",eye-catching
+look_note: Fill `look` in the brief with things one can see; brief_prompt.py warns about mood words and adds the lock line for multi-page sets.
 print[3]:
   - "PDF print export, 3 mm bleed when a colour or photo touches the edge; bleed and crop marks are switched on by the user in the editor's download window."
   - Keep text and logo at least 5 mm inside the edge.

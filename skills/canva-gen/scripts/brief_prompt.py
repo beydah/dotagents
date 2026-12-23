@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TURKISH = set("ğĞşŞıİçÇöÖüÜ")
 PLACEHOLDER = re.compile(r"lorem ipsum|\{\{|\bTODO\b|\bTBD\b|\bx{3,}\b|your (?:text|name|logo) here|buraya (?:metin|yaz)", re.I)
+MOOD = re.compile(r"\b(stunning|beautiful|cinematic|epic|high[- ]quality|premium|modern|eye[- ]catching|professional|şık|kaliteli|etkileyici|profesyonel|göz alıcı)\b", re.I)
 WORD_LIMIT = {"social": 35, "story": 25, "presentation": 40, "poster": 60, "flyer": 120, "document": 350}
 
 
@@ -106,6 +107,9 @@ def lint(b):
     wanted = int(b.get("pages") or 1)
     if pages and max(pages) > wanted:
         errors.append(f"exact_text uses page {max(pages)} but pages is {wanted}")
+    vague = sorted({m.lower() for k in ("style", "layout", "imagery") for m in MOOD.findall(str(b.get(k) or ""))})
+    if vague and not any(str(v or "").strip() for v in (b.get("look") or {}).values()):
+        warnings.append(f"{', '.join(vague)}: not observable; fill look (shape, light, edge, detail) with things one can see")
     if not b.get("sources_checked"):
         warnings.append("sources_checked is false: confirm dates, prices and names with the user's source")
     return errors, warnings
@@ -139,6 +143,11 @@ def prompt(b):
         out.append(f"Imagery: {b['imagery']}")
     if b.get("style"):
         out.append(f"Style: {b['style']}")
+    look = [f"{k} {str(v).strip()}" for k, v in (b.get("look") or {}).items() if str(v or "").strip()]
+    if look:
+        out.append(f"Look: {'; '.join(look)}.")
+    if pages > 1:
+        out.append("All pages are one set: same margins, same headline position and size, same two fonts, same image treatment and light direction.")
     out.append("No words, signs or lettering inside photos or illustrations.")
     kit = str(b.get("brand_kit") or "").strip()
     out.append(f"Do not add facts, dates, prices, phone numbers, addresses, {'' if kit else 'logos, '}reviews or statistics.")

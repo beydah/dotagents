@@ -15,12 +15,25 @@ All notable changes to dotagents are recorded here. The format follows
 - `canva-gen` skill (26th): designs through the Canva connector with fonts checked for Turkish letters before
   generation, the text compared letter by letter, every page viewed as an image and scored, and licence checks.
   Font table measured from 154 Google Fonts families.
+- `video-gen` v10: reel helpers `impact` (three tiers of a landing), `burst` (confetti, spark, dust) and `wipe` (six
+  covering transitions), all closed form so any seek order renders the same frame; `motion_check.py loop` judges a loop
+  seam and names the best cut; finished files are measured for large flashes (WCAG 2.3.1). Recipe: `code-mode.toon` §12.
+- `audio-gen`: `beat_grid.py --audio` measures tempo and first beat of a music file, `audio_compose.py loop` cuts a
+  seamless loop of whole bars, repeated effects vary in pitch and level, `-ai` mode documents ACE-Step 1.5.
+- `image-gen`: `asset_budget.py --files` measures finished images (size, weight, real transparency, margin) and writes a
+  side-by-side sheet; `transparent` field in prompt packs; art-direction axes, drift signals and an origin record.
+- `canva-gen` v2: observable `look` axes in the brief, `page_drift` hard fail for sets, origin of AI images in the delivery.
+- Sources of these ideas (rewritten, no code copied): patch-gg/pixelfx, htdt/godogen, rehan-remade/universal-modder,
+  majidmanzarpour/threejs-game-skills, Donchitos/Claude-Code-Game-Studios, ACE-Music/ACE-Step-1.5 (MIT) and
+  gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0).
 
 ### Changed
 - Consumer size contract: a skill count that is not a multiple of 5 is now a warning (tools and tests still fail).
 - Flow `produce-short-video` v4 follows the reel path; removed references to files that no longer exist
   (`spec.json` template, `judge-rubric.md`).
 - `video-gen` motion rule: "always in motion" applies to the picture, a landed headline stays still.
+- `image-gen` model limits re-read from vendor docs on 2026-12-23: Nano Banana 3 added as default, GPT Image 2.6 sizes and
+  transparency, Imagen removed.
 
 ## [0.4.0] - 2026-12-20
 

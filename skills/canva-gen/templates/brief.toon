@@ -27,6 +27,11 @@ palette:
 layout: ""
 imagery: ""
 style: ""
+look:
+  shape: ""
+  light: ""
+  edge: ""
+  detail: ""
 avoid[2]: gradients with glass cards,emoji as icons
 uses[1]: social
 assumptions: []

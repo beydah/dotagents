@@ -62,3 +62,10 @@ def test_every_rubric_rule_is_known(tmp_path):
     listed = (SKILL / "references" / "quality-rubric.toon").read_text(encoding="utf-8")
     assert all(f"  {rule}," in listed for rule in review_score.KNOWN)
     assert score(tmp_path, hard_fails=["typo_rule"])[1]["status"] == "fail"
+
+
+def test_page_drift_is_a_repairable_hard_fail_for_sets_only(tmp_path):
+    seen = ["p1.png", "p2.png"]
+    assert score(tmp_path, pages=2, viewed_images=seen, hard_fails=["page_drift"])[1]["next"] == "repair"
+    code, out = score(tmp_path, hard_fails=["page_drift"])
+    assert code == 1 and "page_drift" in out["error"]

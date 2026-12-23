@@ -1,7 +1,7 @@
 ---
 name: canva-gen
 description: Designs in Canva through the Canva connector and checks the result by eye - social posts, carousels, stories, presentations, posters, flyers, documents and quotes. Fixes the usual weak spots - fonts without Turkish letters (ğ ş ı İ), changed or invented text, crowded template look, nobody looking at the page. Checks fonts before generating, writes the brief, compares the text letter by letter, looks at every page as an image, scores it out of 100, repairs or regenerates, and checks image licences on free and paid Canva plans. Use for "canva-gen", "make this in Canva", "Canva'da tasarla", "Canva ile afiş / sunum / broşür / Instagram gönderisi yap", "Canva tasarımını düzelt", "Türkçe karakter bozuk çıkıyor", "Canva'dan lisanslı görsel". Not for images rendered in code or prompt packs (image-gen), diagrams (diagram-gen), HTML pages (artifact-gen) or video (video-gen). A project-level LOCAL.md overrides it.
-version: 1
+version: 2
 ---
 
 # /canva-gen - Canva designs that are checked by eye
@@ -45,7 +45,8 @@ said. With no way to ask, use the defaults and list them as assumptions.
 4. `python scripts/brief_prompt.py --input <brief> --json`. Fix every error; explain or fix every warning. The
    `prompt` field is the text to send.
 
-Decide one visual idea before generating (one photo, one big number, or type alone) and write it in `layout`.
+Decide one visual idea before generating (one photo, one big number, or type alone) and write it in `layout`. Describe the look
+in `look` with things one can see (shape, light, edge, detail; examples in `references/design-formats.toon`), not mood words.
 
 ## Step 3 - Generate
 
@@ -60,7 +61,7 @@ All three, every round:
 
 1. **Look.** Export every page as PNG at full size and open it; a small thumbnail hides touching lines and cut tails.
    Follow the six looks in `references/quality-rubric.toon`; read each Turkish letter. Check that the fonts are the
-   ones in the brief.
+   ones in the brief. For two or more pages also lay the pages side by side and go through `drift_signals`.
 2. **Compare.** Put the design's text into `templates/design-text.toon` and run
    `python scripts/text_verify.py --brief <brief> --design <text> --json`.
 3. **Score.** Fill `templates/review.toon` with the images you opened, the scores and the hard fails, then run
@@ -81,7 +82,7 @@ A design made in this job is repaired without asking. A design the user already 
 
 ## Step 6 - Licence and delivery
 
-Fill `templates/delivery.toon` (files, use, each image with its licence label) and run
+Fill `templates/delivery.toon` (files, use, each image with its licence label and origin) and run
 `python scripts/delivery_check.py --input <delivery> --json`. Rules are in `references/licensing.toon`; the main ones:
 Pro images may not be handed over on their own, one licence covers one design, nothing from Canva goes into a logo.
 The connector cannot search the stock library and shows no licence label: a described photo comes back as a generated

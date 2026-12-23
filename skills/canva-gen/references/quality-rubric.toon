@@ -14,7 +14,7 @@ scores[5]{dimension,points,full,twelve}:
   contrast_and_legibility,20,"readable at phone size, 4.5:1 or better",small text needs effort
   imagery_and_brand,20,"image supports the message, brand colours right",generic image
 pass: "80 or more in total, no dimension under 12, no hard fail, every page viewed"
-hard_fails[13]{rule,means,fix}:
+hard_fails[14]{rule,means,fix}:
   missing_glyph,"box, blank or substituted letter","change to a safe font where the tools allow it, otherwise regenerate"
   wrong_font,brand or brief font was ignored in a way that matters,"change the font where the tools allow it, otherwise regenerate or manual change"
   wrong_format,wrong page size or page count,regenerate; resize on a paid plan
@@ -27,7 +27,15 @@ hard_fails[13]{rule,means,fix}:
   unreadable_contrast,"under 4.5:1 for body text",change the colour
   placeholder,template text is still there,delete or replace
   empty_page,a page without content,delete the page
+  page_drift,pages of one set look like different designs,take page 1 as the pattern and correct the others in one edit
   licence,an image may not be used this way,swap it; see licensing.toon
+drift_signals[6]:
+  - headline starts at another height or size
+  - margin or alignment axis changes
+  - "photo next to illustration, or light from another side"
+  - an extra colour or a third font
+  - icons from different sets
+  - the last page is fuller than the first
 rounds[4]:
   - "At most 3 rounds in total, first generation included, and at most 2 tries on one defect."
   - Repair the worst defect first and change one thing at a time; a repair must not alter approved text.
