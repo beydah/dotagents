@@ -12,8 +12,12 @@ All notable changes to dotagents are recorded here. The format follows
   closing hold), `reel render` (HyperFrames, -14 LUFS, 2 fps contact sheet) and `motion_audio.py reel` (original
   score in 5 styles + 11 effects from the composition's `cues` block). Recipe: `references/code-mode.toon` §11.
 - Role `05_video-producer`: rules R12-R15.
+- `canva-gen` skill (26th): designs through the Canva connector with fonts checked for Turkish letters before
+  generation, the text compared letter by letter, every page viewed as an image and scored, and licence checks.
+  Font table measured from 154 Google Fonts families.
 
 ### Changed
+- Consumer size contract: a skill count that is not a multiple of 5 is now a warning (tools and tests still fail).
 - Flow `produce-short-video` v4 follows the reel path; removed references to files that no longer exist
   (`spec.json` template, `judge-rubric.md`).
 - `video-gen` motion rule: "always in motion" applies to the picture, a landed headline stays still.

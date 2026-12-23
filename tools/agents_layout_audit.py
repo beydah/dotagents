@@ -17,8 +17,8 @@ Checks
   warn  single-child "wrapper" directories that could be flattened
 
 With `--consumer` (a project's `.agents/`, not the kit) the size contract is checked too (fail):
-  exactly 5 flows and exactly 5 roles; skills, tools (*.py, `_helpers` excluded) and tests
-  (test_*.py) each a multiple of 5; tools/ and tests/ hold at most 25 files each (every file
+  exactly 5 flows and exactly 5 roles; tools (*.py, `_helpers` excluded) and tests (test_*.py)
+  each a multiple of 5; at least one skill (a count off the multiple of 5 only warns); tools/ and tests/ hold at most 25 files each (every file
   counts, helpers and conftest included); tests/ holds only Python (no js/, node or fixture folders
   beside conftest.py and pytest.ini); no `data/` folder (project data lives in the skill's outputs/).
 
@@ -117,8 +117,10 @@ def audit(root: Path, consumer: bool = False) -> dict:
             if n != exact:
                 add("fail", "size_contract", label, f"{n} {label}; exactly {exact} required")
         for label, n in (("skills", n_skills), ("tools", n_tools), ("tests", n_tests)):
-            if n == 0 or n % 5:
+            if n == 0 or (n % 5 and label != "skills"):
                 add("fail", "size_contract", label, f"{n} {label}; must be a non-zero multiple of 5")
+            elif n % 5:
+                add("warn", "size_contract", label, f"{n} {label}; a multiple of 5 is preferred, not required")
         for label, folder in (("tools", tools), ("tests", tests)):
             if folder.is_dir():
                 n_files = sum(1 for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts

@@ -46,6 +46,7 @@ CANONICAL_SKILLS = (
     "video-gen", "audio-gen", "ops-triage", "wp-live-change",
     "security-audit", "code-review", "debug-and-verify", "context-guard", "release-gate",
     "blender-gen", "codebase-rea", "web-research", "browser-qa", "cli-wrap",
+    "canva-gen",
 )
 SKIP_PARTS = {"outputs", "__pycache__", ".pytest_cache", "node_modules"}
 RETIRED = "state"  # legacy runtime-data folder; never copied, pruned only when empty

@@ -104,10 +104,10 @@ We decoded ten role rule files and ten flows at `ae4865b`, verified data equival
 
 ## What's inside
 
-Each of the 25 shared skills has five templates, five references, five script entries and five static test files. A vendored engine counts as one entry. Use TOON for structured handoffs and reports. Runnable configs, media and tool entry points keep their native format. [Browse the five welcome templates](../skills/welcome/templates/).
+Each of the 26 shared skills has five templates, five references, five script entries and five static test files. A vendored engine counts as one entry. Use TOON for structured handoffs and reports. Runnable configs, media and tool entry points keep their native format. [Browse the five welcome templates](../skills/welcome/templates/).
 
 
-The kit ships twenty-five [skills](../skills/), ten [roles](../roles/), fifteen [flows](../flows/), fifteen [tools](../tools/) and fifteen [test files](../tests/). Every skill has `references/`, `scripts/`, `templates/` and `tests/` with five items each; `tools/skill_lint.py` checks it.
+The kit ships twenty-six [skills](../skills/), ten [roles](../roles/), fifteen [flows](../flows/), fifteen [tools](../tools/) and fifteen [test files](../tests/). Every skill has `references/`, `scripts/`, `templates/` and `tests/` with five items each; `tools/skill_lint.py` checks it.
 
 | Skills | Purpose |
 | --- | --- |
@@ -116,7 +116,7 @@ The kit ships twenty-five [skills](../skills/), ten [roles](../roles/), fifteen 
 | [`security-audit`](../skills/security-audit/SKILL.md), [`code-review`](../skills/code-review/SKILL.md), [`debug-and-verify`](../skills/debug-and-verify/SKILL.md), [`release-gate`](../skills/release-gate/SKILL.md) | Run adversarial security audits, independent multi-lens code reviews, root-cause debugging under the Iron Law, and web/mobile pre-ship gates. |
 | [`codebase-rea`](../skills/codebase-rea/SKILL.md), [`web-research`](../skills/web-research/SKILL.md), [`browser-qa`](../skills/browser-qa/SKILL.md), [`cli-wrap`](../skills/cli-wrap/SKILL.md) | Reverse-engineer codebases with line citations, run primary-source research, gate live browser viewports/CWV, and wrap workflows into JSON-first CLIs. |
 | [`content-loop`](../skills/content-loop/SKILL.md), [`search-audit`](../skills/search-audit/SKILL.md), [`site-check-up`](../skills/site-check-up/SKILL.md) | Bring content to publish quality, audit SEO/GEO/AEO readiness, and sweep live sites for errors. |
-| [`artifact-gen`](../skills/artifact-gen/SKILL.md), [`diagram-gen`](../skills/diagram-gen/SKILL.md), [`image-gen`](../skills/image-gen/SKILL.md), [`video-gen`](../skills/video-gen/SKILL.md), [`audio-gen`](../skills/audio-gen/SKILL.md), [`blender-gen`](../skills/blender-gen/SKILL.md) | Generate HTML artifacts, diagrams, images, videos, audio and 3D Blender scenes (`-code` or `-generative`). Every generator starts with five intake questions. |
+| [`artifact-gen`](../skills/artifact-gen/SKILL.md), [`diagram-gen`](../skills/diagram-gen/SKILL.md), [`image-gen`](../skills/image-gen/SKILL.md), [`video-gen`](../skills/video-gen/SKILL.md), [`audio-gen`](../skills/audio-gen/SKILL.md), [`blender-gen`](../skills/blender-gen/SKILL.md), [`canva-gen`](../skills/canva-gen/SKILL.md) | Generate HTML artifacts, diagrams, images, videos, audio and 3D Blender scenes (`-code` or `-generative`), and design in Canva with font, text and page checks. Every generator starts with five intake questions. |
 | [`wp-live-change`](../skills/wp-live-change/SKILL.md), [`ui-optimization`](../skills/ui-optimization/SKILL.md), [`ops-triage`](../skills/ops-triage/SKILL.md) | Change live WordPress sites with backup, read-back and rollback, polish interfaces with anti-slop floor checks, and triage server incidents read-only first. |
 
 - **Roles** use a five-file contract: `AGENT.md` for instructions, plus rules, knowledge, append-only memory and tasks as [TOON](https://toonformat.dev) tables that tools can read and audit. The [run-daily-cycle flow](../flows/run-daily-cycle.toon) shows how a handoff updates those files.

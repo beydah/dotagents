@@ -67,15 +67,15 @@ read, validate and run it, while it stays compact and readable for models and pe
 - The `description` is what harnesses match against: say what the skill does, when to use it
   (trigger phrases) and which sibling skill to use instead.
 - Generator skills are named `<medium>-gen` (`artifact-gen`, `diagram-gen`, `image-gen`,
-  `video-gen`, `audio-gen`, `blender-gen`). They start with an intake of exactly five questions, each with a
+  `video-gen`, `audio-gen`, `blender-gen`, `canva-gen`). They start with an intake of exactly five questions, each with a
   recommended default; with no user channel they take the defaults and list them as assumptions.
   Where a medium can be made either way, the skill offers `-code` (rendered from code) and
   `-generative` (prompt packs for generative models) modes.
 - Project data a skill reads or writes (keyword lists, site configs, rubrics, results) stays
   inside the skill's `outputs/`. `skill_sync` never copies or prunes `outputs/`, so the data
   survives every sync. No `.agents/data/`.
-- A consumer project's `.agents/` keeps exactly 5 flows and 5 roles, and its skills, tools and
-  tests each a multiple of 5 (tests in Python only); `tools/` and `tests/` hold at most 25 files
+- A consumer project's `.agents/` keeps exactly 5 flows and 5 roles, and its tools and tests
+  each a multiple of 5 (tests in Python only); a skill count off the multiple of 5 only warns; `tools/` and `tests/` hold at most 25 files
   each, helpers and `conftest.py` included. Check with
   `python tools/agents_layout_audit.py --root <project> --consumer`.
 - `python tools/skill_lint.py` checks all of the above (`fail`: frontmatter, layout, `state/`,

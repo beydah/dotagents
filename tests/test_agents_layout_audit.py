@@ -90,6 +90,9 @@ def test_consumer_size_contract(tmp_path):
         (a / "tools").mkdir(exist_ok=True); (a / "tools" / f"t{i}.py").write_text("")
         (a / "tests").mkdir(exist_ok=True); (a / "tests" / f"test_t{i}.py").write_text("")
     assert mod.audit(tmp_path, consumer=True)["status"] == "pass"
+    (a / "skills" / "s5" / "tests").mkdir(parents=True); (a / "skills" / "s5" / "SKILL.md").write_text("x")
+    six = mod.audit(tmp_path, consumer=True)
+    assert six["status"] == "warn" and [f["type"] for f in six["findings"]] == ["size_contract"]
     (a / "tests" / "js").mkdir(); (a / "data").mkdir(); (a / "flows" / "f5.toon").write_text("name: y\n")
     kinds = {f["type"] for f in mod.audit(tmp_path, consumer=True)["findings"]}
     assert {"size_contract", "non_python_test", "data_folder"} <= kinds

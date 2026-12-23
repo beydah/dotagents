@@ -1,0 +1,186 @@
+purpose: "Which fonts carry the Turkish letters, measured from the font files on 2026-12-23. scripts/font_check.py reads this table."
+letters: ğĞşŞıİçÇöÖüÜ
+method: 154 families read from the files Google Fonts serves; the gaps were read again from the full files.
+limits[5]:
+  - "Canva hosts its own copies: a version can differ, and a listed font may be missing in Canva. The rendered page is the final proof."
+  - "Lato: the full file has every letter, the served one does not. It is in neither table, so check it on the page."
+  - "Canva-only fonts (Canva Sans, Garet, Glacial Indifference, Open Sauce and similar) were not measured: treat as unknown."
+  - "The font finder of the editing tool knows fewer fonts than the editor: in the trial of 2026-12-23 it found Quicksand but not Baloo 2."
+  - lira=no means the ₺ sign is missing; write TL instead.
+rules[8]{id,rule}:
+  F1,"Decide the fonts before generating, then check which fonts came back: Canva may ignore the request without saying so. In the live trial two requested fonts came back as one other font."
+  F2,"A box or an empty rectangle in a word means the font lacks that letter. Change the font to a safe one where the tools allow it, otherwise regenerate."
+  F3,"A letter in a visibly different style inside a word is a substituted glyph: same defect as a box."
+  F4,In the editor the font menu has a section for fonts in the user's language; send the user there for a manual change.
+  F5,"Two families at most: one for headings, one for the rest. A script face is an accent of one to three words."
+  F6,"Turkish capitals: i becomes İ and ı becomes I. Type capitals yourself instead of using an all-caps effect."
+  F7,"Turkish words are long: leave 20 to 30 percent more width than an English template shows; prefer a narrow face to a tiny size."
+  F8,"Own fonts need a paid plan, OTF/TTF/WOFF, not variable, bold and italic as separate files. Check first with font_check.py --file."
+pairings[12]{mood,heading,body,fits}:
+  corporate,Montserrat,Inter,"offers, company posts"
+  education,Poppins,Nunito,"courses, student audience"
+  editorial,Fraunces,DM Sans,"articles, long captions"
+  classic,EB Garamond,Work Sans,"certificates, formal letters"
+  strong,Anton,Barlow,"posters, big numbers"
+  narrow,Oswald,Source Sans 3,long Turkish headlines
+  friendly,Poppins,Quicksand,"children, summer camps; drawn correctly in a live trial"
+  technical,Space Grotesk,Inter,"product, software"
+  elegant,Cormorant Garamond,Raleway,invitations
+  clean,League Spartan,Manrope,presentations
+  news,Merriweather,Roboto,"reports, documents"
+  handwritten accent,Caveat,Mulish,one accent word only
+unsafe[28]{font,missing,use_instead}:
+  Abel,ğĞşŞİ,Barlow Condensed
+  Antic Didone,ğĞşŞİ,Cormorant
+  Assistant,ğĞşŞİ,Mulish
+  Black Han Sans,ğĞşŞıİçÇöÖüÜ,Anton
+  Chewy,ğĞşŞİ,Paytone One
+  Cookie,ğĞşŞİ,Dancing Script
+  Covered By Your Grace,ı,Caveat Brush
+  Fredericka the Great,ğĞşŞİ,Amatic SC
+  Fredoka,ğĞşŞİ,Quicksand
+  Gochi Hand,ğĞşŞİ,Caveat
+  Homemade Apple,ğĞşŞİ,Bad Script
+  Italiana,ğĞşŞİ,Cormorant
+  Josefin Slab,ğĞşŞİ,Josefin Sans
+  Julius Sans One,ğĞşŞİ,Josefin Sans
+  Lilita One,ğĞşŞİ,Paytone One
+  Lobster Two,şŞİ,Lobster
+  Mr Dafoe,ğĞşŞİ,Lobster
+  Nanum Pen Script,ğĞşŞıİçÇöÖüÜ,Caveat
+  Nothing You Could Do,ı,Caveat
+  Oleo Script,ğĞşŞİ,Lobster
+  Passion One,ğĞşŞİ,Anton
+  Permanent Marker,ğĞşŞİ,Caveat Brush
+  Prata,ğĞşŞİ,Gloock
+  Rock Salt,ğĞşŞİ,Caveat Brush
+  Rouge Script,ğĞşŞıİ,Great Vibes
+  Satisfy,ğĞşŞİ,Dancing Script
+  Tangerine,ğĞşŞİ,Alex Brush
+  Titan One,İ,Paytone One
+safe[125]{font,lira}:
+  Abril Fatface,no
+  Albert Sans,yes
+  Alegreya,yes
+  Alegreya Sans,yes
+  Alex Brush,yes
+  Alfa Slab One,yes
+  Allura,yes
+  Amatic SC,yes
+  Anton,yes
+  Archivo,yes
+  Archivo Black,no
+  Arimo,yes
+  Bad Script,yes
+  Baloo 2,yes
+  Bangers,yes
+  Barlow,yes
+  Barlow Condensed,yes
+  Be Vietnam Pro,no
+  Bebas Neue,no
+  Black Ops One,yes
+  Bodoni Moda,no
+  Bricolage Grotesque,yes
+  Bungee,yes
+  Cabin,yes
+  Cardo,no
+  Caveat,yes
+  Caveat Brush,yes
+  Cinzel,no
+  Comfortaa,yes
+  Cormorant,yes
+  Cormorant Garamond,yes
+  Courgette,no
+  Crimson Pro,yes
+  DM Sans,yes
+  DM Serif Display,no
+  Dancing Script,yes
+  Dosis,no
+  EB Garamond,yes
+  Epilogue,yes
+  Exo 2,yes
+  Figtree,no
+  Fjalla One,no
+  Fraunces,yes
+  Gabarito,no
+  Gilda Display,no
+  Gloock,yes
+  Great Vibes,yes
+  Hanken Grotesk,no
+  Heebo,no
+  Hind,yes
+  IBM Plex Sans,yes
+  IBM Plex Serif,yes
+  Indie Flower,no
+  Instrument Sans,no
+  Instrument Serif,no
+  Inter,yes
+  Josefin Sans,yes
+  Kanit,yes
+  Karla,no
+  Kaushan Script,no
+  League Gothic,no
+  League Spartan,yes
+  Lexend,yes
+  Libre Baskerville,no
+  Limelight,no
+  Lobster,yes
+  Lora,yes
+  Luckiest Guy,no
+  Manrope,yes
+  Marcellus,no
+  Marck Script,no
+  Merriweather,yes
+  Monoton,no
+  Montserrat,yes
+  Mulish,yes
+  Noto Sans,yes
+  Noto Serif,yes
+  Nunito,yes
+  Open Sans,no
+  Oswald,yes
+  Outfit,no
+  PT Sans,yes
+  PT Serif,yes
+  Pacifico,yes
+  Parisienne,no
+  Patrick Hand,no
+  Paytone One,yes
+  Pinyon Script,no
+  Playfair Display,no
+  Plus Jakarta Sans,yes
+  Poiret One,no
+  Poppins,yes
+  Press Start 2P,no
+  Quicksand,yes
+  Raleway,yes
+  Red Hat Display,no
+  Righteous,no
+  Roboto,yes
+  Roboto Condensed,yes
+  Rozha One,no
+  Rubik,no
+  Sacramento,no
+  Saira,yes
+  Schibsted Grotesk,yes
+  Shadows Into Light,no
+  Signika,yes
+  Sora,no
+  Source Sans 3,yes
+  Space Grotesk,yes
+  Special Elite,no
+  Spectral,yes
+  Staatliches,no
+  Syne,no
+  Teko,yes
+  Tenor Sans,no
+  Tinos,yes
+  Ubuntu,no
+  Ultra,no
+  Unbounded,yes
+  Urbanist,no
+  Vollkorn,yes
+  Work Sans,yes
+  Yellowtail,no
+  Yeseva One,no
+  Young Serif,no

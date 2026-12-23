@@ -1,0 +1,67 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+pytestmark = pytest.mark.static
+SKILL = Path(__file__).resolve().parents[1]
+
+
+def run(script, *args):
+    p = subprocess.run([sys.executable, str(SKILL / "scripts" / script), *map(str, args)], capture_output=True, text=True)
+    return p.returncode, json.loads(p.stdout)
+
+
+def write(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def brief(**changes):
+    base = {"design_type": "social", "format": "Instagram post (4:5)", "goal": "Kayıt almak", "pages": 1, "language": "tr",
+            "headline": "Yaz okulu kayıtları başladı", "sources_checked": True,
+            "exact_text": [{"page": 1, "role": "headline", "text": "Yaz okulu kayıtları başladı"},
+                           {"page": 1, "role": "cta", "text": "Şimdi başvur"}],
+            "fonts": {"heading": "Montserrat", "body": "Inter"}, "palette": {"text": "#161C2E", "background": "#FFFFFF"}}
+    return {**base, **changes}
+
+
+def check(tmp_path, **changes):
+    return run("brief_prompt.py", "--input", write(tmp_path / "b.json", brief(**changes)), "--json")
+
+
+def test_selftest():
+    assert run("brief_prompt.py", "--selftest") == (0, {"status": "ok"})
+
+
+def test_good_brief_prints_exact_text(tmp_path):
+    code, out = check(tmp_path)
+    assert code == 0 and out["status"] == "ok"
+    assert '"Yaz okulu kayıtları başladı"' in out["prompt"] and "Montserrat" in out["prompt"]
+
+
+def test_unsafe_font_stops_generation(tmp_path):
+    code, out = check(tmp_path, fonts={"heading": "Permanent Marker", "body": "Inter"})
+    assert code == 1 and out["prompt"] == "" and "Caveat Brush" in out["errors"][0]
+
+
+def test_low_contrast_and_placeholder_fail(tmp_path):
+    code, out = check(tmp_path, palette={"text": "#AAAAAA", "background": "#FFFFFF"}, headline="Lorem ipsum",
+                      exact_text=[{"page": 1, "role": "headline", "text": "Lorem ipsum"}])
+    text = " ".join(out["errors"])
+    assert code == 1 and "contrast" in text and "placeholder" in text
+
+
+def test_warnings_for_lira_and_ascii_turkish(tmp_path):
+    rows = [{"page": 1, "role": "headline", "text": "Yaz okulu kayitlari basladi"},
+            {"page": 1, "role": "detail", "text": "Ingiltere programi icin son basvuru tarihi 15 Nisan, fiyat 1000 ₺"}]
+    code, out = check(tmp_path, exact_text=rows, headline=rows[0]["text"], fonts={"heading": "Bebas Neue", "body": "Inter"})
+    text = " ".join(out["warnings"])
+    assert code == 0 and "lira" in text and "Turkish letter" in text
+
+
+def test_empty_template_is_rejected():
+    code, out = run("brief_prompt.py", "--input", SKILL / "templates" / "brief.toon", "--json")
+    assert code == 1 and any("goal" in e for e in out["errors"])

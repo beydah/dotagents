@@ -1,0 +1,35 @@
+purpose: "Sizes, reading limits and layout rules per design type."
+formats[7]{type,format,size,words,min_text,margin,note}:
+  social,"Instagram post 4:5",1080x1350,35,32 px,80 px,"grid preview crops the sides: keep key text centred"
+  social,Square post,1080x1080,30,32 px,72 px,"LinkedIn, Facebook"
+  story,Story or Reel cover,1080x1920,25,40 px,90 px,no text in the top 250 px and bottom 340 px
+  presentation,"Presentation 16:9",1920x1080,40,28 px,96 px,one idea per slide; title says the conclusion
+  poster,Poster A3 or A4,A4 is 794x1123 at 96 ppi,60,14 pt on A4,10 mm,title readable from 3 metres
+  flyer,Flyer A5 or A4,A5 is 559x794 at 96 ppi,120,9 pt,8 mm,one call to action; address and phone in one block
+  document,Document or quote A4,794x1123 at 96 ppi,350,10 pt,18 mm,tables for prices; same header on every page
+carousel[3]:
+  - Ask for a presentation or multi-page design in 1080x1350 with the exact page count.
+  - "Page 1 is the hook, middle pages carry one point each, the last page has the only call to action."
+  - "Same margin, same headline position and same two fonts on every page."
+layout_rules[8]{id,rule}:
+  L1,One idea per page. The largest element carries it; it is at least twice the size of the body text.
+  L2,"Three text levels at most: headline, support, detail."
+  L3,One alignment axis per page. Centre only short text; left-align anything over two lines.
+  L4,At least 30 percent of the page stays empty. Space around the headline is part of the design.
+  L5,"Three colours: background, text, one accent used once or twice per page."
+  L6,"Text over a photo needs a calm area or a solid panel; body contrast at least 4.5:1, large headline 3:1."
+  L7,One strong image beats several small ones. Icons come from one set with one line weight.
+  L8,"Line spacing 1.15 to 1.25 for headlines of two or more lines, 1.4 to 1.6 for body. Below 1.1 the tails of p, y, ğ and ş touch the letters of the next line."
+template_look[7]:
+  - purple to blue gradient with glass cards
+  - floating blobs and random geometric shapes
+  - emoji used as icons
+  - every text centred
+  - three identical boxes with an icon each
+  - stock handshake or pointing at a laptop
+  - "shadow, outline and gradient on the same text"
+template_look_note: "Two or more of these make a page look like a stock template: list them under avoid in the brief."
+print[3]:
+  - "PDF print export, 3 mm bleed when a colour or photo touches the edge; bleed and crop marks are switched on by the user in the editor's download window."
+  - Keep text and logo at least 5 mm inside the edge.
+  - Recommend one printed proof before a large run.

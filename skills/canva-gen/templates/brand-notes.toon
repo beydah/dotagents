@@ -1,0 +1,17 @@
+brand: ""
+plan: unknown
+brand_kit_id: ""
+colours[3]{name,hex}:
+  background,""
+  text,""
+  accent,""
+fonts:
+  heading: ""
+  body: ""
+  turkish_checked: false
+logo: ""
+tone: ""
+always: []
+never: []
+approved_designs: []
+note: "Fill once from what the user gives or the brand kit returns; keep the filled copy in outputs/ or LOCAL.md, never in this template."

@@ -1,0 +1,16 @@
+job: ""
+design_url: ""
+round: 1
+pages: 1
+existing_design: false
+font_editable: false
+viewed_images: []
+scores:
+  text_accuracy: 0
+  turkish_and_fonts: 0
+  hierarchy_and_layout: 0
+  contrast_and_legibility: 0
+  imagery_and_brand: 0
+hard_fails: []
+findings[1]{page,where,problem,fix}:
+  1,"","",""

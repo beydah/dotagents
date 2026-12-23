@@ -93,11 +93,11 @@ cd .agents && python -m pytest -m static
 ## Uninstalling
 
 Delete the `.agents/` folder and remove the copied skill folders from the global locations
-listed above (the twenty-five canonical names from this kit: `plan-loop`, `welcome`, `goodbye`,
+listed above (the twenty-six canonical names from this kit: `plan-loop`, `welcome`, `goodbye`,
 `sup`, `content-loop`, `search-audit`, `site-check-up`, `ui-optimization`, `artifact-gen`,
 `diagram-gen`, `image-gen`, `video-gen`, `audio-gen`, `ops-triage`, `wp-live-change`,
 `security-audit`, `code-review`, `debug-and-verify`, `context-guard`, `release-gate`,
-`blender-gen`, `codebase-rea`, `web-research`, `browser-qa`, `cli-wrap`).
+`blender-gen`, `codebase-rea`, `web-research`, `browser-qa`, `cli-wrap`, `canva-gen`).
 
 ## Troubleshooting
 

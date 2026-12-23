@@ -30,6 +30,7 @@ CANONICAL_SKILLS = (
     "video-gen", "audio-gen", "ops-triage", "wp-live-change",
     "security-audit", "code-review", "debug-and-verify", "context-guard", "release-gate",
     "blender-gen", "codebase-rea", "web-research", "browser-qa", "cli-wrap",
+    "canva-gen",
 )
 REPO = Path(__file__).resolve().parents[1]
 SYNCED = ("references", "scripts", "templates", "tests")

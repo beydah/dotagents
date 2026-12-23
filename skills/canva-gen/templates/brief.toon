@@ -1,0 +1,32 @@
+job: ""
+design_type: social
+format: "Instagram post (Portrait 4:5)"
+width: 1080
+height: 1350
+pages: 1
+language: tr
+plan: unknown
+brand_kit: ""
+goal: ""
+audience: ""
+headline: ""
+exact_text[4]{page,role,text}:
+  1,headline,""
+  1,support,""
+  1,detail,""
+  1,cta,""
+sources_checked: false
+fonts:
+  heading: Montserrat
+  body: Inter
+  fallback: Poppins
+palette:
+  background: "#FFFFFF"
+  text: "#161C2E"
+  accent: "#0054FE"
+layout: ""
+imagery: ""
+style: ""
+avoid[2]: gradients with glass cards,emoji as icons
+uses[1]: social
+assumptions: []
