@@ -65,3 +65,17 @@ def test_not_a_font_fails(tmp_path):
     f.write_bytes(b"hello world, not a font")
     code, out = run("font_check.py", "--file", f, "--json")
     assert code == 1 and "error" in out
+
+
+def test_pairs_use_no_font_the_edit_tool_could_not_find():
+    sys.path.insert(0, str(SKILL / "scripts"))
+    import font_check
+    table = font_check.load_table()
+    gone = {r["font"] for r in table["finder"] if r["result"] == "not_found"}
+    assert gone and not gone & {p[k] for p in table["pairings"] for k in ("heading", "body")}
+
+
+def test_fonts_already_seen_in_canva_are_marked():
+    out = run("font_check.py", "--font", "Fraunces", "--font", "Nunito", "--json")[1]["fonts"]
+    assert [f["in_canva"] for f in out] == ["found", "not_found"]
+    assert run("font_check.py", "--font", "Poppins", "--json")[1]["fonts"][0]["in_canva"] == "not_tried"

@@ -12,3 +12,4 @@ score: 0
 open_findings: []
 manual_steps: []
 assumptions: []
+note: "Paths start from the folder of this record. Keep brief.toon next to it: size and page count are compared with it. One record per job; keep design links, never signed download links."

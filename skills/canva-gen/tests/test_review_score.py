@@ -69,3 +69,28 @@ def test_page_drift_is_a_repairable_hard_fail_for_sets_only(tmp_path):
     assert score(tmp_path, pages=2, viewed_images=seen, hard_fails=["page_drift"])[1]["next"] == "repair"
     code, out = score(tmp_path, hard_fails=["page_drift"])
     assert code == 1 and "page_drift" in out["error"]
+
+
+def options_score(tmp_path, *totals, **changes):
+    rows = [{"page": i, **dict.fromkeys(NAMES, t)} for i, t in enumerate(totals, 1)]
+    seen = [f"p{i}.png" for i in range(1, len(totals) + 1)]
+    return score(tmp_path, pages=len(totals), viewed_images=seen, separate_options=True, page_scores=rows, **changes)
+
+
+def test_the_weakest_option_decides(tmp_path):
+    code, out = options_score(tmp_path, 18, 14, 19)
+    assert code == 1 and out["next"] == "repair" and out["weakest"] == 2 and out["total"] == 70
+    assert options_score(tmp_path, 18, 17)[1]["next"] == "deliver"
+
+
+def test_separate_options_need_a_score_per_page(tmp_path):
+    code, out = score(tmp_path, pages=2, viewed_images=["p1.png", "p2.png"], separate_options=True)
+    assert code == 1 and "page_scores" in out["error"]
+    rows = [{"page": 1, **dict.fromkeys(NAMES, 18)}]
+    assert "page 2" in score(tmp_path, pages=2, separate_options=True, page_scores=rows)[1]["error"]
+
+
+def test_old_scores_do_not_pass_after_a_change(tmp_path):
+    code, out = score(tmp_path, round=2, scores_round=1)
+    assert code == 1 and out["next"] == "score_again"
+    assert score(tmp_path, round=2, scores_round=2)[1]["next"] == "deliver"

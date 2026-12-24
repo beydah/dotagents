@@ -23,6 +23,12 @@ All notable changes to dotagents are recorded here. The format follows
 - `image-gen`: `asset_budget.py --files` measures finished images (size, weight, real transparency, margin) and writes a
   side-by-side sheet; `transparent` field in prompt packs; art-direction axes, drift signals and an origin record.
 - `canva-gen` v2: observable `look` axes in the brief, `page_drift` hard fail for sets, origin of AI images in the delivery.
+- `canva-gen` v3, from a real print job: several proposals in one brief (`options`; every page carries all the text, each
+  gets its own checks and prompt, the weakest one decides the score), the reference's page size is kept unless the user
+  asked otherwise, a `build` route with steps and edit facts for pages made with edit code, five information poster
+  layouts, the text read straight from the PDF (`text_verify.py --pdf --write`), and a measured print PDF in
+  `delivery_check.py` (page size, bleed, fonts, smallest text, image resolution; needs PyMuPDF, otherwise reported as
+  not measured). Scores from before the last change and split delivery records no longer pass.
 - Sources of these ideas (rewritten, no code copied): patch-gg/pixelfx, htdt/godogen, rehan-remade/universal-modder,
   majidmanzarpour/threejs-game-skills, Donchitos/Claude-Code-Game-Studios, ACE-Music/ACE-Step-1.5 (MIT) and
   gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0).

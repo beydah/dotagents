@@ -1,12 +1,28 @@
 purpose: "Which fonts carry the Turkish letters, measured from the font files on 2026-12-23. scripts/font_check.py reads this table."
 letters: ğĞşŞıİçÇöÖüÜ
 method: 154 families read from the files Google Fonts serves; the gaps were read again from the full files.
-limits[5]:
+limits[4]:
   - "Canva hosts its own copies: a version can differ, and a listed font may be missing in Canva. The rendered page is the final proof."
   - "Lato: the full file has every letter, the served one does not. It is in neither table, so check it on the page."
   - "Canva-only fonts (Canva Sans, Garet, Glacial Indifference, Open Sauce and similar) were not measured: treat as unknown."
-  - "The font finder of the editing tool knows fewer fonts than the editor: in the trial of 2026-12-23 it found Quicksand but not Baloo 2."
   - lira=no means the ₺ sign is missing; write TL instead.
+finder_note: "The font finder of the editing tool knows fewer fonts than the editor. Results of exact name lookups on 2026-12-23 and 2026-12-24; the nine poster fonts were also read back from a print PDF with every Turkish letter drawn. Abril Fatface with Alegreya Sans suits an illustrated poster but has no lira sign: write TL or GBP."
+finder[15]{font,result}:
+  Abril Fatface,found
+  Alegreya Sans,found
+  Anton,found
+  Barlow,found
+  Bricolage Grotesque,found
+  DM Sans,found
+  Fraunces,found
+  Montserrat,found
+  Quicksand,found
+  Work Sans,found
+  Baloo 2,not_found
+  Gloock,not_found
+  Nunito,not_found
+  Space Grotesk,not_found
+  Young Serif,not_found
 rules[8]{id,rule}:
   F1,"Decide the fonts before generating, then check which fonts came back: Canva may ignore the request without saying so. In the live trial two requested fonts came back as one other font."
   F2,"A box or an empty rectangle in a word means the font lacks that letter. Change the font to a safe one where the tools allow it, otherwise regenerate."
@@ -16,19 +32,21 @@ rules[8]{id,rule}:
   F6,"Turkish capitals: i becomes İ and ı becomes I. Type capitals yourself instead of using an all-caps effect."
   F7,"Turkish words are long: leave 20 to 30 percent more width than an English template shows; prefer a narrow face to a tiny size."
   F8,"Own fonts need a paid plan, OTF/TTF/WOFF, not variable, bold and italic as separate files. Check first with font_check.py --file."
-pairings[12]{mood,heading,body,fits}:
+pairings[14]{mood,heading,body,fits}:
   corporate,Montserrat,Inter,"offers, company posts"
-  education,Poppins,Nunito,"courses, student audience"
+  education,Poppins,Work Sans,"courses, student audience"
   editorial,Fraunces,DM Sans,"articles, long captions"
   classic,EB Garamond,Work Sans,"certificates, formal letters"
   strong,Anton,Barlow,"posters, big numbers"
   narrow,Oswald,Source Sans 3,long Turkish headlines
   friendly,Poppins,Quicksand,"children, summer camps; drawn correctly in a live trial"
-  technical,Space Grotesk,Inter,"product, software"
+  technical,Barlow,Inter,"product, software"
   elegant,Cormorant Garamond,Raleway,invitations
   clean,League Spartan,Manrope,presentations
   news,Merriweather,Roboto,"reports, documents"
   handwritten accent,Caveat,Mulish,one accent word only
+  info boxes,Bricolage Grotesque,DM Sans,"boxes with short topics; proved in print"
+  ticket,Montserrat,Work Sans,"events, trips, forms; proved in print"
 unsafe[28]{font,missing,use_instead}:
   Abel,ğĞşŞİ,Barlow Condensed
   Antic Didone,ğĞşŞİ,Cormorant

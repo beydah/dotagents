@@ -1,7 +1,9 @@
 job: ""
 design_url: ""
 round: 1
+scores_round: 0
 pages: 1
+separate_options: false
 existing_design: false
 font_editable: false
 viewed_images: []
@@ -11,6 +13,9 @@ scores:
   hierarchy_and_layout: 0
   contrast_and_legibility: 0
   imagery_and_brand: 0
+page_scores[1]{page,text_accuracy,turkish_and_fonts,hierarchy_and_layout,contrast_and_legibility,imagery_and_brand}:
+  0,0,0,0,0,0
 hard_fails: []
 findings[1]{page,where,problem,fix}:
   1,"","",""
+note: "scores_round is the round these scores were given in. One design or one set: fill scores. Separate options: set separate_options and fill one page_scores row per page."

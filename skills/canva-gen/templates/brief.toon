@@ -7,6 +7,12 @@ pages: 1
 language: tr
 plan: unknown
 brand_kit: ""
+route: generate
+reference:
+  source: ""
+  width: 0
+  height: 0
+  keep_size: true
 goal: ""
 audience: ""
 headline: ""
@@ -16,6 +22,8 @@ exact_text[4]{page,role,text}:
   1,detail,""
   1,cta,""
 sources_checked: false
+options[1]{page,name,idea,heading,body,background,text,accent}:
+  1,"","","","","","",""
 fonts:
   heading: Montserrat
   body: Inter
@@ -35,3 +43,4 @@ look:
 avoid[2]: gradients with glass cards,emoji as icons
 uses[1]: social
 assumptions: []
+note: "Roles: headline, support, detail, price, contact, cta. Options: one row per proposal, pages = number of rows, every text on page 1; leave the row empty for a single design. With options write in layout only what is true for all of them; fonts.fallback is shared."

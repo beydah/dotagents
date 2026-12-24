@@ -1,11 +1,13 @@
 purpose: "What may be done with images that come from Canva. A checklist from the Content License Agreement read on 2026-12-23, not legal advice; read the current text for a risky use."
 source: "https://www.canva.com/policies/content-license-agreement/"
-getting_images[5]{step,text}:
+getting_images[7]{step,text}:
   1,"The connector has no stock search. A photo described in the brief comes back as a newly generated image in the user's uploads (seen in the live trial), not as licensed stock. For a stock photo the user picks it in the editor (Elements or Photos)."
   2,"Read the licence label on the element in the editor: Free, Pro, or a restricted type. The tools do not show it: write licence unknown and ask."
   3,"Put the image into a real design with text or layout, then export that design. The licence is issued with the export and covers that one design."
   4,Need the bare photo for a website or a hand-over? Use Free content or the user's own photo.
-  5,"Record name, licence, use and origin (tool or address, date) in templates/delivery.toon and run scripts/delivery_check.py. \"Free\" or \"made by AI\" is not a licence."
+  5,"A photo that is already in one of the user's designs can be reused by its media id; its licence stays unknown until the label is read, so keep it in the record as unknown."
+  6,"A generated picture of a real place, building, room or person is an illustration: choose a drawn look and never present it as a photo of the real campus, hotel or team. Say in the hand-over which pictures were generated."
+  7,"Record name, licence, use and origin (tool or address, date) in templates/delivery.toon and run scripts/delivery_check.py. \"Free\" or \"made by AI\" is not a licence."
 licences[6]{licence,alone,commercial,watch}:
   free,yes,yes,often no model or property release; careful with people in ads
   pro,no,"yes, inside a design",one design per licence; a resized copy is a new design; unedited online at most 480000 pixels such as 600x800

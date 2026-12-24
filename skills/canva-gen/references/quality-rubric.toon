@@ -1,11 +1,12 @@
 purpose: How to look at a design and score it. scripts/review_score.py turns the filled review into the next step.
-look[6]{step,what,ask}:
+look[7]{step,what,ask}:
   1,Whole page at normal size,"What do I notice first, second, third? Is that the planned order?"
   2,"Every text block enlarged, word by word","Is each ğ ş ı İ ç ö ü drawn, in the same style as its neighbours, with its dot or tail not cut?"
   3,Page shrunk to about 270 px wide,Can the headline and the call to action still be read?
   4,"Edges, overlaps and line gaps, on the enlarged page","Do tails and dots of two lines touch? Is anything clipped, touching the edge, on top of something else, or hidden behind an image?"
-  5,Images enlarged,"Any fake lettering, broken hands, wrong country or wrong product?"
-  6,All pages side by side,"Same margins, fonts, colours? Any empty or extra page?"
+  5,Images enlarged,"Any fake lettering, broken hands, wrong country or wrong product? Is the tip of a tower, a head or a wheel cut off by the frame?"
+  6,All pages side by side,"One set: same margins, fonts, colours? Separate options: same size, and is each one clearly another idea?"
+  7,Next to the reference,"Same size and orientation? Is every fact of the reference there?"
 look_note: "Open the image itself. A link, a file name or the text reading tool is not looking. If the letters are too small to judge, export PNG and zoom."
 scores[5]{dimension,points,full,twelve}:
   text_accuracy,20,"every approved text present, nothing invented",harmless extra word
@@ -17,7 +18,7 @@ pass: "80 or more in total, no dimension under 12, no hard fail, every page view
 hard_fails[14]{rule,means,fix}:
   missing_glyph,"box, blank or substituted letter","change to a safe font where the tools allow it, otherwise regenerate"
   wrong_font,brand or brief font was ignored in a way that matters,"change the font where the tools allow it, otherwise regenerate or manual change"
-  wrong_format,wrong page size or page count,regenerate; resize on a paid plan
+  wrong_format,"wrong page size, orientation or page count, also one option that differs from the reference","regenerate; on the build route add a page in the right size, move the content over, then remove the old page"
   lettering_in_image,signs or fake words inside a picture,replace the image or regenerate
   wrong_fact,"date, price, name, phone or address differs",edit the text
   missing_text,approved text is not there,edit the text or regenerate
@@ -36,8 +37,14 @@ drift_signals[6]:
   - an extra colour or a third font
   - icons from different sets
   - the last page is fuller than the first
-rounds[4]:
+options_scoring[4]:
+  - "Separate options: set separate_options in the review and give one page_scores row per page. The weakest page decides."
+  - "Score again after every change and set scores_round to that round; a score from before the change does not count."
+  - "Score what is on the page now, in full size, not what was planned."
+  - "An option that only passes because it looks like its neighbour gets at most 14 for hierarchy_and_layout."
+rounds[5]:
   - "At most 3 rounds in total, first generation included, and at most 2 tries on one defect."
   - Repair the worst defect first and change one thing at a time; a repair must not alter approved text.
   - "Look at every changed page again: a fix on one element often moves another."
+  - "A new wish from the user starts again at round 1 with its own findings."
   - After round 3 hand over the best version with an honest list of what is still open.

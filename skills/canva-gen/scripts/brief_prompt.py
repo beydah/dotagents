@@ -1,7 +1,9 @@
 """Lint a Canva brief before generation and print the prompt to send.
 
 Input is templates/brief.toon filled in (or the same keys as JSON). Errors stop generation: a font without
-Turkish letters, unreadable colours, placeholder text or a missing field cannot be repaired cheaply later.
+Turkish letters, unreadable colours, placeholder text, a missing field or a page size that differs from the
+user's reference cannot be repaired cheaply later. With `options` rows the brief describes several proposals
+of one job: each option is one page, carries every text, and gets its own checks and its own prompt.
 """
 import argparse
 import importlib.util
@@ -13,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 TURKISH = set("ğĞşŞıİçÇöÖüÜ")
 PLACEHOLDER = re.compile(r"lorem ipsum|\{\{|\bTODO\b|\bTBD\b|\bx{3,}\b|your (?:text|name|logo) here|buraya (?:metin|yaz)", re.I)
 MOOD = re.compile(r"\b(stunning|beautiful|cinematic|epic|high[- ]quality|premium|modern|eye[- ]catching|professional|şık|kaliteli|etkileyici|profesyonel|göz alıcı)\b", re.I)
-WORD_LIMIT = {"social": 35, "story": 25, "presentation": 40, "poster": 60, "flyer": 120, "document": 350}
+WORD_LIMIT = {"social": 35, "story": 25, "presentation": 40, "poster": 60, "info_poster": 240, "flyer": 120, "document": 350}
 
 
 def _load(name, path):
@@ -49,9 +51,78 @@ def contrast(a, b):
     return round((hi + .05) / (lo + .05), 2)
 
 
-def lint(b):
+def option_rows(b):
+    """Filled rows of `options`, each with a page number (its position when none is given)."""
+    rows = [r for r in b.get("options") or [] if str(r.get("name") or r.get("idea") or "").strip()]
+    return [{**r, "page": int(r.get("page") or i)} for i, r in enumerate(rows, 1)]
+
+
+def as_single(b, row):
+    """The brief of one option: its own fonts, colours and idea, everything else shared."""
+    fonts, palette = b.get("fonts") or {}, b.get("palette") or {}
+    layout = ". ".join(str(x).strip().rstrip(".") for x in (row.get("idea"), b.get("layout")) if str(x or "").strip())
+    return {**b, "options": [], "pages": 1, "layout": layout,
+            "fonts": {**fonts, "heading": row.get("heading") or "", "body": row.get("body") or ""},
+            "palette": {**palette, **{k: row[k] for k in ("background", "text", "accent") if str(row.get(k) or "").strip()}}}
+
+
+def lint_look(b, joined, turkish, table, fc, label=""):
+    """Fonts and colours of one design (or of one option, named by `label`)."""
     errors, warnings = [], []
     fonts, palette = b.get("fonts") or {}, b.get("palette") or {}
+    for role in ("heading", "body"):
+        font = str(fonts.get(role) or "").strip()
+        if not font:
+            errors.append(f"{label}missing: fonts.{role}")
+            continue
+        res = fc.check(font, table)
+        if turkish and res["verdict"] == "unsafe":
+            errors.append(f"{label}font {font} lacks {res['missing']}; use {res['use_instead']}")
+        elif res["verdict"] == "unknown":
+            hint = "write one font per field" if "," in font else "run font_check.py --online and look at the rendered page"
+            warnings.append(f"{label}font {font} is unmeasured: {hint}")
+        elif "₺" in joined and res["verdict"] == "safe" and not res["lira"]:
+            warnings.append(f"{label}font {font} has no lira sign: write TL or pick a font with lira=yes")
+    if palette.get("text") and palette.get("background"):
+        ratio = contrast(palette["text"], palette["background"])
+        if ratio < 4.5:
+            errors.append(f"{label}text/background contrast is {ratio}:1; at least 4.5:1 is needed")
+    else:
+        errors.append(f"{label}missing: palette.text and palette.background")
+    return errors, warnings
+
+
+def lint_reference(b):
+    ref = b.get("reference") or {}
+    if not str(ref.get("source") or "").strip() or ref.get("keep_size") is False:
+        return [], []
+    want, have = [tuple(int(d.get(k) or 0) for k in ("width", "height")) for d in (ref, b)]
+    if not all(want):
+        return [], ["the reference's page size is not filled in: read it, every option keeps that size and orientation"]
+    if want != have:
+        return [f"page size {have[0]}x{have[1]} differs from the reference {want[0]}x{want[1]}: use the reference's size, "
+                "or set reference.keep_size to false after the user asked for another one"], []
+    return [], []
+
+
+def lint_options(b, rows):
+    errors, warnings = [], []
+    wanted = int(b.get("pages") or 1)
+    if len(rows) != wanted or sorted(r["page"] for r in rows) != list(range(1, len(rows) + 1)):
+        errors.append(f"{len(rows)} options but pages is {wanted}: one page per option, numbered from 1")
+    if any(int(t.get("page") or 1) != 1 for t in b.get("exact_text") or []):
+        errors.append("with options every exact_text row has page 1: each option carries all of the text")
+    for i, a in enumerate(rows):
+        for c in rows[i + 1:]:
+            same = [k for k in ("idea", "heading", "background") if str(a.get(k) or "").strip().lower() == str(c.get(k) or "").strip().lower()]
+            if "idea" in same or len(same) == 2:
+                warnings.append(f"options {a['page']} and {c['page']} look alike ({', '.join(same)}): give each its own idea")
+    return errors, warnings
+
+
+def lint(b):
+    errors, warnings = lint_reference(b)
+    rows = option_rows(b)
     texts = [t for t in b.get("exact_text") or [] if str(t.get("text", "")).strip()]
     for key in ("design_type", "format", "goal", "headline"):
         if not str(b.get(key) or "").strip():
@@ -63,25 +134,11 @@ def lint(b):
     fc = _load("font_check", HERE / "font_check.py")
     table = fc.load_table()
     turkish = str(b.get("language") or "tr").lower().startswith("tr")
-    for role in ("heading", "body"):
-        font = str(fonts.get(role) or "").strip()
-        if not font:
-            errors.append(f"missing: fonts.{role}")
-            continue
-        res = fc.check(font, table)
-        if turkish and res["verdict"] == "unsafe":
-            errors.append(f"font {font} lacks {res['missing']}; use {res['use_instead']}")
-        elif res["verdict"] == "unknown":
-            warnings.append(f"font {font} is unmeasured: run font_check.py --online and look at the rendered page")
-        elif "₺" in joined and res["verdict"] == "safe" and not res["lira"]:
-            warnings.append(f"font {font} has no lira sign: write TL or pick a font with lira=yes")
-
-    if palette.get("text") and palette.get("background"):
-        ratio = contrast(palette["text"], palette["background"])
-        if ratio < 4.5:
-            errors.append(f"text/background contrast is {ratio}:1; at least 4.5:1 is needed")
-    else:
-        errors.append("missing: palette.text and palette.background")
+    looks = [(as_single(b, r), f"option {r['page']} {r.get('name') or ''}".strip() + ": ") for r in rows] or [(b, "")]
+    parts = [lint_look(one, joined, turkish, table, fc, label) for one, label in looks]
+    for more_errors, more_warnings in parts + ([lint_options(b, rows)] if rows else []):
+        errors += more_errors
+        warnings += more_warnings
 
     head = str(b.get("headline") or "")
     if head and head not in [str(t["text"]) for t in texts]:
@@ -95,15 +152,18 @@ def lint(b):
     if turkish and len(joined) > 60 and not TURKISH & set(joined):
         warnings.append("no Turkish letter in a long Turkish text: was it typed without ğ ş ı ç ö ü?")
     limit = WORD_LIMIT.get(str(b.get("design_type")))
+    if b.get("design_type") and not limit:
+        warnings.append(f"design_type {b['design_type']} is unknown; use one of {', '.join(WORD_LIMIT)}")
     pages = {}
     for t in texts:
         pages.setdefault(int(t.get("page") or 1), []).append(t)
     for page, rows in sorted(pages.items()):
         words = sum(len(str(t["text"]).split()) for t in rows)
         if limit and words > limit:
-            warnings.append(f"page {page} has {words} words; {limit} is the limit for {b['design_type']}")
+            hint = "; a poster that lists a whole programme is an info_poster" if b["design_type"] in ("poster", "flyer") else ""
+            warnings.append(f"page {page} has {words} words; {limit} is the limit for {b['design_type']}{hint}")
         if sum(1 for t in rows if t.get("role") == "cta") > 1:
-            warnings.append(f"page {page} has more than one call to action")
+            warnings.append(f"page {page} has more than one call to action; names and phones get the role contact")
     wanted = int(b.get("pages") or 1)
     if pages and max(pages) > wanted:
         errors.append(f"exact_text uses page {max(pages)} but pages is {wanted}")
@@ -133,9 +193,11 @@ def prompt(b):
     out.append(f"Fonts: {fonts['heading']} for headings, {fonts['body']} for everything else, no third font.{fb}")
     colours = f"background {pal['background']}, text {pal['text']}"
     if pal.get("accent"):
-        colours += f", accent {pal['accent']} for one element per page"
+        shape_only = ", only as a shape or band, never as text on the background" if contrast(pal["accent"], pal["background"]) < 3 else ""
+        colours += f", accent {pal['accent']} for one element per page{shape_only}"
     out.append(f"Colours: {colours}.")
-    out.append(f"Hierarchy: \"{b['headline']}\" is by far the largest text; then supporting facts; one call to action.")
+    ending = "one call to action" if any(t.get("role") == "cta" for t in b["exact_text"]) else "no button or call to action, the text has none"
+    out.append(f"Hierarchy: \"{b['headline']}\" is by far the largest text; then supporting facts; {ending}.")
     if b.get("layout"):
         out.append(f"Layout: {b['layout']}")
     out.append("Leave wide margins, align to one left edge or one centre axis, and leave empty space.")
@@ -167,7 +229,13 @@ EXAMPLE = {"design_type": "social", "format": "Instagram post (4:5)", "goal": "K
 def run(b):
     errors, warnings = lint(b)
     status = "fail" if errors else "warn" if warnings else "ok"
-    return {"status": status, "errors": errors, "warnings": warnings, "prompt": "" if errors else prompt(b)}
+    res = {"status": status, "errors": errors, "warnings": warnings, "prompt": ""}
+    rows = option_rows(b)
+    if rows:
+        res["prompts"] = [] if errors else [{"page": r["page"], "name": r.get("name") or "", "prompt": prompt(as_single(b, r))} for r in rows]
+    elif not errors:
+        res["prompt"] = prompt(b)
+    return res
 
 
 def main():

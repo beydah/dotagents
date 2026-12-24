@@ -90,3 +90,66 @@ def test_multi_page_prompt_locks_the_series(tmp_path):
     pages = [{"page": 1, "role": "headline", "text": "Yaz okulu kayıtları başladı"}, {"page": 2, "role": "detail", "text": "Üç şehir"}]
     assert "same margins" in check(tmp_path, pages=2, exact_text=pages)[1]["prompt"]
     assert "same margins" not in check(tmp_path)[1]["prompt"]
+
+
+OPTIONS = [{"page": 1, "name": "Editoryal", "idea": "dergi sayfası", "heading": "Fraunces", "body": "DM Sans", "background": "#FBF7EF", "text": "#00135E"},
+           {"page": 2, "name": "Cesur", "idea": "dev başlık", "heading": "Anton", "body": "Barlow", "background": "#FFCF00", "text": "#00135E"}]
+
+
+def test_options_get_one_prompt_each_with_all_the_text(tmp_path):
+    code, out = check(tmp_path, pages=2, options=OPTIONS)
+    assert code == 0 and [p["name"] for p in out["prompts"]] == ["Editoryal", "Cesur"]
+    assert all('"Şimdi başvur"' in p["prompt"] and "exactly 1 page" in p["prompt"] for p in out["prompts"])
+    assert "Fraunces" in out["prompts"][0]["prompt"] and "dev başlık" in out["prompts"][1]["prompt"]
+
+
+def test_every_option_is_checked_for_font_and_contrast(tmp_path):
+    bad = [OPTIONS[0], {**OPTIONS[1], "heading": "Permanent Marker", "text": "#FFE680"}]
+    code, out = check(tmp_path, pages=2, options=bad)
+    text = " ".join(out["errors"])
+    assert code == 1 and "Cesur: font Permanent Marker" in text and "Cesur: text/background contrast" in text
+
+
+def test_option_count_pages_and_twins(tmp_path):
+    assert "pages is 3" in " ".join(check(tmp_path, pages=3, options=OPTIONS)[1]["errors"])
+    twin = [OPTIONS[0], {**OPTIONS[0], "page": 2, "name": "İkiz"}]
+    assert "look alike" in " ".join(check(tmp_path, pages=2, options=twin)[1]["warnings"])
+
+
+def test_reference_size_is_kept_unless_the_user_agreed(tmp_path):
+    ref = {"source": "DAHexample0", "width": 794, "height": 1123}
+    code, out = check(tmp_path, width=1123, height=794, reference=ref)
+    assert code == 1 and "794x1123" in out["errors"][0]
+    assert check(tmp_path, width=794, height=1123, reference=ref)[0] == 0
+    assert check(tmp_path, width=1123, height=794, reference={**ref, "keep_size": False})[0] == 0
+    assert "page size" in " ".join(check(tmp_path, reference={"source": "DAHexample0"})[1]["warnings"])
+
+
+def test_information_poster_and_contact_rows(tmp_path):
+    rows = [{"page": 1, "role": "headline", "text": "Yaz okulu kayıtları başladı"}, {"page": 1, "role": "detail", "text": "gün " * 200},
+            {"page": 1, "role": "contact", "text": "Ayşe Yılmaz"}, {"page": 1, "role": "contact", "text": "Mehmet Kaya"}]
+    code, out = check(tmp_path, design_type="info_poster", exact_text=rows)
+    assert code == 0 and out["warnings"] == []
+
+
+def test_word_limits_match_the_format_table():
+    sys.path.insert(0, str(SKILL / "scripts"))
+    import brief_prompt
+    import font_check
+    table = font_check.load_table(SKILL / "references" / "design-formats.toon")["formats"]
+    assert {r["type"] for r in table} == set(brief_prompt.WORD_LIMIT)
+    assert {k: max(int(r["words"]) for r in table if r["type"] == k) for k in brief_prompt.WORD_LIMIT} == brief_prompt.WORD_LIMIT
+
+
+def test_prompt_follows_the_text_and_the_colours(tmp_path):
+    only = [{"page": 1, "role": "headline", "text": "Yaz okulu kayıtları başladı"}]
+    pale = {"text": "#161C2E", "background": "#FFFFFF", "accent": "#FFC857"}
+    prompt = check(tmp_path, exact_text=only, palette=pale)[1]["prompt"]
+    assert "the text has none" in prompt and "never as text" in prompt
+    prompt = check(tmp_path, palette={**pale, "accent": "#0054FE"})[1]["prompt"]
+    assert "one call to action" in prompt and "never as text" not in prompt
+
+
+def test_unknown_type_and_font_list_are_named(tmp_path):
+    text = " ".join(check(tmp_path, design_type="brochure", fonts={"heading": "Anton, Oswald", "body": "Inter"})[1]["warnings"])
+    assert "brochure is unknown" in text and "one font per field" in text

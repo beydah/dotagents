@@ -2,7 +2,8 @@
 
 Three sources, stdlib only: the measured table in references/turkish-fonts.toon (offline, default),
 --online (downloads a subset from Google Fonts and reads its cmap) and --file (reads a local TTF/OTF).
-The Canva editing API cannot change a font family, so a wrong font must be caught before generation.
+A font is cheapest to change before the design exists; not every host lets the edit tool set a font later.
+`in_canva` says whether the edit tool's font finder has already returned the font by its exact name.
 """
 import argparse
 import csv
@@ -85,7 +86,17 @@ def online(font, letters=LETTERS):
     return missing(cmap_codes(urllib.request.urlopen(src.group(1), timeout=10).read()), letters)
 
 
+def in_canva(font, table):
+    key = font.strip().casefold()
+    hits = [row["result"] for row in table.get("finder", []) if row["font"].casefold() == key]
+    return hits[0] if hits else "not_tried"
+
+
 def check(font, table, use_online=False):
+    return {**_verdict(font, table, use_online), "in_canva": in_canva(font, table)}
+
+
+def _verdict(font, table, use_online):
     key = font.strip().casefold()
     for row in table.get("safe", []):
         if row["font"].casefold() == key:

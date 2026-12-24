@@ -1,12 +1,34 @@
 purpose: "Sizes, reading limits and layout rules per design type."
-formats[7]{type,format,size,words,min_text,margin,note}:
+formats[8]{type,format,size,words,min_text,margin,note}:
   social,"Instagram post 4:5",1080x1350,35,32 px,80 px,"grid preview crops the sides: keep key text centred"
   social,Square post,1080x1080,30,32 px,72 px,"LinkedIn, Facebook"
   story,Story or Reel cover,1080x1920,25,40 px,90 px,no text in the top 250 px and bottom 340 px
   presentation,"Presentation 16:9",1920x1080,40,28 px,96 px,one idea per slide; title says the conclusion
   poster,Poster A3 or A4,A4 is 794x1123 at 96 ppi,60,14 pt on A4,10 mm,title readable from 3 metres
+  info_poster,"Poster A4 with the whole programme",794x1123 at 96 ppi,240,9 pt which is 12 px,10 mm,"dates, price, what is included, contacts; headline and photo take the top 40 to 45 percent"
   flyer,Flyer A5 or A4,A5 is 559x794 at 96 ppi,120,9 pt,8 mm,one call to action; address and phone in one block
   document,Document or quote A4,794x1123 at 96 ppi,350,10 pt,18 mm,tables for prices; same header on every page
+size_rule: "A reference fixes width, height and orientation for every option. A4 portrait stays A4 portrait, also for a ticket, a map or an art poster. Another size only when the user asks for it."
+units: "Canva pages count 96 px per inch: 794 px = 210 mm, 1 px = 0.75 pt, 11.3 px = 3 mm."
+options[6]{axis,rule}:
+  same in all,"page size, every text, facts, logo, contacts"
+  idea,"one sentence per option that could not describe another option: magazine page, giant headline, info boxes, ticket, art poster"
+  type,"each option has its own heading font; the body font may repeat"
+  colour,"each option has another ground: photo, strong brand colour, light grey, dark frame, warm paper"
+  picture,"real photo, cut-out object, small photos in boxes, two photos side by side, illustration"
+  price,"another weight in each: quiet in a row, large in a band, own box, on the stub, wide strip; show them mixed when the user has no preference"
+info_layouts[5]{name,build,text,price,fits}:
+  editorial,"photo across the top 45 percent, headline panel cut into it, row of dates between two thin rules",three columns under the row,"accent colour at the end of the date row, payment plan in a dark box",parents
+  bold,"giant narrow headline on the brand colour over 45 percent of the page, cut-out object overlapping the edge, dark band below","table with the topic left and its text right, thin rules between",large in the dark band,"pupils, corridor walls"
+  boxes,"rounded boxes with 12 px gaps on a light grey ground, headline box twice as wide as the others",one topic per box,own box in the strongest colour next to the headline,"quick reading, also usable on a phone"
+  ticket,"light card on a dark page, two photos side by side, dark fact bar, dotted tear line across, coloured stub at the bottom",three columns above the tear line,largest text on the stub,"trips, events"
+  illustrated,"flat illustration over the top half with calm sky behind the headline, dark band with place and dates",three columns with one small second picture,strip across the page above the contacts,"trips, collectable posters"
+info_fit[5]:
+  - "Fewer pictures than the layout wants: one wide photo instead of two, the same photo cropped differently, or a drawn object. Never the same crop twice on one page."
+  - "Group the text into topics first; 5 to 8 topics fit an A4 page."
+  - "Merge lines that say the same thing, never drop a fact; list the merges as assumptions."
+  - "Too long: win room in this order: wider column, smaller picture, less gap between topics, smaller text down to 9 pt."
+  - "The last text line stays at least 16 px above the next band, a first heading at least 14 px below it."
 carousel[4]:
   - "In the brief: design_type social, pages = count, format and size of the post. `headline` is the hook of page 1; the title of every page gets role `headline` in exact_text."
   - Ask for a presentation or multi-page design in 1080x1350 with the exact page count.
@@ -18,7 +40,7 @@ layout_rules[8]{id,rule}:
   L3,One alignment axis per page. Centre only short text; left-align anything over two lines.
   L4,At least 30 percent of the page stays empty. Space around the headline is part of the design.
   L5,"Three colours: background, text, one accent used once or twice per page."
-  L6,"Text over a photo needs a calm area or a solid panel; body contrast at least 4.5:1, large headline 3:1."
+  L6,"Text over a photo needs a calm area or a solid panel; body contrast at least 4.5:1, large headline 3:1. Every box, band and stub is its own ground: check the text on each of them."
   L7,One strong image beats several small ones. Icons come from one set with one line weight.
   L8,"Line spacing 1.15 to 1.25 for headlines of two or more lines, 1.4 to 1.6 for body. Below 1.1 the tails of p, y, ğ and ş touch the letters of the next line."
 template_look[7]:
@@ -36,7 +58,9 @@ look[4]{axis,write,not}:
   edge,cut-out photo with a hard edge; or flat vector,high quality
   detail,"detail only on the face and hands, plain ground behind the text",eye-catching
 look_note: Fill `look` in the brief with things one can see; brief_prompt.py warns about mood words and adds the lock line for multi-page sets.
-print[3]:
+print[5]:
   - "PDF print export, 3 mm bleed when a colour or photo touches the edge; bleed and crop marks are switched on by the user in the editor's download window."
   - Keep text and logo at least 5 mm inside the edge.
   - Recommend one printed proof before a large run.
+  - "Images need about 300 dpi at their final size, 250 at least: pixels wide divided by inches wide. A generated image of 1500 px is only 130 dpi across A3; enlarge it before placing it."
+  - "Measure the exported PDF with scripts/delivery_check.py: page size, fonts, smallest text, image resolution. A sharp screen preview proves nothing about print."
