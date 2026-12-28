@@ -194,3 +194,14 @@ def test_zero_min_height_is_not_a_height(site):
     (site / "z.html").write_text("<style>.z-btn { height: auto; min-height: 0; padding: 4px; color: red; }</style>", encoding="utf-8")
     out = run("scan", "--root", site, "--out", site / "o", "--full")[1]
     assert not any("height" in f["value"] for f in out["findings"] if f["file"] == "z.html")
+
+
+def test_check_right_after_the_first_baseline_is_clean(tmp_path):
+    """The draft registry the script writes must not turn untouched code into new drift."""
+    root = tmp_path / "app"
+    (root / "components/ui").mkdir(parents=True)
+    (root / "components/ui/input.tsx").write_text("export function Input(p) { return <input className='h-9' {...p} /> }\n", encoding="utf-8")
+    (root / "page.tsx").write_text("export const P = () => <form><Input /><textarea className='p-2' /><select className='p-2' /></form>\n", encoding="utf-8")
+    run("baseline", "--root", root, "--out", tmp_path / "o", "--write")
+    code, out = run("check", "--root", root, "--out", tmp_path / "o")
+    assert code == 0 and out["new_errors"] == 0 and out["registry_changed"] is False, out

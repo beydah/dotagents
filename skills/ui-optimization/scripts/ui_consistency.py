@@ -312,14 +312,14 @@ def scan(root, out=None):
         site = lambda c: len(where_used[c]) >= 3 and any(GLOBAL_CSS.search(f) for f in defined[c])  # one global definition, used across pages
         if cand and fam not in shared:
             options[fam] = [{"css_class": c, "uses": use[c], "files": len(where_used[c]), "defined_in": ", ".join(sorted(defined[c])[:3]), "copies": len(defined[c])}
-                            for c in sorted(cand, key=lambda c: (-site(c), -len(where_used[c]), -use[c]))[:4]]
+                            for c in sorted(cand, key=lambda c: (-site(c), -use[c], c)) if len(where_used[c]) >= 2 or use[c] >= 3][:4]
         if cand:
             word = FAMILIES[fam][1]
             plain = lambda c: bool(re.fullmatch(r"(?:[a-z0-9]{1,8}-)?(?:" + word + r")s?", c, re.I))
             best = max(cand, key=lambda c: (cand[c][0], site(c), plain(c) and (cand[c][1] > 0 or cand[c][2]), cand[c][1], -len(c)))
             total = sum(use[c] for c in cand)
             # a guess from usage is a standard only when it is site-wide, has a plain name or a third of all uses
-            if cand[best][0] or site(best) or plain(best) and (cand[best][1] or cand[best][2]) or cand[best][1] >= max(3, total / 3):
+            if cand[best][0] or site(best) or plain(best) and (len(where_used[best]) >= 2 or use[best] >= 3) or cand[best][1] >= max(3, total / 3):
                 css_class[fam] = best
     owned = {f: c["file"] for f, c in shared.items()}
     system = {str(Path(f).parent.as_posix()) for f in owned.values() if set(Path(f).parts[:-1]) & SYSTEM_DIRS}
@@ -370,7 +370,7 @@ def scan(root, out=None):
             if not cls and not sty and not spread and tag != "a" and tag not in base:
                 add("browser-default", f"<{tag}{' type=' + typ if typ and tag == 'input' else ''}>", n, la, fam)
             elif not uses_class and fam in ("button", "field") and typ not in NATIVE | {"checkbox", "radio"}:
-                better = next((c for c in ([shared[fam]] if fam in shared else []) + comps.get(fam, []) if re.fullmatch(REPLACES.get("button" if fam == "button" else tag, "$"), c["name"]) or c["name"] in approved), None)
+                better = next((c for c in ([shared[fam]] if fam in shared else []) + comps.get(fam, []) if re.fullmatch(REPLACES.get("button" if fam == "button" else tag, "$"), c["name"]) or c["name"] in approved and not any(re.fullmatch(rx, c["name"]) for rx in REPLACES.values())), None)
                 if better or canon:
                     add("bypass", fam if fam == "button" else f"<{tag}>", n, la, fam, f"use {better['name'] + ' (' + better['file'] + ')' if better else '.' + canon}")
             if sty and fam in ("button", "field"):
@@ -588,7 +588,7 @@ def baseline(root, out, write, accept, date):
     if not out:
         return {"status": "error", "error": "no outputs folder: add --out DIR (the project has no .agents copy of this skill)"}
     target, registry = Path(out, "ui-baseline.toon"), Path(out, "ui-registry.toon")
-    accepted = []
+    accepted, fresh = [], False
     if target.is_file():
         diff = check(root, out)
         accepted = toon().load(target).get("accepted") or []
@@ -596,24 +596,24 @@ def baseline(root, out, write, accept, date):
             if not accept or len(accept) < 8:
                 return {"status": "fail", "error": "new drift would be hidden by this baseline: fix it, mark it, or pass --accept \"<reason the user agreed to>\"", "errors": diff["errors"]}
             accepted = accepted + [{"date": date, "new_errors": diff["new_errors"], "reason": accept}]
+    if write and not registry.is_file():  # save the standard first, so the counts are taken against it
+        Path(out).mkdir(parents=True, exist_ok=True)
+        toon().dump({"kind": "ui-registry", "status": "draft", "note": "Detected by ui_consistency.py; confirm each row once, then set status: approved.",
+                     "families": [{"family": f, "component": v["component"], "file": v["file"], "css_class": v["css_class"], "variants": "", "sizes": "",
+                                   "use_when": "" if v["component"] or not v.get("options") else ("CONFIRM" if v["css_class"] else "CHOOSE") + ": " + ", ".join(f".{o['css_class']} ({o['uses']} uses in {o['files']} files)" for o in v["options"])}
+                                  for f, v in now["families"].items() if v["component"] or v["css_class"] or v.get("options")],
+                     "tokens": [], "ignore": []}, registry)
+        now, fresh = scan(root, out), True
     drift = [{"rule": r, "value": v, "count": len(i), "files": len({f["file"] for f in i})} for (r, v), i in sorted(group(now["findings"]).items(), key=lambda kv: (kv[0][0], -len(kv[1]), kv[0][1]))]
     data = {"kind": "ui-baseline", "date": date, "commit": (git(root, "rev-parse", "HEAD") or [""])[0],
             "note": "Drift that existed on this date. Counts may only go down; check reports anything above them as an error.",
             "families": [{k: ("" if v[k] is None else v[k]) for k in ("component", "css_class", "shared_uses", "raw", "adoption", "recipes")} | {"family": f} for f, v in now["families"].items()],
             "accepted": accepted, "drift": drift}
-    draft = {"kind": "ui-registry", "status": "draft", "note": "Detected by ui_consistency.py; confirm each row once, then set status: approved.",
-             "families": [{"family": f, "component": v["component"], "file": v["file"], "css_class": v["css_class"], "variants": "", "sizes": "",
-                           "use_when": "" if v["component"] or not v.get("options") else ("CONFIRM" if v["css_class"] else "CHOOSE") + ": " + ", ".join(f".{o['css_class']} ({o['uses']} uses in {o['files']} files)" for o in v["options"])}
-                          for f, v in now["families"].items() if v["component"] or v["css_class"] or v.get("options")],
-             "tokens": [], "ignore": []}
     res = {"status": "ok", "baseline": str(target), "registry": str(registry), "drift_rows": len(drift), "drift_total": sum(d["count"] for d in drift), "families": now["families"], "written": []}
     if write:
         Path(out).mkdir(parents=True, exist_ok=True)
-        if not registry.is_file():
-            toon().dump(draft, registry)
-            res["written"].append(registry.name)
         toon().dump(data | {"registry": digest(out)}, target)
-        res["written"].insert(0, target.name)
+        res["written"] = [target.name] + ([registry.name] if fresh else [])
     return res
 
 
