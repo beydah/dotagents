@@ -1,0 +1,30 @@
+kind: ui-report
+date: YYYY-MM-DD
+page: ""
+mode: "build | diff-review | full-audit"
+surface: "persuade | operate | read | experience"
+viewports: []
+consistency:
+  status: ""
+  new_errors: ""
+  old_warnings: ""
+  exceptions: ""
+  adoption: ""
+findings[1]{id,severity,status,rule,location,evidence,fix}:
+  F1,"must | should | nice","confirmed | needs-validation | rejected","","file:line","",""
+options[5]{library,action,existing,change}:
+  "","reuse | use-installed | add | pattern","component (file) when action is reuse","what it changes on this page"
+  "","","",""
+  "","","",""
+  "","","",""
+  "","","",""
+added_dependencies: []
+checks:
+  keyboard: ""
+  contrast: ""
+  reduced_motion: ""
+  looked_at: ""
+fixes: []
+merge_proposal: []
+not_checked: []
+decision: ""

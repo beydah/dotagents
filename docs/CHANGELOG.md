@@ -32,8 +32,20 @@ All notable changes to dotagents are recorded here. The format follows
 - Sources of these ideas (rewritten, no code copied): patch-gg/pixelfx, htdt/godogen, rehan-remade/universal-modder,
   majidmanzarpour/threejs-game-skills, Donchitos/Claude-Code-Game-Studios, ACE-Music/ACE-Step-1.5 (MIT) and
   gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0).
+- `ui-optimization` v6, built like `security-audit` (modes, measured coverage, disproof pass, gate): `ui_consistency.py`
+  measures how much a project really uses its shared button, field and card, lists look-alike recipes, one class copied into
+  several page files, literals outside the tokens and places where the browser's own design shows, and compares with a saved baseline (`scan`, `baseline`, `check`;
+  new drift = error, old drift = warning). `snippet` + `rendered` compare the computed look of live pages. Deliberate
+  differences carry `ui-exception: <reason>` in code. The owner of each family is written in `ui-registry.toon`.
+- `ui-optimization` reuse ladder (idea: DietrichGebert/ponytail, MIT, rewritten) with one change: the browser default is
+  never a rung. `skill_docs.py section <file>#<id>` prints one part of the 600 KB references.
 
 ### Changed
+- `ui-optimization`: `SKILL.md` went from 19 KB to under 9 KB, every command kept (long setup text is now
+  `design-foundations#design-workflow`). The five library picks stay mandatory, each with an action (`reuse`,
+  `use-installed`, `add`, `pattern`). Renamed: `ui-libraries.toon` -> `consistency-and-libraries.toon`; `stack_detect.py`
+  is part of `library_select.py --root`; `report_check.py` -> `skill_docs.py report`; two report templates -> `ui-report.toon`.
+- Flow `polish-ui` v4: consistency gate before and after the edit, fixed engine paths (`scripts/engine/impeccable`).
 - Consumer size contract: a skill count that is not a multiple of 5 is now a warning (tools and tests still fail).
 - Flow `produce-short-video` v4 follows the reel path; removed references to files that no longer exist
   (`spec.json` template, `judge-rubric.md`).

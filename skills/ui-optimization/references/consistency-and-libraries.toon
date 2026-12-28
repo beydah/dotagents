@@ -1,9 +1,18 @@
-title: "UI libraries: the 8 curated resources and the decision matrix"
-purpose: "The 8 curated UI resources, need x library matrix, stack gates, mode guard and the 5-pick selection procedure."
-load_when: "Every run, during UI library selection, and for the recommendations section of critique/audit reports."
+title: "Consistency and libraries: one standard per family, the drift gate and the 8 curated resources"
+purpose: "Reuse ladder, registry, global CSS rules, never-default list, exceptions, drift gate and disproof pass; then the 8 curated UI resources with the 5-pick procedure."
+load_when: Every run. Read single sections with scripts/skill_docs.py.
 format: "sections index the items table; item kinds: p paragraph, li/ol list item (digit = nesting), table-head/row (cells split by ' | '), code[:lang], note"
-sections[17]{id,level,heading}:
+sections[26]{id,level,heading}:
   intro,1,Overview
+  reuse-ladder,2,Reuse ladder
+  one-standard,2,One standard per family
+  global-css,2,What belongs in global CSS
+  never-default,2,Never the browser default
+  exceptions,2,Deliberate differences
+  drift-gate,2,Drift gate
+  disproof,2,Disproof pass
+  audit-procedure,2,Procedure by mode
+  rendered-inventory,2,Rendered inventory
   libraries,2,Libraries
   1-shadcnui,3,"1. shadcn/ui — https://ui.shadcn.com"
   2-base-ui,3,"2. Base UI — https://base-ui.com"
@@ -20,10 +29,90 @@ sections[17]{id,level,heading}:
   mode-guard,3,Mode guard
   default-fives-starting-points-then,3,"Default fives (starting points, then adjust by score)"
   selection-procedure,2,Selection procedure
-items[112]{section,kind,text}:
+items[192]{section,kind,text}:
+  intro,p,"Two parts. Consistency: reuse-ladder, one-standard, global-css, never-default, exceptions, drift-gate, disproof, audit-procedure, rendered-inventory. Libraries: libraries, summary-table, decision-matrix, selection-procedure. Read one section with `python scripts/skill_docs.py section consistency-and-libraries#<id>`."
   intro,p,"Read during \"UI library selection\" in SKILL.md. Facts were checked against each project's own site in December 2026; where a site did not state something (often the license), the entry says \"verify\". Snippets are illustrative, written for this skill; check the live docs for current APIs before installing."
   intro,p,"Quick legend: **Kind** = primitives (unstyled, accessible behavior) · system (styled, copy-in components) · widget (one job done well) · agent skill."
   intro,p,"Excluded libraries: RareUI, Aceternity UI, Magic UI, 21st.dev and Beautiful UI are not used because of license uncertainty (unstated or per-item licenses) and paid tiers; motion comes from NumberFlow / Vaul / Sonner patterns and the CSS guidance in [motion-and-interaction.toon](motion-and-interaction.toon#motion-patterns-without-effects-libraries)."
+  reuse-ladder,p,"Before any UI element is written, read the page it goes into, run `scripts/ui_consistency.py scan`, then take the FIRST rung that fully works. Be lazy about the solution, never about looking."
+  reuse-ladder,ol,**Not needed.** An element nobody asked for is left out and named in one line.
+  reuse-ladder,ol,**The project has a shared component for it.** Use that component with its existing variant and size props.
+  reuse-ladder,ol,**The project has a global class or token for it.** Use it. No new value next to an existing one.
+  reuse-ladder,ol,"**The shared component almost fits.** Add the missing variant at its source when two or more screens need it or the user asked for it, and add the variant to the registry. A single place that must differ takes the exception route."
+  reuse-ladder,ol,"**Nothing exists.** Take one of the five library picks: one already installed first, a new dependency only after the user says yes. Wrap it once in the shared folder and dress it in the project tokens."
+  reuse-ladder,ol,**No library fits.** Build one shared component from the tokens in the shared folder and add it to the registry.
+  reuse-ladder,p,"On every rung the element wears the project look. The browser look is not a rung (see never-default). A page file holds layout and content; the look of a button, field, card or badge lives in the shared component or the global stylesheet."
+  reuse-ladder,p,The order of the rungs is adapted from the Ponytail skill by Dietrich Gebert (MIT); its rung for bare native widgets is replaced by never-default.
+  one-standard,p,"Families: button, field (input, select, textarea), dialog, drawer, toast, command menu, animated number, card, badge. Each family has ONE owner, written in `outputs/ui-registry.toon`: a component (React, Vue, Svelte) or a base class (`.btn`) in the global stylesheet (WordPress, Elementor, plain HTML)."
+  one-standard,table-head,Question | Answer
+  one-standard,row,"How many button variants? | Up to 4, named by meaning: primary, secondary, quiet, danger. Not by look (blue, outline2)."
+  one-standard,row,"How many sizes? | Up to 3, plus an icon-only form with an accessible name."
+  one-standard,row,How many primary buttons in one view or dialog? | One.
+  one-standard,row,"What must be identical across pages? | Corner radius, height per size, weight, focus ring, hover, disabled and loading states."
+  one-standard,row,"What may differ per page? | Label, icon, width, position."
+  one-standard,row,"Whose job is a new variant? | The owner component or class, never the page. Adding a variant or size that leaves every other page as it is needs no question; changing how existing pages look does."
+  one-standard,p,"Adoption matters more than existence: a good shared button that pages ignore changes nothing. `scan` prints `adoption` = shared uses / all uses. Raise that number before designing new variants."
+  one-standard,p,"The registry starts as a draft detected by the script. Confirm every row once by opening the named file, fill variants, sizes and use_when, set `status: approved`. On a class-based site the owner is a guess from usage: a row that says CONFIRM or CHOOSE lists the candidates with their uses and files. Take the class that is defined once in the global stylesheet and used across pages; ask the user when two compete. After editing the registry save the baseline again with `--accept \"registry: <what changed>\"`."
+  global-css,table-head,Seen | Move to
+  global-css,row,"Same color, radius, shadow, spacing or font size in 3 or more places | token (CSS custom property)"
+  global-css,row,Same look on 2 or more pages | shared component or global class
+  global-css,row,"Look of a bare tag (button, input, select, textarea, a, dialog) | base rule in the global stylesheet"
+  global-css,row,"Grid, order, width, page-only spacing | stays in the page"
+  global-css,row,"The same class written in several page files (`duplicate-class`) | one copy in the global stylesheet; identical copies first, because nothing changes on screen"
+  global-css,li,"Token tiers: raw values (`--blue-700`) feed role tokens (`--accent`, `--line`, `--radius-control`); pages and components read role tokens only. Add component tokens (`--button-bg`) when two components need to move separately."
+  global-css,li,Read the existing names first and keep that scheme. A near-duplicate value (`scan` prints `near var(--x)`) becomes the existing token unless a side-by-side look shows it is deliberate.
+  global-css,li,"Base rules use low specificity, for example `:where(button) { font: inherit; }`, so shared classes win without `!important`."
+  global-css,li,"Cascade layers: `@layer reset, tokens, base, components, utilities;`. Styles outside any layer beat layered ones, so in a CMS whose theme or page builder ships unlayered CSS, keep the global stylesheet unlayered and use one project prefix instead."
+  global-css,li,"Do not grow the system for its own sake: no token for a value used once, no prop for a difference nobody asked for."
+  never-default,p,"The user must never meet the browser's own design. Semantic HTML stays (a button is a `<button>`, a dialog traps focus); its face and its popups come from the project."
+  never-default,table-head,Do not ship | Ship instead
+  never-default,row,"Unstyled button, input, select, textarea, checkbox, radio | shared component, global class or base rule"
+  never-default,row,"`alert()`, `confirm()`, `prompt()` | project dialog; toast or inline message for feedback"
+  never-default,row,"Native select popup | up to 5 options: radio group or segmented buttons in the project look; more: shared select, a listbox with keyboard, typeahead and Escape"
+  never-default,row,"`type=date`, `time`, `month`, `color` popups | typed field in the local format (`gg.aa.yyyy`, `inputmode=\"numeric\"`, validated on blur); add a calendar popover only when people browse dates"
+  never-default,row,"`type=file`, `type=range` faces | shared control over the real input, label and focus ring visible"
+  never-default,row,"`<dialog>` default border and backdrop, `title` tooltips | project dialog and tooltip"
+  never-default,row,"`outline: none` alone | project focus ring on `:focus-visible`"
+  never-default,p,"A replacement must keep what the native control gave for free: label, keyboard, focus return, screen-reader role, form value and validation, 44 px touch size on touch screens. For a popup, prefer a rung-5 primitive (Base UI or Radix Select, Popover, Dialog) over writing it by hand; under time pressure take the first, popup-free option of the row."
+  never-default,p,"When the native picker is truly better (for example a date of birth on phones), mark it as an exception with that reason."
+  exceptions,p,"A campaign button or a hero call to action may differ. Write why in the code, on, inside or directly above the element or CSS rule:"
+  exceptions,"code:css","/* ui-exception: anasayfa kampanya butonu, 15 Ocak'a kadar dikkat ceksin */\n.kampanya-cta { border-radius: 999px; }"
+  exceptions,"code:jsx","{/* ui-exception: whole row is clickable, looks like a list row and not like a button */}\n<button className=\"row\" onClick={open}>"
+  exceptions,li,"The reason names the purpose and, for campaigns, the end date. \"looks better\" or an empty reason is reported as an error."
+  exceptions,li,"An exception changes the look only. Contrast, focus ring, keyboard, touch size and tokens for color still apply."
+  exceptions,li,"`check` lists every exception. When the same one appears 3 times it shows up under `promote_to_variant`: move it into the owner as a variant and delete the markers."
+  exceptions,li,"Structural controls (clickable row, tab, accordion trigger, calendar day) are not look-alike buttons. Give each its own shared component when it repeats; a single one takes a marker."
+  drift-gate,table-head,Finding | Result of `check`
+  drift-gate,row,"Count of a rule + value above the baseline, or a value the baseline never had | error, status fail, exit code 1"
+  drift-gate,row,"Drift that was already in the baseline | warning, status warn"
+  drift-gate,row,"Marked with a reason | exception, listed"
+  drift-gate,row,Nothing left | ok
+  drift-gate,li,`baseline --write` stores the counts of the day in `outputs/ui-baseline.toon`. Counts may only fall. After a cleanup save it again so the lower number becomes the new ceiling.
+  drift-gate,li,"The script refuses a baseline that would hide new drift. `--accept \"<reason>\"` is only for a decision the user made; the reason is kept in the file. Never use it to turn a red check green."
+  drift-gate,li,"`registry_changed: true` means the standard itself was edited after the baseline, so old and new counts are not comparable. Show the user the registry change, then save again with `--accept \"registry: <what changed>\"`."
+  drift-gate,li,"Files that need inline styles (e-mail, PDF, share images, generated bundles) go to `ignore` in the registry, each with a comment in the report."
+  disproof,p,"Every candidate starts as needs-validation. Open the line and try to clear it. Report it as confirmed only when every answer is no:"
+  disproof,ol,"Is this file the owner component, its folder, or the token definition?"
+  disproof,ol,"Is it e-mail, PDF, print, a share image, a test page or build output?"
+  disproof,ol,Is it a structural control that does not look like a button?
+  disproof,ol,"Does a wrapper, theme or script replace this look at runtime? Typical: a script turns a native select into a listbox, or `!important` in the global stylesheet overrides the page rule. Search the scripts for the id or class, then settle it with the rendered inventory, not by guessing."
+  disproof,ol,"Is the difference required by brand, law or a third-party widget? Then it needs a marker or a registry `ignore`, not a rewrite."
+  disproof,p,State what stayed unchecked. Static reading cannot see styles that a CMS stores in its database.
+  audit-procedure,p,"**Build** (any UI edit): `check` first and keep the numbers; climb the ladder; edit; `check` again. The work is done when new_errors is 0 and the page was looked at in its shipping sizes."
+  audit-procedure,p,"**Diff review**: `check` on the branch, then read the diff around every error and run the disproof pass. Changes nothing."
+  audit-procedure,p,"**Full audit**: `scan`, confirm the registry, rendered inventory of 3 to 5 pages when they can be opened, disproof pass, then rank by number of uses. The report proposes merges and changes no UI code."
+  audit-procedure,p,"**Consolidation** (only when the user asks to fix old drift):"
+  audit-procedure,ol,"Copies: move classes that `scan` lists as `duplicate-class` with identical looks into the global stylesheet and delete the page copies."
+  audit-procedure,ol,"Tokens: replace exact matches first (`scan` prints the token), then near ones after a visual check."
+  audit-procedure,ol,"Owner: bring the shared component or class to the agreed variants and sizes."
+  audit-procedure,ol,"Pages: one family at a time, one page or folder per commit, before and after screenshots. Recipes marked `merge` differ in at most two properties; `review` needs a look or a question."
+  audit-procedure,ol,"Delete the styles nobody uses any more, run `check`, save the lower baseline."
+  audit-procedure,p,"Live CMS pages are changed only through the live-change skill of the project, with its approval steps."
+  rendered-inventory,p,"The strongest evidence for sites whose look comes from a theme, a page builder or a database. Read-only."
+  rendered-inventory,ol,`python scripts/ui_consistency.py snippet` prints a function that lists every visible button with its computed look.
+  rendered-inventory,ol,"Run it in the page with any browser tool that evaluates scripts, on 3 to 5 different page types at the same width. Save each result as a JSON file."
+  rendered-inventory,ol,"`python scripts/ui_consistency.py rendered a.json b.json --json` returns the number of different looks, the radii in use, labels that look different from page to page and buttons still wearing the browser default."
+  rendered-inventory,p,"Two looks that differ only in height or label width are one button. Judge radius, fill, border and weight."
   1-shadcnui,li,"**What:** Open-code component system. A CLI copies component source into your repo (`components/ui/`), styled with Tailwind and built on accessible primitives (Radix by default; Base UI variants exist). Also a registry protocol: third-party registries plug into the same CLI (vet each item's license before adding)."
   1-shadcnui,li,"**Pick when:** React project needs a coherent, themeable component set you own; dashboards/admin/forms; when `components.json` already exists."
   1-shadcnui,li,"**Install:** `npx shadcn@latest init` (new projects: `npx shadcn@latest init -t <framework>`), then `npx shadcn@latest add button dialog sonner`."
@@ -124,12 +213,12 @@ items[112]{section,kind,text}:
   default-fives-starting-points-then,li,"Mobile-heavy React app: shadcn/ui, Base UI, Vaul, Sonner, NumberFlow."
   default-fives-starting-points-then,li,"AI/agent product UI: shadcn/ui, Base UI (or Radix), Sonner, cmdk, Vaul."
   default-fives-starting-points-then,li,"Non-React site (pattern mode): Radix (ARIA patterns), Sonner (feedback timing), Vaul (sheet behavior), NumberFlow (installable web component), pick-ui-library (adoption advice)."
-  selection-procedure,p,"Before editing UI (and in every critique/audit report as a recommendations section), pick **exactly 5** of the 8 resources in [references/ui-libraries.toon](ui-libraries.toon#libraries) using its [decision matrix](ui-libraries.toon#decision-matrix). Excluded libraries and why: see the exclusion line at the top of ui-libraries.toon."
-  selection-procedure,ol,"**Detect the stack.** Read `package.json` (react, react-dom, next, vite, astro, vue, svelte, @radix-ui/*, radix-ui, @base-ui/react, motion/framer-motion, existing sonner/vaul/cmdk), `components.json` (shadcn already initialized; note `style` and registries), `tailwind.config.*` or `@import \"tailwindcss\"` in CSS (Tailwind v3 vs v4), TypeScript, and the rendering model (SPA, SSR, static HTML, CMS theme, native). Record it in `outputs/stack.toon` (`scripts/stack_detect.py --write`)."
+  selection-procedure,p,"Before editing UI (and in every critique/audit report as a recommendations section), pick **exactly 5** of the 8 resources in [libraries](consistency-and-libraries.toon#libraries) using its [decision matrix](consistency-and-libraries.toon#decision-matrix). Excluded libraries and why: see the exclusion line in the overview of this file."
+  selection-procedure,ol,"**Detect the stack.** Read `package.json` (react, react-dom, next, vite, astro, vue, svelte, @radix-ui/*, radix-ui, @base-ui/react, motion/framer-motion, existing sonner/vaul/cmdk), `components.json` (shadcn already initialized; note `style` and registries), `tailwind.config.*` or `@import \"tailwindcss\"` in CSS (Tailwind v3 vs v4), TypeScript, and the rendering model (SPA, SSR, static HTML, CMS theme, native). Record it in `outputs/stack.toon` (`scripts/library_select.py --root <project> --write`)."
   selection-procedure,ol,"**Name the needs.** From the request plus a critique pass, list the concrete gaps and classify each: *primitives* (accessible dialog/menu/popover/select/tabs), *styled components* (a coherent component set and theming), *motion* (value transitions, sheets, feedback timing, hero reveals authored in CSS per [motion-and-interaction.toon](references/motion-and-interaction.toon#motion-patterns-without-effects-libraries)), *specific widget* (toast, drawer/bottom sheet, command palette, animated number), *library choice itself* (the team is unsure what to adopt), *AI-interface patterns* (chat, streaming, approval cards)."
   selection-procedure,ol,"**Score.** For each of the 8: fit to stack (0-3, hard 0 if a React-only install is impossible and it has no pattern value) + fit to needs (0-3) + accessibility (0-2) + cost/weight and consistency with libraries already installed (0-2). Libraries already in the project get +1 (consistency beats novelty). Never stack two primitive layers (Radix and Base UI) in one install; choose one and use the other only as a reference."
   selection-procedure,ol,"**Pick exactly 5.** Highest scores, with at least one primitives/system source and at least one specific-widget source when such a need exists. Mode guard: Operate and Read surfaces take at most one motion-led pick (NumberFlow or Vaul chosen mainly for motion); Persuade and Experience may take two. No effects library is installed; larger motion is CSS."
-  selection-procedure,ol,"**State why.** Output a table (library, role in this project, score, concrete change it drives) using [templates/library-selection-report.toon](templates/library-selection-report.toon); save to `outputs/library-selection-YYYY-MM-DD.toon` (`scripts/library_select.py` drafts the scores, `scripts/report_check.py` validates the report)."
-  selection-procedure,ol,"**Apply.** Make the improvements with the picked libraries: install only what the user's project can run (React + bundler), preferring the shadcn CLI path when `components.json` exists; respect existing tokens/DESIGN.md; keep each change small and verifiable. **Non-React projects** (plain HTML, CMS themes, Vue/Svelte without ports, native): do not install; use the picks as pattern references (behavior, ARIA, timing, layout) and reimplement natively. NumberFlow also ships a framework-agnostic web component, which may be installed in non-React web projects."
+  selection-procedure,ol,"**State why.** Fill `options` in [templates/ui-report.toon](templates/ui-report.toon): library, action, existing, change. `scripts/library_select.py --root <project> --needs ...` drafts scores and actions: `reuse` (the project already owns a component for that job, so that component is the one to improve), `use-installed`, `add` (new dependency, needs the user's yes), `pattern` (behavior and ARIA only). `scripts/skill_docs.py report` validates the file."
+  selection-procedure,ol,"**Apply.** Climb the [reuse ladder](consistency-and-libraries.toon#reuse-ladder) first; a pick never replaces or doubles a component the project owns. For what is left, make the improvements with the picked libraries: install only what the user's project can run (React + bundler), preferring the shadcn CLI path when `components.json` exists; respect existing tokens/DESIGN.md; keep each change small and verifiable. **Non-React projects** (plain HTML, CMS themes, Vue/Svelte without ports, native): do not install; use the picks as pattern references (behavior, ARIA, timing, layout) and build them once as a shared, token-styled component; never fall back to the browser default look. NumberFlow also ships a framework-agnostic web component, which may be installed in non-React web projects."
   selection-procedure,ol,"**Verify.** Keyboard pass, screen-reader labels, reduced-motion behavior, bundle impact noted, screenshots at shipping sizes."
   selection-procedure,p,"Installing packages or running a registry CLI changes the user's project: do it inside the requested scope only, and list every added dependency in the final report."

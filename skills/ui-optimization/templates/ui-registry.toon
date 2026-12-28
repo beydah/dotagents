@@ -1,0 +1,8 @@
+kind: ui-registry
+status: draft
+note: "One owner per family. Confirm each row by opening the file, then set status: approved. tokens = files where literal values are allowed; ignore = globs the check must skip."
+families[2]{family,component,file,css_class,variants,sizes,use_when}:
+  button,Button,src/components/ui/button.tsx,"","primary, secondary, quiet, danger","sm 32, md 40, lg 44, icon","an action in this view; one primary per view"
+  field,Input,src/components/ui/input.tsx,"","text, select, textarea","md 40","every value the user types or picks"
+tokens[1]: src/styles/tokens.css
+ignore[1]: src/emails/*

@@ -1,53 +1,58 @@
 name: polish-ui
-version: 3
-description: "Critique and polish one screen or component with the ui-optimization skill, using the five best-fitting libraries from its curated list, with before/after evidence."
+version: 4
+description: "Critique and polish one screen or component with the ui-optimization skill: measure consistency, reuse what the project owns, list exactly five library picks, prove no new drift with before/after evidence."
 trigger: "The user names a screen, route or component and says \"polish this UI\", \"make this screen better\" or asks for a UX review."
 est_time: 45-90 min
 skills[1]: ui-optimization
 tools[2]: page_head_check.py,privacy_guard_audit.py
 roles[3]: 03_frontend-engineer,07_qa-engineer,01_product-manager
-note: Run the `impeccable` commands with the user's project as working directory; `<skill>` is the installed path of `skills/ui-optimization` (use `scripts/impeccable.cmd` on Windows shells without `sh`). Kit tools run from the kit root.
+note: Run the `impeccable` commands with the user's project as working directory; `<skill>` is the installed path of `skills/ui-optimization` (use `scripts/engine/impeccable.cmd` on Windows shells without `sh`). Kit tools run from the kit root.
 purpose: Raise the visual and interaction quality of one screen or component without changing its behavior or breaking accessibility.
 use_when[1]:
   - "A named screen, route or component with \"polish this UI\", \"make this screen better\" or a UX review request, optionally with a screenshot."
 avoid_when[3]:
   - Backend-only work.
   - "A full redesign or new product surface: use `plan-and-delegate-work` and let the skill's design flow (context, init, new-work) lead."
-  - "When adding dependencies is forbidden and the stack is plain static HTML: ask the user whether native alternatives are acceptable."
+  - "Live WordPress or Elementor pages without a repo copy: prepare the change here, deliver it with the wp-live-change skill."
 inputs[3]:
   - Path or URL of the target UI.
   - "Constraints from `LOCAL.md`: framework, tokens, supported browsers, lint/test commands."
-  - Permission to add dependencies (asked in step s5).
-steps[11]{id,kind,auto,text,run}:
-  s1,command,false,Load the design context once per session (add `--target <path>` for a named file or route).,sh <skill>/scripts/impeccable context
-  s2,command,false,"Capture baseline screenshots at mobile, tablet and desktop widths.",sh <skill>/scripts/impeccable shot <page>
-  s3,command,false,Scan the target for known design anti-patterns.,sh <skill>/scripts/impeccable detect <file-dir-or-url>
-  s4,skill,false,"Invoke skill `ui-optimization` to critique hierarchy, spacing, type, color, copy, states, motion and accessibility, and to pick five of its eight libraries.",""
-  s5,approval,false,Show the critique and library selection and ask before adding any dependency.,""
-  s6,manual,false,"Apply the changes in small commits staged by file name, in the order tokens, layout, components, motion, without changing behavior.",""
-  s7,manual,false,"Check keyboard order, visible focus, contrast, reduced motion and labels.",""
-  s8,command,false,Capture after-screenshots at the same widths and place them beside the baseline.,sh <skill>/scripts/impeccable shot <page>
-  s9,manual,false,"Run the project's lint, type check and tests from `LOCAL.md`.",""
-  s10a,tool,true,For static pages confirm the head signals did not regress.,python tools/page_head_check.py <page.html> --json
-  s10b,tool,true,Scan the project for secrets and private paths before committing assets.,python tools/privacy_guard_audit.py --root <project> --json
-failure[6]:
+  - Permission to add dependencies (asked in step s7).
+steps[14]{id,kind,auto,text,run}:
+  s1,script,true,"Compare the project with its baseline. No baseline yet: run `baseline --write` with the same root, then confirm the owners in outputs/ui-registry.toon.",python skills/ui-optimization/scripts/ui_consistency.py check --root <project> --json
+  s2,command,false,Load the design context once per session (add `--target <path>` for a named file or route).,sh <skill>/scripts/engine/impeccable context
+  s3,command,false,"Capture baseline screenshots at mobile, tablet and desktop widths.",sh <skill>/scripts/engine/impeccable shot <page>
+  s4,command,false,Scan the target for known design anti-patterns.,sh <skill>/scripts/engine/impeccable detect <file-dir-or-url>
+  s5,skill,false,"Invoke skill `ui-optimization` in build mode: climb the reuse ladder, critique hierarchy, spacing, type, color, copy, states, motion and accessibility.",""
+  s6,script,true,"Draft the five library picks with an action each (reuse, use-installed, add, pattern).",python skills/ui-optimization/scripts/library_select.py --root <project> --json
+  s7,approval,false,"Show the critique and the picks; ask before adding a dependency, changing a shared owner or fixing old drift.",""
+  s8,manual,false,"Apply the changes in small commits staged by file name, in the order tokens, shared owner, layout, motion, without changing behavior.",""
+  s9,script,true,"Gate: new_errors must be 0. Move the element to the owner or mark a deliberate difference with `ui-exception: <reason>`.",python skills/ui-optimization/scripts/ui_consistency.py check --root <project> --json
+  s10,manual,false,"Check keyboard order, visible focus, contrast, reduced motion and labels; capture after-screenshots at the same widths.",""
+  s11,manual,false,"Run the project's lint, type check and tests from `LOCAL.md`.",""
+  s12a,tool,true,For static pages confirm the head signals did not regress.,python tools/page_head_check.py <page.html> --json
+  s12b,tool,true,Scan the project for secrets and private paths before committing assets.,python tools/privacy_guard_audit.py --root <project> --json
+  s13,manual,false,"Fill templates/ui-report.toon, save it in the skill outputs and validate it with `scripts/skill_docs.py report`.",""
+failure[7]:
   - "Engine launcher cannot download or verify its binary (offline, checksum mismatch): do not bypass verification; continue with a manual critique and say the automated scan was skipped."
   - "`detect` reports false positives: record an ignore rule only with the user's agreement (`impeccable ignores`)."
   - "Library conflicts with the stack (for example React-only package in static HTML): drop it, take the next-best fit, and update the selection report."
   - "Tests or lint fail after a change: revert that commit, fix, re-apply; behavior must not change."
   - "Screenshots differ at only one width: fix responsive rules there before polishing others."
-  - "User declines dependencies: finish with native CSS/HTML solutions and note the trade-off."
+  - "User declines dependencies: build the missing piece once as a shared component from the project tokens and note the trade-off."
+  - "`check` reports new drift that is wanted: mark it with a reason in code; never raise the baseline to pass."
 outputs[3]:
   - Changed UI files (small commits).
-  - "`skills/ui-optimization/outputs/<YYYY-MM-DD>_<target>/`: before/after screenshots, change list, `library-selection-<YYYY-MM-DD>.md`."
-  - `skills/ui-optimization/outputs/` with detected stack and last selection.
-done[4]:
+  - "`skills/ui-optimization/outputs/ui-report-<YYYY-MM-DD>.toon` with the five picks, and before/after screenshots."
+  - `skills/ui-optimization/outputs/ui-registry.toon` and `ui-baseline.toon` of the project.
+done[5]:
   - "Behavior unchanged; lint, types and tests pass."
+  - The consistency check reports 0 new errors.
   - No new accessibility violation; reduced-motion respected.
   - New dependencies were approved by the user; exactly five libraries evaluated.
   - Before/after evidence exists for all three widths.
 limits[3]:
-  - No new dependency without the user's yes in step s5.
+  - No new dependency without the user's yes in step s7.
   - Behavior must not change; only presentation and accessibility.
   - Screenshot and code-changing steps are never automatic.
 related[3]{flow,why}:
