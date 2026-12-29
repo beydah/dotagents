@@ -40,3 +40,11 @@ def test_missing_key_fails(tmp_path):
     f.write_text("duration: 5\n", encoding="utf-8")
     code, out = run("--input", f, "--json")
     assert code == 1 and out["status"] == "fail"
+
+
+def test_taste_limits():
+    mod = load()
+    busy = {"duration": 5, "cuts": [1.0], "sfx": [{"t": .2 * i, "kind": "swipe"} for i in range(10)] + [{"t": 2.5, "kind": "impact"}, {"t": 3.0, "kind": "impact"}]}
+    notes = " ".join(mod.lint(busy))
+    assert all(w in notes for w in ("per 10 s", "bright", "three times", "big hits", "not on a cut"))
+    assert mod.lint({"duration": 20, "cuts": [4], "sfx": [{"t": 4, "kind": "whoosh"}, {"t": 9, "kind": "bell"}]}) == []

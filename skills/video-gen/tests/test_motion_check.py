@@ -97,3 +97,42 @@ def test_loop_command_tells_a_seam_from_a_loop(tmp_path):
     assert code == 0 and out["seamless"] is True
     code, out = run("loop", cut, "--json")
     assert code == 0 and out["seamless"] is False and abs(out["best_cut"]["frame"] - 60) <= 1
+
+
+def _pictures(np, cuts, seconds=12, fps=25, still=False):
+    """Moving noise pictures, a new picture at every cut."""
+    rng = np.random.default_rng(2); n = seconds * fps; out = np.empty((n, 64, 36), np.float32); pic = None; edges = {0, *(round(c * fps) for c in cuts)}
+    for i in range(n):
+        if i in edges:
+            pic = rng.random((64, 36))
+        out[i] = np.roll(pic, 0 if still else i // 6, axis=1) * .9
+    return out
+
+
+def test_pace_finds_cuts_and_beats():
+    np = pytest.importorskip("numpy")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("mc_pace", SCRIPT); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    cuts = [2.0, 3.0, 5.0, 6.52, 9.0]; g = _pictures(np, cuts, still=True) + np.linspace(0, .02, 300, dtype=np.float32)[:, None, None]
+    r = m.pace_report(g, 25, beats=[i * .5 for i in range(25)])
+    assert r["cuts"] == cuts and r["cuts_on_beat"] == "5/5"
+    r = m.pace_report(g, 25, beats=[i * .5 + .1 for i in range(25)])
+    assert r["shift_music_ms"] == -100 and "move" not in r
+    r = m.pace_report(g, 25, beats=[1.8, 3.1, 4.7, 6.8, 9.3])
+    assert len(r["move"]) == 5 and any("miss the beat" in w for w in r["warnings"])
+
+
+def test_pace_warns_about_a_weak_opening():
+    np = pytest.importorskip("numpy")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("mc_pace2", SCRIPT); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    g = np.full((300, 64, 36), .5, np.float32); g[150:] = _pictures(np, [], 6)
+    text = " ".join(m.pace_report(g, 25, speech=1.4)["warnings"])
+    assert all(w in text for w in ("frame 0 is empty", "nothing moves", "speech starts at 1.40", "before 4 s"))
+
+
+def test_beat_list_reads_a_score(tmp_path):
+    import importlib.util, json as js
+    spec = importlib.util.spec_from_file_location("mc_pace3", SCRIPT); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    f = tmp_path / "s.score.json"; f.write_text(js.dumps({"bpm": 120, "start": .1}), encoding="utf-8")
+    assert m.beat_list(f, 2)[:3] == [.1, .35, .6]

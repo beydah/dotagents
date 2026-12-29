@@ -1,4 +1,4 @@
-"""Find effects outside the clip."""
+"""Check a cue list before rendering: effects outside the clip, too many, too bright, too repetitive, off the cuts."""
 import argparse
 import json
 from pathlib import Path
@@ -37,6 +37,29 @@ def calculate(data):
             cue["t"] + cue.get("len", 0) > data["duration"]]
 
 
+def lint(data, kinds=None):
+    """Taste limits as warnings. kinds: rows of references/effects.toon by name (None = read them)."""
+    if kinds is None:
+        kinds = {e["kind"]: e for e in read_data(Path(__file__).resolve().parents[1] / "references" / "effects.toon")["effects"]}
+    cues, out = sorted((c for c in data["sfx"] if c.get("kind") != "room"), key=lambda c: c["t"]), []
+    rate = len(cues) / max(1, data["duration"]) * 10
+    if rate > 8:
+        out.append(f"{rate:.0f} effects per 10 s: keep the ones that carry meaning (at most 8)")
+    bright = [c for c in cues if kinds.get(c.get("kind"), {}).get("bright") in (True, "yes")]
+    if len(cues) >= 5 and len(bright) > .5 * len(cues):
+        out.append(f"{len(bright)} of {len(cues)} effects are bright: tiring on phones")
+    for a, b, c in zip(cues, cues[1:], cues[2:]):
+        if a.get("kind") == b.get("kind") == c.get("kind") and a["kind"] in ("whoosh", "swipe", "pop", "bell", "impact"):
+            out.append(f"{a['kind']} three times in a row from {a['t']} s"); break
+    big = [c["t"] for c in cues if c.get("kind") in ("impact", "boom")]
+    if len(big) > max(1, data["duration"] / 20):
+        out.append(f"{len(big)} big hits: one per video carries more weight")
+    fps, cuts = data.get("fps") or 30, data.get("cuts") or []
+    off = [c for c in cues if c.get("kind") in ("whoosh", "riser", "reverse", "impact") and cuts and min(abs(c["t"] - k) for k in cuts) > 1.01 / fps]
+    out += [f"{c['kind']} at {c['t']} s is not on a cut (nearest {min(cuts, key=lambda k: abs(k - c['t']))} s)" for c in off]
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
@@ -49,7 +72,8 @@ def main():
         result = calculate(data)
         if args.selftest and result != [0]:
             raise ValueError("Unexpected result")
-        print(json.dumps(dict(status="ok", result=result)))
+        notes = [] if args.selftest else lint(data)
+        print(json.dumps(dict(status="ok", result=result, warnings=notes)))
     except (ArithmeticError, ValueError, TypeError, KeyError, OSError, OverflowError) as error:
         print(json.dumps(dict(status="fail", error=str(error))))
         return 1

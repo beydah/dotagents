@@ -3,7 +3,7 @@ version: 2
 description: "Edit real recorded footage into a delivery-ready social clip with skill `video-gen` in edit mode: analysis, transcript, approved cut list, vertical reframe, burned-in captions, loudness and a QA gate."
 trigger: "The user hands over raw footage and says \"edit this video\", \"cut a reel from this\", \"add captions\" or \"make it vertical\"."
 est_time: 45-120 min per clip
-skills[2]: video-gen,audio-gen
+skills[3]: video-gen,audio-gen,music-gen
 tools: []
 roles[2]: 05_video-producer,02_content-editor
 note: Run commands from the kit root (flow_run.py uses it as the working directory); in a consumer project prefix paths with `.agents/`. `<work>` is `skills/video-gen/outputs/<YYYY-MM-DD>_<slug>/`; the raw footage is never modified.
@@ -27,7 +27,7 @@ steps[13]{id,kind,auto,text,run}:
   s8,script,false,Build karaoke captions from the filled `templates/karaoke-spec.json`.,python skills/video-gen/scripts/edit_footage.py karaoke <work>/karaoke.json --out <work>/clip.ass --json
   s9,script,true,Check that every spoken word has a caption cue.,python skills/video-gen/scripts/edit_footage.py coverage --transcript <work>/raw.json --subs <work>/clip.ass --offset <offset> --json
   s10,script,false,Burn the captions into the picture.,python skills/video-gen/scripts/edit_footage.py burn --input <work>/clip.mp4 --subs <work>/clip.ass --output <work>/clip_subbed.mp4 --json
-  s11,script,false,Normalize loudness to -14 LUFS and -1 dBTP (first `duck` a music bed from skill `audio-gen` under the speech if one is used).,python skills/video-gen/scripts/edit_footage.py loudnorm --input <work>/clip_subbed.mp4 --output <work>/final.mp4 --target -14 --tp -1 --json
+  s11,script,false,Normalize loudness to -14 LUFS and -1 dBTP (first `duck` a music bed from skill `music-gen` under the speech if one is used).,python skills/video-gen/scripts/edit_footage.py loudnorm --input <work>/clip_subbed.mp4 --output <work>/final.mp4 --target -14 --tp -1 --json
   s12,script,true,"Run the QA gate on size, fps, pixel format, audio, loudness and true peak.",python skills/video-gen/scripts/edit_footage.py qa --input <work>/final.mp4 --size 1080x1920 --lufs -14 --json
   s13,script,true,Extract eight evenly spaced frames as a contact sheet and review captions and framing by eye.,python skills/video-gen/scripts/edit_footage.py frames <work>/final.mp4 --out <work>/qa --count 8 --json
 failure[4]:

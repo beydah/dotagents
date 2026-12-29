@@ -17,7 +17,7 @@ sections[14]{id,level,heading}:
   sources,3,Sources
   kling-40-and-seedance-25,3,Kling 4.0 and Seedance 2.5 (added 2026-12-10)
   speech-languages-turkish-as-the,3,Speech languages (Turkish as the worked example)
-items[82]{section,kind,text}:
+items[89]{section,kind,text}:
   intro,p,"Read on every `/video-gen -generative` run: file chain, prompt templates, realism vocabulary. Model numbers live in section 6 below and in `model-limits.toon` (machine copy)."
   1-file-chain-outputsyyyy-mm-ddslug,table-head,File | Content
   1-file-chain-outputsyyyy-mm-ddslug,row,"`00_answers.md` | The 5 intake answers; one row each with `default accepted: yes/no`"
@@ -44,6 +44,10 @@ items[82]{section,kind,text}:
   field-checklist,row,camera | Start and end of the move? Handheld or locked?
   field-checklist,row,"light | One named source, direction, time of day"
   field-checklist,row,"audio | Voice > foley > ambience; \"no music, no subtitles\" if added in edit"
+  field-checklist,li,"**Optional keys that `prompt_pack.py` checks:** `character:` (name: fixed description, pasted word for word into every prompt of that person), `speech_plan:` (voice-over, tts-lipsync or model), `chain: yes` with `first_frame` = the last_frame of the scene before."
+  field-checklist,li,"**Same person in every scene:** 1) make the character sheet first (front, three-quarter, side, full body, plain grey ground, one outfit); 2) give the same 2-3 images to every scene; 3) repeat the same 12-20 words about age, face, hair, clothes and one small mark; 4) never describe the face differently to get another mood, change light and action instead; 5) compare the finished clips with the sheet and repeat only the odd one."
+  field-checklist,li,"**One clip, one action:** about one action per 3 s. Start in the middle of the movement, end before it is finished: the cut hides the weak first and last frames. Generate 1 s more than the edit needs."
+  field-checklist,li,"**Opening clip:** the subject is already in motion in frame 0, near the camera, and does something that raises a question. No establishing shot first."
   3-realism-vocabulary-adapt-do,li,"**Camera:** handheld eye-level with small organic reframes; locked-off at table height; long telephoto from a low hide; \"starts low, then cranes up slowly\"; single continuous shot; every jolt has a physical cause."
   3-realism-vocabulary-adapt-do,li,"**Light:** low morning sun through a window as the only source; soft window light from the left; overcast flat daylight (forgiving for skin); faint bounce fill so shadows keep detail."
   3-realism-vocabulary-adapt-do,li,"**Texture:** visible skin pores, no beauty filter; fine film grain, gentle highlight roll-off; shallow focus; name materials (\"matte ceramic\", \"pale oak table\", \"worn denim\")."
@@ -95,6 +99,9 @@ items[82]{section,kind,text}:
   kling-40-and-seedance-25,row,Turkish speech | not listed | not listed
   kling-40-and-seedance-25,p,"`prompt_pack.py` extras: optional keys `shots:` (one shot per line, Kling 4.0 512-char cap), `dialogue:` and `dialogue_lang:`. Turkish dialogue (`dialogue_lang: tr` or the characters g-breve, u-umlaut, s-cedilla, dotless i, o-umlaut, c-cedilla in `dialogue`) on a model with `turkish_speech: false` gives a **warning** (status stays `ok`). Seedance 2.0 speech list is kept under `speech_only_models` in the JSON (its other limits are not verified). Every model carries `speech_languages` and `turkish_speech`."
   speech-languages-turkish-as-the,p,"No model lists official Turkish speech (Veo 3.1 English-centric, Kling 3.0/4.0 zh/en/ja/ko/es, Seedance 2.0/2.5 without Turkish). Do not leave Turkish speech to the model. Recommended path: generate Turkish TTS (for example Gemini 3.1 Flash TTS, 70+ languages, or ElevenLabs), then Kling Lip Sync (accepts an uploaded audio file) [K5], or keep the clip as ambience and add the voice-over in edit (video-gen edit mode). Cross-model audio comparison: [V4]. December 2026."
+  speech-languages-turkish-as-the,li,"**Plan A, voice-over (safest):** the person listens, looks, walks or works; the prompt says: lips closed, no speaking. Turkish voice goes on in edit."
+  speech-languages-turkish-as-the,li,"**Plan B, tts-lipsync:** first record or synthesise the Turkish line and measure it; make the clip 0.5 s longer than the line; front or three-quarter face, medium shot or closer, hands away from the mouth, calm head; then lip sync with the audio file. At most 2.6 Turkish words per second."
+  speech-languages-turkish-as-the,li,"**Before publishing:** a native speaker checks ı, ğ, ö, ü, names and numbers. Write numbers, dates and abbreviations as words for the voice (on ocak, saat on üç)."
   speech-languages-turkish-as-the,li,"[K4] Kling 4.0 usage guide: https://kling.ai/document-api/api/usage-guide/kling-4-0"
   speech-languages-turkish-as-the,li,"[K5] Kling lip-sync and native audio guide: https://kling.ai/blog/kling-video-3-omni-native-lip-sync-audio-guide"
   speech-languages-turkish-as-the,li,"[S1] Seedance 2.5 (limits vary by host, conflicts noted above)"

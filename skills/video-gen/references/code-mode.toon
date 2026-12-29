@@ -22,7 +22,7 @@ sections[19]{id,level,heading}:
   10-remotion-pipeline,2,"10. Remotion pipeline (React, optional @remotion/three)"
   11-reel-pipeline,2,"11. Reel pipeline (default: HTML + GSAP, HyperFrames render)"
   12-effects-impact-transitions,2,"12. Effects, impact and transitions (reel helpers)"
-items[170]{section,kind,text}:
+items[172]{section,kind,text}:
   intro,p,"Read when running `/video-gen -code`: project layout, scene contract, WebGL/Three.js determinism, motion rules, audio plan, judge rounds."
   1-roles-and-project-folder,li,"**Director** (you): intake -> storyboard -> scene code -> render."
   1-roles-and-project-folder,li,"**Judge**: `contact.png` + `motion_check.py` output -> rubric in SKILL.md (pass >= 80). Visual review may go to a small-tier sub-agent; ask it for a text report, not the image."
@@ -139,6 +139,8 @@ items[170]{section,kind,text}:
   11-reel-pipeline,ol,"**Facts.** Read price, duration, capacity and conditions on the institution's own page, not on a reseller page. Check that the sentence belongs to exactly this programme (a class size stated for the exam course is not a fact about the general course). Put source and date in the closing fine print; log differences for the client."
   11-reel-pipeline,ol,"**One idea.** Write one line: `<object> does <change>, which proves <claim>`. If the video still makes sense with the headline hidden, the idea is good. If the visual is only decoration beside the text, find another."
   11-reel-pipeline,ol,"**Storyboard.** Hook 2.5-5 s, problem or first step, proof 2 scenes, close 3.5-4.5 s. 4-5 scenes in 17-21 s, one two-row headline per scene, cuts on beats (`60/bpm`)."
+  11-reel-pipeline,li,"**Opening:** the first second carries the subject, the promise and a movement; the first change of picture comes before 4 s. Put the word the viewer searches for in the first headline. No logo intro, no greeting."
+  11-reel-pipeline,li,"**Tempo:** shots get shorter toward the high point and the last one is the longest; equal shots feel mechanical. Choose the bpm from the scene plan (`music_gen.py make --cuts` picks one), then move cuts onto the beat within 1 frame; `motion_check.py pace --beats` lists the ones that miss."
   11-reel-pipeline,ol,"**Code.** `say` headline, `drive` canvas and SVG, `up`/`pop` elements, `out` exit, `type` typing. Fill the `cues` block in the same file; picture and sound share its times."
   11-reel-pipeline,ol,"**Check** until 0 errors, then render."
   11-reel-pipeline,ol,"**Review** the 2 fps contact sheet of the finished MP4. Name the two weakest moments (empty lower half, a promise that is only written, an object crossing a headline), fix them, render again. Judge only after that."
@@ -156,7 +158,7 @@ items[170]{section,kind,text}:
   11-reel-pipeline,li,"**Motion:** enter `expo.out` 0.5-0.7 s; exit `power3.in`, about half as long; camera and regrouping `power2/3.inOut`; impact 0.10-0.15 s then a slow settle; `back.out(1.6-2)` only on small objects. A landed headline stays still; life comes from the object, not from drifting text."
   11-reel-pipeline,li,"**Transitions** are caused by something on screen: a station grows into the next ground, a disc shrinks into the message bubble, blocks fall into the button."
   11-reel-pipeline,li,"**Show the promise:** when the headline says it is your turn, the viewer's tile grows and speaks. Written-only promises are the usual weak moment."
-  11-reel-pipeline,li,"**Score:** `cues` = `{bpm, style, key, seed, cuts, cues:[[t, effect]]}`. Styles `funk` 115-122 bpm (light, urban), `jazz` 95-105 (wry, adult), `house` 124-128 (build-up), `lofi` 85-92 (warm, night), `trap` 138-142 (urgent). Arrangement grows at each cut and ends on a chord. Same style twice: change `key` (semitones). Effects: `tick key pop block stamp swish whoosh riser rewind draw chime`; effect on the landing frame, `riser` ends on the cut, one `chime` on the CTA."
+  11-reel-pipeline,li,"**Score:** `cues` = `{bpm, style, key, seed, cuts, cues:[[t, effect]]}`. Styles `funk` 115-122 bpm (light, urban), `jazz` 95-105 (wry, adult), `house` 124-128 (build-up), `lofi` 85-92 (warm, night), `trap` 138-142 (urgent). Real instruments come from the sibling `music-gen` when its pack is ready. The arrangement changes on every cut and ends on a chord about 1.5 s before the end. Same style twice: change `key` (semitones) or `seed` (another melody instrument). Effects: `tick key pop block stamp swish whoosh riser rewind draw chime`; effect on the landing frame, `riser` ends on the cut, one `chime` on the CTA (all tonal effects follow the key of the score)."
   11-reel-pipeline,li,"**GSAP traps:** a negative start shifts the whole timeline; scaling an SVG group that contains a label moves its origin (write `translate() scale()` yourself through `drive`); `stroke-dasharray` restarts at every subpath (use separate paths); `onUpdate` can be suppressed on seek (use a setter, as `drive` does)."
   11-reel-pipeline,li,"**Honest claims:** no guarantee of admission, visa, recognition or score; conditions appear on screen in readable type, not only in the caption."
   11-reel-pipeline,li,"`reel check` errors: clipped or off-frame text, unreadable frame 0, JS error, missing or remote file, non-deterministic code, duration mismatch. Warnings: outside safe area, type under 26 px, cut off the beat, close under 3 s, loudness."

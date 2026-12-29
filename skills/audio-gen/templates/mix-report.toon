@@ -1,21 +1,18 @@
-# Per-round render report. One file per round: outputs/<run>/mix-report-r<N>.toon.
-slug: ""
+title: "sound report, one per round"
 round: 1
 spec: spec.toon
-wav: mix.wav
-mp4: ""
-target_lufs: -20
-measured_lufs: ""
-peak_dbfs: ""
-duration_s: ""
-clipping: []
-changed_axis: ""
-scores:
-  tech: ""
-  sync: ""
-  tone: ""
-  mix: ""
-  brief: ""
-  total: ""
-assumptions[0]:
-next: ""
+delivered[2]: mix.wav,out.mp4
+lufs: ""
+true_peak: ""
+cues_flagged: "none, or time - kind - buried or sticking out - what was done"
+changed: "first render"
+scores[5]{dimension,points}:
+  TECH,0
+  SYNC,0
+  TASTE,0
+  MIX,0
+  BRIEF,0
+total: 0
+assumptions[1]: none
+licences[1]: "effects: made in code; music: see the music-gen report"
+not_heard: "Measured, not listened to, by the agent."

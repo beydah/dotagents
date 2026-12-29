@@ -1,20 +1,32 @@
-title: "Sound design lessons (one promo case study, 6 rounds of owner feedback)"
-note: "Feedback is paraphrased; the word-to-change mapping is what matters."
-rounds[7]{round,tried,owner_said,lesson}:
-  v1,"stock upbeat 123 bpm + 24 UI SFX","the effects sound fake","few SFX; no cartoon pops or clicks; SFX quieter than music"
-  v1b,"cinematic whoosh","I don't like the transition sound","transitions are barely audible air, not trailer whooshes"
-  v2,"piano stock",softer,"advert beds should not fight on-screen text"
-  v3,"ambient stock","sounds like sleep music","too soft loses the advert drive; keep a pulse"
-  v4,"code, D major, 107 bpm, plucks/saws","the effects are good","in-key bells + wooden tocks + air read as natural SFX"
-  v5,"code, C major, 90 bpm","not 8-bit, make it full","bright raw saws/plucks/hats read as chiptune; FM e-piano, lowpassed pad <900 Hz, saturated sine bass, deep kick, soft snare, master lowpass ~9.5 kHz"
-  v6,"80 bpm, -23 LUFS",accepted,"quiet beds preferred: -21..-23 LUFS for web promo without voice-over"
-defaults_learned[6]: "C major, I-V-vi-IV","80 bpm","warm palette","sparse intro, groove at first cut","breakdown before the logo, final chord + kick on the logo frame","music -3 dB vs SFX bus"
-feedback_map[7]{words,change_one_axis}:
-  "fake, cartoonish, too much","fewer SFX, -3..-6 dB SFX bus, swap pops/clicks for tocks/bells"
-  "harsh, 8-bit, thin","lower pad cutoff, master lowpass 9-10 kHz, add sine/saturated bass"
-  "sleepy, flat","raise bpm 5-10, add kick/clap pulse from the first cut"
-  "busy, fights the text","drop melody, keep pad + bass, -2 dB music"
-  "too loud, too quiet","change --lufs only, nothing else"
-  "repetitive, machine gun","fewer repeats first, then variation (S10): never the identical sample twice"
-  "clicks or jumps when it repeats","whole bars, then audio_compose.py loop; move the start to another bar before touching the crossfade"
-stock_note: "Free libraries (Mixkit, Pixabay) differ on attribution, resale and Content ID; check each track's licence page. Code-made audio avoids the question."
+title: "Sound design: what to use where, and what earlier jobs taught"
+principles[8]: "Sound follows meaning: an effect marks something the viewer should notice.","Three layers make a real sound: attack (what hits), body (what it is made of), tail (where it is).","Transitions are air, not trailer whooshes. If the viewer notices the whoosh, it is too loud.","Whoosh into hit: let the whoosh stop where the hit starts.","Riser or reverse ends exactly on the cut; the silence after it makes the reveal big.","Tonal effects play in the key of the music; degree 0, 2 or 4 is always safe.","Rows and counters: tock or tick with small differences, quieter as they repeat.","Silence is an effect. Leave 1-2 moments without any."
+by_event[12]{event,use}:
+  "scene change, calm",air
+  "scene change, energetic","whoosh, or swipe for a card"
+  "title or logo lands","impact (once) or bell"
+  "list rows, counter","tock or tick on each row, or on every second one"
+  "button on screen",click
+  "text being typed","typing with len = duration of the typing"
+  "drawing a line or circle",pencil
+  "photo, freeze frame",shutter
+  "price or saving",coin
+  "check mark",success
+  "result or reveal","riser before, chime on it"
+  "document, form","page or stamp"
+case_rounds[7]{round,tried,owner_said,lesson}:
+  v1,"stock upbeat 123 bpm + 24 UI effects","the effects sound fake","few effects; no cartoon pops or clicks; quieter than the music"
+  v1b,"cinematic whoosh","I don't like the transition sound","transitions are barely audible air"
+  v2,"piano stock",softer,"beds should not fight on-screen text"
+  v3,"ambient stock","sounds like sleep music","too soft loses the drive; keep a pulse"
+  v4,"code music with plucks and saws","the effects are good","in-key bells, wooden tocks and air read as natural"
+  v5,"code music, 90 bpm","not 8-bit, make it full","thin synth music sounds like a game: use real instruments (music-gen)"
+  v6,"slower, -23 LUFS",accepted,"quiet beds for web promo without speech"
+feedback_map[7]{words,change}:
+  "fake, cartoonish, too much","half the effects, others 3 to 6 dB lower, pop and click become tock or bell"
+  "harsh, tiring","fewer bright kinds; sparkle, tick and swipe go first"
+  "I don't hear them","read over_mix_db; raise only the buried ones"
+  "fights the voice","move the effect to a pause; duck_db 12"
+  "too loud, too quiet","target_lufs only, nothing else"
+  "repetitive, machine gun","fewer repeats first, then another kind for every third"
+  "late or early","check the event time in the video project; the anchor is already exact"
+sources[3]: "Recorded effects, when code is not enough: Freesound (filter CC0), Mixkit, Pixabay. Read the licence page of each file and note it in the report.","Paid services (ElevenLabs effects) need the user's own key and a yes.","Free libraries differ on attribution, resale and automatic claims on YouTube; code-made sound avoids the question."

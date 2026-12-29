@@ -170,6 +170,110 @@ def loop_main(argv) -> int:
     return 0 if res["status"] == "ok" else 1
 
 
+# ---------------------------------------------------------------- pace: opening, shot lengths, cuts on the beat
+
+def find_cuts(gray, fps: float) -> list[float]:
+    """Hard cuts from frame differences: one step far above its neighbours."""
+    import numpy as np
+    d = np.abs(np.diff(gray, axis=0)).mean((1, 2)); out = []
+    for i, v in enumerate(d):
+        near = np.r_[d[max(0, i - 6):i], d[i + 1:i + 7]]
+        if v > .045 and v > 3.5 * (np.median(near) + .002) and (not out or i + 1 - out[-1] > .2 * fps):
+            out.append(i + 1)
+    return [round(c / fps, 3) for c in out]
+
+
+def find_fades(gray, fps: float, cuts: list) -> list[float]:
+    """Cross-fades and wipes: the picture is another one half a second later, without a hard cut in between."""
+    import numpy as np
+    w = max(2, int(.6 * fps))
+    if len(gray) <= 2 * w:
+        return []
+    d = np.abs(gray[w:] - gray[:-w]).mean((1, 2)); lim = max(.09, 4 * float(np.median(d))); out = []
+    for i in np.flatnonzero(d > lim):
+        if d[i] >= d[max(0, i - w):i + w + 1].max():
+            t = (i + w / 2) / fps
+            if all(abs(t - c) > 1 for c in cuts) and (not out or t - out[-1] > 1):
+                out.append(round(t, 2))
+    return out
+
+
+def pace_report(gray, fps: float, cuts: list | None = None, beats: list | None = None, speech: float | None = None) -> dict:
+    """Opening and tempo in numbers. gray: (n, h, w) values 0..1; beats: beat times in seconds."""
+    import numpy as np
+    dur, warns = len(gray) / fps, []
+    cuts = find_cuts(gray, fps) if cuts is None else [c for c in cuts if 0 < c < dur]
+    d = np.abs(np.diff(gray, axis=0)).mean((1, 2)); first = d[:max(1, int(fps))]
+    if gray[0].std() < .03:
+        warns.append("frame 0 is empty: it is the cover in many apps, start with the picture and the headline")
+    if first.max(initial=0) < .002:
+        warns.append("nothing moves in the first second")
+    if speech is not None and speech > .5:
+        warns.append(f"speech starts at {speech:.2f} s: cut the silence before it")
+    fades = find_fades(gray, fps, cuts); change = min([*cuts, *fades], default=None)
+    if dur >= 8 and (change is None or change > 4):
+        warns.append(("the picture never changes" if change is None else f"first change of picture at {change:.1f} s") + ": bring a second shot, a zoom step or a title before 4 s")
+    edges = [0.0, *sorted([*cuts, *fades]), dur]; shots = [round(b - a, 2) for a, b in zip(edges, edges[1:])]
+    long = [(round(a, 1), round(b - a, 1)) for a, b in zip(edges, edges[1:]) if b - a > 8]
+    if long and dur <= 90:
+        warns.append("shots over 8 s: " + ", ".join(f"{l} s from {a} s" for a, l in long[:4]) + " (fine for speech with captions, otherwise add a cutaway or a zoom step)")
+    if len(shots) >= 5 and np.std(shots) < .12 * np.mean(shots):
+        warns.append("all shots are equally long: vary them, shorter toward the high point")
+    res = {"seconds": round(dur, 2), "cuts": cuts, "fades": fades, "shots": len(shots), "average_shot_s": round(float(np.mean(shots)), 2), "warnings": warns}
+    if beats:
+        off = [round((c - min(beats, key=lambda b: abs(b - c))) * fps, 1) for c in cuts]; on = [o for o in off if abs(o) <= 1.05]
+        res["beat_offsets_frames"] = off; res["cuts_on_beat"] = f"{len(on)}/{len(cuts)}"
+        mid = float(np.median(off)) if off else 0.0; same = [o for o in off if abs(o - mid) <= .6]
+        if len(off) >= 3 and abs(mid) > 1.05 and len(same) >= .7 * len(off):
+            res["shift_music_ms"] = round(mid / fps * 1000)
+            warns.append(f"the cuts keep the beat but sit {abs(mid):.1f} frames {'after' if mid > 0 else 'before'} it: move the music by {round(mid / fps * 1000):+d} ms, not the cuts")
+        elif cuts and len(on) < .8 * len(cuts):
+            res["move"] = [{"cut": c, "to": round(min(beats, key=lambda b: abs(b - c)), 3)} for c, o in zip(cuts, off) if abs(o) > 1.05]
+            warns.append(f"{len(cuts) - len(on)} of {len(cuts)} cuts miss the beat by more than 1 frame: move them, or give music-gen the cuts")
+    return res
+
+
+def beat_list(src: Path, dur: float, notes: list | None = None) -> list[float]:
+    """Beat times from a music-gen score.json, a JSON list, or measured from a music or video file."""
+    if src.suffix == ".json":
+        j = json.loads(src.read_text(encoding="utf-8"))
+        if isinstance(j, list):
+            return j
+        b, t0 = 60 / j["bpm"], j.get("start", j.get("first_beat", 0))
+    else:
+        import importlib.util
+        f = Path(__file__).resolve().parents[2] / "music-gen" / "scripts" / "listen.py"
+        if not f.is_file():
+            raise ValueError("install music-gen next to this skill to measure the beat of a file")
+        spec = importlib.util.spec_from_file_location("music_gen_listen", f); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        j = mod.beats(src); b, t0 = 60 / j["bpm"], j["first_beat"]
+        if j["strength"] < 1 and notes is not None:
+            notes.append("the music has a weak pulse: the beat comparison is not reliable, use the score.json or your ear")
+    return [round(t0 + i * b / 2, 4) for i in range(int((dur - t0) / b * 2) + 2)]  # eighths: a cut on the off-beat also sits in the groove
+
+
+def speech_start(path: Path) -> float | None:
+    r = subprocess.run([ffmpeg_exe(), "-nostdin", "-hide_banner", "-t", "10", "-i", str(path), "-af", "silencedetect=n=-38dB:d=0.25", "-f", "null", "-"], capture_output=True, text=True, errors="replace").stderr
+    if "Audio:" not in r:
+        return None
+    m = re.search(r"silence_start: (-?[\d.]+)[\s\S]*?silence_end: ([\d.]+)", r)
+    return float(m[2]) if m and float(m[1]) <= .05 else 0.0
+
+
+def pace_main(argv) -> int:
+    ap = argparse.ArgumentParser(prog="motion_check.py pace", description="Opening, shot lengths and cuts against the beat of a finished video or a rough cut.")
+    ap.add_argument("video", type=Path); ap.add_argument("--beats", type=Path, help="music-gen score.json, a JSON list of seconds, or the music file"); ap.add_argument("--cuts", help="known cut times, comma separated"); ap.add_argument("--json", action="store_true")
+    a = ap.parse_args(argv)
+    try:
+        fps = probe(a.video)["fps"] or 30; g = _gray_frames(a.video, 36, 64); notes: list = []
+        res = pace_report(g, fps, [float(c) for c in a.cuts.split(",")] if a.cuts else None, beat_list(a.beats, len(g) / fps, notes) if a.beats else None, speech_start(a.video)); res["warnings"] += notes
+        res = {"status": "warn" if res["warnings"] else "ok", **res}
+    except Exception as e:
+        res = {"status": "error", "error": f"{type(e).__name__}: {e}"}
+    print(json.dumps(res, ensure_ascii=False))
+    return 0 if res["status"] in ("ok", "warn") else 1
+
+
 def contact(path: Path, out: Path, n: int, dur: float, w: int, h: int, dark: bool = True):
     cols = 4 if w < h else 3
     rows = -(-n // cols)
@@ -416,6 +520,8 @@ def check_cues_data(cues: dict) -> dict:
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "import":
         return assets_main(sys.argv[2:])
+    if len(sys.argv) > 1 and sys.argv[1] == "pace":
+        sys.exit(pace_main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "loop":
         sys.exit(loop_main(sys.argv[2:]))
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

@@ -1,0 +1,11 @@
+title: "cue plan: picture moments and what the music does there"
+note: "Times come from the video project. The hit is the one moment that must be exact; other cuts should sit within 1 frame of a beat (listen.py --grid)."
+video: "path"
+fps: 30
+moments[4]{at,picture,music,exact}:
+  0,"first frame","theme starts quietly",no
+  6.0,"second scene","strings join",beat
+  12.0,"proof or number","lift, new instrument",beat
+  17.0,"logo","final chord",yes
+speech[1]{from,to,music}:
+  0,0,"9 dB lower while someone talks"

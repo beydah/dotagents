@@ -3,7 +3,7 @@ version: 4
 description: "Produce one or a series of 10-30 second videos with skill `video-gen` (`-code` mode): one visual idea per video, HTML + GSAP reel, code-composed score, contact-sheet review and judge loop (threshold 80)."
 trigger: "The user says \"make a video\", \"prepare a reel\", \"short\" or \"animated promo\" and gives a topic and platform."
 est_time: 45-90 min
-skills[2]: video-gen,audio-gen
+skills[3]: video-gen,audio-gen,music-gen
 tools[1]: privacy_guard_audit.py
 roles[3]: 05_video-producer,02_content-editor,01_product-manager
 note: "Run commands from the kit root (flow_run.py uses it as the working directory); in a consumer project prefix paths with `.agents/`. `<dir>` is `skills/video-gen/outputs/<YYYY-MM-DD>_<slug>/`. The steps follow the default reel path; for landscape, long or WebGL work use the scene path in the skill's SKILL.md."

@@ -1,33 +1,11 @@
-# Intake answers for one run. Fill before writing the spec; copy to outputs/<YYYY-MM-DD>_<slug>/audio-brief.toon.
-slug: ""
-date: ""
-mode: code
-use: ""
-duration_s: ""
-loop: false
-mood[0]:
-picture_events[0]{t,event}:
-sources[0]:
-style:
-  bpm: 80
-  key: C major
-  progression: I-V-vi-IV
-  palette: warm
-  avoid[2]: chiptune,trailer whooshes
-delivery:
-  lufs: -20
-  peak_dbfs: -1
-  voice_over: false
-  mux_into: ""
-  deadline: ""
-ai:
-  model: ""
-  caption: ""
-  instrumental: true
-  length_s: 30
-  lyrics: ""
-  seeds[0]:
-  chosen_seed: ""
-  licence: ""
-  disclosure: ""
-assumptions[0]:
+title: "sound brief"
+video: ""
+length_s: 0
+platform: ""
+presence: "subtle, balanced or strong"
+moments[1]: "time - what happens"
+speech: "none, in the video, or a file"
+music: "none, file, or make with music-gen"
+target_lufs: -14
+avoid: "pops, trailer booms"
+assumptions[1]: none

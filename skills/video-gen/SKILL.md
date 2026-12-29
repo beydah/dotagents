@@ -1,13 +1,13 @@
 ---
 name: video-gen
-description: Produces and edits short social videos (Instagram, TikTok, YouTube) in three modes. `-code` renders HTML+GSAP reels (or HTML scenes), writes the score in code and runs a director-judge loop (pass 80/100). `-generative` writes prompt packages for Veo 3.1, Kling 3.0/4.0 and Seedance, validated by `scripts/prompt_pack.py`. `-edit` turns real recorded footage into delivery-ready clips - transcript, approved EDL cuts, vertical reframe, burned-in karaoke captions, music ducking, -14 LUFS loudness, QA gate. All modes start with a 5-question intake. Use for "video-gen", "videogen", "motion-loop", "video-edit" (old names), "make a video", "reel / tiktok / short", "reels from raw clips", "edit my footage", "cut the video", "add subtitles", "burn captions", "convert to vertical", "normalize loudness", "motion graphics", "Veo prompt", "Kling prompt", "AI video". Not for music beds (audio-gen). A project-level LOCAL.md overrides it.
+description: Produces and edits short social videos (Instagram, TikTok, YouTube) in three modes. `-code` renders HTML+GSAP reels (or HTML scenes), writes the score in code and runs a director-judge loop (pass 80/100). `-generative` writes prompt packages for Veo 3.1, Kling 3.0/4.0 and Seedance, validated by `scripts/prompt_pack.py`. `-edit` turns real recorded footage into delivery-ready clips - transcript, approved EDL cuts, vertical reframe, burned-in karaoke captions, music ducking, -14 LUFS loudness, QA gate. All modes start with a 5-question intake. Use for "video-gen", "videogen", "motion-loop", "video-edit" (old names), "make a video", "reel / tiktok / short", "reels from raw clips", "edit my footage", "cut the video", "add subtitles", "burn captions", "convert to vertical", "normalize loudness", "motion graphics", "Veo prompt", "Kling prompt", "AI video". Not for composing music (music-gen) or for sound effects and the final sound mix (audio-gen). A project-level LOCAL.md overrides it.
 version: 10
 ---
 
 # video-gen
 
 One entry point for short video, three modes. Old names `videogen`, `motion-loop` and `video-edit` route here.
-Sibling: `audio-gen` owns composed music and sound effects.
+Siblings: `music-gen` owns all music, `audio-gen` owns sound effects and the final mix. Keep both installed next to this skill.
 
 | Call | Use when | Output |
 |---|---|---|
@@ -57,7 +57,11 @@ python scripts/motion_render.py reel new <dir> --name <reel> --font sora --insta
 python scripts/motion_render.py reel check <dir>/<reel>.html --json                  # 0 errors before any render
 python scripts/motion_audio.py reel <dir>/<reel>.html --out-dir <dir> --json
 python scripts/motion_render.py reel render <dir>/<reel>.html --audio <dir>/<reel>.wav --out <reel>.mp4 --json
+python scripts/motion_check.py pace <reel>.mp4 --beats <dir>/<reel>.wav --json        # opening, shot lengths, cuts on the beat
 ```
+
+`motion_audio.py reel` plays the five score styles with real instruments from `music-gen` when its pack is ready (`engine: music-gen` in the
+output) and falls back to built-in synths (`engine: builtin`). For three different scores to choose from, or another style, call `music-gen` with the reel's `cuts`.
 
 *Scene path (landscape, long, WebGL, token styles, no Node).* Storyboard (hook in the first 1 s, CTA in the last
 2-3 s; show the table and ask for approval over 30 s or for brand work) -> pick one of 7 style presets (`story` =
@@ -85,9 +89,10 @@ realism vocabulary and sources; per-model limits are data in `references/model-l
 
 **Edit** - probe and scene-detect -> word-timed transcript -> EDL, shown for approval before any render
 -> cut -> reframe/join -> captions -> burn-in -> duck music -> loudnorm last -> QA (`qa`, caption
-`coverage`, contact sheet) -> judge. Every step is a subcommand of `scripts/edit_footage.py`; read
+`coverage`, `pace`, contact sheet) -> judge. Every step is a subcommand of `scripts/edit_footage.py`; read
 `references/edit-mode.toon` for the commands, EDL format, cutting rules, the edit rubric and ffmpeg traps.
-Caption styling starts from `templates/karaoke-spec.toon` (`edit_footage.py karaoke <spec.toon>`).
+Captions: `edit_footage.py captions <words.json> --style <karaoke-spec.toon> --out clip.ass` measures the font, breaks lines where a reader would
+(Turkish and English small words, no line that starts with a comma) and holds each caption long enough to read; edit the text by hand with `karaoke <spec.toon>`.
 
 ## Judge (pass >= 80 / 100)
 
@@ -97,7 +102,7 @@ most 3 rounds; visual review may go to a sub-agent if the environment offers one
 
 | Dimension | Pts | Code mode | Generative mode |
 |---|---|---|---|
-| HOOK | 20 | Frame 0 works as a cover: headline readable, something moving; clear promise in 1 s | Shot 1 poses a visual question in 0-2 s |
+| HOOK | 20 | Frame 0 works as a cover: headline readable, something moving; clear promise in 1 s; `pace` gives no opening warning | Shot 1 poses a visual question in 0-2 s |
 | READ | 20 | Safe area, body >= 40 px vertical, contrast >= 4.5:1, >= words/3 s on screen | No text asked of the model; VO <= 3 words/s |
 | MOTION | 20 | Functional motion, reading order, exponential easing, beat every 0.8-2.2 s, no `motion_warnings` stillness (cinetic rules, code-mode §4) | Every move has a start, end and cause; lengths fit model limits |
 | DESIGN | 20 | Style tokens, alignment, <= 50 % empty, one hero per scene; reel: the object proves the claim with the headline hidden | Theme and identity locks consistent; banned words absent |
@@ -143,10 +148,10 @@ adjectives, character drift, clipped words at cuts, captions missing spoken word
 | `templates/karaoke-spec.toon` | Karaoke caption spec (font, box, events with word onsets) for edit mode |
 | `templates/report.toon` | Run report for every mode: brief, assumptions, checks, scores, deliverables, risks |
 | `scripts/motion_render.py` | `reel new / check / render` (default reels); HTML/WebGL scenes -> BT.709 MP4, preview frames, GIF/poster, format list |
-| `scripts/motion_check.py` | Render check, cues pacing gate (`--check-cues`), contact sheet, flash limit, skill contract selftest; `loop <mp4>` judges the seam; `import` brings images, video, audio into `assets/` |
-| `scripts/motion_audio.py` | `reel`: original score in 5 styles + 11 effects from the composition's `cues` block; `cues.toon`: music bed + 16 SFX + ducking and mastering |
-| `scripts/prompt_pack.py` | Validate a generative prompt package |
-| `scripts/edit_footage.py` | Real footage: probe, scenes, cut, concat, silence, loudnorm, duck, burn, qa, lint, karaoke, coverage, srt, transcribe, frames, timeline |
+| `scripts/motion_check.py` | Render check, cues pacing gate (`--check-cues`), contact sheet, flash limit, skill contract selftest; `pace <mp4> [--beats score.json or music]` judges the opening, shot lengths and cuts against the beat; `loop <mp4>` judges the seam; `import` brings images, video, audio into `assets/` |
+| `scripts/motion_audio.py` | `reel`: original score in 5 styles (real instruments through `music-gen`, built-in synths as a spare) + 11 effects from the composition's `cues` block; `cues.toon`: music bed + 16 SFX + ducking and mastering |
+| `scripts/prompt_pack.py` | Validate a generative prompt package against model limits, and warn about weak writing: vague words, no camera or light, drifting character, too much speech, no plan for Turkish speech |
+| `scripts/edit_footage.py` | Real footage: probe, scenes, cut, concat, silence, loudnorm, duck, burn, qa, lint, karaoke, captions (transcript -> measured karaoke), coverage, srt, transcribe, frames, timeline |
 
 TOON files are read with the codec in the sibling `welcome` skill (welcome/scripts/_toon.py); keep both skills installed
 together. Tests: `python -m pytest skills/video-gen/tests -q` (offline, `static`).

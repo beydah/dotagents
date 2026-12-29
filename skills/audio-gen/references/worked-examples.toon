@@ -1,27 +1,9 @@
-title: "Worked examples of the structured records"
-brief:
-  slug: product-walkthrough
-  use: "Product walkthrough video"
-  duration_s: 30
-  mood[3]: calm,confident,warm
-  voice_over: true
-  delivery: "48 kHz WAV + muxed MP4, -20 LUFS, music ducked 6-9 dB under VO"
-cue_sheet:
-  slug: product-walkthrough
-  bpm: 80
-  bar_s: 3
-  cues[3]{t,event,music,sfx,note}:
-    0,fade in,pad only,"",sparse intro
-    5,narration starts,"duck -7 dB","",VO window
-    26,logo,final chord + kick,bell degree 4,end on tonic
-  license: original code-made audio
-mix_report:
-  round: 1
-  wav: intro.wav
-  target_lufs: -20
-  measured_lufs: -20.3
-  peak_dbfs: -3
-  clipping: []
-  changed_axis: none (first render)
-  total: 84
+title: "Worked examples"
+school_interview:
+  situation: "45 s interview with subtitles, end card at 40.5 s"
+  choices[4]: "voice: video with voice_clean no, because the clip was already mixed","no effects under the interview","air at 40.3 s into the end card, bell degree 0 on the date line at 42.0 s","music only under the end card, from music-gen, hit on the logo"
+info_reel:
+  situation: "20 s reel, five facts, no speech"
+  choices[4]: "music at -20 LUFS inside the mix, final -14","swipe on each card, every one another take","tock on numbers, riser into the result, chime on it","one impact on the title at 0 s only when the first frame is a hit, otherwise none"
+report_line: "Whoosh peaks on frame 130 (4.32 s), 3 dB under the music in its band; three tocks at 5.0, 5.4 and 5.8 s; bell on the final chord at 13.0 s."
 full_spec: templates/spec-example-promo-50s.toon

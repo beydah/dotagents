@@ -1,0 +1,17 @@
+title: "music brief - copy to the run folder, then: music_gen.py make brief.toon --out DIR"
+style: warm
+seconds: 20
+hit: 17
+cuts[3]: 4.2,8.4,12.6
+seed: 1
+bpm: ""
+key: ""
+lead: ""
+figure: ""
+tries: 90
+use: "where it plays"
+feeling: "3 plain words"
+speech: "none, or from-to seconds"
+reference: "track the user likes: tempo, mood, instruments only"
+avoid: "what must not appear"
+assumptions[1]: "defaults taken because nobody answered"

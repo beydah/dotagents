@@ -925,9 +925,39 @@ def reel_plan(html: Path):
     return j, float(d.group(1))
 
 
-def reel_build(html: Path, out: Path) -> dict:
+def music_gen():
+    """The sibling music-gen skill when it and its instrument pack are ready, else None."""
+    import importlib.util
+    f = Path(__file__).resolve().parents[2] / "music-gen" / "scripts" / "music_gen.py"
+    if not f.is_file():
+        return None
+    try:
+        spec = importlib.util.spec_from_file_location("music_gen_main", f); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        s = mod.sibling("samples")
+        return mod if s.status(s.manifest())["status"] == "ok" else None
+    except Exception:
+        return None
+
+
+def reel_score(G, j, dur, seed):
+    """Real-instrument score on the reel's own beat grid: beat 0 at 0 s, sections change on the cuts, last chord lands on a beat."""
+    C, R = G.sibling("compose"), G.sibling("render"); B = 60 / j["bpm"]; st = C.library()["styles"][j["style"]]
+    key = (int(str(st["key"]).split()[0]) + int(j.get("key", 0))) % 12; hit = max(1, int((dur - 1.5) / B)) * B
+    brief = {"style": j["style"], "seconds": dur, "hit": hit, "bpm": j["bpm"], "marks": j["cuts"], "seed": seed % 97 + 1, "option": seed % 3, "key": key}
+    pool = [C.make(brief | {"take": k}) for k in range(3)]; s = min(pool, key=lambda q: (len(C.check(q)["errors"]), q["melody_cost"]))
+    x, _, info = R.render(s); shift = key + (3 if s["mode"] == "minor" else 0)
+    return x, s, info, (shift + 6) % 12 - 6
+
+
+def reel_build(html: Path, out: Path, engine: str = "auto") -> dict:
     global REEL_KEY
     j, dur = reel_plan(html)
+    seed = int(j.get("seed", sum(map(ord, Path(html).stem)))); G = music_gen() if engine != "builtin" else None
+    if engine == "music-gen" and G is None:
+        raise ValueError("music-gen or its instrument pack is missing: samples.py status")
+    if G is not None:
+        x, s, info, REEL_KEY = reel_score(G, j, dur, seed); mus = x.T[:int(dur * SR)]; mus = np.pad(mus, ((0, int(dur * SR) - len(mus)), (0, 0))); mus = mus / np.sqrt((mus ** 2).mean()) * .13
+        return reel_mix(j, dur, mus, out) | {"engine": "music-gen", "lead": s["lead"], "chords": " ".join(c["sym"] for c in s["chords"]), "sources": info["sources"]}
     REEL_KEY = float(j.get("key", 0))  # semitones; gives two reels of one style their own tonality
     M = ReelMix(dur, int(j.get("seed", sum(map(ord, Path(html).stem)))))
     reel_compose(M, j["style"], j["bpm"], j["cuts"], dur)
@@ -937,6 +967,11 @@ def reel_build(html: Path, out: Path) -> dict:
         for k in ("ky", "bs"): M.b[k] *= d[:, None]
     dry = M.b.get("dr", 0) * 1.0 + M.b.get("bs", 0) + M.b.get("fx", 0); wet = M.b["ky"] + M.b.get("ld", 0)
     mus = dry + reel_reverb(wet, 1.8, .3, 5); mus /= np.sqrt((mus ** 2).mean()) / .13
+    return reel_mix(j, dur, mus, out) | {"engine": "builtin"}
+
+
+def reel_mix(j, dur, mus, out):
+    """Effects over the score, soft clip, fade, WAV."""
     S = ReelMix(dur, 7); used = {}
     for i, (t, k) in enumerate(j["cues"]):
         semi, db = reel_vary(k, used.get(k, 0)); used[k] = used.get(k, 0) + 1
@@ -944,7 +979,7 @@ def reel_build(html: Path, out: Path) -> dict:
         a, b = int(t * SR), int((t + .22) * SR)  # the bed dips under the strongest effects
         if k in ("stamp", "chime"): mus[a:b] *= (.6 + .4 * np.linspace(0, 1, len(mus[a:b])) ** 2)[:, None]
     s = reel_reverb(S.b["s"], .9, .14, 9) * .55; x = np.tanh((mus + s) * 1.15)
-    f = np.ones(M.n); f[-int(.7 * SR):] = np.linspace(1, 0, int(.7 * SR)) ** 1.6; f[:240] = np.linspace(0, 1, 240); x *= f[:, None]; x *= .84 / np.abs(x).max()
+    f = np.ones(S.n); f[-int(.7 * SR):] = np.linspace(1, 0, int(.7 * SR)) ** 1.6; f[:240] = np.linspace(0, 1, 240); x *= f[:, None]; x *= .84 / np.abs(x).max()
     out.parent.mkdir(parents=True, exist_ok=True)
     write_wav(out, x.T)
     return {"out": str(out), "style": j["style"], "bpm": j["bpm"], "seconds": round(dur, 2), "sfx": len(j["cues"]),
@@ -955,12 +990,13 @@ def reel_main(argv) -> int:
     ap = argparse.ArgumentParser(prog="motion_audio.py reel", description="Original score + effects for reel compositions, from the cues block inside each HTML file.")
     ap.add_argument("html", nargs="*", type=Path)
     ap.add_argument("--out-dir", type=Path, help="default: next to the composition")
+    ap.add_argument("--engine", choices=("auto", "music-gen", "builtin"), default="auto", help="auto = real instruments from music-gen when its pack is ready, else the built-in synths")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     res = {"status": "ok", "styles": list(REEL_STYLES), "effects": sorted(REEL_GAIN), "tracks": []}
     try:
         for h in a.html:
-            res["tracks"].append(reel_build(h, (a.out_dir or h.parent) / f"{h.stem}.wav"))
+            res["tracks"].append(reel_build(h, (a.out_dir or h.parent) / f"{h.stem}.wav", a.engine))
     except Exception as e:
         res.update(status="error", error=f"{type(e).__name__}: {e}")
     print(json.dumps(res, ensure_ascii=False))

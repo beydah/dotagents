@@ -1,0 +1,118 @@
+title: "Styles: tempo, harmony, motif rhythms, grooves"
+note: "Read by scripts/compose.py. Add a style by adding rows here and an arranger function there. Chords are roman numerals: upper case major, lower case minor; suffix 7 maj7 9 maj9 add9 sus4 sus2 6; /3 /5 /7 = bass note. rhythm cells: lengths in eighths of one 4/4 bar, r = rest. grids: 16 steps, 1-9 = strength."
+styles[12]{id,use,mode,bpm,key,swing,harmony,rhythm,leads,figures}:
+  warm,"school invitation, open day, parents; warm and trustworthy",major,"68 92","0 2 5 7",0,warm,lyric,"piano violins flute","rolling broad waltzing"
+  playful,"summer school, language school, young and cheerful",major,"100 124","0 2 5 7",0.04,bright,bouncy,"glock flute marimba","marimba pizz strum"
+  lofi,"information reel, tips, calm modern",major,"74 88","1 3 8 10",0.16,lofi,lazy,"vibes epiano piano","late push sparse"
+  electronic,"modern product, app, tech",major,"100 116","0 2 9 7",0,pop,pulse,"pluck vibes piano","pulse offbeat gate"
+  cinematic,"big announcement, opening, rising trailer",minor,"84 108","0 2 9 7",0,epic,broad,"horn violins cellos","ostinato gallop pulse"
+  advert,"upbeat brand film, confident commercial",major,"106 122","0 2 5 7",0,pop,pulse,"piano glock violins","drive pizz offbeat"
+  film,"intimate story, human moment, documentary",minor,"60 74","9 2 4 7",0,film,lyric,"cellos clarinet piano","sparse rolling broad"
+  funk,"energetic reel",major,"104 118","0 2 5 9",0.06,funk,synco,"epiano marimba horn","stab late push"
+  jazz,"playful, clever, cafe",major,"96 126","5 10 3 0",0.3,jazz,swing,"vibes piano clarinet","comp late push"
+  house,"fast modern reel",minor,"118 126","9 0 2 5",0,house,pulse,"pluck epiano vibes","offbeat stab gate"
+  trap,"bold young reel",minor,"132 146","2 4 9 7",0,dark,lazy,"piano marimba glock","sparse stab broad"
+  ambient,"quiet bed under speech",major,"64 80","0 2 5 9",0,warm,sparse,"piano vibes harp","sparse broad rolling"
+progressions[50]{harmony,role,chords}:
+  warm,open,"I V/3 vi IV"
+  warm,open,"IVadd9 I/3 ii7 Vsus4"
+  warm,open,"Iadd9 iii7 IVmaj7 V"
+  warm,lift,"vi7 IV I/3 V"
+  warm,lift,"ii7 I/3 IV V"
+  warm,rest,"IVmaj7 iii7 ii7 Vsus4"
+  warm,cadence,"IVadd9 V"
+  warm,cadence,"ii7 Vsus4"
+  warm,cadence,"iv6 Vsus4"
+  bright,open,"I IV I V"
+  bright,open,"I vi ii7 V"
+  bright,lift,"IV V iii7 vi"
+  bright,rest,"vi IV I/3 V"
+  bright,cadence,"IV V"
+  bright,cadence,"ii7 V7"
+  pop,open,"I V/3 vi7 IVmaj7"
+  pop,open,"IVadd9 I/3 V vi7"
+  pop,open,"vi7 IVadd9 I V/3"
+  pop,lift,"IVmaj7 V vi7 I/3"
+  pop,rest,"ii7 vi7 IVmaj7 Vsus4"
+  pop,cadence,"IVadd9 Vsus4"
+  pop,cadence,"ii7 V"
+  lofi,open,"IVmaj9 iii7 ii9 Imaj9"
+  lofi,open,"ii9 V9 Imaj9 vi7"
+  lofi,lift,"IVmaj7 V9 iii7 vi7"
+  lofi,rest,"IVmaj9 iv6 iii7 vi7"
+  lofi,cadence,"ii9 V9"
+  epic,open,"i VI III VII"
+  epic,open,"i iv VI V"
+  epic,lift,"VI VII i III/3"
+  epic,rest,"VI i/3 iv Vsus4"
+  epic,cadence,"VI VII"
+  epic,cadence,"iv V"
+  film,open,"i VImaj7 III VII/3"
+  film,open,"i v/3 VI iv7"
+  film,lift,"iv7 VII III VImaj7"
+  film,rest,"VImaj7 iv7 i/5 Vsus4"
+  film,cadence,"iv7 V"
+  film,cadence,"VImaj7 VII"
+  funk,open,"I7 IV9 I7 V9"
+  funk,open,"ii9 V9 Imaj7 vi7"
+  funk,cadence,"ii9 V9"
+  jazz,open,"Imaj7 vi7 ii9 V9"
+  jazz,open,"iii7 vi7 ii9 V7"
+  jazz,cadence,"ii9 V9"
+  house,open,"i7 VImaj7 III VII"
+  house,open,"iv7 v7 i7 VImaj7"
+  house,cadence,"iv7 v7"
+  dark,open,"i VImaj7 iv V"
+  dark,cadence,"iv V"
+rhythms[8]{id,cells}:
+  lyric,"3 1 4|2 2 4|4 2 2|3 1 2 2|r1 1 2 4"
+  bouncy,"1 1 2 1 1 2|2 1 1 2 2|1 2 1 2 2|r1 1 1 1 2 2"
+  lazy,"r1 2 3 2|3 3 2|r2 1 2 3|3 1 r1 3"
+  pulse,"3 3 2|1 1 1 2 3|2 1 2 1 2|3 1 2 2"
+  broad,"4 4|6 2|4 2 2|3 1 4"
+  synco,"1 2 1 r1 1 2|r1 1 2 1 3|1 1 r1 2 1 2"
+  swing,"2 1 3 2|r1 1 2 1 3|3 1 2 2|1 1 1 3 2"
+  sparse,"8|4 4|r2 6|6 2"
+grooves[42]{style,level,piece,grid}:
+  playful,1,shaker,5.2.4.2.5.2.4.2.
+  playful,1,claps,....6.......6...
+  playful,2,cajon-low,8.....5.8.......
+  playful,2,cajon-high,....7.......7..3
+  playful,2,tamb,....5.......5...
+  lofi,1,hihat,5.3.4.3.5.3.4.3.
+  lofi,1,rim,....6.......6...
+  lofi,2,kick-soft,9......5..7.....
+  lofi,2,snare-lofi,....7.......7...
+  electronic,1,kick,8.......8.......
+  electronic,1,shaker,4.2.5.2.4.2.5.2.
+  electronic,2,kick,9...9...9...9...
+  electronic,2,clap-e,....8.......8...
+  electronic,2,hat-e,..5...5...5...5.
+  cinematic,1,bassdrum,7...............
+  cinematic,2,bassdrum,9.....6.8.......
+  cinematic,2,tom,....5.5.....5.66
+  cinematic,3,snare,..3...3...3.3.44
+  advert,1,claps,....6.......6...
+  advert,1,shaker,4.2.4.2.4.2.4.2.
+  advert,2,kick-soft,9.....5.9.......
+  advert,2,snare,....6.......6...
+  advert,2,tamb,..4...4...4...4.
+  funk,1,hihat,6.336.336.336.36
+  funk,1,claps,....6.......6...
+  funk,2,kick,9.....7...8.....
+  funk,2,snare,....8..2.2..8...
+  funk,2,conga,..4..43...4..4.3
+  jazz,1,hihat,....6.......6...
+  jazz,1,ride,6...5.4.6...5.4.
+  jazz,2,rim,......3.......4.
+  jazz,2,kick-soft,5.......4.......
+  house,1,kick,8...8...8...8...
+  house,1,hat-e,..6...6...6...6.
+  house,2,kick,9...9...9...9...
+  house,2,clap-e,....8.......8...
+  house,2,shaker,3.243.243.243.24
+  trap,1,hat-e,5.5.5.5.5.5.5.5.
+  trap,1,clap-e,........8.......
+  trap,2,kick,9.....6...7.....
+  trap,2,hat-e,5.5.5.555.5.5555
+  ambient,2,shaker,3...2...3...2...

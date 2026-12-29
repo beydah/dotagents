@@ -657,7 +657,7 @@ def load_words(data: dict) -> list[dict]:
 
 def lint(cues: list[dict], max_cpl=32, max_lines=2, max_cps=17.0, min_dur=0.8) -> dict:
     """Defaults: vertical-video adaptation of common broadcast limits (32 CPL, 2 lines, 17 CPS)."""
-    issues, prev_end = [], -1.0
+    issues, notes, prev_end = [], [], -1.0
     used = [c for c in cues if not c["drawing"]]
     for n, c in enumerate(used, 1):
         dur = c["end"] - c["start"]
@@ -671,13 +671,20 @@ def lint(cues: list[dict], max_cpl=32, max_lines=2, max_cps=17.0, min_dur=0.8) -
             continue
         if dur < min_dur:
             issues.append({"cue": n, "rule": "min_duration", "value": round(dur, 3)})
+        for a, b in zip(c["lines"], c["lines"][1:]):
+            if re.match(r"[.,!?…:;)\]}»”]", b.strip()):
+                notes.append({"cue": n, "rule": "line_starts_with_punctuation", "text": b})
+            if a.split() and a.split()[-1].lower() in LEAN_NEXT:
+                notes.append({"cue": n, "rule": "line_ends_on_small_word", "text": a})
+        if 0 < c["start"] - prev_end < .12 and prev_end > 0:
+            notes.append({"cue": n, "rule": "flicker_gap", "value": round(c["start"] - prev_end, 3)})
         cps = sum(len(ln) for ln in c["lines"]) / dur
         if cps > max_cps:
             issues.append({"cue": n, "rule": "cps", "value": round(cps, 1)})
         if c["style"] == "srt" and c["start"] < prev_end - 1e-3:
             issues.append({"cue": n, "rule": "overlap", "value": round(prev_end - c["start"], 3)})
         prev_end = c["end"]
-    return {"status": "ok" if not issues else "fail", "cues": len(used), "issues": issues}
+    return {"status": "ok" if not issues else "fail", "cues": len(used), "issues": issues, "notes": notes}
 
 
 # ---------------------------------------------------------------- coverage
@@ -719,34 +726,88 @@ def srt_time(t: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-def chunk_words(words, max_cpl=32, max_lines=2, max_dur=4.0, max_gap=0.6) -> list[dict]:
-    """Group words into cues that respect CPL x lines, max duration, and break on pauses or sentence ends."""
+# words that lean on the next word (never end a line) or on the previous one (never start a line)
+LEAN_NEXT = set("ve veya ya bir bu şu o her çok en daha için ile the a an of to in on at for and or my your our is are with from".split())
+LEAN_PREV = set("de da ki mi mı mu mü ile gibi kadar için".split())
+
+
+def split_lines(words: list[str], width, limit: float, max_lines: int = 2) -> list[str] | None:
+    """Break words into the fewest lines that fit, then the best-looking break: even lines, no line that starts with
+    punctuation, no small word left hanging. Returns None when it does not fit."""
+    n, best = len(words), None
+    if width(" ".join(words)) <= limit:
+        return [" ".join(words)]
+    from itertools import combinations
+    for k in range(1, max_lines):
+        for br in combinations(range(1, n), k):
+            lines = [words[a:b] for a, b in zip((0, *br), (*br, n))]; w = [width(" ".join(x)) for x in lines]
+            if max(w) > limit:
+                continue
+            cost = (max(w) - min(w)) / limit
+            for a, b in zip(lines, lines[1:]):
+                end, start = a[-1].lower(), b[0].lower().strip(".,!?…:;")
+                cost += .8 * (end in LEAN_NEXT) + .8 * (start in LEAN_PREV) + 5 * bool(re.match(r"[.,!?…:;)\]}»”]", b[0])) - .35 * bool(re.search(r"[,;:]$", end))
+            cost += .5 * (len(lines[-1]) == 1 and len(lines[-1][0]) < 5)
+            if best is None or cost < best[0]:
+                best = (cost, [" ".join(x) for x in lines])
+        if best:
+            return best[1]
+    return None
+
+
+def settle_times(cues: list[dict], min_dur=0.9, max_cps=17.0, bridge=0.25) -> list[dict]:
+    """Hold every caption long enough to read and close tiny gaps, so the box does not flicker. Never overlaps the next."""
+    for i, c in enumerate(cues):
+        nxt = cues[i + 1]["start"] if i + 1 < len(cues) else c["end"] + 2
+        need = max(min_dur, sum(map(len, c["lines"])) / max_cps); end = max(c["end"], c["start"] + need)
+        c["end"] = round(nxt if 0 <= nxt - end < bridge or end > nxt else end, 3)
+    return cues
+
+
+def chunk_words(words, max_cpl=32, max_lines=2, max_dur=4.0, max_gap=0.6, width=None, limit=None) -> list[dict]:
+    """Group words into cues that respect CPL x lines, max duration, and break on pauses or sentence ends.
+    With width (text -> pixels) and limit, real glyph widths decide instead of the character count."""
+    width, limit = width or len, limit or max_cpl
     cues, cur = [], []
 
     def flush():
         if not cur:
             return
-        lines, line = [], ""
-        for w in cur:
-            cand = (line + " " + w["w"]).strip()
-            if len(cand) > max_cpl and line:
-                lines.append(line)
-                line = w["w"]
-            else:
-                line = cand
-        lines.append(line)
-        cues.append({"start": cur[0]["start"], "end": cur[-1]["end"], "lines": lines})
+        lines = split_lines([w["w"] for w in cur], width, limit, max_lines) or [w["w"] for w in cur]
+        cues.append({"start": cur[0]["start"], "end": cur[-1]["end"], "lines": lines, "words": list(cur)})
         cur.clear()
 
     for w in words:
         if cur:
-            text = " ".join(x["w"] for x in cur + [w])
-            too_long = len(text) > max_cpl * max_lines or w["end"] - cur[0]["start"] > max_dur
+            too_long = split_lines([x["w"] for x in cur + [w]], width, limit, max_lines) is None or w["end"] - cur[0]["start"] > max_dur
             if too_long or w["start"] - cur[-1]["end"] > max_gap or re.search(r"[.!?]$", cur[-1]["w"]):
                 flush()
         cur.append(w)
     flush()
     return cues
+
+
+def captions(words, spec: dict, offset=0.0, max_lines=2, max_dur=3.2) -> tuple[dict, list[str]]:
+    """Fill the events of a karaoke spec from a word-timed transcript: measured widths, readable times, word onsets."""
+    W, H = spec.get("play_res", [1080, 1920]); px, how = _measurer(spec); limit = min(W * .82, spec.get("max_width", W)) - 2 * spec.get("pad_x", 36)
+    width = lambda s: max(px(s), len(s) / 32 * limit)  # noqa: E731  pixels decide, 32 characters stay the reading limit
+    ws = [{"w": w["w"].strip(), "start": w["start"] + offset, "end": w["end"] + offset} for w in words if w["w"].strip() and w["end"] + offset > 0]
+    joined = []
+    for w in ws:                                       # a lone comma or question mark belongs to the word before it
+        if joined and re.fullmatch(r"[.,!?…:;)\]}»”]+", w["w"]):
+            joined[-1] = {**joined[-1], "w": joined[-1]["w"] + w["w"], "end": w["end"]}
+        else:
+            joined.append(w)
+    cues = settle_times(chunk_words(joined, max_lines=max_lines, max_dur=max_dur, width=width, limit=limit)); warn = [] if how == "pillow" else ["font not found: widths are estimated, check font_file"]
+    ev = []
+    for c in cues:
+        on = [round(max(c["start"], x["start"]), 3) for x in c["words"] for _ in x["w"].split()]
+        ev.append({"start": round(max(0, c["start"] - .04), 3), "end": c["end"], "lines": c["lines"], "onsets": on, "bottom": spec.get("bottom", round(H * .74)), "center_x": spec.get("center_x", W // 2)})
+        if px(max(c["lines"], key=px)) > limit:
+            warn.append(f"{c['start']:.1f} s: one word is wider than the safe area: {c['lines'][0][:24]}")
+        if sum(map(len, c["lines"])) / max(.01, c["end"] - c["start"]) > 21:
+            warn.append(f"{c['start']:.1f} s: too fast to read, shorten the text: {' '.join(c['lines'])[:40]}")
+    return {**spec, "events": ev}, warn
 
 
 def to_srt(cues: list[dict]) -> str:
@@ -854,6 +915,8 @@ def subs_selftest() -> dict:
     cov = coverage(words, parse_ass(ass))
     if cov["status"] != "fail" or cov["covered_words"] != 2 or cov["gaps"][0]["text"] != "gone":
         fails.append("coverage")
+    if split_lines("Kampüsümüz deniz kıyısında , üstelik merkeze çok yakın".split(), len, 32) != ["Kampüsümüz deniz kıyısında ,", "üstelik merkeze çok yakın"]:
+        fails.append("line split")
     chunks = chunk_words([{"w": f"word{i}.", "start": i, "end": i + 0.5} for i in range(3)])
     if len(chunks) != 3 or not to_srt(chunks).startswith("1\n00:00:00,000 --> 00:00:00,500"):
         fails.append("chunk/srt")
@@ -875,6 +938,9 @@ def subs_main(argv=None) -> int:
     s.add_argument("--max-cpl", type=int, default=32); s.add_argument("--max-lines", type=int, default=2)
     s.add_argument("--max-cps", type=float, default=17.0); s.add_argument("--min-duration", type=float, default=0.8)
     s = sub.add_parser("karaoke"); s.add_argument("spec", type=Path); s.add_argument("--out", type=Path, required=True)
+    s = sub.add_parser("captions", help="word-timed transcript -> karaoke .ass (and the filled spec)")
+    s.add_argument("transcript", type=Path); s.add_argument("--style", type=Path, required=True, help="karaoke-spec.toon with font, box and position; its events are replaced"); s.add_argument("--out", type=Path, required=True)
+    s.add_argument("--offset", type=float, default=0.0, help="seconds added to transcript times (clip cut at S -> -S)"); s.add_argument("--max-lines", type=int, default=2)
     s = sub.add_parser("coverage"); s.add_argument("--transcript", type=Path, required=True)
     s.add_argument("--subs", type=Path, required=True); s.add_argument("--offset", type=float, default=0.0)
     s.add_argument("--tolerance", type=float, default=0.25); s.add_argument("--min-gap", type=float, default=0.4)
@@ -894,6 +960,12 @@ def subs_main(argv=None) -> int:
             text, rep = build_karaoke(read_data(a.spec))
             a.out.write_text(text, encoding="utf-8-sig")
             res = {"status": "ok" if all(r.get("fits", True) for r in rep) else "warn", "out": str(a.out), "events": rep}
+        elif a.cmd == "captions":
+            style = read_data(a.style); ff = Path(style.get("font_file", "")); style["font_file"] = str(ff if ff.is_absolute() else a.style.parent / ff)
+            spec, warn = captions(load_words(json.loads(a.transcript.read_text(encoding="utf-8-sig"))), style, a.offset, a.max_lines)
+            text, rep = build_karaoke(spec); a.out.write_text(text, encoding="utf-8-sig"); a.out.with_suffix(".events.json").write_text(json.dumps(spec["events"], ensure_ascii=False, indent=1), encoding="utf-8")
+            bad = [r for r in rep if not r.get("fits", True)]
+            res = {"status": "ok" if not warn and not bad else "warn", "out": str(a.out), "captions": len(spec["events"]), "warnings": warn}
         elif a.cmd == "coverage":
             words = load_words(json.loads(a.transcript.read_text(encoding="utf-8-sig")))
             ex = frozenset(x.strip().lower() for x in a.exclude_styles.split(",") if x.strip())
@@ -1135,7 +1207,7 @@ def timeline_main(argv=None) -> int:
 
 # ---------------------------------------------------------------- dispatch
 
-SUBS_CMDS = {"lint", "karaoke", "coverage", "srt"}
+SUBS_CMDS = {"lint", "karaoke", "captions", "coverage", "srt"}
 OTHER = {"frames": frames_main, "transcribe": transcribe_main, "timeline": timeline_main}
 
 

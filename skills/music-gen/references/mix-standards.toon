@@ -1,0 +1,51 @@
+title: "Mix and pass standards, and what to change when something is off"
+note: "Used by scripts/render.py and scripts/listen.py. 'measured' = taken from 13 licensed library tracks in 2026-12; 'research' = from the 2026-12 notes; 'choice' = our own starting value, change it if the user's ear says so."
+levels[8]{id,value,origin}:
+  "music file","-16 LUFS, peak under -1.5 dBTP",choice
+  "music in a finished video","-14 LUFS for the whole video, peak under -1 dBTP",research
+  "music under speech","9 dB lower, small dip at 2.2 kHz, ducked by the voice",research
+  "melody against the rest","-4.5 to +6 LU",research
+  "bass role","-7 LU against the melody, plus harmonics at 180-900 Hz for phones",research
+  "drums","-1.5 LU (house) to -13 LU (ambient) against the melody",choice
+  "room","hall 0.9 to 2.6 s by style, short room on everything, lows kept out of both",research
+  "limiter","at most 3 dB of work; more means the mix is wrong",research
+passing[13]{check,points,limit,origin}:
+  melody_rules,10,"rule cost at most 4.5 and at least 60 percent steps and thirds",choice
+  motif,8,"bars share at least 30 percent of their rhythm",research
+  key,7,"88 percent of note time in the key; pitch entropy 1.8 (short) or 2.2 to 3.4",research
+  no_holes,5,"no silence longer than 4 beats or 0.6 s before the hit",research
+  balance,12,"three lower bands within 4.5 dB of the style target",measured
+  phone,8,"at most 6 LU lost between 250 Hz and 9 kHz playback",measured
+  melody_level,10,"-4.5 to +6 LU",research
+  space,6,"side energy 0.02 to 2.2 of mid; at most 5 LU lost in mono",measured
+  shape,9,"at least 2 LU between the quietest and loudest section (3 or more sections)",measured
+  dynamics,5,"crest factor 8 to 24 dB",measured
+  hit,12,"final chord within 34 ms (one frame at 30 fps); required",choice
+  ending,4,"last 30 ms under -40 dBFS",choice
+  clean,4,"peak under -1 dBTP and no single-sample jump; required",research
+limits[3]: "A PASS means nothing is technically wrong. It does not mean the piece is beautiful.","The agent cannot hear. Say so, and let the user choose between options.","After 3 rounds stop and report what still fails instead of loosening a limit."
+feedback_rule: "Change one thing per round and keep the same seed, so the user can hear what changed."
+user_words[14]{words,change}:
+  "too sad, too dark","major style (warm, advert, playful) or --key 2 to 5 semitones higher"
+  "childish, toy-like","avoid glock and marimba leads: --lead piano or --lead violins"
+  "cheap, computer-like","warm or film with --lead violins or piano; no synth style; check that the pack is used (sources in the report)"
+  "boring, nothing happens","longer than 11 bars gives five sections; or --figure drive or gallop; or another seed"
+  "too busy, tiring","--figure sparse or broad; ambient or film style"
+  "too fast or too slow","--bpm; the hit stays where it is"
+  "the ending is weak or cut off","move --hit earlier so at least 2.5 s remain after it"
+  "too loud under speech","mux with --under-speech; or --lufs -20"
+  "does not fit the cuts","give --cuts with every cut time; check beats in score.json"
+  "more like an advert","advert with --figure drive, --lead piano"
+  "more like a film, trailer","cinematic with --figure gallop for energy, film for emotion"
+  "I like option 2 but not the instrument","same seed and option, only --lead changed"
+  "I like it, give me variations","keep style, key, lead and figure; change --seed"
+  "sounds like the last video","another key and another figure; keep a list of used options in the project"
+failed_checks[8]{check,change}:
+  melody_rules,"another seed; or raise tries in the brief (default 90)"
+  balance,"another figure or lead: low cello leads and high glock leads pull the balance"
+  phone,"--lead one octave family higher (piano, violins, glock)"
+  melody_level,"figure sparse or broad leaves more room"
+  shape,"make the piece longer than 6 bars or choose a style with drums"
+  hit,"give at least 1.4 s after the hit; check that bpm was not forced"
+  no_holes,"figure rolling, pulse or drive"
+  key,"short pieces with only two chords: accept, or lengthen"

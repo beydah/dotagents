@@ -43,10 +43,10 @@ REEL = ('<div data-duration="6"></div><script type="application/json" id="cues">
         '{"bpm":120,"style":"STYLE","key":KEY,"cuts":[1,2],"cues":[[0.5,"EFFECT"]]}</script>')
 
 
-def _reel(tmp_path, style="funk", key="0", effect="pop"):
+def _reel(tmp_path, style="funk", key="0", effect="pop", engine="builtin"):
     f = tmp_path / f"{style}{key}{effect}.html"
     f.write_text(REEL.replace("STYLE", style).replace("KEY", key).replace("EFFECT", effect), encoding="utf-8")
-    r = subprocess.run([sys.executable, str(SCRIPT), "reel", str(f), "--json"], capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run([sys.executable, str(SCRIPT), "reel", str(f), "--engine", engine, "--json"], capture_output=True, text=True, encoding="utf-8")
     return r.returncode, json.loads(r.stdout), f.with_suffix(".wav")
 
 
@@ -78,3 +78,26 @@ def test_repeated_reel_effects_vary_but_the_first_is_untouched():
     assert all(a != b for a, b in zip(takes, takes[1:]))  # never the same take twice in a row
     assert all(abs(p) <= 1 and -2 <= g <= 0 for p, g in takes)
     assert all(m.reel_vary("chime", i)[0] == 0 for i in range(6))  # tonal effects stay in key
+
+
+def test_reel_uses_real_instruments_when_the_pack_is_ready(tmp_path):
+    np = pytest.importorskip("numpy")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ma", SCRIPT); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    G = m.music_gen()
+    if G is None:
+        code, out, _ = _reel(tmp_path, engine="music-gen")
+        assert code == 1 and "music-gen" in out["error"]
+        pytest.skip("instrument pack not installed")
+    x, s, info, key = m.reel_score(G, {"style": "lofi", "bpm": 88, "cuts": [2.7273, 5.4545]}, 9.0, 5)
+    assert s["start"] == 0 and abs(s["bpm"] - 88) < 1e-6 and -6 <= key <= 6 and x.shape == (2, 9 * 48000)
+    assert [round(k["from"] * 60 / 88, 2) for k in s["sections"]] == [0, 2.73, 5.45]
+
+
+def test_engine_falls_back_when_music_gen_is_missing(tmp_path, monkeypatch):
+    pytest.importorskip("numpy")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("mb", SCRIPT); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    monkeypatch.setattr(m, "music_gen", lambda: None)
+    f = tmp_path / "r.html"; f.write_text(REEL.replace("STYLE", "trap").replace("KEY", "0").replace("EFFECT", "pop"), encoding="utf-8")
+    assert m.reel_build(f, tmp_path / "r.wav")["engine"] == "builtin"

@@ -1,8 +1,8 @@
-# Picture events mapped to music and SFX. Times in seconds, taken from the video source, not by ear.
-slug: ""
-duration_s: ""
-bpm: ""
-bar_s: ""
-cues[0]{t,event,music,sfx,note}:
-license: original code-made audio
-credits[0]:
+title: "cue sheet: picture events before choosing sounds"
+video: ""
+fps: 30
+events[3]{t,on_screen,matters,sound,why}:
+  0,"title",yes,none,"music starts here, that is enough"
+  4,"scene change",no,air,"calm cut"
+  12,"logo",yes,bell,"on the final chord"
+silence[1]: "from - to: why nothing plays here"

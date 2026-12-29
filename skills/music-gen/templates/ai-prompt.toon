@@ -1,0 +1,14 @@
+title: "prompt for an AI music model - one per option"
+service: "name, plan, date"
+length_s: 20
+prompt[9]{block,text}:
+  use,"instrumental bed for a 20 second school video"
+  genre,"modern cinematic pop, warm"
+  tempo_key,"84 bpm, D major"
+  instruments,"felt piano melody, soft strings, upright bass"
+  sections,"0 s solo piano; 8 s strings join; 14 s full; 17 s final chord"
+  mood,"sincere, hopeful, calm"
+  mix,"close piano, natural room, space for a voice"
+  ending,"final chord at 17 s, ring out to 20 s, no fade"
+  avoid,"vocals, risers, trailer hits, loud drums"
+rights: "licence page and whether commercial use is allowed on this plan"

@@ -44,8 +44,15 @@ def project_file(proj, stem):
     return legacy if legacy.exists() and not toon.exists() else toon
 
 KEYS = ("scene", "model", "duration", "aspect", "refs", "prompt", "negative", "first_frame", "last_frame",
-        "shots", "dialogue", "dialogue_lang")
-MULTILINE = ("prompt", "negative", "shots", "dialogue")
+        "shots", "dialogue", "dialogue_lang", "character", "speech_plan", "chain")
+MULTILINE = ("prompt", "negative", "shots", "dialogue", "character")
+VAGUE = ("cinematic", "epic", "stunning", "breathtaking", "dynamic camera", "high quality", "ultra realistic", "hyperrealistic", "8k", "masterpiece", "award-winning", "beautiful")
+CAMERA = re.compile(r"\b(static|locked|tripod|handheld|push[- ]?in|pull[- ]?back|dolly|pan(s|ning)?|tilt(s|ing)?|track(s|ing)?|orbit|crane|close[- ]?up|wide shot|medium shot|eye[- ]level|low angle|high angle|over[- ]the[- ]shoulder|\d+ ?mm)\b", re.I)
+LIGHT = re.compile(r"\b(light|lit|sun|sunlight|daylight|overcast|window|lamp|dawn|dusk|golden hour|shadow|backlit|neon)\w*\b", re.I)
+SOUND = re.compile(r"\b(audio|sound|ambien\w+|foley|dialogue|silence|silent|room tone|says|voice)\b", re.I)
+TEXT_ASK = re.compile(r"(text (that )?(says|reads|reading)|(sign|banner|title|caption|logo|screen) (that )?(says|reads|reading|with the (words|text)))", re.I)
+SPEECH_PLANS = ("tts-lipsync", "voice-over", "model")
+WORDS_PER_S = 2.6   # Turkish words are long; English gets by with 3
 CHARS_PER_TOKEN = 4  # rough estimate used only for token limits (warn level)
 TR_CHARS = re.compile("[ğüşıöçĞÜŞİÖÇ]")
 REQUIRED = ("scene", "model", "duration", "prompt")
@@ -149,10 +156,54 @@ def validate(scenes, limits):
     return out, wl
 
 
+def craft(scenes, limits):
+    """Warnings about the writing itself: things that make AI clips look random even when every limit is respected."""
+    out, people = [], {}
+    note = lambda s, rule, msg: out.append({"scene": s.get("scene"), "model": s.get("model"), "rule": rule, "msg": msg})
+    for i, s in enumerate(scenes):
+        p = str(s.get("prompt", "")); body = p + " " + str(s.get("shots", "")); low = body.lower(); dur = _num(s.get("duration")) or 0
+        if len(p) < 200:                               # stubs and tests: only the limits matter
+            continue
+        if bad := [w for w in VAGUE if re.search(rf"\b{w}\b", low)]:
+            note(s, "vague_words", f"replace {', '.join(bad)} with something visible (lens, light source, material)")
+        for rx, rule, msg in ((CAMERA, "no_camera", "say where the camera is and how it moves, or that it is locked"), (LIGHT, "no_light", "name one light source and its direction"), (SOUND, "no_sound", "describe the sound, or write: no dialogue, no music")):
+            if not rx.search(body):
+                note(s, rule, msg)
+        if TEXT_ASK.search(body):
+            note(s, "asks_for_text", "models misspell text, Turkish letters most of all: add it in code or edit mode")
+        steps = len(re.findall(r"\bthen\b|\bnext\b|\bafter that\b|\bfinally\b", low))
+        if dur and steps > max(1, dur / 3):
+            note(s, "too_many_actions", f"{steps + 1} actions in {dur:g} s: one action per 3 s holds together")
+        who = " ".join(str(s.get("character", "")).split())
+        if who:
+            name = who.split(":")[0].split(",")[0].strip().lower()
+            if " ".join(who.split(":", 1)[-1].split()).lower() not in " ".join(low.split()):
+                note(s, "character_not_in_prompt", "paste the character line into the prompt word for word")
+            if people.setdefault(name, who) != who:
+                note(s, "character_drift", f"the description of {name} differs from an earlier scene: identical words give the same face")
+            if not int(_num(s.get("refs", 0)) or 0) and sum(str(x.get("character", "")).strip() != "" for x in scenes) > 1:
+                note(s, "character_without_reference", "a returning person needs reference images in every scene")
+        dlg = str(s.get("dialogue", "") or ""); words = len(dlg.split())
+        if words and dur and words / dur > WORDS_PER_S:
+            note(s, "dialogue_too_long", f"{words} words in {dur:g} s: at most {int(dur * WORDS_PER_S)}")
+        turkish = str(s.get("dialogue_lang", "")).strip().lower() in ("tr", "turkish", "turkce") or bool(TR_CHARS.search(dlg)); plan = str(s.get("speech_plan", "")).strip().lower()
+        if turkish and dlg and plan not in SPEECH_PLANS:
+            note(s, "speech_plan", "choose speech_plan: voice-over (face not speaking), tts-lipsync (recorded or synthetic Turkish voice, then lip sync) or model (only as a test)")
+        if turkish and plan == "voice-over" and re.search(r"\b(says|speaking|talking to camera|speaks)\b", low):
+            note(s, "voice_over_but_speaking", "with a voice-over the person must not speak on screen: listen, look, walk, work")
+        if turkish and plan == "tts-lipsync" and not re.search(r"\b(front|facing|three[- ]quarter|3/4|close[- ]?up|medium)\b", low):
+            note(s, "lipsync_framing", "lip sync needs a clear face: front or three-quarter, medium shot or closer, no hand before the mouth")
+        prev = scenes[i - 1] if i else None
+        if prev and str(s.get("chain", "")).strip().lower() in ("yes", "true") and str(s.get("first_frame", "")).strip() != str(prev.get("last_frame", "")).strip():
+            note(s, "chain_broken", "first_frame must be the same file as the previous scene's last_frame")
+    return out
+
+
 def run(path, limits_path=LIMITS):
     limits = read_data(limits_path)
     scenes, src = load(path)
     v, w = validate(scenes, limits)
+    w += craft(scenes, limits["models"])
     return {"status": "ok" if not v else "fail", "source": str(src), "limits_updated": limits.get("updated"),
             "scenes": [{"scene": s.get("scene"), "model": s.get("model"), "duration": s.get("duration"),
                         "refs": s.get("refs", 0), "prompt_chars": len(str(s.get("prompt", "")))} for s in scenes],
@@ -204,7 +255,11 @@ def selftest():
         r = run(_write_tmp(t, "tok", _block(scene="s01", model="kling-4.0", duration=10, prompt="x" * 33000)))
         if r["status"] != "ok" or r["warnings"][0].get("limit_unit") != "tokens_est":
             fails.append({"case": "token_warn", "got": r})
-    return {"status": "ok" if not fails else "fail", "cases": len(cases) + 3, "fails": fails}
+    long = "A cinematic scene. " + "She walks to the door, then sits, then reads, then waves, then leaves the quiet room again. " * 3
+    got = {x["rule"] for x in craft([{"scene": "a", "duration": 5, "prompt": long, "character": "Elif: 17, short dark hair", "dialogue": "çok " * 30}, {"scene": "b", "duration": 5, "prompt": long, "character": "Elif: 17, long dark hair"}], {})}
+    if not {"vague_words", "no_camera", "no_light", "too_many_actions", "character_drift", "character_not_in_prompt", "dialogue_too_long", "speech_plan"} <= got:
+        fails.append({"case": "craft", "got": sorted(got)})
+    return {"status": "ok" if not fails else "fail", "cases": len(cases) + 4, "fails": fails}
 
 
 def _write_tmp(root, name, md):

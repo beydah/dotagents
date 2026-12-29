@@ -7,6 +7,18 @@ All notable changes to dotagents are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `music-gen` skill (27th): original music in code played by real instruments. A pinned selection of CC0 recordings (VSCO 2 CE and
+  VCSL, 43 articulations, downloaded only after a yes) goes through a composer (12 styles, phrase harmony with cadences, voice
+  leading by shortest path, one developed motif, energy table, an ending that lands on a chosen picture moment), a performer
+  (human timing and touch), a mixer and a judge that scores 13 measurements. `music_gen.py make` gives three different options
+  with previews; `listen.py --beats` and `music_gen.py loop` moved here from `audio-gen`.
+- `audio-gen` v3 owns effects and the final mix: `sfx.py` (26 layered effects, each with an anchor that sits on the event frame,
+  every use another take, tonal ones in key), `audio_mix.py` (voice chain, ducking with a dip for consonants, loudness, mux, and
+  a report of cues that are buried or stick out), taste limits in `cue_check.py`.
+- `video-gen` v11: `motion_check.py pace` (opening, shot lengths, cuts against the beat within one frame), `edit_footage.py captions`
+  (transcript to karaoke with measured widths, balanced lines, readable times), writing checks in `prompt_pack.py` (vague words,
+  camera, light, character drift, speech length, a plan for Turkish speech); the five reel scores use `music-gen` when its
+  instrument pack is ready and keep the built-in synths as a spare.
 - `video-gen` reel pipeline, now the default `-code` path for 10-25 s social video: `motion_render.py reel new`
   (working starter + helpers), `reel check` (clipped text, cover frame, safe area, determinism, beat-aligned cuts,
   closing hold), `reel render` (HyperFrames, -14 LUFS, 2 fps contact sheet) and `motion_audio.py reel` (original
@@ -52,6 +64,9 @@ All notable changes to dotagents are recorded here. The format follows
 - `video-gen` motion rule: "always in motion" applies to the picture, a landed headline stays still.
 - `image-gen` model limits re-read from vendor docs on 2026-12-23: Nano Banana 3 added as default, GPT Image 2.6 sizes and
   transparency, Imagen removed.
+
+### Removed
+- `audio-gen`: `audio_compose.py` (synthesised music beds) and `beat_grid.py`; use `music-gen`.
 
 ## [0.4.0] - 2026-12-20
 

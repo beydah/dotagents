@@ -1,0 +1,50 @@
+title: Instrument pack (sampled, commercial-safe)
+note: "Read by scripts/samples.py. One row = one articulation. match: regex on the file name; groups n (note name), v (layer), k (drum piece). Sources are pinned by commit. Allowed licences only: CC0-1.0, CC-BY-3.0, CC-BY-4.0 (credit). Never add Sampling Plus, NC, ND, SA or GPL sound banks."
+pack: v1
+repos[2]{id,repo,sha,licence,credit}:
+  vcsl,sgossner/VCSL,7f9e4b50cf48d03092cbcb8091c77bc67cd81409,CC0-1.0,"Versilian Community Sample Library (Versilian Studios), CC0"
+  vsco,sgossner/VSCO-2-CE,52ceb8232052f43e60090dbdccc6eff7d0252ac2,CC0-1.0,"VSCO 2 Community Edition (Versilian Studios), CC0"
+instruments[43]{id,art,repo,dir,match,max_s}:
+  piano,sus,vcsl,"Chordophones/Zithers/Grand Piano, Kawai/Sustains","^GPiano_sus_(?P<n>(C|E|G#)[2-4]|C[1567]|F#[156]|D#[56]|A5)_v(?P<v>[124])_rr1_Player",10
+  epiano,sus,vcsl,Electrophones/TX81Z/FM Piano,"^FMPiano_(?P<n>(C|E|G#)[2-5])_vl(?P<v>[13])",7
+  harp,sus,vcsl,Chordophones/Composite Chordophones/Concert Harp,"^KSHarp_(?P<n>[A-G]#?[0-9])_(?P<v>mf|mp|p)[0-9]",6
+  strum,sus,vcsl,Chordophones/Composite Chordophones/Strumstick/Finger,"^Strumstick_Finger_Str[0-9]_Main_(?P<n>D2|F#2|A2|C#3|E3|G3|B3|D4|F#4|A4)_vl(?P<v>2)_rr1",4
+  vibes,sus,vcsl,Idiophones/Struck Idiophones/Vibraphone/Soft Mallets,"^Vibes_soft_(?P<n>[A-G]#?[0-9])_v(?P<v>2)_rr[0-9]_Main",6
+  marimba,sus,vcsl,Idiophones/Struck Idiophones/Marimba,"^Marimba_hit_Outrigger_(?P<n>[A-G]#?[0-9])_(?P<v>soft|loud)_01",3
+  glock,sus,vcsl,Idiophones/Struck Idiophones/Glockenspiel,"^glock_(?P<v>medium)_(?P<n>[A-G]#?[0-9])_0[0-9]",4
+  violins,sus,vsco,Strings/Violin Section/susVib,"^VlnEns_susVib_(?P<n>[A-G]#?[0-9])_v(?P<v>[12])",8
+  violins,spic,vsco,Strings/Violin Section/Spic,"^VlnEns_Spic_(?P<n>[A-G]#?[0-9])_v(?P<v>[12])_rr1",1.6
+  violins,pizz,vsco,Strings/Violin Section/Pizz,"^VlnEns_Pizz_(?P<n>[A-G]#?[0-9])_v(?P<v>[12])_rr1",2
+  violas,sus,vsco,Strings/Viola Section/susvib,"^ViolaEns_susvib_(?P<n>[A-G]#?[0-9])_v(?P<v>1)_1",8
+  violas,spic,vsco,Strings/Viola Section/spic,"^Violas_spic_(?P<n>[A-G]#?[0-9])_v(?P<v>[12])_rr1",1.6
+  violas,pizz,vsco,Strings/Viola Section/pizz,"^ViolaEns_pizz_(?P<n>[A-G]#?[0-9])_v(?P<v>[12])_rr1",2
+  cellos,sus,vsco,Strings/Cello Section/susvib,"^susvib_(?P<n>[A-G]#?[0-9])_v(?P<v>1)_1",8
+  cellos,spic,vsco,Strings/Cello Section/spic,"^spic_(?P<n>[A-G]#?[0-9])_v(?P<v>2)_RR1",1.6
+  cellos,pizz,vsco,Strings/Cello Section/pizzT,"^pizzT_(?P<n>[A-G]#?[0-9])_v(?P<v>2)_RR1",2.5
+  bass,sus,vsco,Strings/Solo Contrabass/SusVib,"^BKCtbss_SusVib_(?P<n>[A-G]#?[0-9])_v(?P<v>1)_rr1",7
+  bass,pizz,vsco,Strings/Solo Contrabass/Pizz,"^BKCtbss_Pizz_(?P<n>[A-G]#?[0-9])_v(?P<v>1)_rr1",3
+  flute,sus,vsco,Woodwinds/Flute/susvib,"^LDFlute_susvib_(?P<n>[A-G]#?[0-9])_v(?P<v>1)_1",6
+  clarinet,sus,vsco,Woodwinds/Clarinet/susLong,"^DCClar_susLong_(?P<n>[A-G]#?[0-9])_v(?P<v>2)_rr1",6
+  horn,sus,vsco,Brass/F Horn/sus,"^MOHorn_sus_(?P<n>[A-G]#?[0-9])_v(?P<v>3)_1",6
+  timpani,hit,vcsl,Membranophones/Struck Membranophones/Timpani 1/Hit,"^(?P<k>Timpani[1-5])_Hit_v(?P<v>[24])_rr1",5
+  bassdrum,hit,vcsl,Membranophones/Struck Membranophones/Bass Drum 2,"^(?P<k>bassdrum)_hit_(?P<v>mp|f)1?[.]",4
+  snare,hit,vcsl,"Membranophones/Struck Membranophones/Snare Drum, Modern 1","^(?P<k>Snare2_HitSN)_v(?P<v>[3579])_rr[12]",1.5
+  snare,rim,vcsl,"Membranophones/Struck Membranophones/Snare Drum, Modern 1","^(?P<k>Snare2_stick)_v(?P<v>1)_rr[12]",1
+  tom,hit,vcsl,Membranophones/Struck Membranophones/Tom 1/Mallet,"^(?P<k>TomH_HitM)_v(?P<v>[24])_rr[12]",2
+  conga,hit,vcsl,Membranophones/Struck Membranophones/Conga,"^(?P<k>Conga_HitN|Tumba_HitN)_v(?P<v>[23])_rr[12]",1.5
+  cajon,low,vcsl,Idiophones/Struck Idiophones/Cajon,"^(?P<k>Cajon_hit1)_(?P<v>mp|f)_rr[12]",1.2
+  cajon,high,vcsl,Idiophones/Struck Idiophones/Cajon,"^(?P<k>Cajon_hit3)_(?P<v>mp|f)_rr[12]",1.2
+  hihat,closed,vcsl,Idiophones/Struck Idiophones/Hi-Hat Cymbal,"^(?P<k>HiHat_HitC)_v(?P<v>[1-4])_rr[12]",0.8
+  hihat,open,vcsl,Idiophones/Struck Idiophones/Hi-Hat Cymbal,"^(?P<k>HiHat_HitO)_rr[12]",1.6
+  claps,hit,vcsl,Idiophones/Struck Idiophones/Claps,"^(?P<k>Clap)_rr[1-6]",1
+  shaker,down,vcsl,"Idiophones/Struck Idiophones/Shaker, Small","^(?P<k>Mid_ShakerHighFaster_Down)_rr[12]",0.6
+  shaker,up,vcsl,"Idiophones/Struck Idiophones/Shaker, Small","^(?P<k>Mid_ShakerHighFaster_Up)_rr[12]",0.6
+  tamb,hit,vcsl,Idiophones/Struck Idiophones/Tambourine 1,"^(?P<k>Tamb1_Hit)_v(?P<v>[12])_rr1",1.5
+  triangle,hit,vcsl,Idiophones/Struck Idiophones/Triangles,"^(?P<k>Triangle1_Hit)_v(?P<v>[12])_rr[12]",4
+  woodblock,hit,vcsl,Idiophones/Struck Idiophones/Woodblock,"^(?P<k>wood_click)_(?P<v>pp|f)_rr[12]",0.6
+  chimes,rise,vcsl,Idiophones/Struck Idiophones/Mark Trees/Legacy,"^(?P<k>windchimes_fastAsc1)",6
+  crash,hit,vcsl,Idiophones/Struck Idiophones/Clash Cymbals 1,"^(?P<k>cymbal_crash1)_(?P<v>mp|ff)[12]",6
+  cymbal,hit,vcsl,Idiophones/Struck Idiophones/Suspended Cymbal 1,"^(?P<k>susCymb1)_hit_(?P<v>mp|f)1",6
+  cymbal,swell2,vcsl,Idiophones/Struck Idiophones/Suspended Cymbal 1,"^(?P<k>susCymb1_cresc_2s)",7
+  cymbal,swell4,vcsl,Idiophones/Struck Idiophones/Suspended Cymbal 1,"^(?P<k>susCymb1_cresc_4s)",9
+  snare,roll,vcsl,"Membranophones/Struck Membranophones/Snare Drum, Modern 1","^(?P<k>Snare2_rollSN)_v(?P<v>4)_rr1",4

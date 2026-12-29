@@ -1,0 +1,13 @@
+title: "music report"
+video: "path or none"
+brief: "one sentence"
+assumptions[1]: "none"
+options[3]{option,style,melody,tempo,key,points,verdict,problems}:
+  1,warm,piano,83,"D major",100,PASS,none
+  2,warm,violins,83,"F major",100,PASS,none
+  3,warm,flute,83,"C major",100,PASS,none
+chosen: "option number, chosen by whom and when"
+delivered[2]: "wav","mp4"
+loudness: "-14 LUFS, peak -1 dBTP"
+credits[1]: "from the make report"
+not_heard: "The music was measured, not listened to, by the agent."

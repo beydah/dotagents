@@ -1,0 +1,11 @@
+title: "music brief for an end card: enters as speech stops, lands on the logo, rings out"
+style: warm
+seconds: 8.5
+hit: 5.6
+cuts[1]: 2.8
+seed: 1
+tries: 120
+use: "end card with logo, date and place; no speech"
+feeling: "warm, sincere, inviting"
+speech: none
+avoid: "drums, trailer hits"
