@@ -1,0 +1,9 @@
+title: "cleaning report"
+source: ""
+mode: natural
+measured[1]{speech_over_noise,hum_db,loudest_scene,quietest_scene,lufs}:
+  "","","","",""
+steps[1]{step,amount,consonants_db}:
+  "","",""
+words_after: "every word heard again: yes / no"
+heard_by_a_person: "no - measured only"

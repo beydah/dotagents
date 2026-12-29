@@ -1,0 +1,22 @@
+title: Lessons and what to change when the user says something
+words[12]{user_says,look_at,change}:
+  "it says it twice, it stutters","extra word or a word over 2.2 times its length","skip the doubled part, rebuild the word"
+  "it does not fit the mouth","check.py lips on the span","move the closures onto p b m; take a donor of another length"
+  "the mouth moves but nothing is said","pause in the sound while the mouth opens","a word that fits the lips instead of a pause"
+  "metallic, robotic","step 'background' in the report","natural mode or no cleaning; fewer stretched sounds"
+  "I hear a cut","weakest_join under 0.2, level or pitch step","next option; move the edge to a burst or into an s"
+  "sounds like someone else","voice check, pitch step over 5 semitones","donor closer in pitch"
+  "flat, no life","pitch line of the pieces","keep the original melody line; do not set one pitch"
+  "too quiet in one scene","scene levels in clean.py measure","level the scenes"
+  "background jumps","room sound of the gap","room span from the same scene"
+  "the accent is wrong","a foreign word","spell it as this speaker says it with --say"
+  "all good except here","-","patch only that span into the approved file"
+  "still wrong after two rounds","lips and sound disagree","say it openly and offer a new take of the scene"
+learned[9]: "Speech recognition that keeps writing a word you do not hear in the picture of the sound is right","Rendering approved places again changes them, even with the same settings: patch instead","An inserted extra vowel made a word worse; a longer own vowel and a clean s worked","6 dB noise reduction ate a weak l; 3-4 dB did not","A deleted word leaves a mouth that moves in silence","Stretching 'yo' over 0.13 s turned 'yollarinda' into another word: every timing change goes back through recognition","One recognition process at a time on a small computer; delete the old result before the new run","A stopped run can leave an old file that looks like a new result","Half a minute of speech usually holds every sound of a Turkish word somewhere"
+example[6]{word,was,donors,result}:
+  ünlü,ümlü,"bugün, dünyaca","ünlü, confidence 0.98"
+  canlı,çallı,"heyecanını, alanları","canlı, 1.00"
+  sokaklar,sokaklıaylar,tutkunları,"sokaklar, 0.99"
+  istediğinizde,isteisteiğiniz,"kendinizi, yerinde","istediğinizde, 0.97"
+  "yemyeşil yollarında",yemyeçili,"şehri, koleksiyonlarıyla","0.67 and 0.80"
+  gerçekten,derinlik,"sergi, şehri, istediğinizde, ben","0.98"

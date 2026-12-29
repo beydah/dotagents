@@ -1,0 +1,13 @@
+title: "voice card - one per voice, next to its reference clip"
+voice: ""
+kind: "own character / real person / paid voice"
+permission[1]{who,use,date,where}:
+  "","","",""
+clip: "ref.wav"
+clip_text: ""
+taken_from: ""
+measured[1]{seconds,speech_over_noise,longest_pause,lowest_confidence,pitch_hz}:
+  "","","","",""
+sounds_like[3]: "","",""
+said_wrong_before[1]{word,say_it_as}:
+  "",""

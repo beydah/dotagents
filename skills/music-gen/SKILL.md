@@ -5,7 +5,7 @@ description: Composes original music for videos, reels, adverts, films and end c
 
 # music-gen - original music in code, real instruments
 
-Siblings: `audio-gen` (sound effects, voice, final mix) and `video-gen` (picture). This skill owns the music.
+Siblings: `audio-gen` (sound effects, final mix), `voice-gen` (speech) and `video-gen` (picture). This skill owns the music.
 
 ## 0. Local override
 Read `LOCAL.md` next to this file; it wins on conflict (brand sound, loudness, output folder, approved sources).

@@ -1,0 +1,10 @@
+title: "repair by hand - splice.py repair spec.toon --out new.wav. Pieces fill the edit from left to right; free ones take the slack"
+source: "in.mp4"
+engine: auto
+edits[1]{id,start,end,room,fade,say}:
+  word1,10.5,10.735,10.885-10.97,8,ünlü
+pieces[4]{edit,from,to,length,hz,gain,fade,free}:
+  word1,3.012,3.047,0.045,281-279,"",9,""
+  word1,3.047,3.098,0.095,279-280,"",6,yes
+  word1,3.098,3.138,0.05,280-285,"",6,""
+  word1,gap,"",0.02,"","",6,yes

@@ -1,0 +1,19 @@
+title: What the checks say and where their limits come from
+checks[7]{check,pass,origin}:
+  words,"every expected word heard, nothing extra","check.py words"
+  doubtful,"no word under 0.6 confidence; none over 2.2 times the usual length per letter (words of four letters or more)","own trials: a 2.3 times stretched word hid a repeated syllable"
+  lips,"p, b and m within 45 ms of the closed lips after the scene's own delay","ITU-R BT.1359: sound 45 ms early or 125 ms late is noticed; per letter this is our reading"
+  voice,"worst 2 s window not below the speaker's own worst window minus 0.03","the limit comes from the recording itself"
+  outside,"difference outside the changed spans below -35 dB (AAC coding alone gives about -45)","own measurement"
+  picture,"same MD5 of the video stream","the picture is copied, never encoded"
+  loudness,"-14 LUFS, -1 dBTP or lower","social platforms"
+lips_how[5]: "The mouth is followed through turns with the eyes and the nose; opening = teeth and dark area between the lips","Closed = two or more frames under 0.27; one single frame can also be a round o or u","The scene delay is the usual distance between closed lips and p b m in the ORIGINAL sound; generated clips lag by 60-100 ms","Closed lips without p, b or m: look whether another sound (l, n) hides there","Lips moving while the sound pauses: do not delete a word, replace it with one that fits the mouth"
+validated[7]{what,result}:
+  "Mouth opening against 87 frames read by eye","correlation 0.91, all four closures on the same frames"
+  "Lips: a version the user rejected (does not fit the mouth) and the one approved after it","rejected: m 114 ms early, found; approved: all within 35 ms"
+  "Letter times against 12 cuts made by hand","half of them within 9 ms, worst 50 ms"
+  "Automatic repair of four wrong words in a raw recording (45 s), 11 options","first planner 7 of 12 right, after the rules in repair-rules.toon 11 of 11; confidence 0.66-0.96"
+  "Natural cleaning of a finished clip (outdoor noise 19 dB under the voice)","noise 3.8 dB softer, s t and sh 0.5 dB, same words heard scene by scene"
+  "Voice check","repaired recording 0.81 on average (limit 0.70), another person 0.06"
+  "Donors against repairs made by hand","same source sounds chosen for four of four words"
+honesty: "Nothing here is heard. Say: measured, not listened to. The user's ear decides."

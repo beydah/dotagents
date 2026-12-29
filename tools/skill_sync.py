@@ -43,7 +43,7 @@ from pathlib import Path
 CANONICAL_SKILLS = (
     "plan-loop", "welcome", "goodbye", "sup", "content-loop", "search-audit",
     "site-check-up", "ui-optimization", "artifact-gen", "diagram-gen", "image-gen",
-    "video-gen", "audio-gen", "music-gen", "ops-triage", "wp-live-change",
+    "video-gen", "audio-gen", "music-gen", "voice-gen", "ops-triage", "wp-live-change",
     "security-audit", "code-review", "debug-and-verify", "context-guard", "release-gate",
     "blender-gen", "codebase-rea", "web-research", "browser-qa", "cli-wrap",
     "canva-gen",

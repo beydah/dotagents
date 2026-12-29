@@ -1,0 +1,25 @@
+title: Showing a voice to another model
+status: "How new sentences are spoken in a known voice (video model, local model, paid service) is a decision of the user; this skill prepares the clip and the text."
+clip[8]{rule,value}:
+  length,"6-15 s; some models cut at 6 or 10 s, so the best speech comes first"
+  content,"one or two whole sentences, calm and typical, in the language that will be spoken"
+  pauses,"none longer than 0.6 s inside"
+  background,"speech at least 20 dB over it, 25 is better; no music, no second voice"
+  edges,"cut in a pause, 12 ms fades, 0.3 s silence at the end, so nothing leaks into the new speech"
+  cleaning,"none if the clip is clean: cleaners change the voice"
+  text,"exact words next to the sound; a wrong text gives leaked or missing words"
+  repaired_words,"never inside the reference"
+prompt_for_video_models[6]: "Say which attachment is which, in order, and that the audio gives only the voice, never its words","The sentence once, in quotes, with 'once, word for word'; numbers written as words","Sound notes only for words that failed before, for example hayd par-kin; add 'never spoken separately'","Lips closed before the first and after the last word, so the clip can be cut","No tempo words: the length of the clip and a small action after the sentence set the pace","Always say: no subtitles, no music, no footstep sounds"
+new_sentence_models[6]{model,turkish,licence,here}:
+  "Chatterbox Multilingual","yes; users report wrong ı ö ü ş ğ","MIT, watermark","3.2 GB, CPU speed unknown, own environment"
+  "Chatterbox voice conversion","not confirmed","MIT, watermark","1.1 GB; keeps the timing of a spoken guide, the best candidate for repairs"
+  VoxCPM2,yes,Apache-2.0,"5 GB, needs a graphics card"
+  "GPT-SoVITS, IndexTTS, CosyVoice (stock)",no,"MIT / own / Apache-2.0","not for Turkish"
+  "Seed-VC","not confirmed",GPL-3.0,"archived"
+  "Hosted services","check the list","paid, account of the user","keys and payment stay with the user"
+gates_for_generated_speech[5]: "Seconds per letter far from the speaker: reject before anything else","All words heard, no reference words leaked","Look at the last 0.3 s: whooshing or a cut word","Several takes, keep the seed, make only the failed sentence again","Voice check against the speaker, then the user's ear"
+consent[4]{case,rule}:
+  "Own invented character",free
+  "Real person","written permission for changing or making words: who, what use, date, kept in the job folder. A spoken yes can be faked"
+  "Famous or unknown voice",never
+  "Published result","label generated speech where the law or the platform asks (EU AI Act Art. 50 since 2026-08-02; Turkey: advertising rule, see LOCAL.md); keep watermarks"

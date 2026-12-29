@@ -1,0 +1,14 @@
+title: "voice brief - copy to the run folder, answer the five questions, then: voice_gen.py fix brief.toon --out run --listen"
+answers[5]{question,answer}:
+  "Which recording, and what is wrong in it?",""
+  "Exact words that must be heard",""
+  "Whose voice, and may its words be changed?",""
+  "How clean: natural or studio?",natural
+  "How delivered: options to choose from, or one version?","three options, then one MP4 at -14 LUFS"
+source: "in.mp4"
+words: words.json
+letters: letters.json
+engine: auto
+cuts[2]: 6.583,13.25
+edits[1]{id,start,end,say}:
+  word1,10.495,10.74,ünlü

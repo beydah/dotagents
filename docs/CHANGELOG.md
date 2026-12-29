@@ -7,6 +7,12 @@ All notable changes to dotagents are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `voice-gen` skill (28th): repairs wrong or doubled words with the speaker's own sounds. Letter times come from a small model
+  trained on the recording itself (no download; half of the times within 9 ms of cuts made by hand), a planner finds donor syllables
+  and builds three options per place, speech recognition ranks them, and a page shows them next to the old sound. Its own pitch and
+  length tool keeps every sample outside the edit identical. `check.py lips` follows the mouth through head turns and says how
+  many ms p, b and m miss the closed lips; `check.py voice` compares with the speaker's own windows. `clean.py` removes hum, rumble
+  and noise by a bounded amount and levels scenes. `voice_gen.py reference` cuts the best clip to show another model a voice.
 - `music-gen` skill (27th): original music in code played by real instruments. A pinned selection of CC0 recordings (VSCO 2 CE and
   VCSL, 43 articulations, downloaded only after a yes) goes through a composer (12 styles, phrase harmony with cadences, voice
   leading by shortest path, one developed motif, energy table, an ending that lands on a chosen picture moment), a performer

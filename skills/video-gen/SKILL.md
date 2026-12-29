@@ -7,7 +7,8 @@ version: 10
 # video-gen
 
 One entry point for short video, three modes. Old names `videogen`, `motion-loop` and `video-edit` route here.
-Siblings: `music-gen` owns all music, `audio-gen` owns sound effects and the final mix. Keep both installed next to this skill.
+Siblings: `music-gen` owns all music, `audio-gen` owns sound effects and the final mix, `voice-gen` repairs and cleans speech
+(a generated clip that says a word wrong rarely needs a new take). Keep them installed next to this skill.
 
 | Call | Use when | Output |
 |---|---|---|

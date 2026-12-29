@@ -3,7 +3,7 @@ version: 2
 description: "Edit real recorded footage into a delivery-ready social clip with skill `video-gen` in edit mode: analysis, transcript, approved cut list, vertical reframe, burned-in captions, loudness and a QA gate."
 trigger: "The user hands over raw footage and says \"edit this video\", \"cut a reel from this\", \"add captions\" or \"make it vertical\"."
 est_time: 45-120 min per clip
-skills[3]: video-gen,audio-gen,music-gen
+skills[4]: video-gen,audio-gen,music-gen,voice-gen
 tools: []
 roles[2]: 05_video-producer,02_content-editor
 note: Run commands from the kit root (flow_run.py uses it as the working directory); in a consumer project prefix paths with `.agents/`. `<work>` is `skills/video-gen/outputs/<YYYY-MM-DD>_<slug>/`; the raw footage is never modified.
@@ -30,7 +30,8 @@ steps[13]{id,kind,auto,text,run}:
   s11,script,false,Normalize loudness to -14 LUFS and -1 dBTP (first `duck` a music bed from skill `music-gen` under the speech if one is used).,python skills/video-gen/scripts/edit_footage.py loudnorm --input <work>/clip_subbed.mp4 --output <work>/final.mp4 --target -14 --tp -1 --json
   s12,script,true,"Run the QA gate on size, fps, pixel format, audio, loudness and true peak.",python skills/video-gen/scripts/edit_footage.py qa --input <work>/final.mp4 --size 1080x1920 --lufs -14 --json
   s13,script,true,Extract eight evenly spaced frames as a contact sheet and review captions and framing by eye.,python skills/video-gen/scripts/edit_footage.py frames <work>/final.mp4 --out <work>/qa --count 8 --json
-failure[4]:
+failure[5]:
+  - "A word is spoken wrong or a sentence is noisy: repair or clean it with skill `voice-gen` before step s8, so the captions follow the right words."
   - "Transcription model missing: ask before downloading it; without consent, caption from a user-supplied script."
   - "Coverage check fails: fix the karaoke spec or offset and rebuild the captions before burning."
   - "QA gate fails on loudness or size: re-run `loudnorm` or `concat` with the right target; never ship a failing file."

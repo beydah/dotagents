@@ -1,0 +1,15 @@
+title: "voice report"
+job: ""
+date: ""
+places[1]{id,at,was,now,made_of,option}:
+  "","","","","",""
+checks[7]{check,result}:
+  "words heard again",""
+  "nothing extra",""
+  "lips on p b m",""
+  "same voice",""
+  "rest of the sound unchanged",""
+  "picture unchanged",""
+  "loudness and peak",""
+limits[1]: "Measured, not heard. The choice is made by ear, by the user."
+waiting_for: ""

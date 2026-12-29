@@ -1,0 +1,20 @@
+title: Cleaning speech without hurting it
+principles[7]{rule,why}:
+  "Measure first; a clean recording stays untouched","cleaners damage clean input: words and voice colour get lost"
+  "natural is the default: at most 4 dB softer","the picture shows a street or a park, so the place must be heard"
+  "studio (at most 12 dB) only when asked","strong removal sounds metallic and does not match the picture"
+  "A fixed share of the original always stays","it hides artefacts and keeps the room sound equal in every gap"
+  "Compare 4-9 kHz before and after","s, t and sh go first; more than 1.5 dB lost makes the step weaker"
+  "Transcribe again after cleaning","enhancers can turn words into non-words"
+  "Judge in the finished mix, with music","alone, every small noise seems bigger than it is"
+steps[6]{step,when,how}:
+  hum,"two harmonics of 50 or 60 Hz stand more than 6 dB out","narrow notches"
+  rumble,"energy under the voice","high-pass below the speaker's own pitch, at most 80 Hz"
+  background,"less than 38 dB under the speech","DPDFNet 48 kHz when installed, else a filter from the quiet frames; bounded"
+  scenes,"speech levels of scenes differ","at most 4 dB toward the middle scene, 20 ms ramps at the cuts"
+  loudness,"asked for a finished file","-14 LUFS, peak -1.5 dBTP, look-ahead limiter; leave it to audio-gen when music or effects follow"
+  clicks,"single clicks only","repair by hand at that place; a click remover over the whole file eats b and p"
+numbers_not_to_trust[3]{score,problem}:
+  "DNSMOS speech and overall","went against human ratings (-0.8) in a 2025 restoration challenge"
+  "One similarity value","did not separate good from wrong-voice takes; compare with the speaker's own windows"
+  "PESQ, STOI alone","can move in opposite directions"

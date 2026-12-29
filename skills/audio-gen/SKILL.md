@@ -1,11 +1,12 @@
 ---
 name: audio-gen
-description: Makes sound effects in code and builds the final sound of a video - 26 layered effects (whoosh, riser, impact, tock, click, typing, page, bell, chime, success and more), each placed on the exact frame, never twice the same, in the key of the music. Cleans and levels speech, lowers the music under it, checks that every effect can be heard, sets the loudness (-14 LUFS for social video) and adds the sound to an MP4 without re-encoding the picture. Use for "audio-gen", "audiogen", "sound effects", "SFX", "ses efekti", "geçiş sesi", "seslendirme altına müzik", "ducking", "fix the sound mix", "ses karıştır", "ses seviyesini ayarla", or the sound step of video-gen. Not for composing music, jingles or beds, finding a bpm or cutting music loops (music-gen), nor for picture or footage editing (video-gen). A project LOCAL.md overrides this file.
+description: Makes sound effects in code and builds the final sound of a video - 26 layered effects (whoosh, riser, impact, tock, click, typing, page, bell, chime, success and more), each placed on the exact frame, never twice the same, in the key of the music. Cleans and levels speech, lowers the music under it, checks that every effect can be heard, sets the loudness (-14 LUFS for social video) and adds the sound to an MP4 without re-encoding the picture. Use for "audio-gen", "audiogen", "sound effects", "SFX", "ses efekti", "geçiş sesi", "seslendirme altına müzik", "ducking", "fix the sound mix", "ses karıştır", "ses seviyesini ayarla", or the sound step of video-gen. Not for composing music, jingles or beds, finding a bpm or cutting music loops (music-gen), repairing wrong words or cleaning a noisy voice (voice-gen), nor for picture or footage editing (video-gen). A project LOCAL.md overrides this file.
 ---
 
 # audio-gen - sound effects and the final mix
 
-Siblings: `music-gen` (all music; also holds the shared loudness meter, keep it installed next to this skill) and `video-gen` (picture).
+Siblings: `music-gen` (all music; also holds the shared loudness meter, keep it installed next to this skill), `voice-gen` (wrong words,
+noisy speech, voice reference: go there first, then mix here) and `video-gen` (picture).
 
 ## 0. Local override
 Read `LOCAL.md` next to this file; it wins on conflict (loudness, output folder, sounds the owner dislikes).
