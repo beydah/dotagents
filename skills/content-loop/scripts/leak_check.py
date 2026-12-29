@@ -66,6 +66,8 @@ def selftest():
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes default to the ANSI code page
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--file", action="append")
     p.add_argument("--json", action="store_true")

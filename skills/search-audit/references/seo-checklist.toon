@@ -14,7 +14,7 @@ sections[11]{id,level,heading}:
   phase-2a-homepage-fetch-and,3,"Phase 2a: Homepage fetch and site discovery"
   phase-2b-crawl-key-pages,3,"Phase 2b: Crawl key pages"
   phase-2c-handling-inaccessible-sites,3,"Phase 2c: Handling inaccessible sites"
-items[72]{section,kind,text}:
+items[74]{section,kind,text}:
   intro,p,"Signals for `search-audit` Step 3. Check each against fetched pages; never flag something as missing until the crawl confirms it. Status values: Good / Needs Attention / Missing."
   crawl-and-index,li,"`robots.txt` present, no accidental `Disallow: /`, sitemap URL declared."
   crawl-and-index,li,"`sitemap.xml` lists canonical, indexable, 200-status URLs only; lastmod honest."
@@ -59,6 +59,8 @@ items[72]{section,kind,text}:
   scoring-hints-1-10,li,"https://developers.google.com/search/updates"
   scoring-hints-1-10,li,"https://developers.google.com/search/docs/appearance/ai-features"
   scoring-hints-1-10,li,"https://www.indexnow.org/documentation"
+  crawl-procedure,p,"Traffic drop: before naming a cause, (1) take the confirmed ranking updates and dates from status.search.google.com, (2) export Search Console clicks and impressions by page, (3) group the pages by section (first path segment) and compare full weeks with the same weekdays before the update and in the previous year, (4) report which sections fell and which held. Overlap in time is not proof: list season, broken URLs and tracking changes beside it. Set apart falls with stable position and impressions (fewer clicks per view, often AI answers) from falls in impressions or position."
+  crawl-procedure,p,"Empty and thin pages: run scripts/sitemap_check.py --thin 5 (random pages per section, template removed). A section where most samples are under about 100 own words is one finding, not many. Options are fill, noindex until filled, merge or remove; the site owner decides."
   phase-2a-homepage-fetch-and,p,"Fetch the provided URL first. Prompt: \"Return the complete raw HTML of this page including all meta tags, schema markup, heading structure, link elements, navigation menus, and body content.\""
   phase-2a-homepage-fetch-and,p,"From this response, extract the full site structure:"
   phase-2a-homepage-fetch-and,li,"**Navigation links**: Parse all links in `<nav>`, header, and footer elements"

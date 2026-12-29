@@ -118,10 +118,10 @@ Tests: `python -m pytest skills/search-audit/tests -q` (from the kit root).
 
 | Script | Use |
 |---|---|
-| `scripts/fetch_head.py --source URL-or-file` | title, meta, canonical, hreflang, Open Graph, H1 |
+| `scripts/fetch_head.py --source URL-or-file [--baseline before.json]` | title, meta, canonical, hreflang, Open Graph, H1; what drifted since an earlier run |
 | `scripts/robots_check.py --source URL-or-file` | robots.txt groups, sitemaps, AI bot allow/block |
-| `scripts/sitemap_check.py --source URL-or-file [--probe N]` | sitemap validity, duplicates, lastmod |
+| `scripts/sitemap_check.py --source URL-or-file [--probe N] [--thin N]` | sitemap validity, duplicates, lastmod; sections full of empty or thin pages |
 | `scripts/jsonld_extract.py --source URL-or-file` | extract and sanity-check JSON-LD |
-| `scripts/score_report.py --findings F.toon [--write]` | scores from a findings file (`.toon`, `.json` accepted) |
+| `scripts/score_report.py --findings F.toon [--base old.toon] [--write]` | scores from a findings file (`.toon`, `.json` accepted); regression against an earlier audit |
 
 TOON support comes from the sibling `welcome` skill (`welcome/scripts/_toon.py`); keep it synced.

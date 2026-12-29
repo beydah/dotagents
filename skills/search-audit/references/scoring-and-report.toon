@@ -44,8 +44,8 @@ items[108]{section,kind,text}:
   how-to-derive-a-score,ol,Convert the weighted share to 1-10 and round.
   how-to-derive-a-score,ol,"Quick audit: homepage plus up to 6 pages; say that scores are provisional."
   how-to-derive-a-score,ol,"Cap the score when a signal cannot be assessed (performance, backlinks) and list it under \"Not assessed, tool needed\" instead of guessing."
-  finding-record,code,Signal | Finding (quote or URL evidence) | Status | Dimension | Effort | Impact
-  finding-record,p,Every finding references a page actually fetched; quote real text.
+  finding-record,code,Signal | Finding (quote or URL evidence) | Status | Dimension | Basis | Effort | Impact
+  finding-record,p,"Every finding references a page actually fetched; quote real text. Basis is fact (read on the page), measured (own data, with date range) or estimate (inference or outside study); an estimate is reported but never lowers a score. Compare with the previous audit through score_report.py --base."
   priority-matrix,table-head,Priority | Rule
   priority-matrix,row,"Critical | Blocks indexing or crawling, wrong noindex/canonical, site-wide failure"
   priority-matrix,row,"High | High impact, moderate effort: missing titles/H1, thin key pages, no entity signals"

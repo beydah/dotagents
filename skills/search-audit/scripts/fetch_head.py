@@ -4,10 +4,13 @@
 Reports title, meta description, robots meta, canonical, html lang, hreflang
 alternates, Open Graph tags, viewport and H1 count, with length and presence
 checks. The network is used only when the source is an http(s) URL. Read-only.
+With --baseline FILE (JSON saved from an earlier run) it reports what drifted:
+a new noindex, a moved canonical, a changed title, H1 count or lost hreflang.
 
 Usage:
   python fetch_head.py --source https://example.com/ --json
   python fetch_head.py --source page.html --json
+  python fetch_head.py --source https://example.com/ --baseline before.json --json
   python fetch_head.py --selftest --json
 """
 import argparse
@@ -107,6 +110,29 @@ def analyze(html):
     }
 
 
+def drift(before, now):
+    """Changes since the baseline, most harmful first."""
+    out = []
+
+    def add(severity, field, old, new):
+        out.append({"severity": severity, "field": field, "before": old, "now": new})
+
+    blocked = [("noindex" in (x.get("robots_meta") or "").lower()) for x in (before, now)]
+    if blocked[0] != blocked[1]:
+        add("critical" if blocked[1] else "info", "noindex", blocked[0], blocked[1])
+    if before.get("canonical") != now.get("canonical"):
+        add("critical" if before.get("canonical") else "info", "canonical", before.get("canonical"), now.get("canonical"))
+    for field, severity in (("title", "warning"), ("h1_count", "warning"), ("lang", "warning"),
+                            ("meta_description", "info")):
+        if before.get(field) != now.get(field):
+            add("critical" if field == "title" and not now.get(field) else severity, field, before.get(field), now.get(field))
+    lost = {h["hreflang"] for h in before.get("hreflang") or []} - {h["hreflang"] for h in now.get("hreflang") or []}
+    if lost:
+        add("warning", "hreflang", sorted(lost), "missing")
+    order = ("critical", "warning", "info")
+    return sorted(out, key=lambda d: order.index(d["severity"]))
+
+
 SAMPLE = """<!doctype html><html lang="en"><head><title>Example page title</title>
 <meta name="description" content="A short description."><meta name="viewport" content="width=device-width">
 <link rel="canonical" href="https://example.com/"><link rel="alternate" hreflang="de" href="https://example.com/de/">
@@ -120,12 +146,19 @@ def selftest():
         res = analyze(load(str(f)))
         assert res["status"] == "ok" and res["hreflang"][0]["hreflang"] == "de", res
         assert analyze("<html><body></body></html>")["status"] == "fail"
+        assert drift(res, res) == []
+        moved = analyze(SAMPLE.replace("example.com/\"><link", "example.com/other\"><link").replace(
+            "<meta name=\"viewport\"", "<meta name=\"robots\" content=\"noindex\"><meta name=\"viewport\""))
+        assert [d["field"] for d in drift(res, moved)] == ["noindex", "canonical"], drift(res, moved)
     return {"status": "ok", "selftest": "fetch_head"}
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes default to the ANSI code page
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--source", help="http(s) URL or local HTML file")
+    p.add_argument("--baseline", help="JSON output of an earlier run to compare with")
     p.add_argument("--timeout", type=int, default=15)
     p.add_argument("--json", action="store_true")
     p.add_argument("--selftest", action="store_true")
@@ -138,6 +171,13 @@ def main(argv=None):
         try:
             result = analyze(load(a.source, a.timeout))
             result["source"] = a.source
+            if a.baseline:
+                result["drift"] = drift(json.loads(Path(a.baseline).read_text(encoding="utf-8")), result)
+                worst = {d["severity"] for d in result["drift"]}
+                if "critical" in worst:
+                    result["status"] = "fail"
+                elif "warning" in worst and result["status"] == "ok":
+                    result["status"] = "warn"
         except Exception as e:  # network or file errors
             result = {"status": "fail", "error": f"{type(e).__name__}: {e}"}
     print(json.dumps(result, indent=2, ensure_ascii=False))

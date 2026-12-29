@@ -89,6 +89,8 @@ def selftest():
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes default to the ANSI code page
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--title")
     p.add_argument("--keyword", action="append", help="repeat up to 5 times (key1..key5)")

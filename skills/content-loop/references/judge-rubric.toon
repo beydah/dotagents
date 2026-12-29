@@ -20,11 +20,11 @@ anchors[4]{range,meaning}:
   <70,"Several defects, or an unsourced/leaked fact (TRUST)"
 checklist[14]{n,question,dimension}:
   1,"Keywords from the page's own topic; key1 in title, meta, first paragraph and one H2; no clash with another page?",SEO
-  2,Each H2's first paragraph gives a self-contained direct answer?,AEO
+  2,Each H2's first paragraph gives a self-contained direct answer and states the actual value when the source has it?,AEO/GEO
   3,"FAQ answers 40-60 words, answer-first, topic-bearing, identical to FAQPage JSON-LD?",AEO/SEO
   4,"Sections open with a concrete entity name, not This/It?",GEO
   5,At least one extractable list or table?,GEO
-  6,Claim -> source table complete; unsourced facts removed or flagged?,TRUST
+  6,"Claim -> source table complete; unsourced facts removed or flagged; every number keeps its condition (from, per week, excluding, age, valid until)?",TRUST
   7,"Any leak, placeholder, vague attribution, source parenthesis, invented contact, template reference, AggregateRating?",TRUST
   8,"Any past year in title/meta, single-entity example, exact duration, stale price/campaign?",TRUST
   9,"Any off-topic cross-sell, filler, fake urgency, clickbait?",FISHING

@@ -41,3 +41,14 @@ def test_duplicates_flagged(tmp_path):
     f.write_text(SITEMAP.replace("/b<", "/<"), encoding="utf-8")
     code, out = run("--source", str(f))
     assert "duplicate_urls" in out["issues"]
+
+
+def test_thin_section_is_found():
+    sys.path.insert(0, str(SCRIPT.parent))
+    import sitemap_check as sc
+    menu = "<ul><li>Home</li><li>Contact us</li></ul>"
+    pages = [("guide", f"/guide/{i}", f"{menu}<h1>City {i}</h1><script>var a = 1</script>") for i in range(4)]
+    pages += [("news", f"/news/{i}", f"{menu}<h1>Item {i}</h1><p>{'word ' * 150}</p>") for i in range(4)]
+    rows = {r["section"]: r for r in sc.thin(pages)}
+    assert rows["guide"]["thin"] == 4 and rows["guide"]["median_own_words"] == 2
+    assert rows["news"]["thin"] == 0

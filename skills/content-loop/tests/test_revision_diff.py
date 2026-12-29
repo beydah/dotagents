@@ -29,3 +29,14 @@ def test_detects_added_heading(tmp_path):
 def test_missing_files_fail(tmp_path):
     rc, out = run("revision_diff.py", "--old", str(tmp_path / "x"), "--new", str(tmp_path / "y"))
     assert rc == 1 and out["status"] == "fail"
+
+
+def test_facts_finds_unsourced_number_and_lost_condition(tmp_path):
+    a, extra, b = tmp_path / "a.md", tmp_path / "extra.md", tmp_path / "b.md"
+    a.write_text("Kurs \u00fccreti haftal\u0131k 250 EUR'dan ba\u015flar, kay\u0131t \u00fccreti hari\u00e7. S\u0131n\u0131f en fazla 12 ki\u015fidir.\n", encoding="utf-8")
+    extra.write_text("Okulda 14 s\u0131n\u0131f vard\u0131r.\n", encoding="utf-8")
+    b.write_text("Kurs \u00fccreti 250 EUR'dur. S\u0131n\u0131f en fazla 12 ki\u015fidir. Okulda 14 s\u0131n\u0131f ve 30 \u00f6\u011fretmen vard\u0131r.\n", encoding="utf-8")
+    rc, out = run("revision_diff.py", "--old", str(a), str(extra), "--new", str(b), "--facts")
+    assert rc == 0 and out["status"] == "warn"
+    assert [x["number"] for x in out["unsourced_numbers"]] == ["30"]
+    assert out["conditions_lost"][0]["number"] == "250" and "per_week" in out["conditions_lost"][0]["missing"]

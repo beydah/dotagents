@@ -3,7 +3,7 @@ source_fidelity[4]:
   - "No fact absent from the source (raw text, official site, brief): number, fee, date, location, programme name, duration, capacity, accreditation, campus, contact data"
   - The judge extracts every fact into a claim -> source table; an unsourced claim is deleted or flagged 'to verify' for the editor; the writer never verifies its own draft
   - "Unsourced generalisations ('some schools', 'often') are forbidden"
-  - "Numbers are copied exactly: not rounded, not softened to 'many'"
+  - "Numbers are copied exactly: not rounded, not softened to 'many'; the condition stays with the number (from, at least, up to, per week, excluding, age limit, valid until): scripts/revision_diff.py --facts"
 targets[14]{id,metric,target,type,note}:
   total-words,Total words (body + FAQ),1000-2000,warning,short content 500-750 accepted with reason
   h2,H2 count,"5",warning,""
@@ -17,7 +17,7 @@ targets[14]{id,metric,target,type,note}:
   long-sentences,Sentences > 20 words,< 25%,warning,scripts/readability_score.py
   section-length,Paragraph / section without subheading,<= 150 / <= 300 words,warning,""
   same-start,Same first word in consecutive sentences,max 2,warning,headings included
-  keyword-counts,key1/key2/key3/key4/key5 occurrences,10/9/8/7/6 (+-1),warning,scripts/keyword_density.py
+  keyword-counts,key1/key2/key3/key4/key5 occurrences,10/9/8/7/6 (+-1),warning,"scripts/keyword_density.py; house habit without outside evidence, never add a sentence to reach it"
   schema,Schema types,"BreadcrumbList, Organization, Service, WebSite, FAQPage",blocking,missing type blocks
 targets_note: "Structure and length targets are never forced: if content is naturally short the writer states why and the judge may accept it. No filler to hit a number."
 keyword_model[7]:
@@ -56,7 +56,7 @@ reader_tone[8]:
   - "Natural language: no half or verbless sentences, calques, personified institutions, rare official words, em dash"
   - "Year policy: a year appears only with a dated sourced fact; year-bound info sits in one year-titled section; no past year in title/meta; no fake-freshness year"
   - "No single example, no exact duration in general text; give ranges"
-  - "Answer first: first paragraph is a 25-80 word plain answer carrying key1; each H2 opens with a self-contained direct answer"
+  - "Answer first: first paragraph is a 25-80 word plain answer carrying key1; each H2 opens with a self-contained direct answer; when the source has the figure, name or date the question asks for, that value stands in the answer itself (a section that talks around a known value fails)"
   - An abbreviation in the title is spelled out at its first body occurrence
   - "CTA invites doing it together, gives no homework, is page-specific, comes after the FAQ and links to the contact page"
 links_templates[7]:
