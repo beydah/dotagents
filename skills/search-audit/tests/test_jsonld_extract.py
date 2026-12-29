@@ -37,3 +37,15 @@ def test_broken_jsonld_fails(tmp_path):
     f.write_text('<script type="application/ld+json">{bad</script>', encoding="utf-8")
     code, out = run("--source", str(f))
     assert out["status"] == "fail" and code == 1
+
+
+def test_visible_finds_hidden_answer_wrong_date_and_second_faq(tmp_path):
+    block = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","dateModified":"2026-05-02",'
+             '"mainEntity":[{"@type":"Question","name":"Vize gerekir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet, gerekir."}}]}</script>')
+    good, bad = tmp_path / "good.html", tmp_path / "bad.html"
+    good.write_text(block + "<h3>Vize gerekir mi?</h3><p>Evet,&nbsp;gerekir.</p><p>Son g\u00fcncelleme: 2 May\u0131s 2026</p>", encoding="utf-8")
+    bad.write_text(block * 2 + "<h3>Vize gerekir mi?</h3><p>Hay\u0131r.</p><p>Son g\u00fcncelleme: 1 Nisan 2026</p>", encoding="utf-8")
+    assert run("--source", str(good), "--visible")[1]["visible"] == []
+    out = run("--source", str(bad), "--visible")[1]
+    assert out["status"] == "warn"
+    assert {x["issue"] for x in out["visible"]} == {"faq_answer_not_visible", "date_mismatch", "duplicate_type"}

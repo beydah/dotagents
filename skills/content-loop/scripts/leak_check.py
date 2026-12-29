@@ -3,13 +3,19 @@
 
 Detects unreplaced placeholders, TODO/FIXME markers, lorem ipsum, prompt or
 assistant phrasing, tool names, local hosts and paths, and credential-looking
-strings. Any hit gives status fail. Read-only.
+strings. Any hit gives status fail. Read-only unless --write is given.
+--lock FILE records what the judge approved: the SHA-256 of every --file (draft,
+judge report, claim table). --verify FILE fails when one of them changed later,
+so a draft edited after its score is not published by mistake.
 
 Usage:
   python leak_check.py --file draft.md [--file other.md] --json
+  python leak_check.py --file draft.md --file judge.toon --lock lock.json --write --json
+  python leak_check.py --verify lock.json --json
   python leak_check.py --selftest --json
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -53,6 +59,27 @@ def run(files):
     return {"status": "fail" if total else "ok", "total_hits": total, "files": report}
 
 
+def digest(path):
+    """Line endings are ignored: git may change them without changing the text."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def lock(files, target, write=False):
+    missing = [f for f in files if not Path(f).is_file()]
+    if missing or len(files) < 2:
+        return {"status": "fail", "error": f"not found: {missing}" if missing else "lock needs the draft and its judge report"}
+    data = {"files": {Path(f).as_posix(): digest(f) for f in files}}
+    if write:
+        Path(target).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return {"status": "ok", "lock": str(target), "written": write, **data}
+
+
+def verify(target):
+    files = json.loads(Path(target).read_text(encoding="utf-8"))["files"]
+    state = {f: "missing" if not Path(f).is_file() else ("same" if digest(f) == h else "changed") for f, h in files.items()}
+    return {"status": "ok" if files and set(state.values()) == {"same"} else "fail", "lock": str(target), "files": state}
+
+
 def selftest():
     dirty = "Intro text.\nTODO fix this\nVisit http://localhost:3000/x\nname: {{title}}\nAs an AI model I cannot."
     hits = scan_text(dirty)
@@ -62,6 +89,14 @@ def selftest():
         clean = Path(tmp) / "clean.md"
         clean.write_text("A clean paragraph about gardens.\n", encoding="utf-8")
         assert run([str(clean)])["status"] == "ok"
+        report, target = Path(tmp) / "judge.toon", Path(tmp) / "lock.json"
+        report.write_text("seo: 90\n", encoding="utf-8")
+        assert lock([str(clean)], target)["status"] == "fail"
+        assert lock([str(clean), str(report)], target, True)["status"] == "ok" and verify(target)["status"] == "ok"
+        clean.write_bytes(clean.read_bytes().replace(b"\r\n", b"\n"))
+        assert verify(target)["status"] == "ok"
+        clean.write_text("Edited after the score.\n", encoding="utf-8")
+        assert verify(target)["status"] == "fail"
     return {"status": "ok", "selftest": "leak_check"}
 
 
@@ -70,11 +105,21 @@ def main(argv=None):
         sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes default to the ANSI code page
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--file", action="append")
+    p.add_argument("--lock", help="record the approved versions of all --file paths here (with --write)")
+    p.add_argument("--verify", help="lock file to check before publishing")
+    p.add_argument("--write", action="store_true")
     p.add_argument("--json", action="store_true")
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args(argv)
     if a.selftest:
         result = selftest()
+    elif a.verify:
+        try:
+            result = verify(a.verify)
+        except (OSError, ValueError, KeyError) as e:
+            result = {"status": "fail", "error": f"unreadable lock: {e}"}
+    elif a.lock and a.file:
+        result = lock(a.file, a.lock, a.write)
     elif not a.file:
         result = {"status": "fail", "error": "at least one --file is required"}
     else:

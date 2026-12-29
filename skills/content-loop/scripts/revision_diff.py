@@ -6,15 +6,22 @@ added/removed and a short unified diff. Status warn when similarity is very
 low (a rewrite rather than a revision) or links/headings were dropped.
 With --facts the files are read as source and draft: every number in the draft
 must exist in the source, and a number must keep the condition it had there
-("from", "per week", "excluding", an age limit). Read-only.
+("from", "per week", "excluding", an age limit).
+With --claims FILE (JSON list) the draft is checked against its claim table:
+every claim needs a source, an address, a reading date and a scope, no claim may
+be unsupported or read too long ago, and every number in the draft must appear
+in a claim. Read-only.
 
 Usage:
   python revision_diff.py --old v1.md --new v2.md [--min-similarity 0.4] --json
   python revision_diff.py --old source.md official-page.txt --new draft.md --facts --json
+  python revision_diff.py --claims claims.json --new draft.md --max-age-days 60 --json
   python revision_diff.py --selftest --json
 """
 import argparse
+import datetime
 import difflib
+import html
 import json
 import re
 import sys
@@ -63,6 +70,45 @@ def facts(source, draft):
                 lost.append({"number": n, "missing": sorted(needed - conds), "sentence": sentence})
     return {"status": "warn" if unsourced or lost else "ok", "numbers_in_draft": len(new),
             "unsourced_numbers": unsourced, "conditions_lost": lost}
+
+
+# claim fields and their accepted names (English, Turkish)
+FIELDS = {"claim": ("claim", "iddia"), "source": ("source", "kaynak"), "url": ("url", "adres"), "read_on": ("read_on", "okundu"),
+          "scope": ("scope", "kapsam"), "effective": ("effective", "yururluk"), "support": ("support", "destek")}
+SUPPORT = {"full": "full", "tam": "full", "partial": "partial", "kismi": "partial", "k\u0131smi": "partial", "none": "none", "yok": "none"}
+
+
+def number_keys(text):
+    text = html.unescape(re.sub(r"\]\([^)]*\)|<[^>]+>|https?://\S+", " ", text))
+    return {re.sub(r"[.,\u00a0](?=\d{3}(?!\d))", "", m.group(0)).replace(",", ".") for m in NUMBER.finditer(text)}
+
+
+def claims(rows, draft, today, max_age=60):
+    """Gaps in the claim table, and numbers of the draft that no claim covers."""
+    problems, known = [], set()
+    for i, raw in enumerate(rows, 1):
+        row = {k: str(next((raw[n] for n in names if raw.get(n)), "")).strip() for k, names in FIELDS.items()}
+        known |= number_keys(" ".join((row["claim"], row["scope"], row["effective"], row["read_on"])))
+        lacking = [k for k in ("claim", "source", "url", "read_on", "scope") if not row[k]]
+        if lacking:
+            problems.append({"claim": i, "issue": "missing_fields", "detail": lacking})
+        if row["url"] and not row["url"].startswith("https://"):
+            problems.append({"claim": i, "issue": "address_not_https", "detail": row["url"][:120]})
+        support = SUPPORT.get(row["support"].lower(), "")
+        if support in ("", "none"):
+            problems.append({"claim": i, "issue": "unsupported" if support else "support_not_stated", "detail": row["claim"][:120]})
+        try:
+            age = (today - datetime.date.fromisoformat(row["read_on"])).days
+            if age > max_age or age < 0:
+                problems.append({"claim": i, "issue": "read_too_long_ago" if age > 0 else "read_in_future", "detail": row["read_on"]})
+        except ValueError:
+            if row["read_on"]:
+                problems.append({"claim": i, "issue": "bad_date", "detail": row["read_on"]})
+    # years and list numbers up to 10 carry no fact of their own
+    loose = sorted((n for n in number_keys(draft) - known if not re.fullmatch(r"(?:19|20)\d\d|\d|10", n)), key=float)
+    hard = [p for p in problems if p["issue"] in ("missing_fields", "unsupported", "support_not_stated", "bad_date")]
+    return {"status": "fail" if hard or not rows else ("warn" if problems or loose else "ok"),
+            "claims": len(rows), "problems": problems, "numbers_without_claim": loose}
 
 
 def headings(text):
@@ -116,6 +162,13 @@ def selftest():
     poor = facts(src, "The fee is 1,250 EUR. At most 12 students and 9 classrooms.")
     assert poor["unsourced_numbers"][0]["number"] == "9", poor
     assert poor["conditions_lost"][0]["missing"] == ["excluded", "minimum", "per_week"], poor
+    day = datetime.date(2026, 3, 10)
+    row = {"claim": "The fee is 90 euro for adults", "source": "Office", "url": "https://a.test/", "read_on": "2026-03-01",
+           "scope": "adults over 12", "support": "full"}
+    assert claims([row], "Adults over 12 pay 90 euro in 2026.", day)["status"] == "ok"
+    gap = claims([row, {**row, "support": "none", "read_on": "2025-01-01"}], "It costs 95 euro.", day)
+    assert gap["status"] == "fail" and gap["numbers_without_claim"] == ["95"], gap
+    assert [p["issue"] for p in gap["problems"]] == ["unsupported", "read_too_long_ago"], gap
     with tempfile.TemporaryDirectory() as tmp:
         a, b = Path(tmp) / "a.md", Path(tmp) / "b.md"
         a.write_text(old, encoding="utf-8")
@@ -132,11 +185,19 @@ def main(argv=None):
     p.add_argument("--new")
     p.add_argument("--min-similarity", type=float, default=0.4)
     p.add_argument("--facts", action="store_true", help="check draft numbers and their conditions against the source")
+    p.add_argument("--claims", help="claim table (JSON list) to check the draft --new against")
+    p.add_argument("--max-age-days", type=int, default=60)
     p.add_argument("--json", action="store_true")
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args(argv)
     if a.selftest:
         result = selftest()
+    elif a.claims:
+        try:
+            rows = json.loads(Path(a.claims).read_text(encoding="utf-8"))
+            result = claims(rows, Path(a.new or "").read_text(encoding="utf-8"), datetime.date.today(), a.max_age_days)
+        except (OSError, ValueError, AttributeError, TypeError) as e:
+            result = {"status": "fail", "error": f"--claims and --new must be readable: {e}"}
     elif not (a.old and a.new and all(Path(x).is_file() for x in [*a.old, a.new])):
         result = {"status": "fail", "error": "--old and --new must be existing files"}
     else:

@@ -91,8 +91,8 @@ Scripts are stdlib, `--json` with `status` ok/warn/fail, `--selftest`, read-only
 | `scripts/brief_builder.py` | Fill the brief from title, keywords, sources (`--write` saves TOON) |
 | `scripts/keyword_density.py` | Keyword count, density, first-100-words presence |
 | `scripts/readability_score.py` | Flesch score, sentence and paragraph length |
-| `scripts/leak_check.py` | Placeholders, TODOs, prompt text, local hosts, secret-like strings |
-| `scripts/revision_diff.py` | Compare two versions: similarity, headings and links lost or added; `--facts` finds draft numbers missing from the sources and numbers that lost their condition |
+| `scripts/leak_check.py` | Placeholders, TODOs, prompt text, local hosts, secret-like strings; `--lock` records the judged version, `--verify` stops a draft edited after its score |
+| `scripts/revision_diff.py` | Compare two versions: similarity, headings and links lost or added; `--facts` finds draft numbers missing from the sources and numbers that lost their condition; `--claims` checks the claim table (source, address, reading date, scope) and finds draft numbers no claim covers |
 
 Copy templates into `outputs/` and fill them there; never edit templates in place. Records
 (briefs, judge reports, revision notes, checklists, round tables) are `.toon`; a run report

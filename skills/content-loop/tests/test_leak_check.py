@@ -28,3 +28,16 @@ def test_detects_placeholder(tmp_path):
 def test_no_file_fails():
     rc, out = run("leak_check.py")
     assert rc == 1 and out["status"] == "fail"
+
+
+def test_lock_fails_after_a_late_edit(tmp_path):
+    draft, judge, target = tmp_path / "draft.md", tmp_path / "judge.toon", tmp_path / "lock.json"
+    draft.write_text("Approved text.\n", encoding="utf-8")
+    judge.write_text("seo: 90\n", encoding="utf-8")
+    files = ("--file", str(draft), "--file", str(judge), "--lock", str(target))
+    assert run("leak_check.py", *files)[1]["written"] is False and not target.exists()
+    assert run("leak_check.py", *files, "--write")[0] == 0
+    assert run("leak_check.py", "--verify", str(target))[0] == 0
+    draft.write_text("Approved text, then edited.\n", encoding="utf-8")
+    rc, out = run("leak_check.py", "--verify", str(target))
+    assert rc == 1 and "changed" in out["files"].values()

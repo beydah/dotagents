@@ -50,3 +50,34 @@ def test_baseline_reports_noindex_first(tmp_path):
     assert run("--source", str(old), "--baseline", str(base))[1]["drift"] == []
     code, out = run("--source", str(new), "--baseline", str(base))
     assert out["status"] == "fail" and [d["field"] for d in out["drift"]] == ["noindex", "title"]
+
+
+def test_links_of_a_local_page_are_requested_once(tmp_path):
+    import http.server
+    import threading
+
+    asked = []
+
+    class Site(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            asked.append(self.path)
+            code = {"/old": 301, "/gone": 404}.get(self.path, 200)
+            self.send_response(code)
+            if code == 301:
+                self.send_header("Location", "/new")
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), Site)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        f = tmp_path / "p.html"
+        f.write_text('<h1>x</h1><a href="/ok">1</a><a href="/ok#part">2</a><a href="/old">3</a><a href="/gone">4</a>', encoding="utf-8")
+        base = f"http://127.0.0.1:{server.server_port}/"
+        out = run("--source", str(f), "--links", "--base", base, "--pause", "0.5")[1]["links"]
+    finally:
+        server.shutdown()
+    assert out["counts"] == {"ok": 1, "redirected": 1, "broken": 1} and out["status"] == "fail"
+    assert asked == ["/ok", "/old", "/new", "/gone"]

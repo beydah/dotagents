@@ -40,3 +40,20 @@ def test_facts_finds_unsourced_number_and_lost_condition(tmp_path):
     assert rc == 0 and out["status"] == "warn"
     assert [x["number"] for x in out["unsourced_numbers"]] == ["30"]
     assert out["conditions_lost"][0]["number"] == "250" and "per_week" in out["conditions_lost"][0]["missing"]
+
+
+def test_claims_table_needs_support_and_covers_every_number(tmp_path):
+    import datetime
+    today = datetime.date.today()
+    row = {"iddia": "Vize \u00fccreti yeti\u015fkinler i\u00e7in 90 avrodur", "kaynak": "Kurum", "adres": "https://a.test/",
+           "okundu": today.isoformat(), "kapsam": "12 ya\u015f \u00fcst\u00fc", "destek": "tam"}
+    draft, table = tmp_path / "d.html", tmp_path / "c.json"
+    draft.write_text("<p>\u00dccret 90 avrodur.</p>", encoding="utf-8")
+    table.write_text(json.dumps([row]), encoding="utf-8")
+    assert run("revision_diff.py", "--claims", str(table), "--new", str(draft))[1]["status"] == "ok"
+    old = {**row, "okundu": (today - datetime.timedelta(days=90)).isoformat(), "destek": "yok", "kapsam": ""}
+    draft.write_text("<p>\u00dccret 90 avro, hizmet bedeli 35 avrodur.</p>", encoding="utf-8")
+    table.write_text(json.dumps([row, old]), encoding="utf-8")
+    rc, out = run("revision_diff.py", "--claims", str(table), "--new", str(draft))
+    assert rc == 1 and out["numbers_without_claim"] == ["35"]
+    assert [p["issue"] for p in out["problems"]] == ["missing_fields", "unsupported", "read_too_long_ago"]

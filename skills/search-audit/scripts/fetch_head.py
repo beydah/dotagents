@@ -6,20 +6,28 @@ alternates, Open Graph tags, viewport and H1 count, with length and presence
 checks. The network is used only when the source is an http(s) URL. Read-only.
 With --baseline FILE (JSON saved from an earlier run) it reports what drifted:
 a new noindex, a moved canonical, a changed title, H1 count or lost hreflang.
+With --links it requests every link of the page once, one after another with a
+pause: ok, redirected (with the final address), broken, or blocked. A host that
+answers 403, 406 or 429 is asked nothing more: blocked means "not checked".
 
 Usage:
   python fetch_head.py --source https://example.com/ --json
   python fetch_head.py --source page.html --json
   python fetch_head.py --source https://example.com/ --baseline before.json --json
+  python fetch_head.py --source draft.html --links --base https://example.com/ --json
   python fetch_head.py --selftest --json
 """
 import argparse
 import json
+import re
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 UA = "search-audit-script/1.0"
 
@@ -133,6 +141,55 @@ def drift(before, now):
     return sorted(out, key=lambda d: order.index(d["severity"]))
 
 
+def page_links(html, base):
+    """Unique http(s) links of the page body in reading order, without fragments."""
+    html = re.sub(r"<(script|style|template)\b[^>]*>.*?</\1>|<!--.*?-->", " ", html, flags=re.I | re.S)
+    out = []
+    for m in re.finditer(r"<a\b[^>]*?\bhref=[\"']([^\"']+)[\"']", html, re.I):
+        url = urljoin(base or "", m.group(1).replace("&amp;", "&").strip()).split("#")[0]
+        if url.startswith(("http://", "https://")) and url not in out:
+            out.append(url)
+    return out
+
+
+def probe(url, timeout=15):
+    """Status and final address of one link; the body is not read."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=timeout) as r:
+            return r.status, r.geturl()
+    except urllib.error.HTTPError as e:
+        return e.code, url
+    except (urllib.error.URLError, OSError, ValueError):
+        return 0, url
+
+
+def check_links(urls, ask=probe, pause=1.0, limit=60):
+    """Serial check; stops asking a host after it refuses once."""
+    rows, refused = [], set()
+    for url in urls[:limit]:
+        host = urlsplit(url).netloc.lower()
+        if host in refused:
+            rows.append({"url": url, "state": "blocked", "code": None})
+            continue
+        if rows and pause:
+            time.sleep(pause)
+        code, final = ask(url)
+        if code in (403, 406, 429):
+            refused.add(host)
+            rows.append({"url": url, "state": "blocked", "code": code})
+        elif code and code < 400:
+            moved = final.split("#")[0] != url
+            rows.append({"url": url, "state": "redirected" if moved else "ok", "code": code, **({"final": final} if moved else {})})
+        else:
+            rows.append({"url": url, "state": "broken" if code else "unreachable", "code": code or None})
+    counts = {}
+    for r in rows:
+        counts[r["state"]] = counts.get(r["state"], 0) + 1
+    status = "fail" if counts.get("broken") else ("warn" if set(counts) - {"ok"} or len(urls) > limit else "ok")
+    return {"status": status, "counts": counts, "not_checked": max(0, len(urls) - limit),
+            "problems": [r for r in rows if r["state"] != "ok"]}
+
+
 SAMPLE = """<!doctype html><html lang="en"><head><title>Example page title</title>
 <meta name="description" content="A short description."><meta name="viewport" content="width=device-width">
 <link rel="canonical" href="https://example.com/"><link rel="alternate" hreflang="de" href="https://example.com/de/">
@@ -150,6 +207,19 @@ def selftest():
         moved = analyze(SAMPLE.replace("example.com/\"><link", "example.com/other\"><link").replace(
             "<meta name=\"viewport\"", "<meta name=\"robots\" content=\"noindex\"><meta name=\"viewport\""))
         assert [d["field"] for d in drift(res, moved)] == ["noindex", "canonical"], drift(res, moved)
+    urls = page_links('<a href="/a#x">1</a><a href="/a">2</a><a href="https://b.test/x">3</a><a href="https://b.test/y">4</a>'
+                      '<a href="/old">5</a><a href="/gone">6</a><a href="mailto:a@b.test">7</a>', "https://a.test/")
+    assert urls == ["https://a.test/a", "https://b.test/x", "https://b.test/y", "https://a.test/old", "https://a.test/gone"], urls
+    asked = []
+
+    def fake(url):
+        asked.append(url)
+        return {"https://b.test/x": (403, url), "https://a.test/old": (200, "https://a.test/new"),
+                "https://a.test/gone": (404, url)}.get(url, (200, url))
+
+    res = check_links(urls, fake, pause=0)
+    assert res["status"] == "fail" and res["counts"] == {"ok": 1, "blocked": 2, "redirected": 1, "broken": 1}, res
+    assert "https://b.test/y" not in asked, asked
     return {"status": "ok", "selftest": "fetch_head"}
 
 
@@ -159,6 +229,9 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--source", help="http(s) URL or local HTML file")
     p.add_argument("--baseline", help="JSON output of an earlier run to compare with")
+    p.add_argument("--links", action="store_true", help="request every link of the page once")
+    p.add_argument("--base", help="page address used to resolve relative links of a local file")
+    p.add_argument("--pause", type=float, default=1.0, help="seconds between link requests")
     p.add_argument("--timeout", type=int, default=15)
     p.add_argument("--json", action="store_true")
     p.add_argument("--selftest", action="store_true")
@@ -169,8 +242,16 @@ def main(argv=None):
         result = {"status": "fail", "error": "--source is required"}
     else:
         try:
-            result = analyze(load(a.source, a.timeout))
+            page = load(a.source, a.timeout)
+            result = analyze(page)
             result["source"] = a.source
+            if a.links:
+                base = a.base or (a.source if a.source.lower().startswith("http") else "")
+                result["links"] = check_links(page_links(page, base), lambda u: probe(u, a.timeout), max(a.pause, 0.5))
+                if result["links"]["status"] == "fail":
+                    result["status"] = "fail"
+                elif result["links"]["status"] == "warn" and result["status"] == "ok":
+                    result["status"] = "warn"
             if a.baseline:
                 result["drift"] = drift(json.loads(Path(a.baseline).read_text(encoding="utf-8")), result)
                 worst = {d["severity"] for d in result["drift"]}

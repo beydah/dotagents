@@ -50,3 +50,17 @@ def test_estimate_does_not_lower_score_and_base_flags_regression(tmp_path):
     assert run("--findings", str(old))[1]["scores"]["geo"] == 100
     out = run("--findings", str(new), "--base", str(old))[1]
     assert out["compared"]["regression"] and out["compared"]["new_serious_findings"] == ["s"]
+
+
+def test_queries_reads_turkish_export_and_names_the_cause(tmp_path):
+    before, after = tmp_path / "before.csv", tmp_path / "after.csv"
+    head = "Sorgu;Sayfa;T\u0131klamalar;G\u00f6sterimler;Konum\n"
+    before.write_text(head + "vize;https://a.test/x;20;400;4,2\nrandevu;https://a.test/y;12;300;3\n", encoding="utf-8")
+    after.write_text(head + "vize;https://a.test/x;6;390;4,6\nvize;https://a.test/z;1;200;7,5\nrandevu;https://a.test/y;5;90;9\n", encoding="utf-8")
+    code, out = run("--queries", str(before), str(after))
+    assert code == 0 and out["status"] == "warn"
+    assert {d["page"][-1]: d["cause"] for d in out["lost_clicks"]} == {"x": "click_rate", "y": "visibility"}
+    assert out["shared_queries"][0]["query"] == "vize" and out["shared_queries"][0]["pages"][1]["position"] == 7.5
+    after.write_text("Sorgu;T\u0131klamalar\nvize;6\n", encoding="utf-8")
+    code, out = run("--queries", str(before), str(after))
+    assert code == 1 and "column missing" in out["error"]
