@@ -1,0 +1,9 @@
+<!doctype html><html><meta charset="utf-8" name="design" content="layout"><title>Panel: vertical page with a window for a landscape recording (video call)</title><link rel="stylesheet" href="shared.css"><style>
+html,body{background:transparent}
+.z{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 1130px,var(--main) 1130px,var(--deep) 1550px,color-mix(in srgb,var(--main) 62%,#000) 1920px),var(--cream);-webkit-mask:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'%3E%3Crect x='72' y='392' width='936' height='960' rx='52'/%3E%3C/svg%3E");-webkit-mask-composite:xor;mask-composite:exclude}
+.g{position:absolute;left:72px;top:392px;width:936px;height:960px;border-radius:52px;box-shadow:0 34px 60px -30px color-mix(in srgb,var(--floor) 75%,transparent)}
+.dots{position:absolute;left:0;right:0;bottom:0;height:400px;background:radial-gradient(circle,#ffffff14 5px,transparent 5.6px) 0 0/22px 22px;-webkit-mask:linear-gradient(transparent,#000)}
+i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+</style><body><div class="z"><div class="g"></div><div class="dots"></div>
+<i style="left:938px;top:282px;width:140px;height:140px;background:var(--third)"></i><i style="left:858px;top:262px;width:76px;height:76px;background:var(--accent)"></i><i style="left:890px;top:342px;width:44px;height:44px;background:var(--main)"></i><i style="left:826px;top:326px;width:22px;height:22px;background:var(--fourth)"></i></div>
+<script src="shared.js"></script><script>if (!C.colors.third) root.setProperty('--third', mix(accent, '#ffffff', .68)); window.ready = async () => { await loaded(); return problems }</script></body></html>

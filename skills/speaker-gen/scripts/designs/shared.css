@@ -1,0 +1,28 @@
+/* Shared by all covers (cover-*.html) and end cards (end-*.html). Page 1080x1920. */
+@font-face{font-family:Display;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+2013-2014,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:Display;src:url(fonts/bricolage-grotesque-latin-ext-wght-normal.woff2);font-weight:200 800;unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF}
+@font-face{font-family:Editorial;src:url(fonts/fraunces-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+2013-2014,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:Editorial;src:url(fonts/fraunces-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF}
+:root{--deep:color-mix(in srgb,var(--main) 84%,#000);--floor:color-mix(in srgb,var(--main) 60%,#000);--rise:color-mix(in srgb,var(--main) 96%,var(--accent));--mid2:color-mix(in srgb,var(--main) 78%,var(--accent));--cream:#F4EFE2}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Display;-webkit-font-smoothing:antialiased}
+.s{position:absolute}.w{white-space:nowrap}
+.paint{position:absolute;-webkit-mask:var(--src) center/contain no-repeat}
+/* end card */
+#v{inset:0;width:1080px;height:1920px}
+#glow{width:1500px;height:1500px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,color-mix(in srgb,var(--accent) 50%,var(--main)) 34%,transparent),color-mix(in srgb,var(--mid2) 20%,transparent) 55%,transparent)}
+#head{left:0;top:0;width:1080px;height:700px;will-change:transform}
+.line{left:76px;font:600 64px/1 Display;letter-spacing:-.03em;color:var(--head,#fff);white-space:nowrap}
+.m{overflow:hidden;padding:0 12px 18px 0}.m>span{display:inline-block;will-change:transform}
+#city{left:60px;top:338px;font:700 297px/.98 Display;letter-spacing:-.065em;color:var(--city,var(--accent-dark));white-space:nowrap;padding:60px 30px 62px 6px;margin-bottom:-62px;overflow:hidden}
+#city.dots{top:366px}#city .h{display:inline-block;will-change:transform}
+#day{overflow:hidden;white-space:nowrap}.digit{font-style:normal;position:absolute;top:0;will-change:transform}
+#sheen{top:-60px;width:220px;height:960px;background:linear-gradient(90deg,#fff0,#ffffffb0,#fff0);transform:skewX(-18deg)}
+#cta{left:76px;top:1470px;font:600 62px/1.14 Display;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+#logo{right:74px;height:112px;top:1450px;will-change:transform}#mark{right:74px;top:246px;height:168px;will-change:transform}
+/* cover: text, logos and the face stay inside y 462-1458, so the 1:1 crop (420-1500) and the 3:4 crop keep them whole */
+.cover{position:relative;width:1080px;height:1920px;overflow:hidden;isolation:isolate}
+.cover .mark{right:72px;top:464px;width:150px;height:150px;background:var(--mark,var(--main))}
+.cover .logo{right:72px;top:1384px;height:72px;position:absolute}
+.cover .name{left:78px;top:1320px;font:600 42px/1 Display;color:#fff;letter-spacing:-.015em;white-space:nowrap}
+.cover .lines{left:78px;top:1374px;font:500 32px/1.28 Display;color:#F1EEE6;letter-spacing:-.012em;white-space:nowrap}
+.frame{position:absolute;overflow:hidden}.frame .person{position:absolute;max-width:none}

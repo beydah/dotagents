@@ -1,0 +1,39 @@
+title: Cover
+load_when: choosing the frame or the design, or when a cover looks wrong
+frame[8]{id,rule}:
+  F1,"Eyes open, natural smile, mouth calm, face to the camera, sharp. The first and the last silent moments are often the best."
+  F2,"The score finds candidates; you decide. Open the sheet at full size and compare the first three."
+  F3,"Glasses: choose the frame with the least reflection. The tool makes coloured reflections neutral, it does not remove them."
+  F4,"Never retouch the person: no skin smoothing, no reshaping, no new eyes. Light, colour, background and crop are fine."
+  F5,"Light is lifted the same way for everybody. Do not aim at a face brightness: that changes the colour of the skin."
+  F6,"Frames may be averaged against noise only when the head did not move between them."
+  F7,"The person must like the picture: a frame in the middle of a word or a blink is never acceptable, however good the design is."
+  F8,"Something in the hand (umbrella, sign) breaks the cut-out: `cutout: none` and a design with the full photo."
+safe_area[5]{crop,y,use}:
+  "9:16 page",0-1920,full cover
+  "3:4 profile grid",240-1680,about 240 px are lost at the top and at the bottom
+  "1:1 square",420-1500,older grids and shares; the strictest one
+  our rule,462-1458,"all text, logos and the face; outside only background"
+  check,automatic,"`cover` fails when a box leaves it; work/cover-1x1.jpg shows the crop"
+designs[6]{name,needs,suits,look}:
+  poster,either,any; the only one for a photo with objects,"portrait over the whole page, large name below"
+  editorial,cutout,classic schools,"cream page, serif title, portrait in a panel"
+  arch,photo,friendly places with a nice room or view,"accent colour, photo in an arch, slanted planes"
+  summit,cutout,dark brand colours; optional landscape behind,"title on top, portrait rising below"
+  circles,cutout,modern groups with several colours,"light page, card with circles"
+  split,cutout,"elegant, calm brands","light above, dark below, tall arch"
+layout[6]{id,rule}:
+  L1,"The head never sticks out of its frame and is never cut by it."
+  L2,"Title in 1-2 lines (summit takes a third as a small line); whole words of the official name."
+  L3,"Under the name: what the cover invites to, in at most two lines. The person's title belongs into the video."
+  L4,"Two logos at most: the main one at the bottom right, the second at the top right."
+  L5,"Covers of a series share type and places but differ in design, so the grid looks like a family and not like copies."
+  L6,"Colours come from the organisation's own site. Text colours adapt by themselves until they are readable."
+fixes[7]{seen,do}:
+  "status fail, box leaves the square crop",shorten the title or set cover.title_px
+  "status fail, covers the face","another design, or cover.place"
+  person too small or cut at the side,"cover.place: scale,x,y; read the current values in the JSON output `place`"
+  "ragged or grey hair edge","another frame, a darker design, or cutout: none"
+  picture too dark or too pale,cover.gamma 0.76-1.0
+  design does not match the person,`speaker_build.py sheet JOB` shows all designs with this person
+  the background of the frame is ugly,a cut-out design; blur is the weakest choice

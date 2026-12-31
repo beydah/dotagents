@@ -1,0 +1,31 @@
+slug: example-school
+date: ""
+brand: ""
+event: ""
+video: source/interview.mp4
+output: output
+work: work
+name: "<name as on the official site>"
+org: "<organisation as it writes itself>"
+role: "<title in the language of the organisation>"
+speech_end: 24.5
+layout: auto
+colors:
+  main: "#1F294F"
+  accent: "#A8C5E8"
+  third: ""
+  fourth: ""
+cover:
+  design: auto
+  title[2]: Example,School
+  frame: auto
+endcard:
+  design: auto
+  music: auto
+captions:
+  words: work/words.json
+  bottom: 0
+  highlight: []
+  cards[2]{start,spoken,end,line1,line2}:
+    0.2,2.1,2.5,"Hello, my name is",Ada Example.
+    2.5,5.4,5.9,I look forward to meeting,you all in person.

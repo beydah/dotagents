@@ -7,6 +7,13 @@ All notable changes to dotagents are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- `speaker-gen` skill (29th): one settings file turns a clip of a person talking to the camera into a finished vertical video and a
+  matching cover. `portrait.py` scores every third frame (eyes, smile, calm mouth, glare on glasses, sharpness, silence) and cuts the
+  person out locally (MODNet, Apache-2.0, with a second pass for hair); the face is placed by measurement, no numbers by hand. Six covers
+  and six end cards share one core that keeps text readable, shrinks it to fit and follows the beats of the music; the least recently used
+  design is chosen for each video. Covers fail when text, logo or face leaves the 1:1 crop. One event file serves a series; every step
+  remembers its inputs, so a new address redraws one end card. Exposures follow measured motion (a third fewer pictures than fixed
+  windows), browsers are limited by free memory. Landscape recordings get a page window, HDR phone clips are converted. 85 tests.
 - `voice-gen` skill (28th): repairs wrong or doubled words with the speaker's own sounds. Letter times come from a small model
   trained on the recording itself (no download; half of the times within 9 ms of cuts made by hand), a planner finds donor syllables
   and builds three options per place, speech recognition ranks them, and a page shows them next to the old sound. Its own pitch and

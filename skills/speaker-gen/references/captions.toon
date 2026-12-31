@@ -1,0 +1,24 @@
+title: Captions, names and the label
+load_when: writing the translation or the label
+translation[8]{id,rule}:
+  T1,"Translate the meaning, in the way people speak. Read each caption alone: it must make sense."
+  T2,"One caption = one thought. Break where a reader would breathe; do not leave a small word at the end of a line."
+  T3,"At most 2 lines, 900 px wide, 17 characters per second, at least 0.8 s. Too fast: say it shorter, never smaller."
+  T4,"Caption follows the voice: starts with the first word, `spoken` is where the voice stops, `end` may stay up to the next start."
+  T5,"Numbers 1-9 as words, larger ones as figures; dates, times and percentages always as figures."
+  T6,"Names of programmes and diplomas stay as they are (GCSE, IB Diploma), explain only if the audience cannot know them."
+  T7,"Endings after foreign names follow the pronunciation. Read them aloud in your head."
+  T8,"The language of the caption never adds a promise the speaker did not make."
+names[6]{id,rule}:
+  N1,"Speech recognition mishears names: check every name, place and school on an official page."
+  N2,"Name and title as the organisation writes them. Title untranslated on the label, translated inside a sentence."
+  N3,"Not found officially: ask. If you cannot ask, take the spoken form and list it under `unsure`."
+  N4,"Do not guess a title or a gender from a name."
+  N5,"A claim (first, only, 99 percent, a place) that differs from the official page: keep what was said only after telling the user."
+  N6,"The same spelling in label, captions, cover, file name and message."
+label[5]{id,rule}:
+  B1,"Three lines at the top left: name, organisation, title. They fade in after 0.4 s and leave with the speech."
+  B2,"Long lines become smaller by themselves, down to 24 px; below that use the short official form."
+  B3,"The label must not touch the face. With a face at the top left move the picture with `filter`."
+  B4,"A clip that already shows its own label keeps it and gets none from us: leave the clip as it is and say so."
+  B5,"Captions sit above the lowest fifth of the page, where the app puts its own text (`captions.bottom`; 0 = 1480, in a page window 1530)."

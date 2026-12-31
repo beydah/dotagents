@@ -1,0 +1,28 @@
+title: End card and music
+load_when: "event text changes, a new design or new music is needed"
+idea: "The card is a small object from the world of the event (ticket, boarding pass, calendar, invitation). It arrives with the music: city, date, place, logos, one after the other, then rests so it can be read and photographed."
+timeline[6]{second,event,music}:
+  -0.5,music starts softly under the last word,intro
+  0-0.8,"colour covers the last picture, the person is never cut off mid-word",rise
+  0.614,city,first beat
+  2.757,ticket with the date,second beat
+  3.829,place and address,third beat
+  4.9,logos and the last line; rests until 9.0,final chord
+designs[6]{name,opening,object}:
+  ticket,curtain from below,ticket whose lower half folds open
+  boarding,slanted colours from the left,boarding pass with a plane that draws its route
+  calendar,curtain from above,calendar leaf that turns over
+  bands,four colour bands,two cards that stack
+  canopy,canopy opens from one point,card with a folded corner
+  envelope,two doors close,invitation that rises out of an envelope
+rules[9]{id,rule}:
+  E1,"The event text lives in one file for the whole series. A correction there redraws every card, no text is typed twice."
+  E2,"The heading is the full official name of the event, organiser included; the check compares it with full_name."
+  E3,"Address complete: street, district, postcode, city. A phone screenshot of the card must be enough to get there."
+  E4,"No web address, no second message, no phone number unless the user wants it."
+  E5,"Nothing important moves after second 6."
+  E6,"Music that belongs to the brand is made with music-gen: same length, same beats; write its beats into the brand file."
+  E7,"Change the design and the music from video to video; `auto` does it."
+  E8,"Motion blur comes from real exposures (up to 14 per frame) in fast moments, none in still ones. Do not add a blur filter."
+  E9,"A design moves only by its function of time: no CSS animation, no randomness, so any frame can be drawn alone."
+new_design[5]: "Copy the design in scripts/designs/ that is closest; the name after `end-` or `cover-` becomes its name","shared.js gives heading, city, date, logos, colours, fitting and easing; write only the object and its movement","Colours only through variables (--main, --accent, --accent-dark on dark, --accent-light on light, --third, --fourth)","Test with a long city name, a long venue, two very light colours and without a second logo","Update the counts in render_cards.py selftest and the tables in references/"

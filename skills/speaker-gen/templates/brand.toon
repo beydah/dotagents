@@ -1,0 +1,17 @@
+logos:
+  main: logo-white.svg
+  second: ""
+caption_font: ""
+caption_font_name: ""
+names:
+  video: "{slug}_video_{date}.mp4"
+  cover: "{slug}_cover_{date}.jpg"
+deliver:
+  folder: ""
+  covers: Covers
+  names:
+    video: "{slug}_video.mp4"
+    cover: "{slug}_cover.jpg"
+history: used-designs.toon
+music[1]{name,file,lead,city,date,place,logo}:
+  warm,music/warm.wav,0.5,0.614,2.757,3.829,4.9

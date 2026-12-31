@@ -1,0 +1,12 @@
+<!doctype html><html><meta charset="utf-8" name="design" content="cutout"><title>Summit: dark page, title on top, portrait rising below, optional landscape behind</title><link rel="stylesheet" href="shared.css"><style>
+:root{--night:var(--fourth-given,color-mix(in srgb,var(--main) 38%,#000));--mark:#fff}
+.cover{background:linear-gradient(180deg,var(--night) 0,color-mix(in srgb,var(--night) 52%,var(--main)) 22%,var(--main) 36%,color-mix(in srgb,var(--main) 78%,var(--accent)) 50%,var(--main) 64%,var(--night) 84%)}
+#scene{left:-78px;top:662px;width:1380px;filter:grayscale(1) contrast(1.25) brightness(1.02) blur(1.6px);mix-blend-mode:soft-light;opacity:.95;-webkit-mask:linear-gradient(180deg,#0000 0,#000 20%,#000 60%,#0000 92%)}
+.halo{left:40px;top:470px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 46%,transparent),color-mix(in srgb,var(--accent) 16%,transparent) 55%,transparent)}
+.frame{inset:0}.veil{inset:0;background:linear-gradient(180deg,transparent 58%,color-mix(in srgb,var(--night) 40%,transparent) 63%,color-mix(in srgb,var(--night) 84%,transparent) 68%,var(--night) 73%)}
+h1{left:70px;top:456px;font:600 144px/.845 Display;letter-spacing:-.058em;color:#fff;white-space:nowrap}
+.extra{left:78px;top:716px;font:600 40px/1 Display;letter-spacing:-.02em;color:var(--accent-dark);display:flex;align-items:center;gap:20px}.extra:before{content:"";width:46px;height:8px;border-radius:5px;background:var(--third-solid)}
+</style><body><div class="cover"><img id="scene" class="s"><div class="s halo"></div><div class="frame"></div><div class="s veil"></div><h1 class="s"></h1><div class="s extra w"></div><div class="s name"></div><div class="s lines"></div><div class="s mark paint"></div><img class="logo"></div><script src="shared.js"></script><script>
+if (C.colors.fourth) root.setProperty('--fourth-given', C.colors.fourth); if (C.background) $('scene').src = C.background; else $('scene').remove();
+const rest = C.cover.title.splice(2); if (rest.length) put('.extra', esc(rest.join(' '))); else $$('.extra')[0].remove();
+cover({ face: [610, 945, 255], headroom: rest.length ? 700 : 720, bottom: 1290, titleMax: 760 });</script></body></html>

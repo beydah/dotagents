@@ -9,7 +9,8 @@ roles[2]: 05_video-producer,02_content-editor
 note: Run commands from the kit root (flow_run.py uses it as the working directory); in a consumer project prefix paths with `.agents/`. `<work>` is `skills/video-gen/outputs/<YYYY-MM-DD>_<slug>/`; the raw footage is never modified.
 purpose: "Turn raw interviews, talks or event footage into short captioned clips that meet platform size, caption and loudness rules."
 use_when[1]: "Real recorded footage must be cut, reframed, captioned or loudness-fixed for delivery."
-avoid_when[2]:
+avoid_when[3]:
+  - "One person talks to the camera and the clip only needs captions, a label, an end card and a cover: use skill `speaker-gen`, one settings file and one command."
   - "Animated or typographic videos built from scratch: use `produce-short-video`."
   - "Uploading: this flow never posts to a platform."
 inputs[3]:

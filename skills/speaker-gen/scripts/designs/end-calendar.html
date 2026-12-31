@@ -1,0 +1,36 @@
+<!doctype html><html><meta charset="utf-8"><title>Calendar: a curtain falls, the day leaf turns over and settles, the place slides out below</title><link rel="stylesheet" href="shared.css"><style>
+:root{--cream:#F7F5F1;--cream2:#E9E6E0;--night:var(--fourth-given,color-mix(in srgb,var(--main) 38%,#000))}
+.curtain{left:0;right:0;top:-160px;height:2220px;border-radius:0 0 72px 72px;will-change:transform}
+#p1{background:var(--third-solid)}#p2{background:linear-gradient(180deg,var(--night) 0,color-mix(in srgb,var(--night) 40%,var(--main)) 30%,var(--main) 56%,color-mix(in srgb,var(--night) 62%,var(--main)) 80%,var(--night) 94%);overflow:hidden}
+#glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),color-mix(in srgb,var(--accent) 9%,transparent) 55%,transparent)}
+#scene{left:-110px;top:1290px;width:1300px;filter:grayscale(1) contrast(1.25) blur(2.2px);mix-blend-mode:soft-light;opacity:.65;-webkit-mask:linear-gradient(180deg,#0000 4%,#000 30%,#000 55%,#0000 92%)}
+#cal{left:72px;top:756px;width:936px;height:660px;perspective:2200px;perspective-origin:50% 20%;will-change:transform}
+#shade{left:30px;right:30px;top:60px;bottom:0;border-radius:60px;background:color-mix(in srgb,color-mix(in srgb,var(--main) 24%,#000) 80%,transparent);filter:blur(36px)}
+.leaf{left:0;width:936px;color:var(--main)}
+#place{top:320px;height:340px;border-radius:0 0 44px 44px;background:var(--cream2);will-change:transform}
+#base{top:100px;height:290px;background:var(--cream2);border-radius:0 0 44px 44px}
+#page{top:100px;height:290px;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+#front,#back{inset:0;border-radius:0 0 44px 44px;backface-visibility:hidden;background:var(--cream);overflow:hidden;box-shadow:0 10px 22px -8px color-mix(in srgb,var(--night) 30%,transparent)}#back{transform:rotateX(180deg);background:linear-gradient(0deg,#d9d6d0,#f1eee9);border-radius:44px 44px 0 0}
+#front:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000001a,#0000 26px)}
+#strip{top:0;height:104px;border-radius:44px 44px 0 0;background:var(--third-solid);color:#fff}
+#strip .t{top:0;font:600 54px/110px Display;letter-spacing:-.03em;white-space:nowrap}#month{left:52px}#weekday{right:52px}
+.ring{top:-30px;width:18px;height:66px;border-radius:9px;background:linear-gradient(90deg,#fff,#c8d2e6);box-shadow:0 4px 8px #0006}.hole{top:16px;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--third-solid) 62%,#000)}
+#day{left:40px;top:-6px;height:300px;font:700 352px/296px Display;letter-spacing:-.075em;width:440px;overflow:visible}
+#hour{right:50px;top:94px;font:700 84px/1 Display;letter-spacing:-.05em}
+#venue{left:52px;top:106px;font:700 74px/1 Display;letter-spacing:-.045em}#address{left:55px;top:196px;font:500 38px/1.24 Display;letter-spacing:-.022em;color:color-mix(in srgb,var(--main) 80%,var(--accent))}
+</style><body><img id="v" class="s"><div id="p1" class="s curtain"></div><div id="p2" class="s curtain"><div id="glow" class="s"></div><img id="scene" class="s"></div><div id="head" class="s"></div>
+<div id="cal" class="s"><div id="shade" class="s"></div><div id="place" class="s leaf"><div id="venue" class="s w"></div><div id="address" class="s w"></div></div><div id="base" class="s leaf"></div>
+<div id="strip" class="s leaf"><div id="month" class="s t"></div><div id="weekday" class="s t"></div></div>
+<div id="page" class="s leaf"><div id="front" class="s"><div id="day" class="s"></div><div id="hour" class="s w"></div><div id="sheen" class="s"></div></div><div id="back" class="s"></div></div>
+<div class="s hole" style="left:379px"></div><div class="s hole" style="left:527px"></div><div class="s ring" style="left:385px"></div><div class="s ring" style="left:533px"></div></div>
+<div id="cta" class="s"></div><img id="logo" class="s"><img id="mark" class="s"><script src="shared.js"></script><script>
+Object.assign(O, { letterY: -340, letterTurn: -9, digitY: 0, gap: [20, 12] }); if (C.colors.fourth) root.setProperty('--fourth-given', C.colors.fourth);
+if (C.background) $('scene').src = C.background; else $('scene').remove();
+put('#month', esc(C.date[0])); put('#weekday', esc(C.date[1])); put('#hour', esc(C.time));
+endCard(t => {
+  move($('p1'), `translateY(${-2150 * (1 - sharp(at(t, .03, .72)))}px)`); move($('p2'), `translateY(${-2150 * (1 - sharp(at(t, .07, .72)))}px)`);
+  move($('v'), `scale(${1 + .05 * soft(at(t, 0, .8))}) translateY(${46 * soft(at(t, 0, .8))}px)`); move($('glow'), `translate(${-520 + t * 62}px,${-200 + Math.sin(t * .5) * 90}px)`); move($('scene'), `translateX(${-t * 5}px)`);
+  const b = sharp(at(t, T - .74, .78)); show($('cal'), t >= T - .74); move($('cal'), `translateY(${1240 * (1 - b)}px)`);
+  const d = at(t, T - .40, .40), z = t - T, a = d < 1 ? 128 * (1 - d * d * (.35 + .65 * d)) : Math.max(0, 9 * Math.exp(-5.5 * z) * Math.abs(Math.sin(Math.PI * z / .24))); move($('page'), `rotateX(${a}deg)`); $('base').style.filter = `brightness(${1 - .13 * Math.min(1, a / 90)})`;
+  const f = at(t, F - .34, .80), y = f <= 0 ? 0 : spring(f); show($('place'), f > 0); move($('place'), `translateY(${-272 * (1 - y)}px)`); $('shade').style.bottom = (f <= 0 ? 270 : 270 - 284 * Math.min(1, Math.max(0, y))) + 'px';
+});</script></body></html>

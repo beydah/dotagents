@@ -1,0 +1,32 @@
+<!doctype html><html><meta charset="utf-8"><title>Envelope: two doors close, an invitation rises out of an envelope in two steps</title><link rel="stylesheet" href="shared.css"><style>
+:root{--cream:#F5EFE2;--paper:var(--third-solid);--paper2:color-mix(in srgb,var(--third-solid) 78%,#000)}
+.door{top:0;height:1920px;width:541px;will-change:transform}.left{left:0}.right{right:0}
+.k1{background:var(--paper)}.k2{background:linear-gradient(180deg,var(--rise) 0,var(--deep) 48%,var(--floor) 100%)}
+#glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--paper) 34%,transparent),color-mix(in srgb,var(--paper) 14%,transparent) 55%,transparent)}
+#seam{left:538px;top:0;width:4px;height:1920px;background:var(--accent);transform-origin:50% 0}
+#city{-webkit-text-stroke:.8px var(--accent-dark);left:62px;top:352px;font:500 282px/.98 Editorial;letter-spacing:-.055em}#city.dots{top:374px}
+#inside{left:0;top:1296px;width:1080px;height:640px;background:linear-gradient(180deg,color-mix(in srgb,var(--paper2) 62%,#000),color-mix(in srgb,var(--paper2) 80%,#000) 40%)}
+#card{left:72px;top:716px;width:936px;height:860px;border-radius:30px;background:var(--cream);color:var(--main);overflow:hidden;will-change:transform}
+#card:before{content:"";position:absolute;inset:18px 18px -40px;border:2px solid color-mix(in srgb,var(--paper) 42%,transparent);border-radius:16px}
+#shade{left:96px;top:742px;width:888px;height:800px;border-radius:60px;background:color-mix(in srgb,color-mix(in srgb,var(--main) 30%,#000) 80%,transparent);filter:blur(38px);will-change:transform}
+#day{-webkit-text-stroke:.8px var(--main);left:58px;top:30px;height:296px;font:500 316px/288px Editorial;letter-spacing:-.06em;width:400px;font-feature-settings:"lnum"}
+#date{left:486px;top:66px;font:600 70px/1.05 Display;letter-spacing:-.04em}#date b{font-weight:600;color:var(--paper)}
+#rule{left:58px;right:58px;top:338px;height:3px;background:color-mix(in srgb,var(--paper) 42%,transparent);transform-origin:0 50%}
+#venue{left:58px;top:372px;font:700 74px/1 Display;letter-spacing:-.045em}#address{left:61px;top:462px;font:500 37px/1.24 Display;letter-spacing:-.022em;color:color-mix(in srgb,var(--main) 82%,var(--accent))}
+#pocket{left:0;top:1280px;width:1080px;height:660px;will-change:transform;filter:drop-shadow(0 -10px 22px #0006)}
+#cta{top:1484px}#logo{height:104px;top:1470px}
+</style><body><img id="v" class="s"><div class="s door left k1"></div><div class="s door right k1"></div><div class="s door left k2"></div><div class="s door right k2"></div>
+<div id="glow" class="s"></div><div id="seam" class="s"></div><div id="head" class="s"></div><div id="inside" class="s"></div><div id="shade" class="s"></div>
+<div id="card" class="s"><div id="day" class="s"></div><div id="date" class="s w"></div><div id="rule" class="s"></div><div id="venue" class="s w"></div><div id="address" class="s w"></div><div id="sheen" class="s"></div></div>
+<svg id="pocket" class="s" viewBox="0 0 1080 660"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--paper) 93%,#fff)"/><stop offset=".35" style="stop-color:var(--paper)"/><stop offset="1" style="stop-color:var(--paper2)"/></linearGradient></defs><path d="M0 16 L508 156 Q540 165 572 156 L1080 16 V660 H0Z" fill="url(#gc)"/><path d="M0 18 L508 158 Q540 167 572 158 L1080 18" fill="none" style="stroke:var(--accent-dark)" stroke-opacity=".75" stroke-width="3"/></svg>
+<div id="cta" class="s"></div><img id="logo" class="s"><img id="mark" class="s"><script src="shared.js"></script><script>
+const rise = t => spring(at(t, F - .34, 1));
+Object.assign(O, { head: t => 372 - 238 * sharp(at(t, T - .72, .86)) - 134 * rise(t), letterTurn: 7, digitAt: -.10, digitY: 320, gap: [10, 4], dateMax: 390 });
+endCard(t => {
+  const Q = (c, p) => { const x = 560 * (1 - sharp(p)); move(document.querySelector('.left.' + c), `translateX(${-x}px)`); move(document.querySelector('.right.' + c), `translateX(${x}px)`) }; Q('k1', at(t, -.05, .72)); Q('k2', at(t, .07, .72));
+  move($('v'), `scale(${1 + .05 * soft(at(t, 0, .8))})`); $('glow').style.opacity = soft(at(t, .72, .9)); move($('glow'), `translate(${-560 + t * 62}px,${-300 + Math.sin(t * .5) * 90}px)`);
+  const k = at(t, .70, .62); $('seam').style.opacity = t < .70 || k >= 1 ? 0 : .9 * (1 - k); move($('seam'), `scaleY(${1 - cubic(k)})`);
+  const z = sharp(at(t, T - .74, .74)); for (const i of ['inside', 'pocket']) move($(i), `translateY(${680 * (1 - z)}px)`);
+  const y = 744 - 460 * spring(at(t, T - .24, 1.05)) - 284 * rise(t); for (const i of ['card', 'shade']) { move($(i), `translateY(${y}px)`); show($(i), t >= T - .24) }
+  [['venue', .16], ['address', .04]].forEach(([i, d]) => { $(i).style.opacity = Math.min(1, at(t, F - d, .25)); move($(i), `translateY(${46 * (1 - out(at(t, F - d, .8)))}px)`) }); move($('rule'), `scaleX(${out(at(t, F - .12, .9))})`);
+});</script></body></html>

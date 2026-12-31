@@ -9,6 +9,7 @@ version: 10
 One entry point for short video, three modes. Old names `videogen`, `motion-loop` and `video-edit` route here.
 Siblings: `music-gen` owns all music, `audio-gen` owns sound effects and the final mix, `voice-gen` repairs and cleans speech
 (a generated clip that says a word wrong rarely needs a new take). Keep them installed next to this skill.
+One person talking to the camera who needs captions, a name label, an end card and a cover: use `speaker-gen`, it calls this skill.
 
 | Call | Use when | Output |
 |---|---|---|

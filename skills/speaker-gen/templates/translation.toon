@@ -1,0 +1,9 @@
+slug: example-school
+language: tr
+names[1]{heard,written,source}:
+  "<what speech recognition wrote>","<correct spelling>","<official page>"
+facts[1]{sentence,claim,checked_at,result}:
+  1,"<number, place, date or programme>","<official page>",ok
+sentences[1]{start,end,original,translation,note}:
+  0.2,2.1,"<as spoken>","<meaning first, spoken style, short enough to read>",""
+open_questions: []

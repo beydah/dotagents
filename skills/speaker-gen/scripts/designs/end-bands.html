@@ -1,0 +1,33 @@
+<!doctype html><html><meta charset="utf-8"><title>Bands: four colour bands rise into a light page, two cards stack on each other</title><link rel="stylesheet" href="shared.css"><style>
+:root{--head:var(--accent-light);--city:var(--main)}
+.b{top:0;width:271px;height:1921px;will-change:transform}.b1{height:1961px}
+.dots{background:radial-gradient(circle,currentColor 5px,transparent 5.6px) 0 0/22px 22px}#city.dots{background:none}
+#low{left:0;top:1090px;width:1080px;height:840px;background:linear-gradient(180deg,var(--main) 0,var(--deep) 50%,color-mix(in srgb,var(--main) 62%,#000) 100%);will-change:transform;overflow:hidden}
+.y{border-radius:50%;will-change:transform}
+.card{width:896px;border-radius:52px;will-change:transform}.under{left:30px;right:30px;top:60px;bottom:-16px;border-radius:60px;background:color-mix(in srgb,var(--floor) 72%,transparent);filter:blur(32px)}.face{inset:0;border-radius:52px;overflow:hidden}
+#k1{left:72px;top:716px;height:392px}#k1 .face{background:var(--accent-solid);color:#fff}
+#k2{left:112px;top:1066px;height:290px}#k2 .face{background:var(--third);color:var(--main)}
+#day{left:42px;top:22px;height:310px;font:700 344px/300px Display;letter-spacing:-.075em;width:420px}
+#date{left:458px;top:68px;font:600 72px/1.03 Display;letter-spacing:-.04em}#date b{font-weight:600;color:var(--third)}
+#venue{left:50px;top:52px;font:700 76px/1 Display;letter-spacing:-.045em;color:color-mix(in srgb,var(--main) 82%,#000)}#address{left:53px;top:148px;font:500 37px/1.26 Display;letter-spacing:-.022em}
+#sheen{background:linear-gradient(90deg,#fff0,#ffffff66,#fff0)}#logo{right:72px}
+#mark{right:72px;top:250px;width:164px;height:164px;background:var(--main)}
+</style><body><img id="v" class="s"><div id="bands"></div><div id="low" class="s"><div class="s dots" style="left:0;right:0;bottom:0;height:420px;color:#ffffff14;-webkit-mask:linear-gradient(transparent,#000)"></div></div>
+<div id="balls" class="s" style="left:0;top:0"></div><div id="head" class="s"></div>
+<div id="k1" class="s card"><div class="s under"></div><div class="s face"><div class="s y" style="left:560px;top:-250px;width:640px;height:640px;background:#ffffff14"></div><div class="s y" style="left:-150px;top:210px;width:420px;height:420px;background:#0000000f"></div><div id="day" class="s"></div><div id="date" class="s w"></div><div id="sheen" class="s"></div></div></div>
+<div id="k2" class="s card"><div class="s under"></div><div class="s face"><div class="s y" style="left:610px;top:96px;width:460px;height:460px;background:#ffffff2e"></div><div id="venue" class="s w"></div><div id="address" class="s w"></div></div></div>
+<div id="cta" class="s"></div><img id="logo" class="s"><div id="mark" class="s paint"></div><script src="shared.js"></script><script>
+if (!C.colors.third) root.setProperty('--third', mix(accent, '#ffffff', .68)); Object.assign(O, { gap: [26, 12], dateMax: 400, venueMax: 790, addressMax: 790 });
+const BAND = ['var(--accent-solid)', 'var(--third)', 'var(--main)', 'var(--fourth)'], BALL = [[820, 470, 150, 1], [640, 420, 84, 0], [700, 560, 46, 2], [560, 520, 24, 3]];
+$('bands').innerHTML = [0, 1].map(k => BAND.map((c, i) => `<div class="s b b${k}" style="left:${270 * i}px;background:${k ? 'var(--cream)' : c}"></div>`).join('')).join('');
+$('balls').innerHTML = BALL.map(([x, y, r, c]) => `<div class="s y ball" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;background:${BAND[c]}"></div>`).join('');
+endCard(t => {
+  move($('v'), `scale(${1 + .04 * soft(at(t, 0, .8))})`);
+  $$('.b0').forEach((e, i) => move(e, `translateY(${Math.round(1927 * (1 - sharp(at(t, i * .05, .50))))}px)`)); $$('.b1').forEach((e, i) => move(e, `translateY(${Math.round(1961 * (1 - sharp(at(t, .11 + i * .05, .54))) - 40)}px)`));
+  const u = sharp(at(t, T - .72, .86)); move($('low'), `translateY(${840 * (1 - u)}px)`);
+  $$('.ball').forEach((e, i) => { const g = spring(at(t, A + .10 + i * .07, .8)), c = 1 - sharp(at(t, T - .80 + i * .03, .5)); move(e, `translateY(${-Math.sin(t * 1.1 + i) * 7}px) scale(${Math.max(0, g * c)})`) });
+  const b = spring(at(t, T - .36, 1.15)), f0 = at(t, F - .24, .75), f = spring(f0), dip = 6 * Math.max(0, Math.sin(Math.PI * at(t, F - .10, .34)));
+  show($('k1'), t >= T - .36); move($('k1'), `translate(${-120 * (1 - b)}px,${1240 * (1 - b)}px) rotate(${-7 * (1 - b)}deg) translateY(${dip}px)`);
+  show($('k2'), f0 > 0); $('k2').style.opacity = Math.min(1, f0 / .11); move($('k2'), `translate(${46 * (1 - f)}px,${-96 * (1 - f)}px) rotate(${6 * (1 - f)}deg) scale(${1 + .16 * (1 - f)})`);
+  $('k2').firstElementChild.style.cssText = `transform:translateY(${70 * (1 - f)}px);opacity:${1 - .45 * Math.min(1, Math.abs(1 - f))}`;
+});</script></body></html>

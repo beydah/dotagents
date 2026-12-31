@@ -1,0 +1,17 @@
+slug: example-school
+video: ""
+cover: ""
+designs:
+  cover: ""
+  endcard: ""
+  music: ""
+checks[7]{check,result,note}:
+  video file (verify step),"",""
+  check.jpg looked at,"",""
+  "cover looked at (full and 1:1)","",""
+  names and title against the official site,"",""
+  translation against the word times,"",""
+  event text against the event file,"",""
+  sound (measured or heard),"",""
+unsure: []
+not_done: []

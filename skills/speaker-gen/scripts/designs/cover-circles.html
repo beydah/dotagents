@@ -1,0 +1,14 @@
+<!doctype html><html><meta charset="utf-8" name="design" content="cutout"><title>Circles: light page, portrait card with overlapping colour circles</title><link rel="stylesheet" href="shared.css"><style>
+.cover{background:var(--cream)}.low{left:0;right:0;top:1040px;bottom:0;background:linear-gradient(180deg,var(--main) 0,var(--deep) 55%,color-mix(in srgb,var(--main) 62%,#000) 100%);overflow:hidden}
+.dots{background:radial-gradient(circle,currentColor 5px,transparent 5.6px) 0 0/22px 22px}
+h1{left:68px;top:440px;color:var(--main);font:700 150px/1 Display;letter-spacing:-.06em;white-space:nowrap}h2{left:73px;top:588px;color:var(--accent-light);font:600 98px/1 Display;letter-spacing:-.052em;white-space:nowrap}
+.frame{left:72px;top:714px;width:936px;height:578px;border-radius:44px;background:var(--third);box-shadow:0 34px 60px -30px color-mix(in srgb,var(--floor) 75%,transparent)}.y{border-radius:50%}
+.cover .name{left:74px;top:1318px;font-size:44px;letter-spacing:-.025em}.cover .lines{left:75px}
+</style><body><div class="cover"><div class="s low"><div class="s dots" style="left:0;right:0;bottom:0;height:420px;color:#ffffff14;-webkit-mask:linear-gradient(transparent,#000)"></div></div><h1 class="s"></h1><h2 class="s"></h2><div class="frame"></div>
+<div class="s name"></div><div class="s lines"></div><div class="s mark paint"></div><img class="logo"></div><script src="shared.js"></script><script>
+if (!C.colors.third) root.setProperty('--third', mix(accent, '#ffffff', .68));
+const T2 = C.cover.title.splice(1); put('h2', esc(T2.join(' ')));
+cover({ face: [540, 970, 262], headroom: 34, titleMax: 760 });
+const ball = (x, y, r, c) => `<div class="s y" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;background:${c}"></div>`;
+$$('.frame')[0].insertAdjacentHTML('afterbegin', `<div class="s dots" style="inset:0;color:color-mix(in srgb,color-mix(in srgb,var(--third) 68%,#000) 24%,transparent)"></div>` + ball(468, 326, 266, 'var(--accent)') + ball(866, 122, 92, 'var(--main)') + ball(140, 160, 46, 'var(--fourth)'));
+const go = window.ready; window.ready = async () => { const r = await go(); fit($$('h2')[0], 760, 54); return r };</script></body></html>

@@ -1,8 +1,9 @@
 # Installing dotagents
 
 Requirements: `git`, Python 3.9 or newer, and `pytest` if you want to run the tests
-(`python -m pip install pytest`). Optional: Playwright and ffmpeg for `video-gen`, `audio-gen`, `music-gen` and `voice-gen`.
-`music-gen` asks before it downloads its free instrument recordings (about 540 MB), `voice-gen` before its two small models (about 60 MB).
+(`python -m pip install pytest`). Optional: Playwright and ffmpeg for `video-gen`, `audio-gen`, `music-gen`, `voice-gen` and `speaker-gen`.
+`music-gen` asks before it downloads its free instrument recordings (about 540 MB), `voice-gen` before its two small models (about 60 MB),
+`speaker-gen` before its two picture models with MediaPipe (about 136 MB, kept in `~/.cache/speaker-gen`).
 
 ## 1. Clone into your project
 
@@ -94,9 +95,9 @@ cd .agents && python -m pytest -m static
 ## Uninstalling
 
 Delete the `.agents/` folder and remove the copied skill folders from the global locations
-listed above (the twenty-eight canonical names from this kit: `plan-loop`, `welcome`, `goodbye`,
+listed above (the twenty-nine canonical names from this kit: `plan-loop`, `welcome`, `goodbye`,
 `sup`, `content-loop`, `search-audit`, `site-check-up`, `ui-optimization`, `artifact-gen`,
-`diagram-gen`, `image-gen`, `video-gen`, `audio-gen`, `music-gen`, `voice-gen`, `ops-triage`, `wp-live-change`,
+`diagram-gen`, `image-gen`, `video-gen`, `audio-gen`, `music-gen`, `voice-gen`, `speaker-gen`, `ops-triage`, `wp-live-change`,
 `security-audit`, `code-review`, `debug-and-verify`, `context-guard`, `release-gate`,
 `blender-gen`, `codebase-rea`, `web-research`, `browser-qa`, `cli-wrap`, `canva-gen`).
 

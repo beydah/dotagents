@@ -1,0 +1,32 @@
+<!doctype html><html><meta charset="utf-8"><title>Canopy: an eight-part canopy opens from one point of the picture, a card with a folded corner</title><link rel="stylesheet" href="shared.css"><style>
+.curtain{inset:0;overflow:hidden}.curtain svg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#p2{background:linear-gradient(180deg,var(--rise) 0,var(--deep) 45%,var(--floor) 92%)}
+#ticket{left:72px;top:752px;width:936px;height:642px;perspective:2400px;will-change:transform}
+.half{left:0;width:936px;background:var(--cream);color:var(--main)}
+#y1{top:0;height:350px;border-radius:48px 48px 0 0}#y2{top:350px;height:284px;border-radius:0 0 48px 48px;transform-origin:50% 0}
+#fold{left:0;right:0;top:0;height:26px;background:linear-gradient(180deg,color-mix(in srgb,var(--main) 20%,transparent),transparent)}
+#y1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffffb8}
+#corner{left:0;top:0;width:936px;height:350px;border-radius:48px 48px 0 0;overflow:hidden}
+#curl{position:absolute;top:0;right:0;filter:drop-shadow(-7px 9px 9px color-mix(in srgb,var(--main) 38%,transparent))}
+#curl i{display:block;width:100%;height:100%;clip-path:polygon(0 0,100% 100%,0 100%);border-radius:0 0 0 22px;background:linear-gradient(225deg,color-mix(in srgb,var(--accent) 62%,var(--main)) 48%,var(--accent) 60%,color-mix(in srgb,var(--accent) 78%,#fff) 78%,var(--accent) 100%)}
+#day{left:44px;top:22px;height:300px;font:700 344px/300px Display;letter-spacing:-.075em;width:420px}
+#date{left:444px;top:66px;font:600 72px/1.03 Display;letter-spacing:-.04em}#date b{font-weight:600;color:var(--mid)}
+#venue{left:52px;top:48px;font:700 76px/1 Display;letter-spacing:-.045em}#address{left:55px;top:142px;font:500 38px/1.24 Display;letter-spacing:-.022em;color:var(--mid2)}
+#shade{left:34px;right:34px;top:70px;bottom:-14px;border-radius:60px;background:color-mix(in srgb,color-mix(in srgb,var(--main) 28%,#000) 80%,transparent);filter:blur(34px)}
+</style><body><img id="v" class="s"><div id="p1" class="s curtain"><svg viewBox="0 0 1080 1920"><g id="canopy" class="moves"></g></svg></div><div id="p2" class="s curtain"><div id="glow" class="s"></div><svg viewBox="0 0 1080 1920"><g id="ribs"></g></svg></div><div id="head" class="s"></div>
+<div id="ticket" class="s"><div id="shade" class="s"></div><div id="y2" class="s half"><div id="fold" class="s"></div><div id="venue" class="s w"></div><div id="address" class="s w"></div><div id="dim" class="s" style="inset:0;background:color-mix(in srgb,var(--main) 35%,#000)"></div></div>
+<div id="y1" class="s half" style="overflow:hidden"><div id="day" class="s"></div><div id="date" class="s w"></div><div id="sheen" class="s"></div></div><div id="corner" class="s"><div id="curl"><i></i></div></div></div>
+<div id="cta" class="s"></div><img id="logo" class="s"><img id="mark" class="s"><script src="shared.js"></script><script>
+O.dateMax = 400;
+const [GX, GY] = C.origin || [540, 760], CORNER = 112, ang = i => (i * 45 - 90) * Math.PI / 180, pt = (a, r) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`, eight = f => [...Array(8).keys()].map(f).join('');
+$('v').style.transformOrigin = `${GX}px ${GY}px`;
+$('canopy').innerHTML = `<path d="${eight(i => (i ? '' : 'M' + pt(ang(0), 1000)) + 'Q' + pt(ang(i) + Math.PI / 8, 820) + ' ' + pt(ang(i + 1), 1000))}Z" fill="var(--accent)"/><g stroke="var(--main)" stroke-opacity=".34" stroke-width="5" stroke-linecap="round">${eight(i => `<path d="M0 0L${pt(ang(i), 1000)}"/>`)}</g>`;
+$('ribs').innerHTML = eight(i => `<path d="M0 0L${pt(ang(i), 1000)}Q${pt(ang(i) + Math.PI / 8, 820)} ${pt(ang(i + 1), 1000)}Z" fill="var(--accent)" fill-opacity="${i % 2 ? .022 : .06}"/>`);
+const g1 = t => sharp(at(t, -.05, .72)), g2 = t => sharp(at(t, .09, .72));
+endCard(t => {
+  $('canopy').setAttribute('transform', `translate(${GX} ${GY}) rotate(${-34 + 34 * g1(t)}) scale(${Math.max(0, 1.86 * g1(t) - .004)})`);
+  $('p2').style.clipPath = `circle(${Math.max(0, 1500 * g2(t) - 4)}px at ${GX}px ${GY}px)`; $('ribs').setAttribute('transform', `translate(${GX} ${GY}) rotate(${t * 1.6}) scale(${1.02 + .012 * t})`); move($('v'), `scale(${1 + .07 * soft(at(t, 0, .8))})`);
+  const b = spring(at(t, T - .36, 1.15)); show($('ticket'), t >= T - .36); move($('ticket'), `translateY(${1240 * (1 - b)}px) rotate(${-7 * (1 - b)}deg)`);
+  const f = at(t, F - .34, .80), y = f <= 0 ? 0 : spring(f); show($('y2'), f > 0); move($('y2'), `rotateX(${-96 * (1 - y)}deg)`); $('dim').style.opacity = Math.max(0, .62 * (1 - y)); $('shade').style.bottom = (f <= 0 ? 270 : 270 - 284 * Math.min(1, Math.max(0, y))) + 'px';
+  const c = CORNER * spring(at(t, L - .30, .95)); $('y1').style.clipPath = c > 1 ? `polygon(0 0,${936 - c}px 0,936px ${c}px,936px 350px,0 350px)` : 'none'; $('curl').style.width = $('curl').style.height = c + 'px'; show($('corner'), c > 30);
+}, (t, d) => 1500 * Math.abs(g2(t + d) - g2(t)));</script></body></html>

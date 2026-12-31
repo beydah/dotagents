@@ -9,7 +9,7 @@ sections[6]{id,level,heading}:
   3-edl-edit-decision-list,2,3. EDL (edit decision list)
   4-cutting-rules,2,4. Cutting rules
   5-known-traps,2,5. Known traps
-items[58]{section,kind,text}:
+items[59]{section,kind,text}:
   intro,p,"Read when the input is real footage: events, interviews, talks, screen recordings, promo clips. All commands run from the skill folder; `scripts/edit_footage.py` prints JSON with `status`."
   1-pipeline,table-head,"# | Step | Command"
   1-pipeline,row,1 | Analyze | `python scripts/edit_footage.py probe --input raw.mp4 --json`; `python scripts/edit_footage.py scenes --input raw.mp4 --contact-sheet work/scenes.jpg --json`
@@ -23,6 +23,7 @@ items[58]{section,kind,text}:
   1-pipeline,row,"8 | Audio | Music only if chosen (compose it with `music-gen`; effects and a full mix: `audio-gen`; wrong words and noisy speech: `voice-gen`): `edit_footage.py duck --video in.mp4 --music track.mp3 --output mixed.mp4`; dead air: `edit_footage.py silence --input in.mp4 --json` (`--cut --output` only if the EDL allows); last: `edit_footage.py loudnorm --input in.mp4 --output out.mp4 --target -14 --tp -1 --json`"
   1-pipeline,row,"9 | QA | `edit_footage.py coverage --transcript work/raw.json --subs work/clip.ass --offset -<source start> --json` (fail = spoken words without a caption); `edit_footage.py qa --input out.mp4 --size 1080x1920 --json`; `edit_footage.py frames out.mp4 --out work/qa --times 0.5,mid,end-0.5 --json`"
   1-pipeline,row,"10 | Judge + deliver | Score with section 2; fill `templates/report.toon` (`mode: edit`); deliver only after `qa` and `coverage` are ok"
+  1-pipeline,p,"Cover or end card for a person who talks to the camera: skill `speaker-gen` (best frame, cut-out, crop checks, event card with music). Finish cuts and repairs here first, then hand the clip over."
   1-pipeline,p,"Order matters: cut -> reframe -> captions -> burn-in -> duck -> loudnorm. Two-pass loudnorm copies the video stream, so it follows the last re-encode. Work files go to `outputs/<YYYY-MM-DD>_<slug>/` or the project's own media folder; the raw footage is never modified."
   1-pipeline,p,"Edit-mode rules:"
   1-pipeline,li,"Snap cuts to word times, end on the sentence, keep ~1 s margin that does not touch a neighbour word."

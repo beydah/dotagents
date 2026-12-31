@@ -1,0 +1,4 @@
+Bricolage Grotesque - Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+Fraunces - Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+Both fonts are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org (also https://scripts.sil.org/OFL).
+They may be used, bundled and redistributed with any software; they may not be sold on their own.

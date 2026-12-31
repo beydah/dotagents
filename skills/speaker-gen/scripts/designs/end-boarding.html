@@ -1,0 +1,37 @@
+<!doctype html><html><meta charset="utf-8"><title>Boarding pass: colours sweep in from the left, a plane draws its route, the stub folds open</title><link rel="stylesheet" href="shared.css"><style>
+:root{--cream:#F7F4EC}
+.curtain{left:-420px;width:1920px;top:0;height:1920px;will-change:transform}
+#p0{background:var(--third)}#p1{background:var(--accent)}#p2{background:linear-gradient(180deg,color-mix(in srgb,var(--main) 92%,var(--third)) 0,var(--main) 38%,var(--deep) 62%,var(--floor) 100%);overflow:hidden}
+#glow{background:radial-gradient(closest-side,color-mix(in srgb,var(--third) 17%,transparent),color-mix(in srgb,var(--third) 7%,transparent) 55%,transparent)}
+#ground{left:0;top:1640px;will-change:transform}
+#pass{left:72px;top:752px;width:936px;height:632px;perspective:2200px;will-change:transform;color:var(--main)}
+#card{left:0;top:0;width:808px;height:632px;background:var(--cream);border-radius:44px 0 0 44px;overflow:hidden;-webkit-mask:radial-gradient(circle 26px at 100% 0,#0000 25.5px,#000 26.5px) top/100% 51% no-repeat,radial-gradient(circle 26px at 100% 100%,#0000 25.5px,#000 26.5px) bottom/100% 51% no-repeat}
+#stub{left:808px;top:0;width:128px;height:632px;background:var(--accent);border-radius:0 44px 44px 0;transform-origin:0 50%;-webkit-mask:radial-gradient(circle 26px at 0 0,#0000 25.5px,#000 26.5px) top/100% 51% no-repeat,radial-gradient(circle 26px at 0 100%,#0000 25.5px,#000 26.5px) bottom/100% 51% no-repeat}
+#holes{left:3px;top:42px;bottom:42px;border-left:5px dotted color-mix(in srgb,var(--main) 62%,transparent)}
+#side{left:0;top:0;width:632px;height:128px;transform-origin:0 0;transform:translateY(632px) rotate(-90deg);display:flex;align-items:center;justify-content:center;font:600 48px/1 Display;letter-spacing:-.025em;white-space:nowrap}
+#day{left:40px;top:28px;height:290px;font:700 324px/290px Display;letter-spacing:-.075em;width:360px}
+#date{left:412px;top:62px;font:600 66px/1.06 Display;letter-spacing:-.04em}#date b{font-weight:600;color:var(--fourth-light)}
+#route{left:44px;top:330px;width:720px;height:60px;overflow:visible}
+#venue{left:42px;top:406px;font:700 68px/1.1 Display;letter-spacing:-.045em}#address{left:45px;top:496px;font:500 33.5px/1.3 Display;letter-spacing:-.024em;color:color-mix(in srgb,var(--main) 84%,var(--third))}
+#shade{left:34px;right:34px;top:70px;bottom:-14px;border-radius:60px;background:color-mix(in srgb,color-mix(in srgb,var(--main) 20%,#000) 72%,transparent);filter:blur(34px)}
+</style><body><img id="v" class="s"><div id="p0" class="s curtain"></div><div id="p1" class="s curtain"></div><div id="p2" class="s curtain"><div id="glow" class="s"></div></div>
+<svg id="ground" class="s" width="1080" height="280" viewBox="0 0 1080 280"><path d="M0 118 L1080 40 V280 H0Z" style="fill:var(--third)"/><path d="M0 130 L640 170 L1080 92 V280 H0Z" style="fill:var(--accent)"/><path d="M640 170 L1080 92 V128Z" style="fill:var(--fourth)"/></svg>
+<div id="head" class="s"></div><div id="pass" class="s"><div id="shade" class="s"></div>
+<div id="stub" class="s"><div id="holes" class="s"></div><div id="side" class="s"></div><div id="dim" class="s" style="inset:0;background:color-mix(in srgb,var(--main) 45%,#000)"></div></div>
+<div id="card" class="s"><div id="day" class="s"></div><div id="date" class="s w"></div>
+<svg id="route" class="s" viewBox="0 0 720 60"><circle cx="6" cy="30" r="6" style="fill:var(--main)"/><line id="trail" x1="26" y1="30" x2="26" y2="30" style="stroke:var(--main);stroke-opacity:.42" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 11.6"/><g id="plane" class="moves"><path transform="rotate(90) scale(2.1) translate(-11.5 -12)" style="fill:var(--main)" d="M21 16v-2l-8-5V3.500c0-.83-.67-1.500-1.500-1.500S10 2.670 10 3.500V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500l8 2.500z"/></g></svg>
+<div class="s m w" id="venue"></div><div class="s w" id="address"></div><div id="sheen" class="s"></div></div></div>
+<div id="cta" class="s"></div><img id="logo" class="s"><img id="mark" class="s"><script src="shared.js"></script><script>
+Object.assign(O, { head: t => 372 * (1 - sharp(at(t, T - .80, .86))), digitAt: -.20, gap: [38, 12], dateMax: 370, venueMax: 740, addressMax: 735 });
+endCard(t => {
+  const p = (i, a) => move($(i), `translateX(${-1960 * (1 - sharp(at(t, a, .72)))}px) skewX(-13deg)`); p('p0', -.09); p('p1', -.03); p('p2', .07);
+  move($('v'), `scale(${1 + .05 * soft(at(t, 0, .8))}) translateX(${40 * soft(at(t, 0, .8))}px)`); move($('glow'), `translate(${-160 + t * 62}px,${-330 + Math.sin(t * .5) * 90}px)`);
+  move($('ground'), `translateY(${290 * (1 - out(at(t, .62, 1.05)))}px)`);
+  const b = spring(at(t, T - .36, 1.15)); show($('pass'), t >= T - .36); move($('pass'), `translateX(${-1120 * (1 - b)}px) rotate(${-5 * (1 - b)}deg)`);
+  const r = soft(at(t, T + .10, F - T - .10)), x = 26 + r * 672; $('trail').setAttribute('x2', Math.max(26.01, x - 34)); $('trail').style.opacity = r > .08 ? 1 : 0; $('plane').setAttribute('transform', `translate(${x} 30)`); $('plane').style.opacity = at(t, T + .02, .16);
+  const f = at(t, F - .34, .80), y = f <= 0 ? 0 : spring(f); show($('stub'), f > 0); move($('stub'), `rotateY(${-96 * (1 - y)}deg)`); $('dim').style.opacity = Math.max(0, .62 * (1 - y)); $('shade').style.right = (f <= 0 ? 180 : 180 - 146 * Math.min(1, Math.max(0, y))) + 'px';
+  $$('.o,.y').forEach((e, i) => move(e, `translateY(${100 * (1 - out(at(t, F - .30 + i * .08, .75)))}px)`));
+});
+const go = window.ready; put('#side', esc(`${C.day} ${C.date.join(' ')}`));
+window.ready = async () => { const r = await go(); put('#venue', `<span class="o">${esc(C.venue)}</span>`); put('#address', C.address.map(x => `<div class="m" style="padding-bottom:2px"><span class="y">${esc(x)}</span></div>`).join('')); frame(0); return r };
+</script></body></html>

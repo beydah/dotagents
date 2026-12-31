@@ -1,0 +1,23 @@
+<!doctype html><html><meta charset="utf-8"><title>Ticket: a curtain rises, a ticket lands, its lower half folds open</title><link rel="stylesheet" href="shared.css"><style>
+.curtain{left:0;right:0;top:0;height:2100px;border-radius:72px 72px 0 0;will-change:transform}
+#p1{background:var(--accent)}#p2{background:linear-gradient(180deg,var(--rise) 0,var(--deep) 45%,var(--floor) 92%);overflow:hidden}
+#ticket{left:72px;top:752px;width:936px;height:642px;perspective:2400px;will-change:transform}
+.half{left:0;width:936px;background:var(--cream);color:var(--main)}
+#y1{top:0;height:350px;border-radius:48px 48px 0 0;-webkit-mask:radial-gradient(circle 26px at 0 100%,#0000 25.5px,#000 26.5px) left/51% 100% no-repeat,radial-gradient(circle 26px at 100% 100%,#0000 25.5px,#000 26.5px) right/51% 100% no-repeat}
+#y2{top:350px;height:284px;border-radius:0 0 48px 48px;transform-origin:50% 0;-webkit-mask:radial-gradient(circle 26px at 0 0,#0000 25.5px,#000 26.5px) left/51% 100% no-repeat,radial-gradient(circle 26px at 100% 0,#0000 25.5px,#000 26.5px) right/51% 100% no-repeat}
+#holes{left:52px;right:52px;top:0;height:0;border-top:4px dotted color-mix(in srgb,var(--main) 30%,transparent)}
+#day{left:44px;top:22px;height:300px;font:700 344px/300px Display;letter-spacing:-.075em;width:420px}
+#date{left:482px;top:66px;font:600 72px/1.03 Display;letter-spacing:-.04em}#date b{font-weight:600;color:var(--mid)}
+#venue{left:52px;top:48px;font:700 76px/1 Display;letter-spacing:-.045em}#address{left:55px;top:142px;font:500 38px/1.24 Display;letter-spacing:-.022em;color:var(--mid2)}
+#shade{left:34px;right:34px;top:70px;bottom:-14px;border-radius:60px;background:color-mix(in srgb,color-mix(in srgb,var(--main) 28%,#000) 80%,transparent);filter:blur(34px)}
+</style><body><img id="v" class="s"><div id="p1" class="s curtain"></div><div id="p2" class="s curtain"><div id="glow" class="s"></div></div><div id="head" class="s"></div>
+<div id="ticket" class="s"><div id="shade" class="s"></div><div id="y2" class="s half"><div id="holes" class="s"></div><div id="venue" class="s w"></div><div id="address" class="s w"></div><div id="dim" class="s" style="inset:0;background:color-mix(in srgb,var(--main) 35%,#000)"></div></div>
+<div id="y1" class="s half" style="overflow:hidden"><div id="day" class="s"></div><div id="date" class="s w"></div><div id="sheen" class="s"></div></div></div>
+<div id="cta" class="s"></div><img id="logo" class="s"><img id="mark" class="s"><script src="shared.js"></script><script>
+O.dateMax = 420;
+endCard(t => {
+  move($('p1'), `translateY(${2000 * (1 - sharp(at(t, -.05, .72))) - 60}px)`); move($('p2'), `translateY(${2000 * (1 - sharp(at(t, .07, .72))) - 90}px)`);
+  move($('v'), `scale(${1 + .05 * soft(at(t, 0, .8))}) translateY(${-46 * soft(at(t, 0, .8))}px)`);
+  const b = spring(at(t, T - .36, 1.15)); show($('ticket'), t >= T - .36); move($('ticket'), `translateY(${1240 * (1 - b)}px) rotate(${-7 * (1 - b)}deg)`);
+  const f = at(t, F - .34, .80), y = f <= 0 ? 0 : spring(f); show($('y2'), f > 0); move($('y2'), `rotateX(${-96 * (1 - y)}deg)`); $('dim').style.opacity = Math.max(0, .62 * (1 - y)); $('shade').style.bottom = (f <= 0 ? 270 : 270 - 284 * Math.min(1, Math.max(0, y))) + 'px';
+});</script></body></html>

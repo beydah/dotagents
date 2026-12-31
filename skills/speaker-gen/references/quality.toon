@@ -1,0 +1,39 @@
+title: Quality and known traps
+load_when: "after a build, or when picture, colour or sound is not right"
+limits[9]{what,value,checked_by}:
+  picture,"1080x1920, 30 fps, yuv420p, BT.709",verify
+  loudness,"-14 LUFS, +-1.5",verify
+  true peak,at most -1 dBTP,verify
+  length,speech_end + 9 s,verify
+  colour jump at the end card,"below 2.5 of 255 in the mean",verify
+  captions,"17 characters per second, 900 px, 2 lines",check
+  cover,"all boxes and the face inside the 1:1 crop, nothing over the face",cover
+  event text,heading equals full_name; one event file,"check, series"
+  sending to a phone,"often 30 MB: `speaker_build.py light JOB --mb 30`",light
+look_at[6]: "work/check.jpg: label readable, captions off the face, last pictures clean, end card complete","The cover at full size: hair, glasses, eyes, edges of the cut-out","work/cover-1x1.jpg","For a series: all covers next to each other","The moment where the end card starts: last word finished, no blink","Say plainly that sound was measured and not heard"
+traps[17]{trap,cause,fix}:
+  colours shift in the browser,ffmpeg writes a colour tag into PNG,the build saves frames again without the tag
+  small colour step where the end card starts,different rounding of RGB to YUV,"flags bicubic+accurate_rnd+full_chroma_int+full_chroma_inp; same encoder settings in both parts"
+  noise measured as almost nothing,silence was added before measuring,measure the speech first; silence is added at the end
+  phone video turned after the encode,rotation mark survives in the file,the build clears it
+  washed-out or very bright phone video,HDR (HLG or PQ) treated as normal video,"found and converted by itself (zscale, tonemap)"
+  first word cut or breath before it,speech starts at frame 0,"do not trim; begin the label after 0.4 s"
+  end card starts on a blink,speech_end sits in the middle of a movement,move speech_end by a few frames
+  a second subtitle over an old one,source already has burned-in text,find out in step 1 of the flow
+  face too small to be found,person far from the camera,the tool searches enlarged parts by itself
+  cut-out has holes,umbrella or paper in the hand,cutout: none
+  two builds make the computer crawl,both render at once,heavy steps wait for a lock; do not remove it
+  approved file replaced by a test,test run used the real output folder,"test with a copy of job.toon, own output and a brand file without deliver"
+  old text in the delivery folder,file copied by hand,only the deliver step copies
+  grey patch next to the head on the cover,a coloured wall was taken for a reflection on glasses,only colour enclosed by the face is made neutral; the rest stays
+  browser closes in the middle of a render,too little free memory,"the number of browsers follows the free memory; close other programs or pass --workers 2"
+  the clip already shows a name label or the label cuts a clock,label is always drawn at 60 x 180,"captions.label: false, or captions.label_at"
+  a rendered card differs from its preview,time of day or random value in a design,rule E9 in references/endcard.toon
+speed[4]: "Unchanged steps are skipped: correcting the event text costs one end card, not a whole video","Exposures follow measured motion, so still seconds cost one picture per frame","Browsers share the work in small pieces and finish together; more than 8 do not help","Cover, voice and encoding run next to each other"
+sources[6]{topic,url,date}:
+  face landmarks and expression values,https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker,2026-12-31
+  portrait matting model (Apache-2.0),https://github.com/ZHKKKe/MODNet,2026-12-31
+  larger matting model (MIT; 490-973 MB),https://huggingface.co/onnx-community/BiRefNet-portrait-ONNX,2026-12-31
+  reading speed and number rules for Turkish,https://partnerhelp.netflixstudios.com/hc/en-us/articles/215342858-Turkish-Timed-Text-Style-Guide,2026-12-31
+  cover crops (no official safe area exists),https://postfa.st/blog/instagram-reel-cover-size-safe-zones,2026-12-31
+  frame capture with a headless browser,https://hyperframes.heygen.com/packages/engine,2026-12-31

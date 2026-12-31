@@ -1,0 +1,47 @@
+title: Flow and settings
+load_when: every run
+steps[9]{n,do,with,stop_if}:
+  1,"Look at the material: length, size, sound, who speaks, what is already burned in (own logo, subtitles, name label)","`edit_footage.py probe` and `frames` of video-gen; open the sheet","the clip already has its own label or subtitles: keep them, do not add a second set"
+  2,"Collect facts at the source: spelling of name, organisation and title; brand colours; claims in the speech",official site of the organisation,"nothing official found: write it as heard, mark it unsure"
+  3,Transcribe with word times,`edit_footage.py transcribe VIDEO --out work/words --language en`,a model must be downloaded: ask first
+  4,"Translate and time the captions (references/captions.toon), fill templates/translation.toon",your own reading,"a sentence is unclear or a claim is wrong: ask, do not smooth it over"
+  5,"Create the job: `speaker_build.py new DIR --video V --brand B --event E`, fill job.toon; one event file serves the whole series",templates/job.toon,the event text differs from the official name of the event
+  6,"`speaker_build.py frames JOB`: open frames.png at full size, choose cover.frame",references/cover.toon,"no frame flatters the person: use the moments before the first and after the last word"
+  7,"`speaker_build.py plan JOB`, `stills JOB`, then `run JOB`",scripts/speaker_build.py,status is not ok: read `error`; it names the field or the step
+  8,"Look: work/check.jpg, the cover at full size and work/cover-1x1.jpg; for a series `speaker_check.py series JOB JOB ...`",references/quality.toon,"anything looks wrong: change the setting, run again; only the touched steps run"
+  9,"Deliver: say what was made, what was measured, what you are unsure of",templates/report.toon,"never say you listened to or watched it all if you did not"
+job_fields[22]{field,meaning,default}:
+  slug / date,"names of the files, see brand.names",folder name / today
+  "video, brand, event, output, work",paths relative to job.toon,output/ and work/ next to it
+  name / org / role,"label at the top left; org also names the delivery folder",required / required / warned when empty
+  speech_end,second where the last word has faded and the end card starts,required
+  layout,"auto: a landscape source goes into a page window; `panel` forces it; `full` never",auto
+  window,"x,y,width,height of the part of a landscape source that is shown",around the face
+  filter,"own ffmpeg picture chain (denoise, sharpen); must end in 1080x1920 yuv420p",scale and crop to fill
+  colors.main,"dark brand colour: grounds, boxes",required
+  colors.accent,second brand colour,required
+  "colors.third, colors.fourth",more colours of the brand; some designs use them,mixed from main and accent
+  cover.design,"poster, editorial, arch, summit, circles, split or auto",auto: used longest ago
+  cover.title,"1-3 short lines, words taken from org",org
+  cover.frame,frame number at 30 fps,best score
+  "cover.photo, cover.cutout",own picture or own transparent portrait instead of the frame; `cutout: none` keeps the full photo,from the frame
+  cover.place,"scale,x,y of the picture if the automatic position is not good",from the face
+  "cover.gamma, cover.light",light of the picture; `light: false` leaves it as filmed,0.88
+  cover.background,landscape picture behind the designs summit and calendar,none
+  captions.label,"false = no name label, because the clip already shows one",true
+  captions.label_at,"x,y of the name in a vertical clip; move it when it cuts through a face, a clock or a sign","60,180"
+  captions.highlight,"words that get the third colour (countries, programmes); a few at most",none
+  endcard.design,"ticket, boarding, calendar, bands, canopy, envelope, auto or none",auto: used longest ago
+  endcard.music / endcard.origin,name from the brand file / point where the canopy opens,auto / centre
+build_steps[10]{step,makes,runs_again_when}:
+  check,nothing; stops on errors,always
+  layout,page window for landscape sources,"source, window or colours change"
+  captions,work/captions.ass and output/SLUG.srt,"captions, label, font or main colour change"
+  body,speech part with captions and label,"captions, source or speech_end change"
+  voice,"cleaned speech, -14 LUFS",source or speech_end change
+  cover,cover and its 1:1 crop,"cover settings, name, logos, colours or a design change"
+  endcard,9 s end card,"event text, design, colours, logos or speech_end change"
+  join,finished MP4,a part or the music changes
+  verify,work/check.jpg and measurements,the MP4 or the cover changes
+  deliver,copies in the delivery folder,"the files change, or a copy is missing"
+parallel[3]: "`run A B C` builds in order; heavy steps take a lock, so separate runs on one computer also wait for each other","People or agents may prepare several jobs at once (facts, translation, frame); give all of them the same event and brand file","Check a series side by side at the end: one weak cover is only visible next to the others"
