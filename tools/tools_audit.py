@@ -39,6 +39,27 @@ def _str_consts(tree: ast.AST) -> list[str]:
     return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
 
 
+def _helper_trees(tree: ast.AST, tools_dir: Path, seen: set[str] | None = None) -> list[tuple[str, ast.AST]]:
+    """Sources of sibling `_helper` modules a tool imports (recursively), so a shared CLI
+    parser such as `_workspace_common.cli_parser` counts toward the argparse/--json contract."""
+    seen = set() if seen is None else seen
+    out = []
+    for n in ast.walk(tree):
+        mods = [n.module] if isinstance(n, ast.ImportFrom) and n.module else [a.name for a in n.names] if isinstance(n, ast.Import) else []
+        for m in mods:
+            f = tools_dir / f"{m}.py"
+            if m.startswith("_") and m not in seen and f.is_file():
+                seen.add(m)
+                try:
+                    hsrc = f.read_text(encoding="utf-8-sig", errors="replace")
+                    htree = ast.parse(hsrc)
+                except (OSError, SyntaxError):
+                    continue
+                out.append((hsrc, htree))
+                out += _helper_trees(htree, tools_dir, seen)
+    return out
+
+
 def audit_tool(path: Path, tests_dir: Path | None) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     src = path.read_text(encoding="utf-8-sig", errors="replace")
@@ -48,6 +69,7 @@ def audit_tool(path: Path, tests_dir: Path | None) -> list[tuple[str, str]]:
         return [("fail", f"does not parse: {exc.msg} (line {exc.lineno})")]
     if not ast.get_docstring(tree):
         out.append(("fail", "missing module docstring"))
+    helpers = _helper_trees(tree, path.parent)
     if not _find(tree, lambda n: isinstance(n, ast.FunctionDef) and n.name == "main"):
         out.append(("fail", "missing main()"))
 
@@ -59,10 +81,11 @@ def audit_tool(path: Path, tests_dir: Path | None) -> list[tuple[str, str]]:
         return False
     if not _find(tree, guard):
         out.append(("fail", 'missing if __name__ == "__main__" guard'))
-    if not _find(tree, lambda n: isinstance(n, ast.Attribute) and n.attr == "ArgumentParser") and "argparse" not in src:
+    if not any(_find(t, lambda n: isinstance(n, ast.Attribute) and n.attr == "ArgumentParser") or "argparse" in s_
+               for s_, t in [(src, tree), *helpers]):
         out.append(("fail", "argparse not used"))
     flags = set()
-    for call in ast.walk(tree):
+    for call in (c for t in [tree, *(h for _, h in helpers)] for c in ast.walk(t)):
         if isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute) and call.func.attr == "add_argument":
             flags.update(a.value for a in call.args if isinstance(a, ast.Constant) and isinstance(a.value, str))
     if "--json" not in flags:

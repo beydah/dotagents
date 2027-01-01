@@ -66,6 +66,10 @@ All notable changes to dotagents are recorded here. The format follows
   never a rung. `skill_docs.py section <file>#<id>` prints one part of the 600 KB references.
 
 ### Changed
+- `skill_sync.py --project` creates a missing `LOCAL.md` stub and `outputs/` folder once, so a newly synced skill passes
+  `skill_lint.py --project`; existing files are never touched.
+- `tools_audit.py` follows shared `_helper` modules when it checks for argparse and `--json`.
+- Skill self-tests in `test_tools_audit.py` run side by side; the checks are the same.
 - `ui-optimization`: `SKILL.md` went from 19 KB to under 9 KB, every command kept (long setup text is now
   `design-foundations#design-workflow`). The five library picks stay mandatory, each with an action (`reuse`,
   `use-installed`, `add`, `pattern`). Renamed: `ui-libraries.toon` -> `consistency-and-libraries.toon`; `stack_detect.py`
@@ -80,6 +84,9 @@ All notable changes to dotagents are recorded here. The format follows
 
 ### Removed
 - `audio-gen`: `audio_compose.py` (synthesised music beds) and `beat_grid.py`; use `music-gen`.
+
+### Fixed
+- `flow_lint.py --root <repository>` finds the `.agents/` folder; a folder without flows now fails instead of passing empty.
 
 ## [0.4.0] - 2026-12-20
 

@@ -68,3 +68,15 @@ def test_lint_mermaid(tmp_path):
     root = kit(tmp_path, GOOD)
     code, out = cli(root / "tools" / "flow_lint.py", "--root", root, "--mermaid", "--json")
     assert code == 0 and json.loads(out)["flows"][0]["mermaid"].startswith("flowchart TD")
+
+
+def test_repository_root_is_resolved_to_its_agents_folder(tmp_path):
+    root = kit(tmp_path / ".agents", GOOD)
+    code, out = cli(root / "tools" / "flow_lint.py", "--root", tmp_path, "--json")
+    assert code == 0 and [f["flow"] for f in json.loads(out)["flows"]] == ["demo"]
+
+
+def test_no_flows_is_a_failure_not_a_pass(tmp_path):
+    code, out = cli(LINT, "--root", tmp_path, "--json")
+    res = json.loads(out)
+    assert code == 1 and res["status"] == "fail" and "no flows" in res["message"]

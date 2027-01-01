@@ -102,6 +102,8 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     root = Path(a.root)
+    if not (root / "flows").is_dir() and (root / ".agents" / "flows").is_dir():
+        root = root / ".agents"  # a repository root was given
     files = sorted((root / "flows").glob("*.toon"))
     names = {p.stem for p in files}
     legacy = sorted(p.name for p in (root / "flows").glob("*.md"))
@@ -112,6 +114,8 @@ def main(argv=None) -> int:
         res["status"] = "fail"
     if a.flow and not files:
         res = {"status": "fail", "message": f"flow {a.flow!r} not found"}
+    elif not files and not legacy:
+        res.update(status="fail", message=f"no flows found in {root / 'flows'}")
     for p in files:
         errs = lint_flow(p, root, names)
         item = {"flow": p.stem, "ok": not errs, "errors": errs}
@@ -129,6 +133,8 @@ def main(argv=None) -> int:
                 print(it["mermaid"])
         for m in legacy:
             print(f"FAIL legacy Markdown flow {m}: convert with tools/toon_convert.py md-flow")
+        if res.get("message"):
+            print(f"FAIL {res['message']}")
         print(res["status"])
     return 0 if res["status"] == "pass" else 1
 

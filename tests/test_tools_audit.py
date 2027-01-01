@@ -99,6 +99,7 @@ def test_cli_json(tmp_path):
 import json as _json
 import subprocess as _subprocess
 import sys as _sys
+from concurrent.futures import ThreadPoolExecutor as _Pool
 from pathlib import Path as _Path
 
 _SKILL_SCRIPTS = sorted(
@@ -120,12 +121,21 @@ for path in _SKILL_SCRIPTS:
     _CASES.setdefault(key, []).append(path)
 
 
+@pytest.fixture(scope="module")
+def selftest_runs(request):
+    """Run the selected self-tests side by side; each test still asserts its own scripts."""
+    cases = [i.callspec.params["scripts"] for i in request.session.items
+             if getattr(i, "originalname", "") == "test_skill_script_selftest"]
+    with _Pool(6) as pool:
+        yield {s: pool.submit(check_script, s) for case in cases for s in case}
+
+
 @pytest.mark.parametrize("scripts", _CASES.values(), ids=list(_CASES))
-def test_skill_script_selftest(scripts):
+def test_skill_script_selftest(scripts, selftest_runs):
     failures = []
     for script in scripts:
         try:
-            check_script(script)
+            selftest_runs[script].result()
         except (AssertionError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
             failures.append(f"{script.name}: {exc}")
     assert not failures, "\n".join(failures)
@@ -223,3 +233,12 @@ def test_pytest_ini_collects_skill_tests():
     ini.read(TOOL.parents[1] / "pytest.ini", encoding="utf-8")
     assert ini["pytest"]["testpaths"].split() == ["tests", "skills"]
     assert "importlib" in ini["pytest"]["addopts"]
+
+
+def test_shared_helper_module_counts_toward_the_cli_contract(tmp_path):
+    helper = "import argparse\n\n\ndef parser():\n    ap = argparse.ArgumentParser()\n    ap.add_argument('--json')\n    return ap\n"
+    tool = '"""Tool using a shared parser."""\nimport json\nfrom _shared import parser\n\n\ndef main():\n    parser().parse_args()\n    print(json.dumps({"status": "pass"}))\n\n\nif __name__ == "__main__":\n    main()\n'
+    t, tests = layout(tmp_path, {"shared_user": tool})
+    (t / "_shared.py").write_text(helper, encoding="utf-8")
+    code, out = cli("--tools-dir", t, "--tests-dir", tests, "--json")
+    assert code == 0, out

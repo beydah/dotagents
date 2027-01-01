@@ -24,6 +24,7 @@ Rules:
     data is never touched and is listed under `state_kept` so it can be moved into outputs/ by hand.
   * `LOCAL.md` inside a skill folder is a project/user override: it is never copied and never
     overwritten, so local differences survive every sync.
+    In a `--project` target a missing `LOCAL.md` stub and `outputs/` folder are created once.
   * `outputs/` and caches are never copied; `tests/` is copied like any other skill folder.
 
 Usage: python tools/skill_sync.py [--skills welcome,sup] [--install-global] [--json]
@@ -171,6 +172,21 @@ def remove(stale_files: list[dict]) -> None:
             parent = parent.parent
 
 
+def missing_project_files(source: Path, skills: list[str], root: Path) -> list[dict]:
+    """A project skill needs a LOCAL.md and an outputs/ folder; list the ones to create (never overwritten)."""
+    out: list[dict] = []
+    for skill in skills:
+        if root.resolve() == source.resolve() or not (source / skill / "SKILL.md").is_file():
+            continue
+        for name, text in (("LOCAL.md", f"# {skill} - LOCAL\n\nNo local differences; the canonical SKILL.md applies.\n"),
+                           ("outputs/.gitkeep", "")):
+            dst = root / skill / name
+            present = dst.parent.is_dir() if name.startswith("outputs/") else dst.exists()
+            if not present and not any(p.is_symlink() for p in (dst, *dst.parents)):
+                out.append({"skill": skill, "dst": str(dst), "text": text})
+    return out
+
+
 def apply(changes: list[dict]) -> None:
     for c in changes:
         dst = Path(c["dst"])
@@ -186,31 +202,39 @@ def run(source: Path, home: Path, skills: list[str] | None = None, project: Path
         skills = [s for s in CANONICAL_SKILLS if (source / s).is_dir()] or sorted(
             p.name for p in source.iterdir() if (p / "SKILL.md").is_file()) if source.is_dir() else []
     targets = global_roots(Path(home), all_harnesses)
+    proj = None
     if project is not None and not global_only:
         proj = Path(project) / ".agents" / "skills"
         if proj.is_dir():
             targets.append(proj)
+        else:
+            proj = None
     if not source.is_dir():
         return {"status": "fail", "source": str(source), "applied": False, "count": 0, "changes": [],
-                "pruned": [], "pruned_state": [], "state_kept": [],
+                "seeded": [], "pruned": [], "pruned_state": [], "state_kept": [],
                 "errors": [f"source directory missing: {source}"]}
-    changes, errors, pruned, state_dirs, state_kept = [], [], [], [], []
+    changes, errors, seeded, pruned, state_dirs, state_kept = [], [], [], [], [], []
     try:
         changes, errors = plan(source, skills, targets)
+        if proj is not None and not errors:
+            seeded = missing_project_files(source, skills, proj)
         if prune:
             pruned = stale(source, skills, targets)
             state_dirs, state_kept = retired_state(skills, targets, source)
         if write and not errors:
             apply(changes)
+            for s in seeded:
+                Path(s["dst"]).parent.mkdir(parents=True, exist_ok=True)
+                Path(s["dst"]).write_text(s["text"], encoding="utf-8")
             remove(pruned)
             remove_dirs(state_dirs)
     except OSError as exc:
         errors.append(f"sync failed: {exc}")
-    pending = changes or pruned or state_dirs
+    pending = changes or seeded or pruned or state_dirs
     status = "fail" if errors else ("applied" if write and pending else "pass" if not pending else "changes")
     return {"status": status, "source": str(source), "skills": skills, "targets": [str(t) for t in targets],
             "applied": bool(write and not errors), "count": len(changes), "changes": changes,
-            "pruned": pruned, "pruned_state": state_dirs, "state_kept": state_kept, "errors": errors}
+            "seeded": [s["dst"] for s in seeded], "pruned": pruned, "pruned_state": state_dirs, "state_kept": state_kept, "errors": errors}
 
 
 def openbot_dist(source: Path, skills: list[str], out: Path) -> list[str]:
@@ -255,7 +279,7 @@ def main(argv=None) -> int:
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
-        print(f"{res['status']}: {res['count']} file(s) to copy, {len(res['pruned'])} to prune, "
+        print(f"{res['status']}: {res['count']} file(s) to copy, {len(res['seeded'])} to create, {len(res['pruned'])} to prune, "
               f"{len(res['pruned_state'])} empty state/ to remove")
         for d in res["state_kept"]:
             print(f"  state/ with data left in place (move it into outputs/): {d}")

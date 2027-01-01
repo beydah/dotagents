@@ -196,3 +196,20 @@ def test_prune_removes_empty_state_but_keeps_state_with_data(tmp_path):
     assert res["status"] == "applied"
     assert not (root / "sup" / "state").exists()
     assert (root / "welcome" / "state" / "cache.toon").is_file()
+
+
+def test_project_skill_gets_outputs_and_local_md_once(tmp_path):
+    mod = load()
+    src, home, proj = tmp_path / "skills", tmp_path / "home", tmp_path / "proj"
+    make_skill(src, "sup")
+    (proj / ".agents" / "skills").mkdir(parents=True)
+    dry = mod.run(src, home, ["sup"], project=proj)
+    assert len(dry["seeded"]) == 2 and not (proj / ".agents" / "skills" / "sup").exists()
+    mod.run(src, home, ["sup"], project=proj, write=True)
+    dst = proj / ".agents" / "skills" / "sup"
+    assert (dst / "outputs" / ".gitkeep").is_file() and "sup" in (dst / "LOCAL.md").read_text(encoding="utf-8")
+    assert not (home / ".claude" / "skills" / "sup" / "LOCAL.md").exists()
+    (dst / "LOCAL.md").write_text("mine", encoding="utf-8")
+    again = mod.run(src, home, ["sup"], project=proj, write=True)
+    assert again["status"] == "pass" and again["seeded"] == []
+    assert (dst / "LOCAL.md").read_text(encoding="utf-8") == "mine"
