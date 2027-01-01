@@ -101,7 +101,9 @@ def audit_tool(path: Path, tests_dir: Path | None) -> list[tuple[str, str]]:
     if writes and not any(f in flags for f in OPT_IN):
         out.append(("warn", "writes files without an opt-in flag (read-only by default expected)"))
     if tests_dir is not None and not (tests_dir / f"test_{path.stem}.py").is_file():
-        out.append(("warn", f"no tests/test_{path.stem}.py"))
+        named = re.compile(rf"\b{re.escape(path.stem)}\b")  # several tools may share one test file
+        if not any(named.search(f.read_text(encoding="utf-8-sig", errors="replace")) for f in tests_dir.glob("test_*.py")):
+            out.append(("warn", f"no tests/test_{path.stem}.py"))
     return out
 
 

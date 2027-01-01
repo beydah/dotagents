@@ -242,3 +242,11 @@ def test_shared_helper_module_counts_toward_the_cli_contract(tmp_path):
     (t / "_shared.py").write_text(helper, encoding="utf-8")
     code, out = cli("--tools-dir", t, "--tests-dir", tests, "--json")
     assert code == 0, out
+
+
+def test_a_tool_covered_by_a_shared_test_file_is_not_reported(tmp_path):
+    t, tests = layout(tmp_path, {"good": VALID})
+    (tests / "test_good.py").rename(tests / "test_merged.py")
+    assert any("no tests/test_good.py" in w for w in load().audit(t, tests)["warnings"])
+    (tests / "test_merged.py").write_text(TEST + 'TOOL = "good"\n', encoding="utf-8")
+    assert load().audit(t, tests)["warnings"] == []

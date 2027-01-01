@@ -68,7 +68,8 @@ All notable changes to dotagents are recorded here. The format follows
 ### Changed
 - `skill_sync.py --project` creates a missing `LOCAL.md` stub and `outputs/` folder once, so a newly synced skill passes
   `skill_lint.py --project`; existing files are never touched.
-- `tools_audit.py` follows shared `_helper` modules when it checks for argparse and `--json`.
+- `tools_audit.py` follows shared `_helper` modules when it checks for argparse and `--json`, and accepts a tool
+  that is tested in a shared test file.
 - Skill self-tests in `test_tools_audit.py` run side by side; the checks are the same.
 - `ui-optimization`: `SKILL.md` went from 19 KB to under 9 KB, every command kept (long setup text is now
   `design-foundations#design-workflow`). The five library picks stay mandatory, each with an action (`reuse`,
