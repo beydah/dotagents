@@ -21,4 +21,4 @@ label[5]{id,rule}:
   B2,"Long lines become smaller by themselves, down to 24 px; below that use the short official form."
   B3,"The label must not touch the face. With a face at the top left move the picture with `filter`."
   B4,"A clip that already shows its own label keeps it and gets none from us: leave the clip as it is and say so."
-  B5,"Captions sit above the lowest fifth of the page, where the app puts its own text (`captions.bottom`; 0 = 1480, in a page window 1530)."
+  B5,"Captions sit above the lowest fifth of the page, where the app puts its own text (`captions.bottom`; 0 = 1480, in a page window centred at 1484)."

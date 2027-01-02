@@ -1,5 +1,6 @@
 """Settings, choices and step memory of speaker_build.py (offline)."""
 import shutil
+import struct
 import sys
 from pathlib import Path
 
@@ -42,6 +43,17 @@ def test_new_job_takes_names_and_folders(tmp_path):
 def test_job_reads_brand_and_event(job):
     j = sb.Job(job)
     assert j.has_end and j.event["city"] == "Ankara" and j.music["name"] == "warm" and j.mp4.name == f"north-school_video_{sb.time.strftime('%y%m%d')}.mp4"
+
+
+def test_caption_text_fills_its_measured_box(tmp_path):
+    head, os2 = bytearray(54), bytearray(96)
+    struct.pack_into(">H", head, 18, 1000)
+    struct.pack_into(">HH", os2, 74, 934, 288)
+    f = tmp_path / "font.ttf"
+    f.write_bytes(struct.pack(">IHHHH", 0x10000, 2, 0, 0, 0) + b"OS/2" + struct.pack(">III", 0, 44, 96) + b"head" + struct.pack(">III", 0, 140, 54) + os2 + head)
+    assert sb.ass_scale(f) == pytest.approx(1.222)
+    f.write_bytes(b"not a font")
+    assert sb.ass_scale(f) == sb.ass_scale(tmp_path / "gone.ttf") == 1.0
 
 
 def test_words_start_in_order_inside_the_sentence():

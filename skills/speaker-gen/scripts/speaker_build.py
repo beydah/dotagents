@@ -19,6 +19,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -41,6 +42,9 @@ TO_RGB = "scale=in_color_matrix=bt709:in_range=tv:flags=bicubic+accurate_rnd+ful
 HDR = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 STEPS = ["check", "layout", "captions", "body", "voice", "cover", "endcard", "join", "verify", "deliver"]
 CAPTION = dict(font_px=56, pad_x=36, box_h=95, line_pitch=58, radius=14, box_opacity=.82, inactive_opacity=.45, text_dy=1)
+
+
+PANEL_CAPTION = dict(font_px=60, line_pitch=76, box_opacity=0)             # no box under captions that stand below a page window
 
 
 class BuildError(Exception):
@@ -145,6 +149,18 @@ def onsets(card: dict) -> list[float]:
         out.append(round(card["start"] + (card["spoken"] - card["start"]) * k / n, 3))
         k += len(w) + 1
     return out
+
+
+def ass_scale(font: Path) -> float:
+    """libass sizes a font by winAscent + winDescent, boxes are measured by the em: text drawn without this factor is too small."""
+    try:
+        b = Path(font).read_bytes()
+        at = {b[i:i + 4]: struct.unpack(">I", b[i + 8:i + 12])[0] for i in range(12, 12 + 16 * struct.unpack(">H", b[4:6])[0], 16)}
+        em = struct.unpack(">H", b[at[b"head"] + 18:at[b"head"] + 20])[0]
+        k = sum(struct.unpack(">HH", b[at[b"OS/2"] + 74:at[b"OS/2"] + 78])) / em
+        return k if .8 <= k <= 2 else 1.0
+    except (OSError, KeyError, struct.error, ZeroDivisionError):
+        return 1.0
 
 
 def highlight(ass: str, words: list[str], rgb: str) -> str:
@@ -312,13 +328,17 @@ class Job:
     def step_captions(self):
         cards, c = self.d["captions"]["cards"], self.d["captions"]
         style = {**CAPTION, **(self.brand.get("caption_style") or {})}
+        if self.panel:
+            style.update(PANEL_CAPTION)
         fnt, main = self.font(), self.colors["main"].lstrip("#")
+        k_font = ass_scale(fnt["file"])
+        kara = round(style["font_px"] * k_font, 1)
 
         def do():
             from PIL import ImageFont
             size = lambda px: ImageFont.truetype(str(fnt["file"]), px)
-            ev = [dict(start=x["start"], end=x["end"], lines=[v for v in (x["line1"], x.get("line2")) if v], onsets=onsets(x), bottom=c.get("bottom") or (1530 if self.panel else 1480), center_x=540) for x in cards]
-            spec = dict(play_res=[1080, 1920], font_file=str(fnt["file"]), font_name=fnt["name"], box_rgb=main, **{**style, **(dict(box_opacity=0) if self.panel else {})}, events=ev)
+            ev = [dict(start=x["start"], end=x["end"], lines=[v for v in (x["line1"], x.get("line2")) if v], onsets=onsets(x), bottom=c.get("bottom") or (1484 + style["box_h"] / 2 + (style["line_pitch"] / 2 if x.get("line2") else 0) if self.panel else 1480), center_x=540) for x in cards]
+            spec = dict(play_res=[1080, 1920], font_file=str(fnt["file"]), font_name=fnt["name"], box_rgb=main, **style, events=ev)
             f = self.work / "captions.json"
             f.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
             r = tool(FOOTAGE, "karaoke", f, "--out", self.ass)
@@ -328,10 +348,11 @@ class Job:
             (self.out / f"{self.slug}.srt").write_text("\n".join(f"{i}\n{srt(x['start'])} --> {srt(x['end'])}\n" + "\n".join(e["lines"]) + "\n" for i, (x, e) in enumerate(zip(cards, ev), 1)), encoding="utf-8", newline="\n")
             bgr = lambda h: (h[4:] + h[2:4] + h[:2]).upper()
             t = highlight(self.ass.read_text(encoding="utf-8-sig"), c.get("highlight") or [], self.colors.get("third") or "#FFD98A")
+            t = re.sub(r"(?m)^(Style: Kara,[^,]*),[^,]*", rf"\g<1>,{kara}", t)
             st, rows = "", ""
             at = c.get("label_at") or [60, 180]
             if self.panel:
-                look = dict(name=(58, main, 230), org=(36, self.colors["accent"].lstrip("#"), 292), role=(32, main, 343))
+                look = dict(name=(56, main, 230), org=(35, self.colors["accent"].lstrip("#"), 292), role=(31, main, 343))
             else:
                 look = dict(name=(50, "", 180), org=(34, "", 260), role=(34, "", 320))
             for i, (k, text) in enumerate(self.label()):
@@ -339,7 +360,7 @@ class Job:
                 while size(px).getlength(text) > (700 if self.panel else 900) and px > 24:
                     px -= 1
                 if self.panel:
-                    st += f"Style: {k},{fnt['name']},{px},&H00{bgr(col)},&H00{bgr(col)},&H00000000,&H00000000,{-1 if k == 'name' else 0},0,0,0,100,100,0,0,1,0,0,4,0,0,0,1\n"
+                    st += f"Style: {k},{fnt['name']},{px * k_font:.1f},&H00{bgr(col)},&H00{bgr(col)},&H00000000,&H00000000,{-1 if k == 'name' else 0},0,0,0,100,100,0,0,1,0,0,4,0,0,0,1\n"
                     pos = f"74,{y}"
                 else:
                     box = f"&H20{bgr(main)}" if k == "name" else "&H33000000"
@@ -349,7 +370,7 @@ class Job:
             self.ass.write_text(t.replace("[Events]", st + "\n[Events]", 1).rstrip("\n") + rows + "\n", encoding="utf-8", newline="\n")
             lint = tool(FOOTAGE, "lint", self.out / f"{self.slug}.srt")
             return f"{len(ev)} captions, lint {lint.get('status')}"
-        return dict(cards=cards, bottom=c.get("bottom"), highlight=c.get("highlight"), third=self.colors.get("third") if c.get("highlight") else "", label=self.label(), at=c.get("label_at"), main=main, accent=self.colors["accent"], font=stamp(fnt["file"]), style=style, end=self.end, panel=self.panel), [self.ass], do
+        return dict(cards=cards, bottom=c.get("bottom"), highlight=c.get("highlight"), third=self.colors.get("third") if c.get("highlight") else "", label=self.label(), at=c.get("label_at"), main=main, accent=self.colors["accent"], font=stamp(fnt["file"]), size=kara, style=style, end=self.end, panel=self.panel), [self.ass], do
 
     def step_body(self):
         def do():

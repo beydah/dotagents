@@ -11,7 +11,7 @@ limits[9]{what,value,checked_by}:
   event text,heading equals full_name; one event file,"check, series"
   sending to a phone,"often 30 MB: `speaker_build.py light JOB --mb 30`",light
 look_at[6]: "work/check.jpg: label readable, captions off the face, last pictures clean, end card complete","The cover at full size: hair, glasses, eyes, edges of the cut-out","work/cover-1x1.jpg","For a series: all covers next to each other","The moment where the end card starts: last word finished, no blink","Say plainly that sound was measured and not heard"
-traps[17]{trap,cause,fix}:
+traps[18]{trap,cause,fix}:
   colours shift in the browser,ffmpeg writes a colour tag into PNG,the build saves frames again without the tag
   small colour step where the end card starts,different rounding of RGB to YUV,"flags bicubic+accurate_rnd+full_chroma_int+full_chroma_inp; same encoder settings in both parts"
   noise measured as almost nothing,silence was added before measuring,measure the speech first; silence is added at the end
@@ -25,6 +25,7 @@ traps[17]{trap,cause,fix}:
   two builds make the computer crawl,both render at once,heavy steps wait for a lock; do not remove it
   approved file replaced by a test,test run used the real output folder,"test with a copy of job.toon, own output and a brand file without deliver"
   old text in the delivery folder,file copied by hand,only the deliver step copies
+  caption text smaller than its box,"libass sizes a font by winAscent + winDescent, not by the em","the build multiplies the size by that factor (`ass_scale`); compare box and text in work/check.jpg"
   grey patch next to the head on the cover,a coloured wall was taken for a reflection on glasses,only colour enclosed by the face is made neutral; the rest stays
   browser closes in the middle of a render,too little free memory,"the number of browsers follows the free memory; close other programs or pass --workers 2"
   the clip already shows a name label or the label cuts a clock,label is always drawn at 60 x 180,"captions.label: false, or captions.label_at"

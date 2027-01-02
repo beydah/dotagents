@@ -79,7 +79,8 @@ def job_check(job) -> dict:
     err, warn = text_problems(job.d, job.event)
     if not err:
         from PIL import ImageFont
-        f = ImageFont.truetype(str(job.font()["file"]), {"font_px": 56, **(job.brand.get("caption_style") or {})}["font_px"])
+        import speaker_build as sb
+        f = ImageFont.truetype(str(job.font()["file"]), {"font_px": 56, **(job.brand.get("caption_style") or {}), **(sb.PANEL_CAPTION if job.panel else {})}["font_px"])
         e, w = caption_problems(job.d["captions"]["cards"], f.getlength, job.end)
         err, warn = err + e, warn + w
     for k, v in (job.brand.get("logos") or {}).items():
